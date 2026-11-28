@@ -23,7 +23,10 @@ export function SegmentedControl<T extends string>({
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
-      style={[styles.track, { backgroundColor: colors.segmentedTrack, borderRadius: radii.pill, padding: 4, gap: 3 }]}
+      style={[
+        styles.track,
+        { backgroundColor: colors.segmentedTrack, borderRadius: radii.pill, padding: 4, gap: 3 },
+      ]}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -36,11 +39,22 @@ export function SegmentedControl<T extends string>({
             onPress={() => onChange(option.value)}
             style={[
               styles.segment,
-              { minHeight: layout.touchTarget - 4, borderRadius: radii.pill, paddingHorizontal: spacing.sm },
-              selected && [elevation.segment, { backgroundColor: colors.segmentedActive, shadowColor: colors.shadow }],
+              {
+                minHeight: layout.touchTarget - 4,
+                borderRadius: radii.pill,
+                paddingHorizontal: spacing.sm,
+              },
+              selected && [
+                elevation.segment,
+                { backgroundColor: colors.segmentedActive, shadowColor: colors.shadow },
+              ],
             ]}
           >
-            <AppText variant="button" color={selected ? 'textPrimary' : 'textSecondary'} numberOfLines={1}>
+            <AppText
+              variant="button"
+              color={selected ? 'textPrimary' : 'textSecondary'}
+              numberOfLines={1}
+            >
               {option.label}
             </AppText>
           </Pressable>

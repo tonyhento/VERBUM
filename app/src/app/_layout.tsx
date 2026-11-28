@@ -69,6 +69,7 @@ function RootStack() {
         <Stack.Screen name="perfil" options={{ title: 'Perfil' }} />
         <Stack.Screen name="configuracoes" options={{ title: 'Configurações' }} />
         <Stack.Screen name="livro/[book]" options={{ title: '' }} />
+        <Stack.Screen name="leitura/[book]/[chapter]" options={{ headerShown: false }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false, presentation: 'modal' }} />
       </Stack>
       <Toast />

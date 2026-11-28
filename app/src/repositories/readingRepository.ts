@@ -21,11 +21,18 @@ export function createReadingRepository(
     ownerId,
 
     async getPosition(): Promise<ReadingPosition | null> {
-      const row = await db.getFirstAsync<{ book: string; chapter: number; verse: number; updated_at: string }>(
+      const row = await db.getFirstAsync<{
+        book: string;
+        chapter: number;
+        verse: number;
+        updated_at: string;
+      }>(
         'SELECT book, chapter, verse, updated_at FROM reading_position WHERE owner_id = ? AND translation_id = ?',
         [...scope],
       );
-      return row ? { book: row.book, chapter: row.chapter, verse: row.verse, updatedAt: row.updated_at } : null;
+      return row
+        ? { book: row.book, chapter: row.chapter, verse: row.verse, updatedAt: row.updated_at }
+        : null;
     },
 
     async savePosition(book: BookCode, chapter: number, verse: number): Promise<void> {

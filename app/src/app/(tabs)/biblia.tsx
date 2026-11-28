@@ -31,13 +31,10 @@ export default function BibleLibraryScreen() {
   const { annotations, reading } = useRepositories();
   const [testament, setTestament] = useState<Testament>('OT');
 
-  const personal = useAsyncData(
-    async () => {
-      const [position, counts] = await Promise.all([reading.getPosition(), annotations.counts()]);
-      return { position, counts };
-    },
-    [annotations, reading],
-  );
+  const personal = useAsyncData(async () => {
+    const [position, counts] = await Promise.all([reading.getPosition(), annotations.counts()]);
+    return { position, counts };
+  }, [annotations, reading]);
   const position = personal.data?.position ?? null;
   const counts = personal.data?.counts;
   const books = BOOKS.filter((b) => b.testament === testament);
@@ -59,7 +56,9 @@ export default function BibleLibraryScreen() {
                 icon={BookOpen}
                 title={formatChapter(position.book, position.chapter)}
                 subtitle={`Versículo ${position.verse} · ${formatActivityDate(position.updatedAt)}`}
-                onPress={() => router.push(readerHref(position.book, position.chapter, position.verse))}
+                onPress={() =>
+                  router.push(readerHref(position.book, position.chapter, position.verse))
+                }
               />
             </ListGroup>
           </View>
@@ -75,20 +74,38 @@ export default function BibleLibraryScreen() {
             <ListItem
               icon={Bookmark}
               title="Favoritos"
-              subtitle={counts ? (counts.favorites ? plural(counts.favorites, 'versículo', 'versículos') : 'Nenhum ainda') : ' '}
+              subtitle={
+                counts
+                  ? counts.favorites
+                    ? plural(counts.favorites, 'versículo', 'versículos')
+                    : 'Nenhum ainda'
+                  : ' '
+              }
               onPress={() => router.push(bibleRoutes.favorites)}
             />
             <ListItem
               icon={Highlighter}
               tone="warm"
               title="Grifos"
-              subtitle={counts ? (counts.highlights ? plural(counts.highlights, 'versículo', 'versículos') : 'Nenhum ainda') : ' '}
+              subtitle={
+                counts
+                  ? counts.highlights
+                    ? plural(counts.highlights, 'versículo', 'versículos')
+                    : 'Nenhum ainda'
+                  : ' '
+              }
               onPress={() => router.push(bibleRoutes.highlights)}
             />
             <ListItem
               icon={StickyNote}
               title="Anotações"
-              subtitle={counts ? (counts.notes ? plural(counts.notes, 'anotação', 'anotações') : 'Nenhuma ainda') : ' '}
+              subtitle={
+                counts
+                  ? counts.notes
+                    ? plural(counts.notes, 'anotação', 'anotações')
+                    : 'Nenhuma ainda'
+                  : ' '
+              }
               onPress={() => router.push(bibleRoutes.notes)}
             />
           </ListGroup>

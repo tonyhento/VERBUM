@@ -1,6 +1,7 @@
 import { getRandomBytes } from 'expo-crypto';
 
-const hex = (bytes: Uint8Array) => Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+const hex = (bytes: Uint8Array) =>
+  Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 
 /**
  * UUID versão 7 (RFC 9562): 48 bits de tempo em milissegundos + bits

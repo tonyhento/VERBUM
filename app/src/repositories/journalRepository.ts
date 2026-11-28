@@ -3,7 +3,14 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { TRANSLATION_ID, type JournalEntry, type VerseRange } from '@/types/userData';
 import { uuidv7 } from '@/utils/ids';
 
-type EntryRow = { id: string; kind: 'reflection' | 'prayer'; body: string; source: JournalEntry['source']; created_at: string; updated_at: string };
+type EntryRow = {
+  id: string;
+  kind: 'reflection' | 'prayer';
+  body: string;
+  source: JournalEntry['source'];
+  created_at: string;
+  updated_at: string;
+};
 type RefRow = {
   entry_id: string;
   translation_id: string;
@@ -52,7 +59,11 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
     ownerId,
 
     /** Cria um registro com a referência, a edição, o texto citado e a reflexão (opcional). */
-    async createFromBible(input: { range: VerseRange; quotedText: string; reflection?: string }): Promise<string> {
+    async createFromBible(input: {
+      range: VerseRange;
+      quotedText: string;
+      reflection?: string;
+    }): Promise<string> {
       const id = uuidv7();
       const t = new Date().toISOString();
       await db.withExclusiveTransactionAsync(async (tx) => {

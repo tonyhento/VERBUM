@@ -52,7 +52,8 @@ function parseTheme(value: string | undefined): ThemePreference {
 
 const parseLineHeight = (v: string | undefined): ReaderLineHeight =>
   v && v in READER_LINE_HEIGHTS ? (v as ReaderLineHeight) : 'regular';
-const parseFontFamily = (v: string | undefined): ReaderFontFamily => (v === 'sans' ? 'sans' : 'serif');
+const parseFontFamily = (v: string | undefined): ReaderFontFamily =>
+  v === 'sans' ? 'sans' : 'serif';
 
 function clampFontSize(value: number): number {
   if (!Number.isFinite(value)) return readerFontSize.default;

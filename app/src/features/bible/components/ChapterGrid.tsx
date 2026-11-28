@@ -18,7 +18,14 @@ export interface ChapterGridProps {
  * Grade numérica (.chapter-grid do protótipo). Distingue o atual (verde),
  * os concluídos (check) e os apenas abertos (fundo claro).
  */
-export function ChapterGrid({ count, onSelect, itemLabel, current, completed, visited }: ChapterGridProps) {
+export function ChapterGrid({
+  count,
+  onSelect,
+  itemLabel,
+  current,
+  completed,
+  visited,
+}: ChapterGridProps) {
   const { colors, radii, layout, spacing } = useTheme();
   return (
     <View style={[styles.grid, { gap: spacing.sm }]}>
@@ -27,7 +34,11 @@ export function ChapterGrid({ count, onSelect, itemLabel, current, completed, vi
         const isCurrent = n === current;
         const isDone = completed?.has(n) ?? false;
         const isVisited = visited?.has(n) ?? false;
-        const state = [isCurrent && 'leitura atual', isDone && 'lido', !isDone && isVisited && 'aberto']
+        const state = [
+          isCurrent && 'leitura atual',
+          isDone && 'lido',
+          !isDone && isVisited && 'aberto',
+        ]
           .filter(Boolean)
           .join(', ');
         return (
@@ -42,7 +53,11 @@ export function ChapterGrid({ count, onSelect, itemLabel, current, completed, vi
                 minWidth: layout.touchTarget,
                 height: layout.touchTarget,
                 borderRadius: radii.control,
-                backgroundColor: isCurrent ? colors.brand : isVisited || isDone ? colors.brandTint : colors.surface,
+                backgroundColor: isCurrent
+                  ? colors.brand
+                  : isVisited || isDone
+                    ? colors.brandTint
+                    : colors.surface,
                 opacity: pressed ? 0.7 : 1,
               },
             ]}
@@ -52,7 +67,11 @@ export function ChapterGrid({ count, onSelect, itemLabel, current, completed, vi
             </AppText>
             {isDone ? (
               <View style={styles.badge} accessibilityElementsHidden importantForAccessibility="no">
-                <Check size={11} strokeWidth={3} color={isCurrent ? colors.textOnBrand : colors.brand} />
+                <Check
+                  size={11}
+                  strokeWidth={3}
+                  color={isCurrent ? colors.textOnBrand : colors.brand}
+                />
               </View>
             ) : null}
           </Pressable>
@@ -64,6 +83,12 @@ export function ChapterGrid({ count, onSelect, itemLabel, current, completed, vi
 
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  cell: { flexBasis: 52, flexGrow: 1, maxWidth: 72, alignItems: 'center', justifyContent: 'center' },
+  cell: {
+    flexBasis: 52,
+    flexGrow: 1,
+    maxWidth: 72,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   badge: { position: 'absolute', top: 4, right: 5 },
 });

@@ -27,7 +27,9 @@ export function previousChapter({ book, chapter }: ChapterLocation): ChapterLoca
 
 /** Caminho da rota do leitor; `verse` posiciona e destaca o versículo. */
 export function readerHref(book: string, chapter: number, verse?: number): Href {
-  return (verse ? `/leitura/${book}/${chapter}?verse=${verse}` : `/leitura/${book}/${chapter}`) as Href;
+  return (
+    verse ? `/leitura/${book}/${chapter}?verse=${verse}` : `/leitura/${book}/${chapter}`
+  ) as Href;
 }
 
 /** Rotas da experiência bíblica (D-034). */

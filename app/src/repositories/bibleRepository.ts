@@ -86,7 +86,12 @@ export function createBibleRepository(db: SQLiteDatabase) {
     },
 
     /** Versículos de um intervalo contínuo, em ordem. */
-    async getVerseRange(book: string, chapter: number, start: number, end: number): Promise<Verse[]> {
+    async getVerseRange(
+      book: string,
+      chapter: number,
+      start: number,
+      end: number,
+    ): Promise<Verse[]> {
       return db.getAllAsync<Verse>(
         `SELECT id, book, chapter, verse, text FROM verses
          WHERE book = ? AND chapter = ? AND verse BETWEEN ? AND ? ORDER BY verse`,

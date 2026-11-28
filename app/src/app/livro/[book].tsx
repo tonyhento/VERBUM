@@ -24,7 +24,11 @@ export default function BookScreen() {
       reading.visitedChapters(book.code),
       reading.getPosition(),
     ]);
-    return { completed, visited, current: position?.book === book.code ? position.chapter : undefined };
+    return {
+      completed,
+      visited,
+      current: position?.book === book.code ? position.chapter : undefined,
+    };
   }, [reading, book?.code]);
 
   if (!book) {
