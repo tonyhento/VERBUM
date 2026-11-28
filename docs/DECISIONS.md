@@ -108,6 +108,9 @@ Segue a abreviação brasileira usual: "Jn" é Jonas e "Jo" é João; "Jó" (com
 ### D-027 · Testes com SQLite real · **Registrada (técnica)** · 28/11/2026
 Repositórios, migrações e a inicialização do app são testados contra arquivos SQLite reais por meio de um adaptador (`tests/helpers/nodeSqlite.ts`) que imita a API do expo-sqlite sobre o SQLite do Node. Não substitui o teste no aparelho.
 
+### D-028 · Abas como âncora da pilha raiz · **Registrada (correção)** · 28/11/2026
+O Expo Go abre o app por `exp://IP:8081`, sem caminho. Sem âncora, o Expo Router resolvia esse endereço para `(auth)/entrar`, e "Continuar sem conta" gerava `GO_BACK` sem tela anterior (erro relatado no primeiro teste no aparelho). Correção: `unstable_settings = { anchor: '(tabs)' }` no layout raiz, para que as abas fiquem sempre na base da pilha, e "Continuar sem conta" volta se puder; senão, vai para o Início. Coberto por testes de integração.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

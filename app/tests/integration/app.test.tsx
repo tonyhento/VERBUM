@@ -44,6 +44,22 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     expect(screen.getByText(/66 livros · 1\.189 capítulos · 31\.102 versículos/)).toBeTruthy();
   });
 
+  it.each(['exp://192.168.0.10:8081', undefined])(
+    'abre no Início pelo endereço do Expo Go (%s)',
+    async (initialUrl) => {
+      const router = await renderRouter(appDir, initialUrl ? { initialUrl } : {});
+      expect(await screen.findByText('Seu momento com Deus')).toBeTruthy();
+      expect(router.getPathname()).toBe('/');
+    },
+  );
+
+  it('"Continuar sem conta" leva ao Início mesmo sem tela anterior', async () => {
+    const router = await renderRouter(appDir, { initialUrl: '/entrar' });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Continuar sem conta' }));
+    await waitFor(() => expect(router.getPathname()).toBe('/'));
+    expect(await screen.findByText('Seu momento com Deus')).toBeTruthy();
+  });
+
   it('mostra as cinco abas com rótulo, ícone e estado selecionado', async () => {
     await renderRouter(appDir, { initialUrl: '/' });
     const tabButtons = await screen.findAllByRole('tab');

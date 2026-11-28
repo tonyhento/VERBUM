@@ -12,7 +12,7 @@ Situação: **implementada e validada por testes automatizados e pelo empacotame
 
 | Item | Status | Evidência |
 | --- | --- | --- |
-| Git com commit inicial dos originais e protótipo em `prototype/` | Implementado | 5 commits; `prototype/CHECKSUMS.sha256` confere |
+| Git com commit inicial dos originais e protótipo em `prototype/` | Implementado | 6 commits; `prototype/CHECKSUMS.sha256` confere |
 | Expo SDK 58, TypeScript strict, Expo Router | Implementado | Typecheck sem erros |
 | Dependências aprovadas | Implementado | Ver ARCHITECTURE.md §1; `npm ls` sem conflitos |
 | Design tokens (cores claro/escuro, tipografia, espaçamento, bordas, raios, opacidades, elevações, ícones, durações e curvas) | Implementado | `src/theme/`; contraste AA testado em 14 pares por tema |
@@ -42,7 +42,7 @@ Situação: **implementada e validada por testes automatizados e pelo empacotame
 | Busca textual offline | FTS5 com e sem acento ("graça" = "GRACA": mesmo número de versículos), várias palavras, entradas inválidas | ✅ |
 | Persistência local | Gravar, fechar, reabrir o arquivo e ler de novo; isolamento entre identidades; migração v1 → v2 | ✅ |
 | Tratamento de erros de inicialização | Teste de integração: falha ao abrir o banco mostra o erro amigável, e "Tentar novamente" recupera | ✅ |
-| Testes automatizados | `npm test` | ✅ 97 testes em 16 suítes |
+| Testes automatizados | `npm test` | ✅ 100 testes em 16 suítes |
 | `expo-doctor` | Executado sem acesso à API do Expo | ⚠️ 18 de 20 aprovadas; as 2 restantes dependem de rede — rodar no computador |
 
 ### Etapas seguintes
@@ -117,4 +117,5 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | --- | --- | --- | --- |
 | 28/11/2026 | 0 — Diagnóstico | Documentação criada; dados bíblicos validados por script (66/1.189/31.102); divergência de licença identificada | Este documento e CONTENT_AND_LICENSING.md |
 | 28/11/2026 | 1 — Fundação técnica (parte 1) | Git, protótipo preservado, projeto Expo SDK 58, tokens, componentes, 5 abas, banco bíblico | 60 testes em 9 suítes; `expo export` Android/iOS |
+| 28/11/2026 | 1 — Correção após o 1º teste no aparelho | O app abria em `/entrar` no Expo Go e "Continuar sem conta" gerava `GO_BACK` sem destino (D-028) | Reproduzido em teste com `exp://IP:8081`; corrigido; 100 testes |
 | 28/11/2026 | 1 — Fundação técnica (parte 2) | Componentes restantes, rotas secundárias, script bíblico com 18 verificações e relatório, isolamento por identidade, inventário, testes de integração | `npm run verify`: 97 testes em 16 suítes; Metro e `expo export` Android/iOS |

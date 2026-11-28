@@ -15,6 +15,13 @@ import { usePreferencesStore } from '@/state/preferencesStore';
 import { ThemeProvider, useTheme } from '@/theme';
 import { appFonts } from '@/theme/fonts';
 
+/**
+ * As abas são sempre a base da pilha. Sem esta âncora, o Expo Go (que abre o
+ * app por `exp://IP:8081`, sem caminho) podia iniciar direto em `/entrar`,
+ * sem nenhuma tela para onde voltar.
+ */
+export const unstable_settings = { anchor: '(tabs)' };
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(appFonts);
   const themePreference = usePreferencesStore((state) => state.themePreference);

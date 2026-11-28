@@ -11,6 +11,8 @@ import { useTheme } from '@/theme';
 export default function SignInScreen() {
   const router = useRouter();
   const { spacing } = useTheme();
+  // Fecha a tela se houver para onde voltar; senão, leva ao Início.
+  const continueAsGuest = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (
     <Screen withHeader={false} withTabBar={false}>
       <View style={[styles.brand, { gap: spacing.md, marginBottom: spacing.xxl }]}>
@@ -30,7 +32,7 @@ export default function SignInScreen() {
           title="Entrar ou criar conta"
           description="Entrar com Apple (iPhone), Google ou e-mail com código chega em uma próxima etapa. Tudo no VERBUM já pode ser usado sem conta."
         />
-        <Button label="Continuar sem conta" onPress={() => router.back()} fullWidth />
+        <Button label="Continuar sem conta" onPress={continueAsGuest} fullWidth />
       </View>
     </Screen>
   );
