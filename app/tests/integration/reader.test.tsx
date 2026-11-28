@@ -12,6 +12,7 @@ import { usePreferencesStore } from '@/state/preferencesStore';
 
 import { appDir } from '../helpers/appHarness';
 import { openNodeDatabase } from '../helpers/nodeSqlite';
+import { until } from '../helpers/until';
 /* eslint-enable import/first */
 
 afterAll(() => rmSync(mockDir, { recursive: true, force: true }));
@@ -94,12 +95,13 @@ describe('leitor bíblico (2.2)', () => {
     expect(
       await screen.findByRole('button', { name: /^Versículo 5\. Dormiu de novo/ }),
     ).toBeTruthy();
-    await waitFor(async () => {
-      const db = userDb();
-      const row = await db.getFirstAsync('SELECT book, chapter, verse FROM reading_position');
-      await db.closeAsync();
-      expect(row).toEqual({ book: 'GEN', chapter: 41, verse: 5 });
-    });
+    const db = userDb();
+    const row = await until(
+      () => db.getFirstAsync<{ verse: number }>('SELECT book, chapter, verse FROM reading_position'),
+      (r) => r?.verse === 5,
+    );
+    await db.closeAsync();
+    expect(row).toEqual({ book: 'GEN', chapter: 41, verse: 5 });
 
     await renderRouter(appDir, { initialUrl: '/biblia' });
     expect(await screen.findByRole('button', { name: /^Gênesis 41, Versículo 5/ })).toBeTruthy();

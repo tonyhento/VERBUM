@@ -60,7 +60,7 @@ export const VerseItem = memo(function VerseItem({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Versículo ${verse}. ${clean}${state ? `. ${state}` : ''}`}
+      accessibilityLabel={`Versículo ${verse}. ${clean}${state ? `${/[.!?;:]$/.test(clean) ? '' : '.'} ${state}` : ''}`}
       accessibilityHint="Toque para selecionar e ver as ações"
       accessibilityState={{ selected: !!selected }}
       onPress={onPress ? () => onPress(verse) : undefined}

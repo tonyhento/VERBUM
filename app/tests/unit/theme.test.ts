@@ -1,4 +1,12 @@
-import { buildTheme, darkColors, lightColors, resolveScheme, type SemanticColors } from '@/theme';
+import {
+  buildTheme,
+  darkColors,
+  HIGHLIGHT_COLORS,
+  highlightPalettes,
+  lightColors,
+  resolveScheme,
+  type SemanticColors,
+} from '@/theme';
 
 function luminance(hex: string): number {
   const value = hex.replace('#', '');
@@ -38,6 +46,19 @@ describe.each([
 ])('contraste do tema %s', (_name, colors) => {
   it.each(pairs)('%s sobre %s atinge AA (4,5:1)', (fg, bg) => {
     expect(contrast(colors[fg], colors[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe.each([
+  ['claro', lightColors, highlightPalettes.light],
+  ['escuro (proposta D-010)', darkColors, highlightPalettes.dark],
+] as const)('grifos no tema %s (D-031)', (_name, colors, palette) => {
+  it.each(HIGHLIGHT_COLORS)('texto sobre grifo %s atinge AA', (color) => {
+    expect(contrast(colors.textPrimary, palette[color])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('as cinco cores são distintas', () => {
+    expect(new Set(Object.values(palette)).size).toBe(5);
   });
 });
 
