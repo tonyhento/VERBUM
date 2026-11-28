@@ -23,7 +23,7 @@ O login com Google e a sincronização ficam inativos enquanto `dist/sync-config
 
 ## Integridade
 
-Os arquivos foram movidos sem alteração de conteúdo no commit "chore: mover protótipo para prototype/". As somas SHA-256 estão em `CHECKSUMS.sha256`. Para conferir, na raiz do repositório:
+Os arquivos foram movidos sem alteração de conteúdo no commit "chore: mover protótipo para prototype/". As somas SHA-256 estão em `CHECKSUMS.sha256`. Para conferir (no Git Bash, no Windows), a partir da raiz do repositório:
 
 ```
 cd prototype && sha256sum -c CHECKSUMS.sha256

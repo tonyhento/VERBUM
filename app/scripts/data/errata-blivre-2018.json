@@ -1,0 +1,2080 @@
+{
+  "translation": "BLIVRE-2018",
+  "source": "prototype/ERRATA-BIBLIA.md",
+  "description": "Correções ortográficas e gramaticais aplicadas pelo VERBUM ao texto da Bíblia Livre (fev/2018). O texto do protótipo (prototype/dist/bible.js) já contém estas correções.",
+  "notRecordedIndividually": "Padronização de espaços junto à pontuação e a pronomes entre colchetes em 1.171 versículos (sem registro individual do texto anterior).",
+  "previousChanges": [
+    {
+      "ref": "REV.6.1",
+      "before": "Coreiro",
+      "after": "Cordeiro"
+    }
+  ],
+  "changes": [
+    {
+      "ref": "GEN.3.20",
+      "before": "todos o vivente",
+      "after": "todos os viventes"
+    },
+    {
+      "ref": "GEN.17.17",
+      "before": "postrou-se",
+      "after": "prostrou-se"
+    },
+    {
+      "ref": "GEN.17.17",
+      "before": "nasceráfilho",
+      "after": "nascerá filho"
+    },
+    {
+      "ref": "GEN.19.15",
+      "before": "teus dois filhas",
+      "after": "tuas duas filhas"
+    },
+    {
+      "ref": "GEN.30.40",
+      "before": "os listradas",
+      "after": "as listradas"
+    },
+    {
+      "ref": "GEN.34.18",
+      "before": "seus palavras",
+      "after": "suas palavras"
+    },
+    {
+      "ref": "GEN.34.22",
+      "before": "condição nos estes",
+      "after": "condição estes"
+    },
+    {
+      "ref": "GEN.34.31",
+      "before": "responderam Havia",
+      "after": "responderam: Havia"
+    },
+    {
+      "ref": "GEN.34.31",
+      "before": "como à uma",
+      "after": "como a uma"
+    },
+    {
+      "ref": "GEN.45.24",
+      "before": "Não brigais",
+      "after": "Não brigueis"
+    },
+    {
+      "ref": "EXO.2.19",
+      "before": "de beber as as",
+      "after": "de beber às"
+    },
+    {
+      "ref": "EXO.4.10",
+      "before": "lento no fala",
+      "after": "lento na fala"
+    },
+    {
+      "ref": "EXO.4.28",
+      "before": "todas o sinais",
+      "after": "todos os sinais"
+    },
+    {
+      "ref": "EXO.4.30",
+      "before": "fez o sinais",
+      "after": "fez os sinais"
+    },
+    {
+      "ref": "EXO.8.2",
+      "before": "todo os teu território",
+      "after": "todo o teu território"
+    },
+    {
+      "ref": "EXO.10.26",
+      "before": "nem uma casco",
+      "after": "nem um casco"
+    },
+    {
+      "ref": "EXO.25.16",
+      "before": "no arca",
+      "after": "na arca"
+    },
+    {
+      "ref": "EXO.25.21",
+      "before": "no arca",
+      "after": "na arca"
+    },
+    {
+      "ref": "EXO.25.35",
+      "before": "outra botão",
+      "after": "outro botão"
+    },
+    {
+      "ref": "EXO.29.37",
+      "before": "qualquer um coisa",
+      "after": "qualquer coisa"
+    },
+    {
+      "ref": "EXO.35.19",
+      "before": "dos serviço",
+      "after": "do serviço"
+    },
+    {
+      "ref": "EXO.36.10",
+      "before": "com aa outra",
+      "after": "com a outra"
+    },
+    {
+      "ref": "EXO.36.12",
+      "before": "em um cortina",
+      "after": "em uma cortina"
+    },
+    {
+      "ref": "EXO.36.29",
+      "before": "fez à uma",
+      "after": "fez a uma"
+    },
+    {
+      "ref": "EXO.37.7",
+      "before": "aos duas extremidades",
+      "after": "às duas extremidades"
+    },
+    {
+      "ref": "EXO.39.9",
+      "before": "sua comprimento",
+      "after": "seu comprimento"
+    },
+    {
+      "ref": "LEV.7.27",
+      "before": "Qualquer um pessoa",
+      "after": "Qualquer pessoa"
+    },
+    {
+      "ref": "LEV.14.37",
+      "before": "machas nas paredes",
+      "after": "manchas nas paredes"
+    },
+    {
+      "ref": "LEV.15.25",
+      "before": "seu imundícia",
+      "after": "sua imundícia"
+    },
+    {
+      "ref": "LEV.15.30",
+      "before": "um oferta",
+      "after": "uma oferta"
+    },
+    {
+      "ref": "LEV.17.15",
+      "before": "qualquer um pessoa",
+      "after": "qualquer pessoa"
+    },
+    {
+      "ref": "LEV.18.10",
+      "before": "seu nudez",
+      "after": "sua nudez"
+    },
+    {
+      "ref": "LEV.20.19",
+      "before": "sobresi",
+      "after": "sobre si"
+    },
+    {
+      "ref": "LEV.22.18",
+      "before": "todas seus ofertas",
+      "after": "todas suas ofertas"
+    },
+    {
+      "ref": "LEV.23.10",
+      "before": "seu colheita",
+      "after": "sua colheita"
+    },
+    {
+      "ref": "LEV.24.10",
+      "before": "Naquela muita",
+      "after": "Naquela ocasião,"
+    },
+    {
+      "ref": "LEV.25.6",
+      "before": "tua estrangeiro",
+      "after": "teu estrangeiro"
+    },
+    {
+      "ref": "LEV.25.6",
+      "before": "tua criado",
+      "after": "teu criado"
+    },
+    {
+      "ref": "LEV.26.30",
+      "before": "meu alma",
+      "after": "minha alma"
+    },
+    {
+      "ref": "LEV.27.29",
+      "before": "dentre o homens",
+      "after": "dentre os homens"
+    },
+    {
+      "ref": "NUM.4.27",
+      "before": "todos os seus cargas",
+      "after": "todas as suas cargas"
+    },
+    {
+      "ref": "NUM.7.55",
+      "before": "E seu oferta",
+      "after": "E sua oferta"
+    },
+    {
+      "ref": "NUM.8.2",
+      "before": "frente à frente",
+      "after": "frente a frente"
+    },
+    {
+      "ref": "NUM.10.6",
+      "before": "à suas",
+      "after": "às suas"
+    },
+    {
+      "ref": "NUM.11.11",
+      "before": "sobremim",
+      "after": "sobre mim"
+    },
+    {
+      "ref": "NUM.19.13",
+      "before": "seu impureza",
+      "after": "sua impureza"
+    },
+    {
+      "ref": "NUM.19.15",
+      "before": "sera",
+      "after": "será"
+    },
+    {
+      "ref": "NUM.22.17",
+      "before": "almaldiçoa",
+      "after": "amaldiçoa"
+    },
+    {
+      "ref": "NUM.23.3",
+      "before": "qualquer um coisa",
+      "after": "qualquer coisa"
+    },
+    {
+      "ref": "NUM.23.19",
+      "before": "fará?; Falou",
+      "after": "fará? Falou"
+    },
+    {
+      "ref": "NUM.24.21",
+      "before": "tua ninho",
+      "after": "teu ninho"
+    },
+    {
+      "ref": "NUM.27.13",
+      "before": "ao teus povo",
+      "after": "ao teu povo"
+    },
+    {
+      "ref": "NUM.28.29",
+      "before": "uma décimo",
+      "after": "um décimo"
+    },
+    {
+      "ref": "NUM.29.4",
+      "before": "uma décimo",
+      "after": "um décimo"
+    },
+    {
+      "ref": "NUM.35.25",
+      "before": "à seu cidade",
+      "after": "à sua cidade"
+    },
+    {
+      "ref": "DEU.3.11",
+      "before": "Amom?; o comprimento",
+      "after": "Amom? O comprimento"
+    },
+    {
+      "ref": "DEU.5.14",
+      "before": "tua boi",
+      "after": "teu boi"
+    },
+    {
+      "ref": "DEU.5.14",
+      "before": "tua asno",
+      "after": "teu asno"
+    },
+    {
+      "ref": "DEU.5.14",
+      "before": "tua peregrino",
+      "after": "teu peregrino"
+    },
+    {
+      "ref": "DEU.7.17",
+      "before": "desarraigar?;",
+      "after": "desarraigar?"
+    },
+    {
+      "ref": "DEU.7.19",
+      "before": "tu temerdes",
+      "after": "tu temeres"
+    },
+    {
+      "ref": "DEU.29.3",
+      "before": "o sinais",
+      "after": "os sinais"
+    },
+    {
+      "ref": "DEU.29.27",
+      "before": "nesta livro",
+      "after": "neste livro"
+    },
+    {
+      "ref": "JOS.4.13",
+      "before": "às campina",
+      "after": "às campinas"
+    },
+    {
+      "ref": "JOS.9.13",
+      "before": "estes nossas roupas e nossos sapatos",
+      "after": "estas nossas roupas e estes nossos sapatos"
+    },
+    {
+      "ref": "JOS.13.5",
+      "before": "Baal-Gade o pdo monte",
+      "after": "Baal-Gade, ao pé do monte"
+    },
+    {
+      "ref": "JOS.13.6",
+      "before": "Israel:;somente",
+      "after": "Israel; somente"
+    },
+    {
+      "ref": "JOS.17.12",
+      "before": "os cananeus quis habitar",
+      "after": "os cananeus quiseram habitar"
+    },
+    {
+      "ref": "JOS.19.9",
+      "before": "escessiva",
+      "after": "excessiva"
+    },
+    {
+      "ref": "JOS.24.17",
+      "before": "estas grandes sinais",
+      "after": "estes grandes sinais"
+    },
+    {
+      "ref": "JDG.2.18",
+      "before": "gemideles",
+      "after": "gemido deles"
+    },
+    {
+      "ref": "JDG.3.16",
+      "before": "à seu",
+      "after": "a seu"
+    },
+    {
+      "ref": "JDG.3.19",
+      "before": "sairam-se",
+      "after": "saíram-se"
+    },
+    {
+      "ref": "JDG.3.22",
+      "before": "saiu dele fezes",
+      "after": "saíram dele fezes"
+    },
+    {
+      "ref": "JDG.11.11",
+      "before": "todas seus palavras",
+      "after": "todas suas palavras"
+    },
+    {
+      "ref": "JDG.13.24",
+      "before": "creceu",
+      "after": "cresceu"
+    },
+    {
+      "ref": "JDG.14.9",
+      "before": "aquela mel",
+      "after": "aquele mel"
+    },
+    {
+      "ref": "1SA.6.19",
+      "before": "no arca",
+      "after": "na arca"
+    },
+    {
+      "ref": "1SA.10.7",
+      "before": "estas sinais",
+      "after": "estes sinais"
+    },
+    {
+      "ref": "1SA.10.9",
+      "before": "todas estes sinais",
+      "after": "todos estes sinais"
+    },
+    {
+      "ref": "1SA.24.11",
+      "before": "tua manto",
+      "after": "teu manto"
+    },
+    {
+      "ref": "1SA.28.17",
+      "before": "tua companheiro",
+      "after": "teu companheiro"
+    },
+    {
+      "ref": "2SA.7.12",
+      "before": "establecerei",
+      "after": "estabelecerei"
+    },
+    {
+      "ref": "2SA.13.15",
+      "before": "aborrecimiento",
+      "after": "aborrecimento"
+    },
+    {
+      "ref": "2SA.16.9",
+      "before": "almadiçoa",
+      "after": "amaldiçoa"
+    },
+    {
+      "ref": "2SA.16.10",
+      "before": "almadiçoa assim",
+      "after": "amaldiçoa assim"
+    },
+    {
+      "ref": "2SA.16.10",
+      "before": "almadiçoasse",
+      "after": "amaldiçoasse"
+    },
+    {
+      "ref": "1KI.1.51",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "1KI.2.36",
+      "before": "à uma parte",
+      "after": "a uma parte"
+    },
+    {
+      "ref": "1KI.3.21",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "1KI.3.25",
+      "before": "à uma,",
+      "after": "a uma,"
+    },
+    {
+      "ref": "1KI.6.38",
+      "before": "todas seus partes",
+      "after": "todas suas partes"
+    },
+    {
+      "ref": "1KI.8.37",
+      "before": "nesta herra",
+      "after": "nesta terra"
+    },
+    {
+      "ref": "1KI.8.37",
+      "before": "seu inimigo o tiverem",
+      "after": "seu inimigo o tiver"
+    },
+    {
+      "ref": "1KI.8.48",
+      "before": "do seus inimigos",
+      "after": "dos seus inimigos"
+    },
+    {
+      "ref": "1KI.8.50",
+      "before": "os teem cativos",
+      "after": "os têm cativos"
+    },
+    {
+      "ref": "1KI.8.63",
+      "before": "cento vinte mil",
+      "after": "cento e vinte mil"
+    },
+    {
+      "ref": "1KI.9.22",
+      "before": "sua cavaleiros",
+      "after": "seus cavaleiros"
+    },
+    {
+      "ref": "1KI.11.23",
+      "before": "fugído",
+      "after": "fugido"
+    },
+    {
+      "ref": "1KI.11.31",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "1KI.13.3",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "1KI.18.32",
+      "before": "uma sulco",
+      "after": "um sulco"
+    },
+    {
+      "ref": "1KI.20.40",
+      "before": "à uma parte",
+      "after": "a uma parte"
+    },
+    {
+      "ref": "1KI.21.26",
+      "before": "após o os ídolos",
+      "after": "após os ídolos"
+    },
+    {
+      "ref": "2KI.1.18",
+      "before": "não estão escrito",
+      "after": "não estão escritos"
+    },
+    {
+      "ref": "2KI.4.42",
+      "before": "Da ao povo",
+      "after": "Dá ao povo"
+    },
+    {
+      "ref": "2KI.4.43",
+      "before": "Da ao povo",
+      "after": "Dá ao povo"
+    },
+    {
+      "ref": "2KI.8.12",
+      "before": "ventredas",
+      "after": "ventre das"
+    },
+    {
+      "ref": "2KI.9.27",
+      "before": "siguiu",
+      "after": "seguiu"
+    },
+    {
+      "ref": "2KI.10.29",
+      "before": "seguindo o os bezerros",
+      "after": "seguindo os bezerros"
+    },
+    {
+      "ref": "2KI.12.10",
+      "before": "no arca",
+      "after": "na arca"
+    },
+    {
+      "ref": "2KI.19.4",
+      "before": "tua Deus",
+      "after": "teu Deus"
+    },
+    {
+      "ref": "2KI.20.9",
+      "before": "Esta sinal",
+      "after": "Este sinal"
+    },
+    {
+      "ref": "2KI.23.4",
+      "before": "toda o exército",
+      "after": "todo o exército"
+    },
+    {
+      "ref": "1CH.1.54",
+      "before": "os príncipe de Edom",
+      "after": "os príncipes de Edom"
+    },
+    {
+      "ref": "1CH.2.7",
+      "before": "por maldiçãos",
+      "after": "por maldição"
+    },
+    {
+      "ref": "1CH.2.19",
+      "before": "tmou",
+      "after": "tomou"
+    },
+    {
+      "ref": "1CH.5.1",
+      "before": "de de",
+      "after": "de"
+    },
+    {
+      "ref": "1CH.9.31",
+      "before": "era encarregados",
+      "after": "era encarregado"
+    },
+    {
+      "ref": "1CH.11.11",
+      "before": "de um vez",
+      "after": "de uma vez"
+    },
+    {
+      "ref": "1CH.11.26",
+      "before": "dos exército",
+      "after": "do exército"
+    },
+    {
+      "ref": "1CH.12.17",
+      "before": "meus mãos",
+      "after": "minhas mãos"
+    },
+    {
+      "ref": "1CH.14.10",
+      "before": "teus mãos",
+      "after": "tuas mãos"
+    },
+    {
+      "ref": "1CH.16.4",
+      "before": "do arca",
+      "after": "da arca"
+    },
+    {
+      "ref": "1CH.16.6",
+      "before": "do arca",
+      "after": "da arca"
+    },
+    {
+      "ref": "1CH.16.35",
+      "before": "tua santo nome",
+      "after": "teu santo nome"
+    },
+    {
+      "ref": "1CH.17.18",
+      "before": "a tua servo",
+      "after": "a teu servo"
+    },
+    {
+      "ref": "1CH.19.6",
+      "before": "carruragens",
+      "after": "carruagens"
+    },
+    {
+      "ref": "1CH.19.11",
+      "before": "os pôes",
+      "after": "os pôs"
+    },
+    {
+      "ref": "1CH.23.13",
+      "before": "bendisessem",
+      "after": "bendissessem"
+    },
+    {
+      "ref": "1CH.24.10",
+      "before": "sétiam",
+      "after": "sétima"
+    },
+    {
+      "ref": "2CH.4.2",
+      "before": "do uma borda",
+      "after": "de uma borda"
+    },
+    {
+      "ref": "2CH.4.20",
+      "before": "conforme à costume",
+      "after": "conforme o costume"
+    },
+    {
+      "ref": "2CH.5.10",
+      "before": "No arca",
+      "after": "Na arca"
+    },
+    {
+      "ref": "2CH.9.6",
+      "before": "até que ei vindo",
+      "after": "até que vim"
+    },
+    {
+      "ref": "2CH.9.6",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "2CH.16.4",
+      "before": "à cidades",
+      "after": "às cidades"
+    },
+    {
+      "ref": "2CH.20.7",
+      "before": "tua amigo",
+      "after": "teu amigo"
+    },
+    {
+      "ref": "2CH.22.9",
+      "before": "para para",
+      "after": "para"
+    },
+    {
+      "ref": "2CH.24.10",
+      "before": "no arca",
+      "after": "na arca"
+    },
+    {
+      "ref": "2CH.27.7",
+      "before": "estão escrito",
+      "after": "estão escritos"
+    },
+    {
+      "ref": "2CH.28.4",
+      "before": "toda árvores espessa",
+      "after": "toda árvore espessa"
+    },
+    {
+      "ref": "2CH.28.26",
+      "before": "estão escrito",
+      "after": "estão escritos"
+    },
+    {
+      "ref": "2CH.32.27",
+      "before": "todas os tipos",
+      "after": "todos os tipos"
+    },
+    {
+      "ref": "2CH.36.10",
+      "before": "utensílos",
+      "after": "utensílios"
+    },
+    {
+      "ref": "2CH.36.21",
+      "before": "sua ruina",
+      "after": "sua ruína"
+    },
+    {
+      "ref": "EZR.2.34",
+      "before": "de de",
+      "after": "de"
+    },
+    {
+      "ref": "EZR.2.56",
+      "before": "o filhos de Darcom",
+      "after": "os filhos de Darcom"
+    },
+    {
+      "ref": "EZR.5.17",
+      "before": "que rei Ciro foi feito decreto",
+      "after": "que pelo rei Ciro foi feito decreto"
+    },
+    {
+      "ref": "EZR.5.17",
+      "before": "seja nos enviada",
+      "after": "nos seja enviada"
+    },
+    {
+      "ref": "EZR.6.2",
+      "before": "Memórial",
+      "after": "Memorial"
+    },
+    {
+      "ref": "EZR.6.10",
+      "before": "ao ao",
+      "after": "ao"
+    },
+    {
+      "ref": "EZR.7.17",
+      "before": "com seus suas ofertas",
+      "after": "com suas ofertas"
+    },
+    {
+      "ref": "EZR.8.25",
+      "before": "todo os israelitas",
+      "after": "todos os israelitas"
+    },
+    {
+      "ref": "EZR.8.27",
+      "before": "dois vasos bronze",
+      "after": "dois vasos de bronze"
+    },
+    {
+      "ref": "EZR.9.11",
+      "before": "um terra imunda",
+      "after": "uma terra imunda"
+    },
+    {
+      "ref": "NEH.1.7",
+      "before": "nem o estatutos nem",
+      "after": "nem os estatutos nem"
+    },
+    {
+      "ref": "NEH.2.8",
+      "before": "um carta",
+      "after": "uma carta"
+    },
+    {
+      "ref": "NEH.2.12",
+      "before": "a não ser o o",
+      "after": "a não ser o"
+    },
+    {
+      "ref": "NEH.3.15",
+      "before": "as degraus",
+      "after": "os degraus"
+    },
+    {
+      "ref": "NEH.5.17",
+      "before": "dos que vinha até nós dentre as ns nações",
+      "after": "dos que vinham até nós dentre as nações"
+    },
+    {
+      "ref": "NEH.10.8",
+      "before": "estes eram o sacerdotes",
+      "after": "estes eram os sacerdotes"
+    },
+    {
+      "ref": "NEH.11.36",
+      "before": "nos repartições",
+      "after": "nas repartições"
+    },
+    {
+      "ref": "NEH.13.15",
+      "before": "presnas de uvas",
+      "after": "prensas de uvas"
+    },
+    {
+      "ref": "EST.2.8",
+      "before": "seu lei",
+      "after": "sua lei"
+    },
+    {
+      "ref": "EST.8.13",
+      "before": "a todos os povo",
+      "after": "a todos os povos"
+    },
+    {
+      "ref": "JOB.7.5",
+      "before": "meu pele",
+      "after": "minha pele"
+    },
+    {
+      "ref": "JOB.13.11",
+      "before": "sobre sobre",
+      "after": "sobre"
+    },
+    {
+      "ref": "JOB.18.5",
+      "before": "dos perverso",
+      "after": "dos perversos"
+    },
+    {
+      "ref": "JOB.19.22",
+      "before": "minhas carne",
+      "after": "minha carne"
+    },
+    {
+      "ref": "JOB.20.2",
+      "before": "meus meus",
+      "after": "meus"
+    },
+    {
+      "ref": "JOB.20.18",
+      "before": "comério",
+      "after": "comércio"
+    },
+    {
+      "ref": "JOB.20.23",
+      "before": "seu vendre",
+      "after": "seu ventre"
+    },
+    {
+      "ref": "JOB.21.18",
+      "before": "como o restos",
+      "after": "como os restos"
+    },
+    {
+      "ref": "JOB.24.10",
+      "before": "Ao nus",
+      "after": "Aos nus"
+    },
+    {
+      "ref": "JOB.24.20",
+      "before": "como um árvore",
+      "after": "como uma árvore"
+    },
+    {
+      "ref": "PSA.5.5",
+      "before": "todas os praticantes",
+      "after": "todos os praticantes"
+    },
+    {
+      "ref": "PSA.10.4",
+      "before": "em todos as seus pensamentos",
+      "after": "em todos os seus pensamentos"
+    },
+    {
+      "ref": "PSA.21.8",
+      "before": "a todos o os",
+      "after": "a todos os"
+    },
+    {
+      "ref": "PSA.33.20",
+      "before": "nossa socorro",
+      "after": "nosso socorro"
+    },
+    {
+      "ref": "PSA.37.14",
+      "before": "O perversos",
+      "after": "Os perversos"
+    },
+    {
+      "ref": "PSA.57.4",
+      "before": "a língua deles são espada",
+      "after": "a língua deles é espada"
+    },
+    {
+      "ref": "PSA.62.3",
+      "before": "um parede",
+      "after": "uma parede"
+    },
+    {
+      "ref": "PSA.67.2",
+      "before": "todos as nações",
+      "after": "todas as nações"
+    },
+    {
+      "ref": "PSA.69.28",
+      "before": "dos livro da vida",
+      "after": "do livro da vida"
+    },
+    {
+      "ref": "PSA.96.12",
+      "before": "dos bosque",
+      "after": "do bosque"
+    },
+    {
+      "ref": "PSA.107.2",
+      "before": "das mão do adversário",
+      "after": "da mão do adversário"
+    },
+    {
+      "ref": "PSA.137.7",
+      "before": "Arruinai [-a] ,arruinai [-a] ,até ao seus",
+      "after": "Arruinai[-a], arruinai[-a], até aos seus"
+    },
+    {
+      "ref": "PSA.140.4",
+      "before": "do homens",
+      "after": "dos homens"
+    },
+    {
+      "ref": "PSA.150.3",
+      "before": "com com de trombeta",
+      "after": "com som de trombeta"
+    },
+    {
+      "ref": "PRO.10.21",
+      "before": "dos justo",
+      "after": "dos justos"
+    },
+    {
+      "ref": "PRO.12.18",
+      "before": "do sábios",
+      "after": "dos sábios"
+    },
+    {
+      "ref": "PRO.12.21",
+      "before": "ao justos",
+      "after": "aos justos"
+    },
+    {
+      "ref": "PRO.15.6",
+      "before": "dos justo",
+      "after": "dos justos"
+    },
+    {
+      "ref": "PRO.22.1",
+      "before": "e o o ouro",
+      "after": "e o ouro"
+    },
+    {
+      "ref": "PRO.23.25",
+      "before": "aquela te te gerou",
+      "after": "aquela que te gerou"
+    },
+    {
+      "ref": "PRO.29.27",
+      "before": "O justos",
+      "after": "Os justos"
+    },
+    {
+      "ref": "ECC.5.8",
+      "before": "têmautoridade",
+      "after": "têm autoridade"
+    },
+    {
+      "ref": "ECC.5.11",
+      "before": "cosomem",
+      "after": "consomem"
+    },
+    {
+      "ref": "ECC.8.13",
+      "before": "temor diane",
+      "after": "temor diante"
+    },
+    {
+      "ref": "ISA.1.10",
+      "before": "Gomorra!:",
+      "after": "Gomorra!"
+    },
+    {
+      "ref": "ISA.1.11",
+      "before": "[serve] tantos",
+      "after": "[servem] tantos"
+    },
+    {
+      "ref": "ISA.1.25",
+      "before": "minha minha",
+      "after": "minha"
+    },
+    {
+      "ref": "ISA.2.2",
+      "before": "no últimos dias",
+      "after": "nos últimos dias"
+    },
+    {
+      "ref": "ISA.2.2",
+      "before": "monte da cada do SENHOR",
+      "after": "monte da casa do SENHOR"
+    },
+    {
+      "ref": "ISA.5.8",
+      "before": "juntam uma casas",
+      "after": "juntam uma casa a outra"
+    },
+    {
+      "ref": "ISA.5.14",
+      "before": "seu avidez",
+      "after": "sua avidez"
+    },
+    {
+      "ref": "ISA.8.17",
+      "before": "seus rosto",
+      "after": "seu rosto"
+    },
+    {
+      "ref": "ISA.11.11",
+      "before": "seus povo",
+      "after": "seu povo"
+    },
+    {
+      "ref": "ISA.16.11",
+      "before": "um harpa",
+      "after": "uma harpa"
+    },
+    {
+      "ref": "ISA.16.11",
+      "before": "Quir- Heres",
+      "after": "Quir-Heres"
+    },
+    {
+      "ref": "ISA.16.12",
+      "before": "seus templo",
+      "after": "seu templo"
+    },
+    {
+      "ref": "ISA.19.3",
+      "before": "ao ídolos",
+      "after": "aos ídolos"
+    },
+    {
+      "ref": "ISA.19.7",
+      "before": "dos rio",
+      "after": "do rio"
+    },
+    {
+      "ref": "ISA.19.17",
+      "before": "ao egípcios",
+      "after": "aos egípcios"
+    },
+    {
+      "ref": "ISA.34.2",
+      "before": "todo os exércitos",
+      "after": "todos os exércitos"
+    },
+    {
+      "ref": "ISA.34.12",
+      "before": "ao seus nobres",
+      "after": "aos seus nobres"
+    },
+    {
+      "ref": "ISA.40.2",
+      "before": "todo os seus pecados",
+      "after": "todos os seus pecados"
+    },
+    {
+      "ref": "ISA.43.9",
+      "before": "isto isto",
+      "after": "isto"
+    },
+    {
+      "ref": "ISA.58.3",
+      "before": "nos dia em que",
+      "after": "no dia em que"
+    },
+    {
+      "ref": "ISA.58.4",
+      "before": "vossa vossa",
+      "after": "vossa"
+    },
+    {
+      "ref": "ISA.59.17",
+      "before": "se vestu",
+      "after": "se vestiu"
+    },
+    {
+      "ref": "ISA.65.5",
+      "before": "de de",
+      "after": "de"
+    },
+    {
+      "ref": "ISA.66.14",
+      "before": "pelos seu servos",
+      "after": "pelos seus servos"
+    },
+    {
+      "ref": "ISA.66.14",
+      "before": "do do",
+      "after": "do"
+    },
+    {
+      "ref": "JER.6.10",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "JER.6.20",
+      "before": "holocaustosnão",
+      "after": "holocaustos não"
+    },
+    {
+      "ref": "JER.7.20",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "JER.7.26",
+      "before": "seu ouvidos",
+      "after": "seus ouvidos"
+    },
+    {
+      "ref": "JER.9.7",
+      "before": "que que",
+      "after": "que"
+    },
+    {
+      "ref": "JER.14.9",
+      "before": "nós nós",
+      "after": "nós"
+    },
+    {
+      "ref": "JER.17.16",
+      "before": "ser ser",
+      "after": "ser"
+    },
+    {
+      "ref": "JER.22.25",
+      "before": "nas mão dos Caldeus",
+      "after": "nas mãos dos Caldeus"
+    },
+    {
+      "ref": "JER.27.11",
+      "before": "seu terra",
+      "after": "sua terra"
+    },
+    {
+      "ref": "JER.29.14",
+      "before": "restauarei",
+      "after": "restaurarei"
+    },
+    {
+      "ref": "JER.29.19",
+      "before": "próem",
+      "after": "porém"
+    },
+    {
+      "ref": "JER.31.40",
+      "before": "todas os campos",
+      "after": "todos os campos"
+    },
+    {
+      "ref": "JER.32.29",
+      "before": "cujas terraços",
+      "after": "cujos terraços"
+    },
+    {
+      "ref": "JER.34.14",
+      "before": "seu ouvidos",
+      "after": "seus ouvidos"
+    },
+    {
+      "ref": "JER.38.27",
+      "before": "toda as palavras",
+      "after": "todas as palavras"
+    },
+    {
+      "ref": "JER.39.5",
+      "before": "plancíes",
+      "after": "planícies"
+    },
+    {
+      "ref": "JER.40.7",
+      "before": "do exércitos",
+      "after": "dos exércitos"
+    },
+    {
+      "ref": "JER.44.18",
+      "before": "do céus",
+      "after": "dos céus"
+    },
+    {
+      "ref": "JER.44.19",
+      "before": "do céus",
+      "after": "dos céus"
+    },
+    {
+      "ref": "JER.44.23",
+      "before": "seu lei",
+      "after": "sua lei"
+    },
+    {
+      "ref": "JER.44.30",
+      "before": "nas mão dos que",
+      "after": "nas mãos dos que"
+    },
+    {
+      "ref": "JER.48.38",
+      "before": "todas os terraços",
+      "after": "todos os terraços"
+    },
+    {
+      "ref": "JER.50.37",
+      "before": "todo os estrangeiros",
+      "after": "todos os estrangeiros"
+    },
+    {
+      "ref": "JER.51.24",
+      "before": "todo a sua maldade",
+      "after": "toda a sua maldade"
+    },
+    {
+      "ref": "JER.51.25",
+      "before": "tonarei",
+      "after": "tornarei"
+    },
+    {
+      "ref": "JER.51.31",
+      "before": "todas os lados",
+      "after": "todos os lados"
+    },
+    {
+      "ref": "JER.51.58",
+      "before": "serão derrubado",
+      "after": "serão derrubados"
+    },
+    {
+      "ref": "JER.52.4",
+      "before": "decimo",
+      "after": "décimo"
+    },
+    {
+      "ref": "LAM.2.9",
+      "before": "sua rei",
+      "after": "seu rei"
+    },
+    {
+      "ref": "LAM.2.22",
+      "before": "do ira",
+      "after": "da ira"
+    },
+    {
+      "ref": "LAM.5.21",
+      "before": "renova o nossos dias",
+      "after": "renova os nossos dias"
+    },
+    {
+      "ref": "EZK.3.11",
+      "before": "aos do cativos",
+      "after": "aos cativos"
+    },
+    {
+      "ref": "EZK.5.14",
+      "before": "tonarei",
+      "after": "tornarei"
+    },
+    {
+      "ref": "EZK.9.1",
+      "before": "cada com sua armas destruidoras",
+      "after": "cada um com suas armas destruidoras"
+    },
+    {
+      "ref": "EZK.9.4",
+      "before": "uma sinal",
+      "after": "um sinal"
+    },
+    {
+      "ref": "EZK.12.4",
+      "before": "tuas bagagem",
+      "after": "tua bagagem"
+    },
+    {
+      "ref": "EZK.12.4",
+      "before": "seu olhos",
+      "after": "seus olhos"
+    },
+    {
+      "ref": "EZK.14.11",
+      "before": "todas as seus transgressões",
+      "after": "todas as suas transgressões"
+    },
+    {
+      "ref": "EZK.14.23",
+      "before": "que não sem razão",
+      "after": "que não foi sem razão"
+    },
+    {
+      "ref": "EZK.15.8",
+      "before": "tonarei",
+      "after": "tornarei"
+    },
+    {
+      "ref": "EZK.17.18",
+      "before": "todas todas",
+      "after": "todas"
+    },
+    {
+      "ref": "EZK.17.24",
+      "before": "todas os árvores",
+      "after": "todas as árvores"
+    },
+    {
+      "ref": "EZK.18.19",
+      "before": "todas o meus estatutos, e as praticou",
+      "after": "todos os meus estatutos, e os praticou"
+    },
+    {
+      "ref": "EZK.20.8",
+      "before": "meu ira",
+      "after": "minha ira"
+    },
+    {
+      "ref": "EZK.20.28",
+      "before": "suas sacrifícios",
+      "after": "seus sacrifícios"
+    },
+    {
+      "ref": "EZK.21.24",
+      "before": "todas vossos atos",
+      "after": "todos vossos atos"
+    },
+    {
+      "ref": "EZK.24.14",
+      "before": "tonarei",
+      "after": "tornarei"
+    },
+    {
+      "ref": "EZK.25.4",
+      "before": "suas acampamentos",
+      "after": "seus acampamentos"
+    },
+    {
+      "ref": "EZK.25.6",
+      "before": "bateste o pés",
+      "after": "bateste os pés"
+    },
+    {
+      "ref": "EZK.26.21",
+      "before": "tonarei",
+      "after": "tornarei"
+    },
+    {
+      "ref": "EZK.28.2",
+      "before": "de de",
+      "after": "de"
+    },
+    {
+      "ref": "EZK.29.7",
+      "before": "todo os ombros",
+      "after": "todos os ombros"
+    },
+    {
+      "ref": "EZK.31.6",
+      "before": "do céus",
+      "after": "dos céus"
+    },
+    {
+      "ref": "EZK.31.12",
+      "before": "terrivel",
+      "after": "terrível"
+    },
+    {
+      "ref": "EZK.32.8",
+      "before": "Todas os luminares",
+      "after": "Todos os luminares"
+    },
+    {
+      "ref": "EZK.32.32",
+      "before": "mortos a espada",
+      "after": "mortos à espada"
+    },
+    {
+      "ref": "EZK.34.18",
+      "before": "vos basta as águas",
+      "after": "vos bastam as águas"
+    },
+    {
+      "ref": "EZK.36.30",
+      "before": "dos árvores",
+      "after": "das árvores"
+    },
+    {
+      "ref": "EZK.37.12",
+      "before": "vossos sepulturas",
+      "after": "vossas sepulturas"
+    },
+    {
+      "ref": "EZK.38.4",
+      "before": "tuas queixos",
+      "after": "teus queixos"
+    },
+    {
+      "ref": "EZK.38.7",
+      "before": "toda as tuas multidões",
+      "after": "todas as tuas multidões"
+    },
+    {
+      "ref": "EZK.39.27",
+      "before": "eu trouxé-los",
+      "after": "eu os trouxer"
+    },
+    {
+      "ref": "EZK.40.39",
+      "before": "da um lado",
+      "after": "de um lado"
+    },
+    {
+      "ref": "EZK.41.19",
+      "before": "da uma lado",
+      "after": "de um lado"
+    },
+    {
+      "ref": "EZK.44.5",
+      "before": "todas os estatutos",
+      "after": "todos os estatutos"
+    },
+    {
+      "ref": "EZK.47.9",
+      "before": "estes rio passar",
+      "after": "este rio passar"
+    },
+    {
+      "ref": "EZK.47.9",
+      "before": "este este rio",
+      "after": "este rio"
+    },
+    {
+      "ref": "DAN.2.25",
+      "before": "um homem dos do cativos",
+      "after": "um homem dos cativos"
+    },
+    {
+      "ref": "DAN.4.27",
+      "before": "uma prolongamento",
+      "after": "um prolongamento"
+    },
+    {
+      "ref": "DAN.5.16",
+      "before": "puderes puderes",
+      "after": "puderes"
+    },
+    {
+      "ref": "DAN.6.15",
+      "before": "nenhum decreto um ordenança",
+      "after": "nenhum decreto ou ordenança"
+    },
+    {
+      "ref": "DAN.6.15",
+      "before": "pode ser mudada",
+      "after": "pode ser mudado"
+    },
+    {
+      "ref": "DAN.6.20",
+      "before": "O teus Deus",
+      "after": "O teu Deus"
+    },
+    {
+      "ref": "DAN.8.27",
+      "before": "do do",
+      "after": "do"
+    },
+    {
+      "ref": "DAN.11.5",
+      "before": "seus domínio",
+      "after": "seu domínio"
+    },
+    {
+      "ref": "DAN.11.12",
+      "before": "aquele multidão",
+      "after": "aquela multidão"
+    },
+    {
+      "ref": "DAN.11.25",
+      "before": "sua forças",
+      "after": "suas forças"
+    },
+    {
+      "ref": "DAN.12.1",
+      "before": "todo aquele os que",
+      "after": "todo aquele que"
+    },
+    {
+      "ref": "HOS.1.1",
+      "before": "Joeroboão",
+      "after": "Jeroboão"
+    },
+    {
+      "ref": "HOS.2.12",
+      "before": "uma matagal",
+      "after": "um matagal"
+    },
+    {
+      "ref": "HOS.10.14",
+      "before": "a mãe foram despedaçada",
+      "after": "a mãe foi despedaçada"
+    },
+    {
+      "ref": "JOL.1.11",
+      "before": "pela a cevada",
+      "after": "pela cevada"
+    },
+    {
+      "ref": "JOL.1.18",
+      "before": "dos vacas",
+      "after": "das vacas"
+    },
+    {
+      "ref": "JOL.2.14",
+      "before": "de alimento de de bebida",
+      "after": "de alimento e de bebida"
+    },
+    {
+      "ref": "AMO.1.5",
+      "before": "de de",
+      "after": "de"
+    },
+    {
+      "ref": "AMO.5.11",
+      "before": "um carga",
+      "after": "uma carga"
+    },
+    {
+      "ref": "AMO.5.26",
+      "before": "vossos deus",
+      "after": "vosso deus"
+    },
+    {
+      "ref": "AMO.6.10",
+      "before": "da da",
+      "after": "da"
+    },
+    {
+      "ref": "AMO.9.11",
+      "before": "seus brechas",
+      "after": "suas brechas"
+    },
+    {
+      "ref": "AMO.9.14",
+      "before": "Isarael",
+      "after": "Israel"
+    },
+    {
+      "ref": "OBA.1.3",
+      "before": "teu alta morada",
+      "after": "tua alta morada"
+    },
+    {
+      "ref": "JON.1.8",
+      "before": "por que nos este mal nos [veio]",
+      "after": "por que este mal nos [veio]"
+    },
+    {
+      "ref": "JON.1.9",
+      "before": "dos céu",
+      "after": "dos céus"
+    },
+    {
+      "ref": "MIC.5.6",
+      "before": "do assírios",
+      "after": "dos assírios"
+    },
+    {
+      "ref": "HAB.1.14",
+      "before": "como como",
+      "after": "como"
+    },
+    {
+      "ref": "HAB.1.15",
+      "before": "seu rede",
+      "after": "sua rede"
+    },
+    {
+      "ref": "ZEP.3.8",
+      "before": "pelo o fogo",
+      "after": "pelo fogo"
+    },
+    {
+      "ref": "ZEP.3.18",
+      "before": "uma peso",
+      "after": "um peso"
+    },
+    {
+      "ref": "ZEP.3.20",
+      "before": "resutaurar",
+      "after": "restaurar"
+    },
+    {
+      "ref": "HAG.2.18",
+      "before": "o dia vigésimo quatro [dia]",
+      "after": "o vigésimo quarto [dia]"
+    },
+    {
+      "ref": "HAG.2.18",
+      "before": "desde o dia em o",
+      "after": "desde o dia em que o"
+    },
+    {
+      "ref": "ZEC.1.10",
+      "before": "os murtas",
+      "after": "as murtas"
+    },
+    {
+      "ref": "ZEC.1.11",
+      "before": "os murtas",
+      "after": "as murtas"
+    },
+    {
+      "ref": "ZEC.2.6",
+      "before": "dos céu",
+      "after": "dos céus"
+    },
+    {
+      "ref": "ZEC.6.3",
+      "before": "na quarto carruagem",
+      "after": "na quarta carruagem"
+    },
+    {
+      "ref": "ZEC.7.1",
+      "before": "noquarto",
+      "after": "no quarto"
+    },
+    {
+      "ref": "ZEC.7.13",
+      "before": "tamb em",
+      "after": "também"
+    },
+    {
+      "ref": "ZEC.10.11",
+      "before": "pela mar",
+      "after": "pelo mar"
+    },
+    {
+      "ref": "ZEC.13.2",
+      "before": "de modo nunca",
+      "after": "de modo que nunca"
+    },
+    {
+      "ref": "ZEC.14.6",
+      "before": "naquele dias",
+      "after": "naquele dia"
+    },
+    {
+      "ref": "ZEC.14.20",
+      "before": "as sinos",
+      "after": "os sinos"
+    },
+    {
+      "ref": "MAL.1.2",
+      "before": "mas vos dizeis",
+      "after": "mas vós dizeis"
+    },
+    {
+      "ref": "MAL.3.10",
+      "before": "dos céu",
+      "after": "dos céus"
+    },
+    {
+      "ref": "MAL.3.11",
+      "before": "para não corrompa",
+      "after": "para que não corrompa"
+    },
+    {
+      "ref": "MAT.3.10",
+      "before": "mesmoo",
+      "after": "mesmo o"
+    },
+    {
+      "ref": "MAT.10.3",
+      "before": "sobrenomeTadeu",
+      "after": "sobrenome Tadeu"
+    },
+    {
+      "ref": "MAT.13.54",
+      "before": "[vêm] a este tal sabedoria",
+      "after": "[vêm] esta tal sabedoria"
+    },
+    {
+      "ref": "MAT.27.27",
+      "before": "unidade miltar",
+      "after": "unidade militar"
+    },
+    {
+      "ref": "MAT.27.46",
+      "before": "sabactâni?, Isto é",
+      "after": "sabactâni? Isto é"
+    },
+    {
+      "ref": "MAT.27.46",
+      "before": "porque me desamparaste",
+      "after": "por que me desamparaste"
+    },
+    {
+      "ref": "MRK.1.22",
+      "before": "temautoridade",
+      "after": "tem autoridade"
+    },
+    {
+      "ref": "MRK.3.21",
+      "before": "Ele stá",
+      "after": "Ele está"
+    },
+    {
+      "ref": "MRK.6.49",
+      "before": "uma fantasma",
+      "after": "um fantasma"
+    },
+    {
+      "ref": "MRK.7.13",
+      "before": "invalidaias",
+      "after": "invalidais"
+    },
+    {
+      "ref": "MRK.9.35",
+      "before": "o últimos",
+      "after": "o último"
+    },
+    {
+      "ref": "MRK.10.52",
+      "before": "consegiu",
+      "after": "conseguiu"
+    },
+    {
+      "ref": "MRK.12.37",
+      "before": "é so eu filho",
+      "after": "é seu filho"
+    },
+    {
+      "ref": "MRK.14.16",
+      "before": "seusdiscípulos",
+      "after": "seus discípulos"
+    },
+    {
+      "ref": "MRK.15.46",
+      "before": "rolouuma",
+      "after": "rolou uma"
+    },
+    {
+      "ref": "LUK.1.2",
+      "before": "das palavra",
+      "after": "da palavra"
+    },
+    {
+      "ref": "LUK.1.2",
+      "before": "viram que desde",
+      "after": "viram desde"
+    },
+    {
+      "ref": "LUK.1.63",
+      "before": "surpeenderam",
+      "after": "surpreenderam"
+    },
+    {
+      "ref": "LUK.2.32",
+      "before": "as gentios",
+      "after": "os gentios"
+    },
+    {
+      "ref": "LUK.2.48",
+      "before": "ficarm",
+      "after": "ficaram"
+    },
+    {
+      "ref": "LUK.3.1",
+      "before": "Herodes tetraca",
+      "after": "Herodes tetrarca"
+    },
+    {
+      "ref": "LUK.4.25",
+      "before": "hava muitas viúvas",
+      "after": "havia muitas viúvas"
+    },
+    {
+      "ref": "LUK.4.40",
+      "before": "troxeram",
+      "after": "trouxeram"
+    },
+    {
+      "ref": "LUK.4.40",
+      "before": "varias doenças",
+      "after": "várias doenças"
+    },
+    {
+      "ref": "LUK.6.1",
+      "before": "sábadodepois",
+      "after": "sábado depois"
+    },
+    {
+      "ref": "LUK.6.39",
+      "before": "lhesuma",
+      "after": "lhes uma"
+    },
+    {
+      "ref": "LUK.8.37",
+      "before": "toda o povo",
+      "after": "todo o povo"
+    },
+    {
+      "ref": "LUK.9.5",
+      "before": "a todo os",
+      "after": "a todos os"
+    },
+    {
+      "ref": "LUK.9.33",
+      "before": "saíndo",
+      "after": "saindo"
+    },
+    {
+      "ref": "LUK.9.40",
+      "before": "exupulsassem",
+      "after": "expulsassem"
+    },
+    {
+      "ref": "LUK.11.8",
+      "before": "seu seu",
+      "after": "seu"
+    },
+    {
+      "ref": "LUK.13.4",
+      "before": "dos que todos as pessoas",
+      "after": "do que todas as pessoas"
+    },
+    {
+      "ref": "LUK.14.8",
+      "before": "fores convidados",
+      "after": "fores convidado"
+    },
+    {
+      "ref": "LUK.22.56",
+      "before": "fixando o olhos",
+      "after": "fixando os olhos"
+    },
+    {
+      "ref": "LUK.23.47",
+      "before": "vendo o o que",
+      "after": "vendo o que"
+    },
+    {
+      "ref": "LUK.24.19",
+      "before": "de Nazaré, a qual foi",
+      "after": "de Nazaré, o qual foi"
+    },
+    {
+      "ref": "JHN.4.9",
+      "before": "com o samaritanos",
+      "after": "com os samaritanos"
+    },
+    {
+      "ref": "JHN.10.15",
+      "before": "também também",
+      "after": "também"
+    },
+    {
+      "ref": "JHN.15.2",
+      "before": "da fruto",
+      "after": "dá fruto"
+    },
+    {
+      "ref": "JHN.17.19",
+      "before": "eles seja santificados",
+      "after": "eles sejam santificados"
+    },
+    {
+      "ref": "ACT.7.55",
+      "before": "viu à glória",
+      "after": "viu a glória"
+    },
+    {
+      "ref": "ACT.12.7",
+      "before": "despertou-o, dizendo;",
+      "after": "despertou-o, dizendo:"
+    },
+    {
+      "ref": "ACT.14.16",
+      "before": "deixou os os gentios",
+      "after": "deixou os gentios"
+    },
+    {
+      "ref": "ACT.18.7",
+      "before": "na cada de um",
+      "after": "na casa de um"
+    },
+    {
+      "ref": "ACT.19.18",
+      "before": "declararando",
+      "after": "declarando"
+    },
+    {
+      "ref": "ACT.19.38",
+      "before": "com ele tem algum",
+      "after": "com ele têm algum"
+    },
+    {
+      "ref": "ACT.21.27",
+      "before": "quase quase",
+      "after": "quase"
+    },
+    {
+      "ref": "ACT.22.15",
+      "before": "todos as pessoas",
+      "after": "todas as pessoas"
+    },
+    {
+      "ref": "ACT.22.23",
+      "before": "lançavm",
+      "after": "lançavam"
+    },
+    {
+      "ref": "ACT.23.23",
+      "before": "das terceira hora",
+      "after": "da terceira hora"
+    },
+    {
+      "ref": "ACT.25.5",
+      "before": "desçam com [igo]",
+      "after": "desçam [comigo]"
+    },
+    {
+      "ref": "ROM.8.36",
+      "before": "somos entreges",
+      "after": "somos entregues"
+    },
+    {
+      "ref": "ROM.15.19",
+      "before": "Espíritode",
+      "after": "Espírito de"
+    },
+    {
+      "ref": "1CO.12.24",
+      "before": "os nosso mais",
+      "after": "os nossos mais"
+    },
+    {
+      "ref": "1CO.12.30",
+      "before": "Tem todos dons",
+      "after": "Têm todos dons"
+    },
+    {
+      "ref": "1CO.14.4",
+      "before": "edifica à igreja",
+      "after": "edifica a igreja"
+    },
+    {
+      "ref": "1CO.16.2",
+      "before": "à pate",
+      "after": "à parte"
+    },
+    {
+      "ref": "1CO.16.20",
+      "before": "uns as outros",
+      "after": "uns aos outros"
+    },
+    {
+      "ref": "2CO.1.22",
+      "before": "em nosso corações",
+      "after": "em nossos corações"
+    },
+    {
+      "ref": "GAL.2.2",
+      "before": "eu eu",
+      "after": "eu"
+    },
+    {
+      "ref": "GAL.5.21",
+      "before": "haviavos dito",
+      "after": "vos havia dito"
+    },
+    {
+      "ref": "EPH.1.3",
+      "before": "espirituis",
+      "after": "espirituais"
+    },
+    {
+      "ref": "EPH.4.14",
+      "before": "dos pessoas",
+      "after": "das pessoas"
+    },
+    {
+      "ref": "EPH.5.31",
+      "before": "oseu",
+      "after": "o seu"
+    },
+    {
+      "ref": "EPH.6.7",
+      "before": "aos pessoas",
+      "after": "às pessoas"
+    },
+    {
+      "ref": "COL.2.2",
+      "before": "da pleno entendimento",
+      "after": "do pleno entendimento"
+    },
+    {
+      "ref": "1TH.4.11",
+      "before": "trantando",
+      "after": "tratando"
+    },
+    {
+      "ref": "2TI.2.16",
+      "before": "inútes",
+      "after": "inúteis"
+    },
+    {
+      "ref": "2TI.3.3",
+      "before": "dominio próprio",
+      "after": "domínio próprio"
+    },
+    {
+      "ref": "PHM.1.25",
+      "before": "Jesus Cirsto",
+      "after": "Jesus Cristo"
+    },
+    {
+      "ref": "JAS.4.5",
+      "before": "ansia com ciúmes",
+      "after": "anseia com ciúmes"
+    },
+    {
+      "ref": "2PE.1.14",
+      "before": "meu meu",
+      "after": "meu"
+    },
+    {
+      "ref": "REV.2.8",
+      "before": "Isto diz o o primeiro",
+      "after": "Isto diz o primeiro"
+    },
+    {
+      "ref": "REV.2.14",
+      "before": "colocarmeios",
+      "after": "colocar meios"
+    }
+  ]
+}

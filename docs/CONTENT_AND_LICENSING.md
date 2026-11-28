@@ -57,7 +57,13 @@ Documentadas em `ERRATA-BIBLIA.md` do protótipo:
 - Total da rodada: 1.537 versículos alterados; mais a correção anterior em Apocalipse 6:1 ("Coreiro" → "Cordeiro").
 - Nenhuma alteração de sentido doutrinário. Algumas correções reconstroem trechos com erro evidente (ex.: Levítico 24:10 "Naquela muita" → "Naquela ocasião,"); essas devem passar por revisão humana antes da publicação.
 
-Política proposta em D-018: errata versionada, aplicada no build, declarada nos créditos e enviada aos autores.
+D-018 aprovada provisoriamente (28/11/2026): as correções são preservadas e ficam auditáveis em:
+
+- `app/scripts/data/errata-blivre-2018.json` — as 413 correções documentadas (referência USFM, antes, depois) + a correção anterior de Apocalipse 6:1, extraídas de `prototype/ERRATA-BIBLIA.md`;
+- tabela `text_changes` do banco `bible-blivre-2018.db`;
+- teste automatizado que confirma que todas as 414 correções estão no texto.
+
+**Limite atual:** o texto original anterior às correções não está no projeto. As 1.171 padronizações de espaçamento não têm registro individual. A reconstituição completa depende do arquivo oficial do eBible (D-003).
 
 ### 1.5 Atribuição no app
 
@@ -112,9 +118,10 @@ Ação: registrar a origem de cada imagem (gerada, comprada, banco gratuito, aut
 | Componente | Licença | Observação |
 | --- | --- | --- |
 | supabase-js 2.89.0 (protótipo web, `dist/vendor`) | MIT | Arquivo de licença incluído |
-| Dependências do app nativo | A registrar na Etapa 1 | Gerar lista de licenças automaticamente para a tela de créditos |
-| Fonte serifada (D-009) | OFL | Incluir o aviso de licença |
-| Ícones (D-013) | ISC (Lucide) | Incluir o aviso |
+| Source Serif 4 (D-009), via `@expo-google-fonts/source-serif-4` | SIL Open Font License 1.1 | © The Source Serif 4 Project Authors; aviso a incluir nos créditos |
+| Lucide React Native (D-013) | ISC | Aviso a incluir nos créditos |
+| Expo, React Native, Zustand e demais dependências | MIT (em sua maioria) | Gerar a lista completa de licenças antes da publicação |
+| Ícone provisório do app | Criação do projeto, a partir do símbolo V | Substituir pelo logotipo oficial |
 
 ## 6. Documentos legais pendentes
 

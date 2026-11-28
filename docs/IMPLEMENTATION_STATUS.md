@@ -1,27 +1,46 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 28/11/2026 · **Etapa atual:** 0 concluída (diagnóstico e documentação)
+**Atualizado em:** 28/11/2026 · **Etapa atual:** 1 (fundação técnica) — implementada; validação visual no aparelho pendente
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
 ## 1. App nativo (React Native + Expo)
 
-**Não existe ainda.** Nenhum código nativo foi criado. Todos os requisitos estão `Pendente`.
+### Etapa 1 — fundação técnica
+
+| Item | Status | Evidência |
+| --- | --- | --- |
+| Repositório Git, protótipo em `prototype/` com SHA-256 conferidos | Implementado | Commits `chore: commit inicial…` e `chore: mover protótipo…`; `prototype/CHECKSUMS.sha256` |
+| Projeto Expo SDK 58, TypeScript strict, Expo Router | Implementado | `npm run typecheck` sem erros |
+| Dependências aprovadas (SQLite, Zustand, Lucide, expo-font, Source Serif 4) | Implementado | Versões do mapa do SDK 58 (`npx expo install`) |
+| Design tokens (cores, tipografia, espaçamentos, raios, opacidades, elevações, ícones, movimento, layout) | Implementado | `src/theme/`; teste de contraste AA em 14 pares por tema |
+| Tema escuro | Parcial | Tokens existem como proposta (D-010); não exposto na interface |
+| Componentes base (17) | Implementado | `src/components/`; testes de Button, EmptyState, UpcomingCard |
+| Navegação com 5 abas e barra flutuante do protótipo | Implementado | `src/app/(tabs)`; bundle Android/iOS gerado. **Validação visual no aparelho: pendente** |
+| Cabeçalho com marca V e avatar → Perfil | Implementado | `AppHeader`, rota `perfil` |
+| Banco bíblico SQLite com FTS5 e errata auditável | Implementado | `tests/data/bibleDatabase.test.ts` (66/1.189/31.102, SHA-256, 414 correções conferidas, busca "graca") |
+| Abertura dos bancos no app (Bíblia + usuário com migrações) | Implementado | Tela Início lê João 3:16 e as contagens do banco local. **Execução no Expo Go: pendente de confirmação no aparelho** |
+| Preferências locais (nome, tema, fonte do leitor) | Implementado | `tests/unit/preferencesStore.test.ts` (sem tela de edição ainda) |
+| Data editorial local (D-012) | Implementado | `tests/unit/editorialDate.test.ts` |
+| Ícone e favicon do app | Simulado (provisório) | Gerados a partir do símbolo V do protótipo; aguardam o logotipo vetorial oficial |
+| `expo-doctor` | Parcial | 18 de 20 verificações aprovadas; as 2 restantes exigem acesso à API do Expo, bloqueado no ambiente usado. Rodar `npm run doctor` no computador |
+
+Telas das abas mostram o título e um aviso "Etapa N" (`UpcomingCard`) — nenhuma funcionalidade é simulada.
+
+### Etapas seguintes
 
 | Área | Status | Observação |
 | --- | --- | --- |
-| Projeto Expo | Pendente | Etapa 1 |
-| Design tokens / componentes | Pendente | Etapa 1 |
-| Banco bíblico SQLite | Pendente | Etapa 1 |
-| Bíblia | Pendente | Etapa 2 |
-| Onboarding / Início / Devocional | Pendente | Etapa 3 |
+| Bíblia (leitura, busca, ações do versículo) | Pendente | Etapa 2 |
+| Onboarding / Início / Devocional | Pendente | Etapa 3; orações dependem de D-020 |
 | Diário | Pendente | Etapa 4 |
 | Explorar / Caminhada | Pendente | Etapa 5 |
-| Perfil / tema escuro | Pendente | Etapa 6 |
-| Login Google | Bloqueado | Supabase e credenciais Google não configurados |
-| Sincronização | Bloqueado | Supabase não configurado; D-007 pendente |
+| Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
+| Login (Apple, Google, e-mail com código) | Bloqueado | Supabase e credenciais não configurados (fora do escopo da Etapa 1) |
+| Sincronização | Bloqueado | Supabase não configurado |
 | Exclusão de conta | Bloqueado | Depende do Supabase |
-| Publicação nas lojas | Bloqueado | Contas de desenvolvedor, identificadores e documentos legais pendentes |
+| Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
+| Publicação nas lojas | Bloqueado | Contas de desenvolvedor, identificadores, logotipo oficial e documentos legais |
 
 ## 2. Protótipo web (`dist/`) — referência
 
@@ -79,3 +98,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | Data | Etapa | Resultado | Evidência |
 | --- | --- | --- | --- |
 | 28/11/2026 | 0 — Diagnóstico | Documentação criada; dados bíblicos validados por script (66/1.189/31.102); divergência de licença identificada | Este documento e CONTENT_AND_LICENSING.md |
+| 28/11/2026 | 1 — Fundação técnica | Git, protótipo preservado, projeto Expo SDK 58, tokens, componentes, 5 abas, banco bíblico, testes | `npm run verify`: typecheck e lint sem erros, 60 testes em 9 suítes aprovados; `expo export` Android e iOS concluído com o banco incluído |

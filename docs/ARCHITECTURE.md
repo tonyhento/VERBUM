@@ -1,162 +1,156 @@
 # VERBUM — Arquitetura
 
-**Status:** proposta técnica (D-001 a D-008 em [DECISIONS.md](DECISIONS.md)). Nada aqui está implementado ainda.
+**Atualizado em:** 28/11/2026 (Etapa 1 — fundação técnica)
 
-## 1. Avaliação da stack proposta
+Legenda: ✅ implementado na Etapa 1 · 🔜 previsto (com a etapa) · 📝 proposta ainda não aprovada.
 
-| Peça | Avaliação | Observação |
+## 1. Stack
+
+| Peça | Versão | Situação |
 | --- | --- | --- |
-| React Native + Expo | ✅ Adequado | Um código para Android e iOS, builds na nuvem (EAS), atualizações OTA. Usar o SDK estável no momento da criação (a documentação oficial está no SDK 58). |
-| TypeScript | ✅ | `strict: true`. |
-| Expo Router | ✅ | Rotas por arquivo, deep links (`verbum://biblia/GEN.41`) úteis para compartilhar e para notificações. |
-| SQLite (`expo-sqlite`) | ✅ Essencial | Bíblia como banco pré-construído (somente leitura) + banco do usuário. FTS5 vem habilitado por padrão no Android e iOS, o que resolve a busca por palavra offline. |
-| Supabase (Auth + PostgreSQL + RLS) | ✅ | O protótipo já tem SQL com RLS correto. Proposta: trocar o "blob JSON único" por tabelas por entidade (ver §6). |
-| Google OAuth | ✅ com ressalva | Exige development build (não roda no Expo Go). Na App Store, login social exige uma alternativa equivalente (Guideline 4.8) — ver D-005. |
-| Gerenciamento de estado | Zustand (proposta) | Pequeno, sem boilerplate. Dados persistentes ficam no SQLite; Zustand guarda só estado de sessão/UI e preferências em memória. |
-| Animações | `react-native-reanimated` + `react-native-gesture-handler` | Já fazem parte do template Expo. |
+| Expo SDK | 58 (`expo ~58.1.0`) | ✅ D-021 — versão aberta pelo Expo Go atual das lojas |
+| React Native / React | 0.88.1 / 19.3.0 | ✅ |
+| TypeScript | ~6.0, `strict` + `noUncheckedIndexedAccess` | ✅ |
+| Expo Router | ~58.0.33, rotas em `src/app/` | ✅ |
+| Expo SQLite | ~58.0.18 (FTS5 habilitado por padrão) | ✅ |
+| Zustand | 5.1 | ✅ |
+| Lucide React Native | 1.83 (+ `react-native-svg` 15.16, incluso no Expo Go) | ✅ D-013 |
+| Expo Font + Source Serif 4 | `@expo-google-fonts/source-serif-4` 0.4.2 | ✅ D-009, D-022 |
+| Jest + jest-expo + Testing Library | 30 / ~58.0.16 / 14.1 | ✅ |
+| ESLint (eslint-config-expo) + Prettier | 9 / 3 | ✅ |
+| Supabase | — | 🔜 Etapa de autenticação/sincronização. Nenhum serviço externo configurado. |
 
-Dependências mínimas previstas (cada uma justificada em DECISIONS.md antes de instalar):
+Requisito de Node.js: `^22.13.0`, `^24.3.0` ou `>=26` (exigência do SDK 58; o script do banco usa `node:sqlite`, disponível nessas versões).
 
-`expo-router`, `expo-sqlite`, `expo-font`, `expo-haptics`, `expo-clipboard`, `expo-sharing` (ou `Share` do RN), `expo-localization`, `expo-notifications` (Etapa 7), `react-native-reanimated`, `react-native-gesture-handler`, `react-native-safe-area-context`, `zustand`, `@supabase/supabase-js` (Etapa 6), `@react-native-google-signin/google-signin` e `expo-apple-authentication` (Etapa 6, se aprovados).
+Dependências instaladas com `npx expo install` (versões do mapa oficial do SDK 58). `react-dom` foi fixado em 19.3.0 porque o Expo Router o exige como dependência par; sem a fixação, o npm instalava 19.3.1, incompatível com `react` 19.3.0.
 
-Ferramentas de desenvolvimento: ESLint, Prettier, Jest + `jest-expo`, React Native Testing Library, Maestro (E2E).
+Não instalados por não serem necessários ainda: Reanimated, Gesture Handler, expo-haptics, expo-clipboard, expo-notifications, supabase-js. Entram nas etapas que os usarem.
 
 ## 2. Princípios
 
-1. **Local primeiro.** O SQLite do aparelho é a fonte da verdade para o usuário. A nuvem é uma cópia sincronizada, nunca um requisito.
-2. **Camadas claras.** UI → hooks de feature → repositórios → banco. Componentes nunca fazem SQL nem chamam o Supabase.
-3. **Conteúdo separado de dados do usuário.** Bíblia e conteúdo editorial são somente leitura e versionados; dados do usuário são graváveis e sincronizáveis.
-4. **Referência canônica** `BOOK.C.V` (códigos USFM) em todo o sistema.
-5. **Feature modules.** Cada área do produto tem pasta própria com componentes, hooks, repositório e testes.
+1. **Local primeiro.** O SQLite do aparelho é a fonte da verdade; a nuvem será uma cópia sincronizada.
+2. **Camadas claras.** Telas (`src/app`) → componentes e hooks → repositórios → bancos. Telas não fazem SQL nem chamam serviços diretamente.
+3. **Conteúdo separado de dados do usuário.** Bíblia somente leitura (`bible-blivre-2018.db`) e dados graváveis (`verbum-user.db`) em arquivos distintos.
+4. **Referência canônica** `BOOK.C.V` com códigos USFM em todo o sistema.
+5. **Sem abstração antecipada.** Pastas e módulos só ganham código quando uma etapa precisa deles.
 
-## 3. Estrutura de pastas proposta
+## 3. Estrutura do repositório
 
 ```
-app/                          ← projeto Expo
-├─ app/                       ← rotas (Expo Router)
-│  ├─ _layout.tsx             ← providers: tema, banco, sessão
-│  ├─ (onboarding)/
-│  │  ├─ welcome.tsx
-│  │  ├─ name.tsx
-│  │  └─ setup.tsx            ← etapas opcionais
-│  ├─ (tabs)/
-│  │  ├─ _layout.tsx          ← tab bar: Início, Bíblia, Explorar, Diário, Caminhada
-│  │  ├─ index.tsx            ← Início
-│  │  ├─ biblia/
-│  │  │  ├─ index.tsx         ← livros + busca
-│  │  │  ├─ [book].tsx        ← capítulos
-│  │  │  └─ [book]/[chapter].tsx ← leitor
-│  │  ├─ explorar/
-│  │  │  ├─ index.tsx
-│  │  │  └─ [planId]/...      ← jornada, estudo, plano anual
-│  │  ├─ diario/
-│  │  │  ├─ index.tsx
-│  │  │  ├─ novo.tsx
-│  │  │  └─ [entryId].tsx
-│  │  └─ caminhada.tsx
-│  ├─ devocional/[date].tsx   ← fluxo em 4 etapas (modal em pilha)
-│  ├─ busca.tsx
-│  └─ perfil/
-│     ├─ index.tsx
-│     ├─ leitura.tsx, aparencia.tsx, notificacoes.tsx, conta.tsx
-│     ├─ privacidade.tsx, termos.tsx, sobre.tsx
-│     └─ creditos.tsx
-├─ src/
-│  ├─ theme/                  ← tokens (cores claro/escuro, tipografia, espaço, raio, movimento)
-│  ├─ components/             ← componentes base do design system
-│  ├─ features/
-│  │  ├─ bible/               ← leitor, seleção de versículo, busca, grifos, favoritos, anotações
-│  │  ├─ devotional/
-│  │  ├─ journal/
-│  │  ├─ plans/               ← jornadas, estudos, Bíblia em um ano
-│  │  ├─ journey/             ← Caminhada: progresso, calendário, indicadores
-│  │  ├─ profile/
-│  │  ├─ auth/
-│  │  └─ sync/
-│  ├─ db/
-│  │  ├─ bible.ts             ← acesso ao bible.db (somente leitura)
-│  │  ├─ user.ts              ← abertura e migrações do user.db
-│  │  ├─ migrations/
-│  │  └─ repositories/        ← highlights, favorites, notes, journal, progress, settings, outbox
-│  ├─ content/                ← devocionais, jornadas, estudos (JSON versionado)
-│  ├─ lib/
-│  │  ├─ reference.ts         ← parse/format de referências (Jo 3:16 ⇄ JHN.3.16)
-│  │  ├─ editorialDate.ts     ← data editorial e virada do dia
-│  │  ├─ verseText.ts         ← remoção de colchetes editoriais
-│  │  └─ ids.ts               ← UUID v7
-│  └─ services/supabase.ts    ← cliente (somente chave publicável)
-├─ assets/
-│  ├─ db/bible-blivre-2018.db
-│  ├─ images/                 ← capas e ovelha (preservadas do protótipo)
-│  └─ fonts/
-├─ scripts/
-│  ├─ build-bible-db.ts       ← fonte oficial + errata → bible.db + checksum
-│  └─ migrate-prototype-content.ts ← devotionals.js → JSON
-├─ supabase/
-│  ├─ migrations/
-│  └─ functions/delete-account/
-└─ e2e/                       ← fluxos Maestro
+VERBUM/
+├─ CLAUDE.md                     instruções permanentes
+├─ README.md                     visão geral e como rodar
+├─ docs/                         documentação permanente
+├─ prototype/                    protótipo web original (somente consulta)
+│  ├─ dist/  supabase/  BRIEFING-EXPO.md  ERRATA-BIBLIA.md
+│  ├─ README.md                  como abrir o protótipo
+│  └─ CHECKSUMS.sha256           integridade dos arquivos originais
+└─ app/                          aplicativo Expo
+   ├─ app.json                   nome, esquema "verbum", plugins, rotas tipadas
+   ├─ package.json               scripts e dependências
+   ├─ AGENTS.md                  orientações oficiais do template Expo SDK 58
+   ├─ assets/
+   │  ├─ db/bible-blivre-2018.db banco bíblico gerado (7,6 MB, FTS5)
+   │  ├─ images/                 capas e ovelha preservadas do protótipo
+   │  └─ *.png                   ícone, ícone adaptativo e favicon PROVISÓRIOS (V)
+   ├─ scripts/                   manutenção e geração de dados (Node.js)
+   │  ├─ build-bible-db.mjs      protótipo → SQLite validado + manifesto
+   │  ├─ extract-errata.mjs      ERRATA-BIBLIA.md → JSON auditável
+   │  └─ data/errata-blivre-2018.json
+   ├─ src/
+   │  ├─ app/                    ROTAS (Expo Router)
+   │  │  ├─ _layout.tsx          provedores: área segura, tema, bancos, fontes; pilha raiz
+   │  │  ├─ (tabs)/_layout.tsx   abas: Início, Bíblia, Explorar, Diário, Caminhada (D-006)
+   │  │  ├─ (tabs)/index.tsx     Início
+   │  │  ├─ (tabs)/biblia.tsx · explorar.tsx · diario.tsx · caminhada.tsx
+   │  │  ├─ perfil.tsx           perfil contextual (aberto pelo avatar)
+   │  │  └─ +not-found.tsx
+   │  ├─ components/             componentes de interface do design system
+   │  ├─ features/               regras por domínio (sem interface)
+   │  │  ├─ bible/               books.json (66 livros), books.ts, reference.ts, verseText.ts
+   │  │  └─ devotional/          editorialDate.ts (D-012)
+   │  ├─ theme/                  DESIGN TOKENS: colors, typography, metrics, fonts, ThemeProvider
+   │  ├─ database/               abertura dos bancos, migrações, DatabaseProvider, manifesto
+   │  ├─ repositories/           acesso a dados: bibleRepository, settingsRepository
+   │  ├─ state/                  estado global (Zustand): preferências, toast
+   │  ├─ hooks/                  hooks reutilizáveis (useBibleMeta)
+   │  ├─ services/               integrações externas (vazio na Etapa 1, ver README)
+   │  ├─ types/                  tipos compartilhados (bible, settings)
+   │  └─ utils/                  funções puras (datas, texto)
+   └─ tests/
+      ├─ unit/                   funções puras, tema (contraste AA), store
+      ├─ data/                   banco bíblico, errata, migrações (Node + node:sqlite)
+      ├─ components/             componentes com Testing Library
+      └─ tsconfig.json           tipos de Jest/Node só para os testes
 ```
 
-## 4. Dados de conteúdo (somente leitura)
+Regra das rotas: tudo em `src/app/` é tela. Código que não é tela fica fora dessa pasta.
 
-- **Bíblia**: `bible-blivre-2018.db` gerado por script a partir do texto de origem + errata do VERBUM. Contém livros, versículos e tabela FTS5 (texto sem colchetes e sem acentos para busca). Copiado do pacote do app na primeira abertura (`SQLiteProvider` com `assetSource`). Uma nova versão do arquivo substitui a anterior sem tocar no banco do usuário.
-- **Devocionais, jornadas, estudos**: JSON tipado em `src/content/`, validado em teste (toda referência precisa existir no banco bíblico).
+Importações usam o alias `@/` para `src/` (ex.: `import { useTheme } from '@/theme'`).
 
-## 5. Dados do usuário (local)
+## 4. Dados de conteúdo (somente leitura) ✅
 
-`user.db` com migrações numeradas. Toda tabela sincronizável tem `id` (UUID v7), `created_at`, `updated_at`, `deleted_at` (exclusão lógica) e `sync_state` (`clean` | `dirty`). Esquema em [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md).
+- `scripts/build-bible-db.mjs` lê `prototype/dist/bible.js`, valida (66 livros, 1.189 capítulos, 31.102 versículos, sem vazios, numeração contínua), converte para códigos USFM e grava:
+  - `books`, `verses`, `meta`, `text_changes` (errata auditável) e `verses_fts` (FTS5 sem conteúdo duplicado, texto sem colchetes, busca sem acento).
+  - `src/database/bible-db-manifest.json` com `buildId`, SHA-256 e contagens.
+- A geração é determinística: rodar o script duas vezes produz o mesmo SHA-256.
+- No app, `openBibleDatabase()` copia o banco empacotado para o aparelho na primeira execução e o recopia quando o `buildId` do pacote muda. O banco é aberto com `PRAGMA query_only`.
+- Devocionais, jornadas e estudos em JSON tipado: 🔜 Etapas 3 e 5.
 
-Preferências simples (tema, tamanho da fonte, nome) ficam na tabela `settings`.
+## 5. Dados do usuário (local) ✅ parcial
 
-## 6. Sincronização (proposta — D-007)
+`verbum-user.db` com migrações controladas por `PRAGMA user_version`, cada uma numa transação exclusiva. Migração 1: tabela `settings` (nome, tema, tamanho da fonte do leitor).
 
-O protótipo sincroniza um único documento JSON por usuário (`verbum_sync.payload`, até 4 MB) com merge em três vias. Funciona para um protótipo, mas no app real traz limites: todo o diário trafega a cada alteração, conflitos de texto viram sobrescrita e a exclusão de dados por categoria fica difícil.
+As demais tabelas de [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) entram com as etapas que as usam, sempre como novas migrações.
 
-Proposta para o app nativo:
+## 6. Sincronização (D-007 aprovada) 🔜
 
-1. Uma tabela por entidade no Postgres, espelhando o SQLite, todas com `user_id` e RLS `auth.uid() = user_id`.
-2. **Push:** registros `dirty` são enviados em lote (`upsert`) com `updated_at` do cliente.
-3. **Pull:** busca registros com `server_updated_at > último cursor` (coluna mantida por trigger no servidor).
-4. **Conflitos:** último a escrever vence por registro, exceto texto do diário: se ambos os lados editaram desde a última sincronização, mantém-se a versão remota e a local vira um registro "cópia em conflito", sem perda.
-5. **Exclusões** via `deleted_at` (tombstones), purgadas depois de 90 dias.
-6. **Gatilhos:** ao abrir o app, ao voltar ao primeiro plano, após alterações (debounce) e quando a rede volta.
-7. **Visitante → conta:** os dados locais continuam no aparelho; o app oferece "Importar meus dados deste aparelho" e só envia após confirmação.
-8. **Troca de conta:** dados de cada conta ficam separados por `owner_id` local (`guest` ou o UUID do usuário). Sair da conta não apaga os dados de visitante.
+Por entidade, com:
 
-## 7. Autenticação
+1. Tabelas espelhadas no Postgres, `user_id` + RLS `auth.uid() = user_id`.
+2. **Idempotência:** IDs UUID v7 gerados no aparelho; envio por `upsert`, de modo que reenviar o mesmo registro não duplica nada.
+3. **Push** de registros `dirty` em lote; **pull** por cursor `server_updated_at`.
+4. **Conflitos:** último a escrever vence por registro; no diário, regra da cópia em conflito (D-008, proposta).
+5. **Exclusões** por `deleted_at` (tombstones), purgadas no servidor depois de um prazo.
+6. **Isolamento entre contas:** `owner_id` local (`guest` ou o UUID do usuário) e RLS no servidor. Trocar de conta nunca mistura dados.
+7. **Visitante → conta:** importação apenas com confirmação explícita.
 
-- `supabase-js` com sessão persistida em armazenamento local do `expo-sqlite` (kv-store), sem segredos.
-- Google: login nativo (ID token) + `supabase.auth.signInWithIdToken`. O client secret fica só no painel do Supabase.
-- Conta própria e/ou Apple: conforme D-004 e D-005.
-- Sem Supabase configurado, as opções de conta aparecem desativadas com explicação; o app segue funcional.
-- Exclusão de conta: Edge Function `delete-account` que valida o JWT e remove o usuário com a service role **no servidor**.
+## 7. Autenticação (D-004, D-005 aprovadas) 🔜
 
-## 8. Data editorial
+Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e Apple (somente iOS). Login nativo Google/Apple exige development build; o Expo Go continua servindo para o restante. Exclusão de conta por Edge Function com a service role apenas no servidor.
 
-`editorialDate(now)` calcula a data do devocional no fuso definido em D-012 (protótipo: `America/Cuiaba`). O devocional do dia é `devocionais[(diasDesde(2026-11-26) mod N)]`, preservando o ciclo do protótipo. A tela revalida a data ao voltar ao primeiro plano.
+## 8. Tema ✅
 
-## 9. Qualidade e segurança
+- `ThemeProvider` resolve a preferência (`light`, `dark`, `system`) em um esquema e entrega tokens via `useTheme()`.
+- Padrão: **claro** (interface prioritariamente clara). O tema escuro existe nos tokens, mas é proposta (D-010) e não está exposto na interface.
+- `app.json` usa `userInterfaceStyle: automatic` para permitir o escuro no futuro; `expo-system-ui` aplica a cor de fundo nativa.
 
-- ESLint + TypeScript sem erros em todo commit.
-- Nenhuma chave secreta no repositório (`.env` com apenas `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`).
-- Logs sem conteúdo do diário.
-- Sem analytics de terceiros até decisão (D-016).
+## 9. Inicialização ✅
 
-## 10. Migração do protótipo
+`RootLayout` → `SafeAreaProvider` → `ThemeProvider` → `DatabaseProvider` (abre os dois bancos e carrega as preferências) → fontes → pilha de navegação. Enquanto carrega, mostra o símbolo V sobre o fundo do onboarding. Se a abertura do banco falhar, mostra uma mensagem amigável (e o erro técnico somente em desenvolvimento).
 
-| Item do protótipo | Destino |
-| --- | --- |
-| `dist/bible.js` | Fonte provisória do `build-bible-db.ts` até obter o arquivo oficial (D-003) |
-| `dist/devotionals.js` | `src/content/devotionals.json` (+ etapa de Oração a escrever) |
-| `plans` em `app.js` | `src/content/plans.json` |
-| Lógica do plano anual | `features/plans/annual.ts` (mesmo algoritmo de distribuição, com testes) |
-| `plainVerse` | `lib/verseText.ts` |
-| `passageResults` | `features/bible/search.ts` (ampliado para versículo e palavra) |
-| `sync.js` (merge) | Substituído pela sincronização por entidade |
-| `supabase/sync.sql` | Referência de RLS; nova migração por entidade |
-| Imagens WebP | `assets/images/` |
-| Tokens CSS | `src/theme/` |
-| Chaves `salmo23`, `joao1`, `mateus6` | Normalizadas para `PSA.23`, `JHN.1`, `MAT.6` (atenção: o protótipo usa `JOH` para João; o padrão USFM é `JHN`) |
+## 10. Data editorial ✅
 
-Dados de usuários no `localStorage` do protótipo web não migram automaticamente para o app (ver D-015).
+`editorialDate()` usa a data local do aparelho (D-012). `cycleIndex()` mantém o ciclo ancorado em 26/11/2026, aceitando datas anteriores.
+
+## 11. Qualidade e segurança
+
+- `npm run verify` = typecheck (app e testes) + lint + testes.
+- `.gitignore` na raiz bloqueia `.env`, chaves, certificados, keystores, credenciais Google/Firebase e `node_modules`. `.env.example` documenta apenas variáveis públicas.
+- Logs sem conteúdo do diário. Sem analytics (D-016 pendente).
+
+## 12. Migração do protótipo
+
+| Item do protótipo | Destino | Situação |
+| --- | --- | --- |
+| `dist/bible.js` | `assets/db/bible-blivre-2018.db` via script | ✅ |
+| `ERRATA-BIBLIA.md` | `scripts/data/errata-blivre-2018.json` + tabela `text_changes` | ✅ |
+| Códigos de livro (`JOH`, `SOL`…) | USFM em `books.json`, com `prototypeCode` preservado | ✅ |
+| Tokens CSS | `src/theme/` | ✅ |
+| Imagens WebP | `assets/images/` | ✅ copiadas |
+| `plainVerse` | `features/bible/verseText.ts` | ✅ |
+| `dist/devotionals.js` | `src/content/devotionals.json` | 🔜 Etapa 3 |
+| `plans` de `app.js` | `src/content/plans.json` | 🔜 Etapa 5 |
+| Plano anual | `features/plans/annual.ts` | 🔜 Etapa 5 |
+| Busca por referência | `features/bible/search.ts` | 🔜 Etapa 2 |
+| `sync.js` / `sync.sql` | Substituídos pela sincronização por entidade | 🔜 |

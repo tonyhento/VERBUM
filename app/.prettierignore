@@ -1,0 +1,5 @@
+# Arquivos gerados por scripts
+src/database/bible-db-manifest.json
+src/features/bible/books.json
+scripts/data/
+assets/

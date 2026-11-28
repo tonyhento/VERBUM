@@ -9,17 +9,18 @@ Estimativas são relativas (P = pequena, M = média, G = grande) e servem para o
 - Inspeção do protótipo, validação dos dados bíblicos, documentação permanente.
 - **Saída:** decisões pendentes respondidas (ver DECISIONS.md, seção "Aguardando aprovação").
 
-## Etapa 1 — Fundação técnica (M)
+## Etapa 1 — Fundação técnica (M) — implementada, aguardando validação no aparelho
 
 - Mover o protótipo para `prototype/` (somente referência) e iniciar repositório Git.
 - Criar projeto Expo (SDK estável atual) com TypeScript estrito, Expo Router, ESLint, Prettier, Jest.
 - Tokens do design system (`src/theme/`) com tema claro; estrutura para tema escuro.
 - Componentes base: Button, TextButton, IconButton, Card, ListGroup/ListItem, Tile, Chip, ProgressBar, Toast, EmptyState.
 - Tab bar com as 5 áreas (telas vazias com título), cabeçalho com marca V e avatar.
-- Fontes embarcadas (após D-009) e ícones (após D-013).
+- Fontes embarcadas (D-009) e ícones (D-013).
 - Script `build-bible-db.ts`: gera `bible-blivre-2018.db` com normalização USFM, FTS5 e validação (66/1.189/31.102).
-- Script de migração de conteúdo: devocionais e planos → JSON tipado, com teste de referências.
+- ~~Script de migração de conteúdo (devocionais e planos → JSON)~~: adiado para as Etapas 3 e 5, onde o conteúdo é usado.
 - **Critério de saída:** app abre no Android e iOS, navega pelas 5 abas, `typecheck`, `lint` e `test` limpos, banco bíblico validado por teste.
+- **Situação:** tudo implementado e verificado por testes e pelo bundle; falta abrir no Expo Go de um aparelho real e conferir o visual (roteiro T-FND em TESTING.md).
 
 ## Etapa 2 — Bíblia (G)
 

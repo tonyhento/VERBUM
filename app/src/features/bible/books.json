@@ -1,0 +1,928 @@
+[
+  {
+    "code": "GEN",
+    "prototypeCode": "GEN",
+    "ordinal": 1,
+    "name": "Gênesis",
+    "abbrev": "Gn",
+    "testament": "OT",
+    "chapters": 50,
+    "aliases": [
+      "genesis",
+      "gn",
+      "gen"
+    ]
+  },
+  {
+    "code": "EXO",
+    "prototypeCode": "EXO",
+    "ordinal": 2,
+    "name": "Êxodo",
+    "abbrev": "Êx",
+    "testament": "OT",
+    "chapters": 40,
+    "aliases": [
+      "exodo",
+      "ex",
+      "exo"
+    ]
+  },
+  {
+    "code": "LEV",
+    "prototypeCode": "LEV",
+    "ordinal": 3,
+    "name": "Levítico",
+    "abbrev": "Lv",
+    "testament": "OT",
+    "chapters": 27,
+    "aliases": [
+      "levitico",
+      "lv",
+      "lev"
+    ]
+  },
+  {
+    "code": "NUM",
+    "prototypeCode": "NUM",
+    "ordinal": 4,
+    "name": "Números",
+    "abbrev": "Nm",
+    "testament": "OT",
+    "chapters": 36,
+    "aliases": [
+      "numeros",
+      "nm",
+      "num"
+    ]
+  },
+  {
+    "code": "DEU",
+    "prototypeCode": "DEU",
+    "ordinal": 5,
+    "name": "Deuteronômio",
+    "abbrev": "Dt",
+    "testament": "OT",
+    "chapters": 34,
+    "aliases": [
+      "deuteronomio",
+      "dt",
+      "deu"
+    ]
+  },
+  {
+    "code": "JOS",
+    "prototypeCode": "JOS",
+    "ordinal": 6,
+    "name": "Josué",
+    "abbrev": "Js",
+    "testament": "OT",
+    "chapters": 24,
+    "aliases": [
+      "josue",
+      "js",
+      "jos"
+    ]
+  },
+  {
+    "code": "JDG",
+    "prototypeCode": "JDG",
+    "ordinal": 7,
+    "name": "Juízes",
+    "abbrev": "Jz",
+    "testament": "OT",
+    "chapters": 21,
+    "aliases": [
+      "juizes",
+      "jz",
+      "jdg"
+    ]
+  },
+  {
+    "code": "RUT",
+    "prototypeCode": "RUT",
+    "ordinal": 8,
+    "name": "Rute",
+    "abbrev": "Rt",
+    "testament": "OT",
+    "chapters": 4,
+    "aliases": [
+      "rute",
+      "rt",
+      "rut"
+    ]
+  },
+  {
+    "code": "1SA",
+    "prototypeCode": "1SA",
+    "ordinal": 9,
+    "name": "1 Samuel",
+    "abbrev": "1Sm",
+    "testament": "OT",
+    "chapters": 31,
+    "aliases": [
+      "1samuel",
+      "1sm",
+      "1sa"
+    ]
+  },
+  {
+    "code": "2SA",
+    "prototypeCode": "2SA",
+    "ordinal": 10,
+    "name": "2 Samuel",
+    "abbrev": "2Sm",
+    "testament": "OT",
+    "chapters": 24,
+    "aliases": [
+      "2samuel",
+      "2sm",
+      "2sa"
+    ]
+  },
+  {
+    "code": "1KI",
+    "prototypeCode": "1KI",
+    "ordinal": 11,
+    "name": "1 Reis",
+    "abbrev": "1Rs",
+    "testament": "OT",
+    "chapters": 22,
+    "aliases": [
+      "1reis",
+      "1rs",
+      "1ki"
+    ]
+  },
+  {
+    "code": "2KI",
+    "prototypeCode": "2KI",
+    "ordinal": 12,
+    "name": "2 Reis",
+    "abbrev": "2Rs",
+    "testament": "OT",
+    "chapters": 25,
+    "aliases": [
+      "2reis",
+      "2rs",
+      "2ki"
+    ]
+  },
+  {
+    "code": "1CH",
+    "prototypeCode": "1CH",
+    "ordinal": 13,
+    "name": "1 Crônicas",
+    "abbrev": "1Cr",
+    "testament": "OT",
+    "chapters": 29,
+    "aliases": [
+      "1cronicas",
+      "1cr",
+      "1ch"
+    ]
+  },
+  {
+    "code": "2CH",
+    "prototypeCode": "2CH",
+    "ordinal": 14,
+    "name": "2 Crônicas",
+    "abbrev": "2Cr",
+    "testament": "OT",
+    "chapters": 36,
+    "aliases": [
+      "2cronicas",
+      "2cr",
+      "2ch"
+    ]
+  },
+  {
+    "code": "EZR",
+    "prototypeCode": "EZR",
+    "ordinal": 15,
+    "name": "Esdras",
+    "abbrev": "Ed",
+    "testament": "OT",
+    "chapters": 10,
+    "aliases": [
+      "esdras",
+      "ed",
+      "ezr"
+    ]
+  },
+  {
+    "code": "NEH",
+    "prototypeCode": "NEH",
+    "ordinal": 16,
+    "name": "Neemias",
+    "abbrev": "Ne",
+    "testament": "OT",
+    "chapters": 13,
+    "aliases": [
+      "neemias",
+      "ne",
+      "neh"
+    ]
+  },
+  {
+    "code": "EST",
+    "prototypeCode": "EST",
+    "ordinal": 17,
+    "name": "Ester",
+    "abbrev": "Et",
+    "testament": "OT",
+    "chapters": 10,
+    "aliases": [
+      "ester",
+      "et",
+      "est"
+    ]
+  },
+  {
+    "code": "JOB",
+    "prototypeCode": "JOB",
+    "ordinal": 18,
+    "name": "Jó",
+    "abbrev": "Jó",
+    "testament": "OT",
+    "chapters": 42,
+    "aliases": [
+      "jó",
+      "job"
+    ]
+  },
+  {
+    "code": "PSA",
+    "prototypeCode": "PSA",
+    "ordinal": 19,
+    "name": "Salmos",
+    "abbrev": "Sl",
+    "testament": "OT",
+    "chapters": 150,
+    "aliases": [
+      "salmos",
+      "sl",
+      "psa",
+      "salmo",
+      "sal"
+    ]
+  },
+  {
+    "code": "PRO",
+    "prototypeCode": "PRO",
+    "ordinal": 20,
+    "name": "Provérbios",
+    "abbrev": "Pv",
+    "testament": "OT",
+    "chapters": 31,
+    "aliases": [
+      "proverbios",
+      "pv",
+      "pro"
+    ]
+  },
+  {
+    "code": "ECC",
+    "prototypeCode": "ECC",
+    "ordinal": 21,
+    "name": "Eclesiastes",
+    "abbrev": "Ec",
+    "testament": "OT",
+    "chapters": 12,
+    "aliases": [
+      "eclesiastes",
+      "ec",
+      "ecc"
+    ]
+  },
+  {
+    "code": "SNG",
+    "prototypeCode": "SOL",
+    "ordinal": 22,
+    "name": "Cânticos",
+    "abbrev": "Ct",
+    "testament": "OT",
+    "chapters": 8,
+    "aliases": [
+      "canticos",
+      "ct",
+      "sng",
+      "canticodoscanticos",
+      "cantares",
+      "cnt"
+    ]
+  },
+  {
+    "code": "ISA",
+    "prototypeCode": "ISA",
+    "ordinal": 23,
+    "name": "Isaías",
+    "abbrev": "Is",
+    "testament": "OT",
+    "chapters": 66,
+    "aliases": [
+      "isaias",
+      "is",
+      "isa"
+    ]
+  },
+  {
+    "code": "JER",
+    "prototypeCode": "JER",
+    "ordinal": 24,
+    "name": "Jeremias",
+    "abbrev": "Jr",
+    "testament": "OT",
+    "chapters": 52,
+    "aliases": [
+      "jeremias",
+      "jr",
+      "jer"
+    ]
+  },
+  {
+    "code": "LAM",
+    "prototypeCode": "LAM",
+    "ordinal": 25,
+    "name": "Lamentações",
+    "abbrev": "Lm",
+    "testament": "OT",
+    "chapters": 5,
+    "aliases": [
+      "lamentacoes",
+      "lm",
+      "lam"
+    ]
+  },
+  {
+    "code": "EZK",
+    "prototypeCode": "EZE",
+    "ordinal": 26,
+    "name": "Ezequiel",
+    "abbrev": "Ez",
+    "testament": "OT",
+    "chapters": 48,
+    "aliases": [
+      "ezequiel",
+      "ez",
+      "ezk"
+    ]
+  },
+  {
+    "code": "DAN",
+    "prototypeCode": "DAN",
+    "ordinal": 27,
+    "name": "Daniel",
+    "abbrev": "Dn",
+    "testament": "OT",
+    "chapters": 12,
+    "aliases": [
+      "daniel",
+      "dn",
+      "dan"
+    ]
+  },
+  {
+    "code": "HOS",
+    "prototypeCode": "HOS",
+    "ordinal": 28,
+    "name": "Oseias",
+    "abbrev": "Os",
+    "testament": "OT",
+    "chapters": 14,
+    "aliases": [
+      "oseias",
+      "os",
+      "hos"
+    ]
+  },
+  {
+    "code": "JOL",
+    "prototypeCode": "JOE",
+    "ordinal": 29,
+    "name": "Joel",
+    "abbrev": "Jl",
+    "testament": "OT",
+    "chapters": 3,
+    "aliases": [
+      "joel",
+      "jl",
+      "jol"
+    ]
+  },
+  {
+    "code": "AMO",
+    "prototypeCode": "AMO",
+    "ordinal": 30,
+    "name": "Amós",
+    "abbrev": "Am",
+    "testament": "OT",
+    "chapters": 9,
+    "aliases": [
+      "amos",
+      "am",
+      "amo"
+    ]
+  },
+  {
+    "code": "OBA",
+    "prototypeCode": "OBA",
+    "ordinal": 31,
+    "name": "Obadias",
+    "abbrev": "Ob",
+    "testament": "OT",
+    "chapters": 1,
+    "aliases": [
+      "obadias",
+      "ob",
+      "oba"
+    ]
+  },
+  {
+    "code": "JON",
+    "prototypeCode": "JON",
+    "ordinal": 32,
+    "name": "Jonas",
+    "abbrev": "Jn",
+    "testament": "OT",
+    "chapters": 4,
+    "aliases": [
+      "jonas",
+      "jon"
+    ]
+  },
+  {
+    "code": "MIC",
+    "prototypeCode": "MIC",
+    "ordinal": 33,
+    "name": "Miqueias",
+    "abbrev": "Mq",
+    "testament": "OT",
+    "chapters": 7,
+    "aliases": [
+      "miqueias",
+      "mq",
+      "mic"
+    ]
+  },
+  {
+    "code": "NAM",
+    "prototypeCode": "NAH",
+    "ordinal": 34,
+    "name": "Naum",
+    "abbrev": "Na",
+    "testament": "OT",
+    "chapters": 3,
+    "aliases": [
+      "naum",
+      "na",
+      "nam"
+    ]
+  },
+  {
+    "code": "HAB",
+    "prototypeCode": "HAB",
+    "ordinal": 35,
+    "name": "Habacuque",
+    "abbrev": "Hc",
+    "testament": "OT",
+    "chapters": 3,
+    "aliases": [
+      "habacuque",
+      "hc",
+      "hab"
+    ]
+  },
+  {
+    "code": "ZEP",
+    "prototypeCode": "ZEP",
+    "ordinal": 36,
+    "name": "Sofonias",
+    "abbrev": "Sf",
+    "testament": "OT",
+    "chapters": 3,
+    "aliases": [
+      "sofonias",
+      "sf",
+      "zep"
+    ]
+  },
+  {
+    "code": "HAG",
+    "prototypeCode": "HAG",
+    "ordinal": 37,
+    "name": "Ageu",
+    "abbrev": "Ag",
+    "testament": "OT",
+    "chapters": 2,
+    "aliases": [
+      "ageu",
+      "ag",
+      "hag"
+    ]
+  },
+  {
+    "code": "ZEC",
+    "prototypeCode": "ZEC",
+    "ordinal": 38,
+    "name": "Zacarias",
+    "abbrev": "Zc",
+    "testament": "OT",
+    "chapters": 14,
+    "aliases": [
+      "zacarias",
+      "zc",
+      "zec"
+    ]
+  },
+  {
+    "code": "MAL",
+    "prototypeCode": "MAL",
+    "ordinal": 39,
+    "name": "Malaquias",
+    "abbrev": "Ml",
+    "testament": "OT",
+    "chapters": 4,
+    "aliases": [
+      "malaquias",
+      "ml",
+      "mal"
+    ]
+  },
+  {
+    "code": "MAT",
+    "prototypeCode": "MAT",
+    "ordinal": 40,
+    "name": "Mateus",
+    "abbrev": "Mt",
+    "testament": "NT",
+    "chapters": 28,
+    "aliases": [
+      "mateus",
+      "mt",
+      "mat"
+    ]
+  },
+  {
+    "code": "MRK",
+    "prototypeCode": "MAR",
+    "ordinal": 41,
+    "name": "Marcos",
+    "abbrev": "Mc",
+    "testament": "NT",
+    "chapters": 16,
+    "aliases": [
+      "marcos",
+      "mc",
+      "mrk"
+    ]
+  },
+  {
+    "code": "LUK",
+    "prototypeCode": "LUK",
+    "ordinal": 42,
+    "name": "Lucas",
+    "abbrev": "Lc",
+    "testament": "NT",
+    "chapters": 24,
+    "aliases": [
+      "lucas",
+      "lc",
+      "luk"
+    ]
+  },
+  {
+    "code": "JHN",
+    "prototypeCode": "JOH",
+    "ordinal": 43,
+    "name": "João",
+    "abbrev": "Jo",
+    "testament": "NT",
+    "chapters": 21,
+    "aliases": [
+      "joao",
+      "jo",
+      "jhn",
+      "jn"
+    ]
+  },
+  {
+    "code": "ACT",
+    "prototypeCode": "ACT",
+    "ordinal": 44,
+    "name": "Atos",
+    "abbrev": "At",
+    "testament": "NT",
+    "chapters": 28,
+    "aliases": [
+      "atos",
+      "at",
+      "act"
+    ]
+  },
+  {
+    "code": "ROM",
+    "prototypeCode": "ROM",
+    "ordinal": 45,
+    "name": "Romanos",
+    "abbrev": "Rm",
+    "testament": "NT",
+    "chapters": 16,
+    "aliases": [
+      "romanos",
+      "rm",
+      "rom"
+    ]
+  },
+  {
+    "code": "1CO",
+    "prototypeCode": "1CO",
+    "ordinal": 46,
+    "name": "1 Coríntios",
+    "abbrev": "1Co",
+    "testament": "NT",
+    "chapters": 16,
+    "aliases": [
+      "1corintios",
+      "1co"
+    ]
+  },
+  {
+    "code": "2CO",
+    "prototypeCode": "2CO",
+    "ordinal": 47,
+    "name": "2 Coríntios",
+    "abbrev": "2Co",
+    "testament": "NT",
+    "chapters": 13,
+    "aliases": [
+      "2corintios",
+      "2co"
+    ]
+  },
+  {
+    "code": "GAL",
+    "prototypeCode": "GAL",
+    "ordinal": 48,
+    "name": "Gálatas",
+    "abbrev": "Gl",
+    "testament": "NT",
+    "chapters": 6,
+    "aliases": [
+      "galatas",
+      "gl",
+      "gal"
+    ]
+  },
+  {
+    "code": "EPH",
+    "prototypeCode": "EPH",
+    "ordinal": 49,
+    "name": "Efésios",
+    "abbrev": "Ef",
+    "testament": "NT",
+    "chapters": 6,
+    "aliases": [
+      "efesios",
+      "ef",
+      "eph"
+    ]
+  },
+  {
+    "code": "PHP",
+    "prototypeCode": "PHI",
+    "ordinal": 50,
+    "name": "Filipenses",
+    "abbrev": "Fp",
+    "testament": "NT",
+    "chapters": 4,
+    "aliases": [
+      "filipenses",
+      "fp",
+      "php",
+      "fl"
+    ]
+  },
+  {
+    "code": "COL",
+    "prototypeCode": "COL",
+    "ordinal": 51,
+    "name": "Colossenses",
+    "abbrev": "Cl",
+    "testament": "NT",
+    "chapters": 4,
+    "aliases": [
+      "colossenses",
+      "cl",
+      "col"
+    ]
+  },
+  {
+    "code": "1TH",
+    "prototypeCode": "1TH",
+    "ordinal": 52,
+    "name": "1 Tessalonicenses",
+    "abbrev": "1Ts",
+    "testament": "NT",
+    "chapters": 5,
+    "aliases": [
+      "1tessalonicenses",
+      "1ts",
+      "1th"
+    ]
+  },
+  {
+    "code": "2TH",
+    "prototypeCode": "2TH",
+    "ordinal": 53,
+    "name": "2 Tessalonicenses",
+    "abbrev": "2Ts",
+    "testament": "NT",
+    "chapters": 3,
+    "aliases": [
+      "2tessalonicenses",
+      "2ts",
+      "2th"
+    ]
+  },
+  {
+    "code": "1TI",
+    "prototypeCode": "1TI",
+    "ordinal": 54,
+    "name": "1 Timóteo",
+    "abbrev": "1Tm",
+    "testament": "NT",
+    "chapters": 6,
+    "aliases": [
+      "1timoteo",
+      "1tm",
+      "1ti"
+    ]
+  },
+  {
+    "code": "2TI",
+    "prototypeCode": "2TI",
+    "ordinal": 55,
+    "name": "2 Timóteo",
+    "abbrev": "2Tm",
+    "testament": "NT",
+    "chapters": 4,
+    "aliases": [
+      "2timoteo",
+      "2tm",
+      "2ti"
+    ]
+  },
+  {
+    "code": "TIT",
+    "prototypeCode": "TIT",
+    "ordinal": 56,
+    "name": "Tito",
+    "abbrev": "Tt",
+    "testament": "NT",
+    "chapters": 3,
+    "aliases": [
+      "tito",
+      "tt",
+      "tit"
+    ]
+  },
+  {
+    "code": "PHM",
+    "prototypeCode": "PHM",
+    "ordinal": 57,
+    "name": "Filemom",
+    "abbrev": "Fm",
+    "testament": "NT",
+    "chapters": 1,
+    "aliases": [
+      "filemom",
+      "fm",
+      "phm"
+    ]
+  },
+  {
+    "code": "HEB",
+    "prototypeCode": "HEB",
+    "ordinal": 58,
+    "name": "Hebreus",
+    "abbrev": "Hb",
+    "testament": "NT",
+    "chapters": 13,
+    "aliases": [
+      "hebreus",
+      "hb",
+      "heb"
+    ]
+  },
+  {
+    "code": "JAS",
+    "prototypeCode": "JAM",
+    "ordinal": 59,
+    "name": "Tiago",
+    "abbrev": "Tg",
+    "testament": "NT",
+    "chapters": 5,
+    "aliases": [
+      "tiago",
+      "tg",
+      "jas"
+    ]
+  },
+  {
+    "code": "1PE",
+    "prototypeCode": "1PE",
+    "ordinal": 60,
+    "name": "1 Pedro",
+    "abbrev": "1Pe",
+    "testament": "NT",
+    "chapters": 5,
+    "aliases": [
+      "1pedro",
+      "1pe"
+    ]
+  },
+  {
+    "code": "2PE",
+    "prototypeCode": "2PE",
+    "ordinal": 61,
+    "name": "2 Pedro",
+    "abbrev": "2Pe",
+    "testament": "NT",
+    "chapters": 3,
+    "aliases": [
+      "2pedro",
+      "2pe"
+    ]
+  },
+  {
+    "code": "1JN",
+    "prototypeCode": "1JO",
+    "ordinal": 62,
+    "name": "1 João",
+    "abbrev": "1Jo",
+    "testament": "NT",
+    "chapters": 5,
+    "aliases": [
+      "1joao",
+      "1jo",
+      "1jn"
+    ]
+  },
+  {
+    "code": "2JN",
+    "prototypeCode": "2JO",
+    "ordinal": 63,
+    "name": "2 João",
+    "abbrev": "2Jo",
+    "testament": "NT",
+    "chapters": 1,
+    "aliases": [
+      "2joao",
+      "2jo",
+      "2jn"
+    ]
+  },
+  {
+    "code": "3JN",
+    "prototypeCode": "3JO",
+    "ordinal": 64,
+    "name": "3 João",
+    "abbrev": "3Jo",
+    "testament": "NT",
+    "chapters": 1,
+    "aliases": [
+      "3joao",
+      "3jo",
+      "3jn"
+    ]
+  },
+  {
+    "code": "JUD",
+    "prototypeCode": "JUD",
+    "ordinal": 65,
+    "name": "Judas",
+    "abbrev": "Jd",
+    "testament": "NT",
+    "chapters": 1,
+    "aliases": [
+      "judas",
+      "jd",
+      "jud"
+    ]
+  },
+  {
+    "code": "REV",
+    "prototypeCode": "REV",
+    "ordinal": 66,
+    "name": "Apocalipse",
+    "abbrev": "Ap",
+    "testament": "NT",
+    "chapters": 22,
+    "aliases": [
+      "apocalipse",
+      "ap",
+      "rev",
+      "apc"
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 Direção criativa: **Native Editorial / Sacred Editorial**. Qualidade de app nativo Apple, sofisticação editorial, baixa densidade de informação, sensibilidade espiritual sem decoração religiosa excessiva.
 
-Origem dos valores: tokens extraídos de `dist/style.css` do protótipo aprovado. Itens marcados **(proposta)** ainda precisam de aprovação.
+Origem dos valores: tokens extraídos de `prototype/dist/style.css` do protótipo aprovado e implementados em `app/src/theme/` (Etapa 1). Cada token no código traz um comentário com o seletor CSS de origem. Itens marcados **(proposta)** ainda precisam de aprovação.
 
 ## 1. Princípios visuais
 
@@ -42,6 +42,8 @@ Alto contraste (aprovado — `prefers-contrast: more`): `text.secondary #30353A`
 
 ### Tema escuro **(proposta — D-010)**
 
+Implementado nos tokens (`darkColors`) e aprovado no teste de contraste AA, mas **não exposto** na interface até a aprovação. A preferência padrão é `light`.
+
 | Token | Valor proposto |
 | --- | --- |
 | `color.background` | `#0F1211` |
@@ -63,8 +65,8 @@ Versão 1.0 com uma cor (amarelo, aprovada no protótipo). Se aprovado mais de u
 
 | Papel | Protótipo (web) | Proposta nativa (D-009) |
 | --- | --- | --- |
-| Interface | `-apple-system`, Segoe UI, system-ui | Fonte do sistema: SF Pro (iOS) e Roboto (Android) |
-| Texto bíblico e títulos editoriais | `ui-serif`, Georgia | Serifa embarcada com licença OFL (ex.: Source Serif 4 ou Literata), pois Android não tem serifa editorial equivalente |
+| Interface | `-apple-system`, Segoe UI, system-ui | **Aprovado (D-009):** fonte do sistema — SF Pro (iOS) e Roboto (Android) |
+| Texto bíblico e títulos editoriais | `ui-serif`, Georgia | **Aprovado (D-009):** Source Serif 4 (OFL), pesos 400, 400 itálico, 600 e 700 |
 | Marca V | Serifa | Desenho vetorial próprio (SVG) |
 
 ### Escala (valores do protótipo convertidos para pt, base 16)
@@ -126,7 +128,19 @@ Sem outras sombras. Cartões são separados do fundo por cor, não por sombra.
 
 ## 6. Iconografia
 
-Traço de 1,7 (ativo 2,35), cantos e terminações arredondados, grade 24×24, sem preenchimento. Recomendação: conjunto consistente de traço fino (ex.: Lucide via `lucide-react-native` ou SF Symbols/Material Symbols nativos) — decisão D-013. Os 8 ícones do protótipo (início, bíblia, devocional, explorar, calendário, check, diário, salvar) devem ser preservados ou substituídos por equivalentes do conjunto escolhido.
+Traço de 1,7 (ativo 2,35), cantos e terminações arredondados, grade 24×24, sem preenchimento. Biblioteca: **Lucide React Native (D-013 aprovada)**.
+
+| Uso | Protótipo | Lucide |
+| --- | --- | --- |
+| Início | casa | `House` |
+| Bíblia | livro aberto | `BookOpen` |
+| Explorar | bússola | `Compass` |
+| Diário | caderno | `NotebookPen` |
+| Caminhada | — (nova aba) | `Footprints` |
+| Item de lista | chevron CSS | `ChevronRight` |
+| Futuro: salvar, calendário, check, adicionar | ícones próprios | `Bookmark`, `Calendar`, `Check`, `Plus` |
+
+A escolha de `Footprints` para a Caminhada é nova e pode ser revista.
 
 ## 7. Movimento e háptica
 
@@ -150,8 +164,25 @@ Traço de 1,7 (ativo 2,35), cantos e terminações arredondados, grade 24×24, s
 ## 9. Marca
 
 - Logotipo: letra **V** serifada em quadrado arredondado (`#133F31`, raio ~30% do lado) + wordmark "VERBUM" com tracking largo.
-- No protótipo, a marca é texto CSS. **Pendente:** arquivo vetorial oficial (SVG), ícone do app (1024×1024, adaptive icon Android) e splash screen.
+- No protótipo, a marca é texto CSS. No app, `BrandMark` reproduz o símbolo com Source Serif 4.
+- **Provisório:** `app/assets/icon.png`, ícone adaptativo Android e favicon foram gerados a partir desse símbolo apenas para não exibir o logotipo do Expo. **Pendente:** arquivo vetorial oficial do logotipo, ícone final e splash.
 
-## 10. Implementação
+## 10. Implementação (Etapa 1)
 
-Os tokens ficam em `app/src/theme/` (cores, tipografia, espaçamento, raios, movimento) e são consumidos por um hook `useTheme()`. Nenhum componente usa valores literais de cor ou tamanho.
+| Arquivo | Conteúdo |
+| --- | --- |
+| `app/src/theme/colors.ts` | `palette` (valores institucionais), `lightColors` (aprovado), `lightHighContrastOverrides`, `darkColors` (proposta) |
+| `app/src/theme/typography.ts` | `fontFamilies`, `textVariants` (19 estilos), `readerFontSize` (18–32, padrão 22) |
+| `app/src/theme/metrics.ts` | `spacing`, `radii`, `opacity`, `elevation`, `iconography`, `motion`, `layout` |
+| `app/src/theme/fonts.ts` | Fontes registradas no expo-font |
+| `app/src/theme/index.tsx` | `ThemeProvider`, `useTheme()`, `buildTheme()`, `resolveScheme()` |
+
+**Pesos:** o CSS usa pesos intermediários (650, 680, 690, 710, 760) que o nativo não tem. Conversão: 650 → 600, 680–710 → 700, 760 → 800.
+
+**Tamanhos:** cada `clamp()` do CSS foi convertido para o valor mínimo, que é o aplicado em telefones (ex.: h1 = 35 pt, título do devocional = 30 pt).
+
+**Fonte do sistema ampliada:** respeitada em todos os textos; títulos grandes limitados a 1,3× (`maxFontSizeMultiplier`).
+
+**Componentes base** (`app/src/components/`): AppText, Button (primary/soft/danger), TextButton, IconButton, Card (default/verse), Tile (brand/warm), ListGroup + ListItem, Chip, ProgressBar, EmptyState, BrandMark + BrandLockup, Avatar, AppHeader, Screen, ScreenIntro, TabBar, Toast, UpcomingCard (aviso temporário de etapa).
+
+Regra: nenhum componente usa cor ou tamanho literal; tudo vem de `useTheme()`.

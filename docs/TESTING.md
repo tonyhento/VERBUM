@@ -68,11 +68,42 @@ Abertura a frio ≤ 2 s; troca de capítulo ≤ 150 ms; busca por palavra ≤ 30
 
 Mínimo: 1 Android intermediário real, 1 iPhone real (ou simulador até haver conta Apple), tela pequena (≈ 5,4") e grande (≈ 6,7"), tablet opcional.
 
-## 6. Comandos (a criar na Etapa 1)
+## 6. Comandos (pasta `app/`)
 
 ```
+npm run verify      # typecheck (app + testes) + lint + testes
 npm run typecheck
 npm run lint
 npm test
-npm run test:e2e
+npm run doctor      # expo-doctor, precisa de internet
 ```
+
+E2E (Maestro) ainda não configurado: entra quando houver fluxos navegáveis (Etapa 2).
+
+## 7. Suítes existentes (Etapa 1)
+
+| Arquivo | Cobre |
+| --- | --- |
+| `tests/data/bibleDatabase.test.ts` | T-CON-01, T-CON-04: contagens, SHA-256 do banco = manifesto, ordem dos livros, numeração contínua, versículos de controle, FTS5, 414 correções da errata presentes |
+| `tests/data/migrations.test.ts` | Migrações do banco do usuário: ordem, idempotência, SQL válido |
+| `tests/unit/books.test.ts` | 66 livros, USFM, conversão de códigos do protótipo, aliases sem colisão, Jó × João |
+| `tests/unit/reference.test.ts` | Referência canônica `BOOK.C.V` e formatação para leitura |
+| `tests/unit/verseText.test.ts` | Remoção de colchetes editoriais (T-CON-05 parcial) |
+| `tests/unit/editorialDate.test.ts` | Data local (D-012) e ciclo a partir de 26/11/2026 |
+| `tests/unit/theme.test.ts` | Contraste AA de 14 pares texto/fundo nos temas claro e escuro; cores institucionais |
+| `tests/unit/preferencesStore.test.ts` | Preferências: padrão, carga, validação e persistência |
+| `tests/components/components.test.tsx` | Button (papel, pressionar, desabilitado), EmptyState, UpcomingCard |
+
+Os testes de dados usam `node:sqlite` (Node 22.13+) e rodam em ambiente Node.
+
+## 8. Roteiro T-FND — fundação no aparelho (Etapa 1)
+
+1. `cd app && npm install && npm run start:go`; abrir no Expo Go (Android e, se possível, iOS).
+2. A abertura mostra o símbolo V e depois a aba Início, sem erro.
+3. Início: data por extenso em português, "Olá!", cartão "Etapa 3" e cartão "Verificação da fundação" com João 3:16 em fonte serifada (Source Serif 4), sem colchetes, e "66 livros · 1.189 capítulos · 31.102 versículos".
+4. Tocar nas 5 abas: a aba ativa fica com fundo verde claro e traço mais grosso; a barra flutua acima da área segura (gestos/notch).
+5. Diário: ovelha no círculo verde e "Seu diário está em branco".
+6. Tocar no avatar: abre Perfil com botão de voltar; voltar retorna à aba anterior.
+7. Ativar o modo avião, fechar e abrir o app: tudo continua funcionando.
+8. Aumentar a fonte do sistema ao máximo: textos não se sobrepõem.
+9. Leitor de tela (TalkBack/VoiceOver): abas anunciadas como guias, com nome e estado selecionado.

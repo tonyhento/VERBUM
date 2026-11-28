@@ -1,6 +1,6 @@
 # VERBUM — Esquema de dados
 
-**Status:** proposta (D-002, D-007). O único esquema existente hoje é `supabase/sync.sql` do protótipo (tabela `verbum_sync` com um documento JSON por usuário).
+**Status:** banco bíblico e tabela `settings` implementados na Etapa 1. Demais tabelas do usuário e o espelho no Postgres: proposta, alinhada à D-007 (aprovada). O esquema do protótipo está em `prototype/supabase/sync.sql`.
 
 ## 1. Convenções
 
@@ -23,40 +23,56 @@
 - O alias `jo` aparece duas vezes no protótipo (Jó e João). Na busca nativa: `jó`/`job` → Jó; `jo`/`joão`/`jn` → João (proposta).
 - IDs de registros do usuário: UUID v7 (ordenável por tempo). Datas: ISO 8601 UTC. Datas editoriais: `YYYY-MM-DD`.
 
-## 2. `bible-blivre-2018.db` (somente leitura, empacotado)
+## 2. `bible-blivre-2018.db` (somente leitura, empacotado) — implementado
+
+Gerado por `app/scripts/build-bible-db.mjs`. `PRAGMA user_version = 1`.
 
 ```sql
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
--- translation_id, translation_name, source_url, source_version, license, errata_version, sha256, built_at
+-- schema_version, build_id, translation_id, translation_name, translation_edition,
+-- copyright, source, source_sha256, license_status, errata_changes, books, chapters, verses
 
 CREATE TABLE books (
-  code        TEXT PRIMARY KEY,          -- 'GEN'
-  ordinal     INTEGER NOT NULL UNIQUE,   -- 1..66
-  name        TEXT NOT NULL,             -- 'Gênesis'
-  abbrev      TEXT NOT NULL,             -- 'Gn'
-  aliases     TEXT NOT NULL,             -- 'gn,gen,genesis'
-  testament   TEXT NOT NULL CHECK (testament IN ('OT','NT')),
-  chapters    INTEGER NOT NULL
+  code TEXT PRIMARY KEY,                 -- 'GEN' (USFM)
+  ordinal INTEGER NOT NULL UNIQUE,       -- 1..66
+  name TEXT NOT NULL,                    -- 'Gênesis'
+  abbrev TEXT NOT NULL,                  -- 'Gn'
+  testament TEXT NOT NULL CHECK (testament IN ('OT','NT')),
+  chapters INTEGER NOT NULL,
+  aliases TEXT NOT NULL                  -- 'genesis,gn,gen'
 );
 
 CREATE TABLE verses (
-  book        TEXT NOT NULL REFERENCES books(code),
-  chapter     INTEGER NOT NULL,
-  verse       INTEGER NOT NULL,
-  text        TEXT NOT NULL,             -- texto da fonte, com colchetes editoriais
-  PRIMARY KEY (book, chapter, verse)
-) WITHOUT ROWID;
+  id INTEGER PRIMARY KEY,                -- ordem canônica 1..31102
+  book TEXT NOT NULL REFERENCES books(code),
+  chapter INTEGER NOT NULL,
+  verse INTEGER NOT NULL,
+  text TEXT NOT NULL,                    -- texto da fonte, com colchetes editoriais
+  UNIQUE (book, chapter, verse)
+);
+
+CREATE TABLE text_changes (              -- errata auditável (D-018)
+  id INTEGER PRIMARY KEY,
+  ref TEXT NOT NULL,                     -- 'GEN.17.17'
+  before TEXT NOT NULL,
+  after TEXT NOT NULL,
+  origin TEXT NOT NULL
+);
 
 CREATE VIRTUAL TABLE verses_fts USING fts5(
-  ref UNINDEXED,                         -- 'GEN.41.5'
-  content,                               -- texto sem colchetes, minúsculo, sem acentos
+  text,                                  -- sem colchetes, minúsculo
+  content = '',                          -- índice sem cópia do texto; rowid = verses.id
   tokenize = 'unicode61 remove_diacritics 2'
 );
 ```
 
-Validação do build: 66 livros, 1.189 capítulos, 31.102 versículos, nenhum texto vazio, numeração contínua, checksum registrado em `meta`.
+Busca por palavra: `SELECT v.* FROM verses_fts f JOIN verses v ON v.id = f.rowid WHERE verses_fts MATCH ?`.
 
-## 3. `user.db` (local, gravável)
+Manifesto `app/src/database/bible-db-manifest.json`: `buildId` (hash da versão do esquema + fonte + errata + livros) e SHA-256 do arquivo. O app recopia o banco quando o `buildId` muda.
+
+## 3. `user.db` (local, gravável) — arquivo `verbum-user.db`
+
+Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`. **Implementado:** migração 1 (`settings`). O restante desta seção é a proposta para as próximas etapas.
 
 Toda tabela sincronizável tem:
 
@@ -72,9 +88,9 @@ sync_state  TEXT NOT NULL DEFAULT 'dirty'  -- 'clean' | 'dirty'
 ### Tabelas
 
 ```sql
-CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
--- display_name, theme ('system'|'light'|'dark'), reader_font_size, reader_font,
--- onboarding_done, reminder_time, active_owner_id
+CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, updated_at TEXT NOT NULL);
+-- implementado: displayName, themePreference ('light'|'dark'|'system'), readerFontSize
+-- previsto: onboardingDone, reminderTime, activeOwnerId
 
 CREATE TABLE highlights (
   ...comuns,

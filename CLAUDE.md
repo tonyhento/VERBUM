@@ -21,9 +21,9 @@ Visão completa: [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md).
 9. Constância sem culpa: nada de rankings, sequências punitivas ou mensagens manipulativas de retenção.
 10. Nenhuma funcionalidade fora do escopo aprovado sem aprovação explícita. Escopo excluído: [docs/PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md#escopo-excluído).
 
-## Stack (proposta, ver DECISIONS.md)
+## Stack (aprovada — D-001, D-009, D-013, D-021)
 
-React Native + Expo (SDK estável atual) · TypeScript estrito · Expo Router · expo-sqlite (Bíblia somente leitura + banco do usuário) · Zustand para estado de UI · Supabase (Auth, PostgreSQL, RLS) como backend opcional.
+Expo SDK 58 (React Native 0.88, React 19.3) · TypeScript estrito · Expo Router (rotas em `app/src/app/`) · expo-sqlite (Bíblia somente leitura + banco do usuário) · Zustand · Lucide React Native · expo-font com Source Serif 4. Supabase entra só na etapa de autenticação/sincronização.
 
 Detalhes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md).
 
@@ -31,17 +31,20 @@ Detalhes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/DATABASE_SCHEMA.m
 
 ```
 VERBUM/
-├─ CLAUDE.md                 ← este arquivo
+├─ CLAUDE.md · README.md
 ├─ docs/                     ← documentação permanente
-├─ prototype/                ← protótipo web original (somente referência; não editar)
-│  ├─ dist/                  ← HTML/CSS/JS, dados e imagens aprovadas
-│  ├─ supabase/              ← SQL e guia da sincronização web
-│  ├─ BRIEFING-EXPO.md
-│  └─ ERRATA-BIBLIA.md
-└─ app/ (a criar)            ← projeto Expo
+├─ prototype/                ← protótipo web original (somente referência; NÃO editar)
+└─ app/                      ← aplicativo Expo
+   ├─ src/app/               ← rotas (Expo Router)
+   ├─ src/components/        ← componentes do design system
+   ├─ src/features/          ← regras por domínio (bible, devotional…)
+   ├─ src/theme/             ← design tokens
+   ├─ src/database/ · src/repositories/ · src/state/ · src/hooks/
+   ├─ src/services/ · src/types/ · src/utils/
+   ├─ assets/ · scripts/ · tests/
 ```
 
-> Até a Etapa 1 do roadmap, o protótipo continua na raiz (`dist/`, `supabase/`). A mudança para `prototype/` faz parte da Etapa 1.
+Estrutura completa e regras de camadas: [docs/ARCHITECTURE.md §3](docs/ARCHITECTURE.md).
 
 ## Regras de desenvolvimento
 
@@ -51,10 +54,11 @@ VERBUM/
 - **Não simule integrações.** Login Google e sincronização só aparecem como disponíveis quando configurados de verdade; caso contrário, a UI informa que não estão disponíveis.
 - **Registre decisões** em [docs/DECISIONS.md](docs/DECISIONS.md) com status `Aprovada`, `Proposta` ou `Rejeitada`.
 - **Dependências:** instale só o necessário, via `npx expo install` quando houver versão compatível com o SDK. Justifique cada nova dependência em DECISIONS.md.
-- **Design:** siga [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md). Use os tokens centralizados; não use cores ou tamanhos soltos nos componentes. Não redesenhe telas aprovadas do protótipo sem aprovação.
+- **Design:** siga [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md). Use `useTheme()` e os tokens de `app/src/theme/`; nunca cores ou tamanhos soltos nos componentes. Todo texto passa por `AppText`. Não redesenhe telas aprovadas do protótipo sem aprovação.
+- **Decisões pendentes** (ex.: D-010 tema escuro, D-019 licença, D-020 orações) não podem ser tratadas como concluídas nem expostas como definitivas na interface.
 - **Acessibilidade:** alvos de toque ≥ 44 pt, rótulos de acessibilidade em todo controle, suporte a tamanho de fonte do sistema, contraste AA.
 - **Textos de interface** em português brasileiro, tom acolhedor, frases curtas, sem jargão.
-- **Datas:** a data editorial (devocional do dia, palavra do dia) segue o fuso definido em DECISIONS.md (D-012).
+- **Datas:** a data editorial (devocional do dia, palavra do dia) é a data local do aparelho (D-012).
 
 ## Regras de negócio essenciais
 
@@ -65,14 +69,20 @@ VERBUM/
 - Ao conectar uma conta, os dados de visitante só são enviados mediante importação explícita do usuário. Falhas de rede nunca apagam dados locais nem rascunhos.
 - Créditos e licenças ficam em Perfil → Fontes, licenças e créditos, nunca nas telas principais.
 
-## Comandos (a preencher na Etapa 1)
+## Comandos (na pasta `app/`)
 
 ```
-npm run start      # npx expo start
-npm run lint
+npm run start:go     # servidor para o Expo Go
+npm run verify       # typecheck + lint + testes — obrigatório antes de concluir qualquer tarefa
 npm run typecheck
+npm run lint
 npm test
+npm run doctor       # expo-doctor (precisa de internet)
+npm run build:bible  # regenera assets/db/bible-blivre-2018.db (Node 22.13+)
+npm run build:errata # regenera scripts/data/errata-blivre-2018.json
 ```
+
+Instale dependências sempre com `npx expo install <pacote>` e registre a justificativa em DECISIONS.md. Leia `app/AGENTS.md` (orientações oficiais do Expo SDK 58) antes de usar APIs do Expo.
 
 ## Documentação
 

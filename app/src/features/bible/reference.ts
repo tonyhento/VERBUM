@@ -1,0 +1,28 @@
+import type { VerseRef } from '@/types/bible';
+
+import { getBook } from './books';
+
+const CANONICAL = /^([1-3]?[A-Z]{2,3})\.([1-9]\d*)\.([1-9]\d*)$/;
+
+/** 'GEN.41.5' → { book: 'GEN', chapter: 41, verse: 5 }. Retorna null se inválida. */
+export function parseCanonicalRef(value: string): VerseRef | null {
+  const match = CANONICAL.exec(value);
+  if (!match) return null;
+  const [, book, chapter, verse] = match as unknown as [string, string, string, string];
+  const meta = getBook(book);
+  const ref = { book, chapter: Number(chapter), verse: Number(verse) };
+  if (!meta || ref.chapter > meta.chapters) return null;
+  return ref;
+}
+
+/** { book: 'GEN', chapter: 41, verse: 5 } → 'GEN.41.5'. */
+export function toCanonicalRef(ref: VerseRef): string {
+  return `${ref.book}.${ref.chapter}.${ref.verse}`;
+}
+
+/** Referência para leitura humana: 'Gênesis 41:5' (Salmos no singular: 'Salmo 23:1'). */
+export function formatRef(ref: VerseRef): string {
+  const book = getBook(ref.book);
+  const name = ref.book === 'PSA' ? 'Salmo' : (book?.name ?? ref.book);
+  return `${name} ${ref.chapter}:${ref.verse}`;
+}
