@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { useTheme } from '@/theme';
 
 import { AppText } from './AppText';
+import { Divider } from './Divider';
 import { Tile } from './Tile';
 
 /** Grupo arredondado de itens com separadores recuados (.group). */
@@ -16,13 +17,9 @@ export function ListGroup({ children }: { children: ReactNode }) {
       {items.map((child, index) => (
         <Fragment key={index}>
           {index > 0 && (
-            <View
-              style={{
-                height: StyleSheet.hairlineWidth,
-                backgroundColor: colors.separator,
-                marginLeft: spacing.lg - 1 + layout.tileSize + spacing.md,
-                marginRight: spacing.lg - 1,
-              }}
+            <Divider
+              inset={spacing.lg - 1 + layout.tileSize + spacing.md}
+              insetRight={spacing.lg - 1}
             />
           )}
           {child}

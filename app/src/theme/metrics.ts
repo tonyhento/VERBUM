@@ -79,13 +79,29 @@ export const iconography = {
   strokeWidthActive: 2.35, // nav ativo
 } as const;
 
-/** Movimento — durações curtas e funcionais. */
+/**
+ * Movimento — durações curtas e funcionais, curvas no formato cubic-bezier
+ * (x1, y1, x2, y2) para uso com `Easing.bezier(...)` do React Native.
+ * Quando "Reduzir movimento" estiver ativo, use apenas `fade` com `fast`.
+ */
 export const motion = {
-  fast: 150,
-  base: 250,
-  slow: 350,
+  fast: 150, // mudança de cor/estado (grifo, seleção)
+  base: 250, // entrada de folhas e diálogos
+  slow: 350, // transições maiores
   toastDuration: 2500, // app.js message()
+  easing: {
+    /** Padrão: começa rápido e assenta suave. */
+    standard: [0.2, 0, 0, 1],
+    /** Entrada de elementos na tela. */
+    decelerate: [0, 0, 0, 1],
+    /** Saída de elementos da tela. */
+    accelerate: [0.3, 0, 1, 1],
+    /** Mudanças de opacidade. */
+    fade: [0.4, 0, 0.2, 1],
+  },
 } as const;
+
+export type EasingCurve = (typeof motion.easing)[keyof typeof motion.easing];
 
 /** Medidas de layout recorrentes. */
 export const layout = {

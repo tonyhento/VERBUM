@@ -18,7 +18,7 @@ const DatabaseContext = createContext<Databases | null>(null);
 
 /**
  * Abre os dois bancos locais antes de renderizar o app. Enquanto carrega,
- * mostra `fallback`; se falhar, `renderError`.
+ * mostra `fallback`; se falhar, `renderError` com uma função para tentar de novo.
  */
 export function DatabaseProvider({
   children,
@@ -28,10 +28,11 @@ export function DatabaseProvider({
 }: {
   children: ReactNode;
   fallback: ReactNode;
-  renderError: (error: Error) => ReactNode;
+  renderError: (error: Error, retry: () => void) => ReactNode;
   onReady?: (databases: Databases) => Promise<void> | void;
 }) {
   const [status, setStatus] = useState<Status>({ state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -52,12 +53,18 @@ export function DatabaseProvider({
     return () => {
       cancelled = true;
     };
-    // Abre uma única vez por execução do app.
+    // Abre uma vez por tentativa (nova tentativa após erro).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [attempt]);
 
   if (status.state === 'loading') return <>{fallback}</>;
-  if (status.state === 'error') return <>{renderError(status.error)}</>;
+  if (status.state === 'error') {
+    const retry = () => {
+      setStatus({ state: 'loading' });
+      setAttempt((n) => n + 1);
+    };
+    return <>{renderError(status.error, retry)}</>;
+  }
   return <DatabaseContext.Provider value={status.databases}>{children}</DatabaseContext.Provider>;
 }
 

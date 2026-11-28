@@ -27,7 +27,7 @@ Origem: contexto oficial do projeto (28/11/2026) e briefing do protótipo.
 
 ### D-001 · Detalhes da stack · Aprovada parcialmente · 28/11/2026
 **Aprovado (Etapa 1):** React Native, Expo, TypeScript `strict`, Expo Router, Expo SQLite, Zustand, Lucide React Native, Expo Font e Source Serif 4.
-**Ainda proposta:** Jest + React Native Testing Library para testes, Maestro para E2E, ausência de ORM e de bibliotecas de cache de dados na 1.0.
+**Adotado na Etapa 1:** Jest + React Native Testing Library. **Ainda proposta:** Maestro para E2E, ausência de ORM e de bibliotecas de cache de dados na 1.0.
 
 ### D-002 · Dois bancos SQLite · Proposta (implementação inicial na Etapa 1)
 `bible-blivre-2018.db` (somente leitura, empacotado, com FTS5) e `user.db` (migrações). Atualizar a Bíblia nunca toca os dados do usuário. A Etapa 1 cria o banco bíblico e a abertura do banco do usuário; a estrutura pode ser revista antes da Etapa 2.
@@ -92,6 +92,21 @@ SDK 58 (React Native 0.88, React 19.3) é a versão estável mais recente, e o E
 
 ### D-022 · Source Serif 4 por pacote `@expo-google-fonts/source-serif-4` · **Registrada (técnica)** · 28/11/2026
 A fonte é distribuída sob a SIL Open Font License 1.1. O pacote entrega os arquivos TTF prontos para `expo-font`; somente os pesos usados (400, 400 itálico, 600, 700) são carregados.
+
+### D-023 · Barra de abas própria em JavaScript · **Registrada (técnica)** · 28/11/2026
+A barra usa o navegador `Tabs` do Expo Router com um `tabBar` próprio que reproduz a pílula flutuante do protótipo (borda, sombra suave, item ativo em verde claro). As abas nativas (`NativeTabs`) dariam a aparência do sistema, mas não preservariam o padrão visual aprovado (A-11).
+
+### D-024 · BottomSheet adiado para a Etapa 2 · **Registrada (técnica)** · 28/11/2026
+Nenhuma tela da Etapa 1 precisa de folha inferior. Ela será criada junto com as ações do versículo (Etapa 2), quando também se decide a dependência de animação (Reanimated/Gesture Handler, já mapeados pelo SDK 58). Evita instalar dependências sem uso.
+
+### D-025 · Isolamento local por identidade · **Registrada (técnica)** · 28/11/2026
+O banco do usuário tem `owners` (visitante `guest` sempre presente; contas futuras pelo UUID) e `owner_settings` por identidade. `settings` guarda só o que é do aparelho (tema, identidade ativa). Toda tabela de dados pessoais futura terá `owner_id`. Implementa a parte local da D-007; a parte de servidor (RLS) entra com o Supabase.
+
+### D-026 · Abreviação "Jn" = Jonas · **Registrada (técnica)** · 28/11/2026
+Segue a abreviação brasileira usual: "Jn" é Jonas e "Jo" é João; "Jó" (com acento) ou "job" é Jó. A versão anterior do `books.json` atribuía "jn" a João; corrigido.
+
+### D-027 · Testes com SQLite real · **Registrada (técnica)** · 28/11/2026
+Repositórios, migrações e a inicialização do app são testados contra arquivos SQLite reais por meio de um adaptador (`tests/helpers/nodeSqlite.ts`) que imita a API do expo-sqlite sobre o SQLite do Node. Não substitui o teste no aparelho.
 
 ## Rejeitadas / substituídas
 

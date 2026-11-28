@@ -1,9 +1,22 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { getBook } from '@/features/bible/books';
-import type { BibleMeta, Book, Verse, VerseRef } from '@/types/bible';
+import { buildFtsQuery } from '@/features/bible/search';
+import type { BibleMeta, Book, ChapterInfo, Verse, VerseRef } from '@/types/bible';
 
-/** Leitura do banco bíblico. Componentes nunca fazem SQL diretamente. */
+type BookRow = Omit<Book, 'aliases' | 'prototypeCode'> & { legacy_code: string };
+
+const toBook = (row: BookRow, aliases: string[]): Book => ({
+  code: row.code,
+  prototypeCode: row.legacy_code,
+  ordinal: row.ordinal,
+  name: row.name,
+  abbrev: row.abbrev,
+  testament: row.testament,
+  chapters: row.chapters,
+  aliases,
+});
+
+/** Leitura do banco bíblico. Telas e componentes nunca fazem SQL diretamente. */
 export function createBibleRepository(db: SQLiteDatabase) {
   return {
     async getMeta(): Promise<BibleMeta> {
@@ -24,16 +37,44 @@ export function createBibleRepository(db: SQLiteDatabase) {
     },
 
     async getBooks(): Promise<Book[]> {
-      const rows = await db.getAllAsync<
-        Omit<Book, 'aliases' | 'prototypeCode'> & { aliases: string }
-      >(
-        'SELECT code, ordinal, name, abbrev, testament, chapters, aliases FROM books ORDER BY ordinal',
+      const [rows, aliases] = await Promise.all([
+        db.getAllAsync<BookRow>(
+          'SELECT code, ordinal, name, abbrev, testament, chapters, legacy_code FROM books ORDER BY ordinal',
+        ),
+        db.getAllAsync<{ alias: string; book: string }>('SELECT alias, book FROM book_aliases'),
+      ]);
+      return rows.map((row) =>
+        toBook(
+          row,
+          aliases.filter((a) => a.book === row.code).map((a) => a.alias),
+        ),
       );
-      return rows.map((row) => ({
-        ...row,
-        prototypeCode: getBook(row.code)?.prototypeCode ?? row.code,
-        aliases: row.aliases.split(','),
-      }));
+    },
+
+    /** Resolve o nome ou abreviação digitado: forma exata primeiro ("jó"), depois sem acento ("jo"). */
+    async findBookByAlias(input: string): Promise<string | null> {
+      const exact = input.trim().toLocaleLowerCase('pt-BR').replace(/\s+/g, '');
+      const plain = exact.normalize('NFD').replace(/\p{M}/gu, '');
+      const row = await db.getFirstAsync<{ book: string }>(
+        `SELECT book FROM book_aliases WHERE alias = ?
+         UNION ALL SELECT book FROM book_aliases WHERE alias = ? LIMIT 1`,
+        [exact, plain],
+      );
+      return row?.book ?? null;
+    },
+
+    async getChapters(book: string): Promise<ChapterInfo[]> {
+      return db.getAllAsync<ChapterInfo>(
+        'SELECT book, chapter, verse_count AS verseCount FROM chapters WHERE book = ? ORDER BY chapter',
+        [book],
+      );
+    },
+
+    async getChapter(book: string, chapter: number): Promise<Verse[]> {
+      return db.getAllAsync<Verse>(
+        'SELECT id, book, chapter, verse, text FROM verses WHERE book = ? AND chapter = ? ORDER BY verse',
+        [book, chapter],
+      );
     },
 
     async getVerse(ref: VerseRef): Promise<Verse | null> {
@@ -43,11 +84,28 @@ export function createBibleRepository(db: SQLiteDatabase) {
       );
     },
 
-    async getChapter(book: string, chapter: number): Promise<Verse[]> {
+    /** Busca textual offline (FTS5), com ou sem acentos, em ordem canônica. */
+    async searchVerses(input: string, limit = 50): Promise<Verse[]> {
+      const query = buildFtsQuery(input);
+      if (!query) return [];
       return db.getAllAsync<Verse>(
-        'SELECT id, book, chapter, verse, text FROM verses WHERE book = ? AND chapter = ? ORDER BY verse',
-        [book, chapter],
+        `SELECT v.id, v.book, v.chapter, v.verse, v.text
+         FROM verses_fts f JOIN verses v ON v.id = f.rowid
+         WHERE verses_fts MATCH ?
+         ORDER BY v.id
+         LIMIT ?`,
+        [query, limit],
       );
+    },
+
+    async countSearchResults(input: string): Promise<number> {
+      const query = buildFtsQuery(input);
+      if (!query) return 0;
+      const row = await db.getFirstAsync<{ n: number }>(
+        'SELECT count(*) AS n FROM verses_fts WHERE verses_fts MATCH ?',
+        [query],
+      );
+      return row?.n ?? 0;
     },
   };
 }

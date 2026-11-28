@@ -80,21 +80,27 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: entra quando houver fluxos navegáveis (Etapa 2).
 
-## 7. Suítes existentes (Etapa 1)
+## 7. Suítes existentes (Etapa 1) — 97 testes em 16 suítes
 
 | Arquivo | Cobre |
 | --- | --- |
-| `tests/data/bibleDatabase.test.ts` | T-CON-01, T-CON-04: contagens, SHA-256 do banco = manifesto, ordem dos livros, numeração contínua, versículos de controle, FTS5, 414 correções da errata presentes |
-| `tests/data/migrations.test.ts` | Migrações do banco do usuário: ordem, idempotência, SQL válido |
-| `tests/unit/books.test.ts` | 66 livros, USFM, conversão de códigos do protótipo, aliases sem colisão, Jó × João |
-| `tests/unit/reference.test.ts` | Referência canônica `BOOK.C.V` e formatação para leitura |
-| `tests/unit/verseText.test.ts` | Remoção de colchetes editoriais (T-CON-05 parcial) |
-| `tests/unit/editorialDate.test.ts` | Data local (D-012) e ciclo a partir de 26/11/2026 |
-| `tests/unit/theme.test.ts` | Contraste AA de 14 pares texto/fundo nos temas claro e escuro; cores institucionais |
-| `tests/unit/preferencesStore.test.ts` | Preferências: padrão, carga, validação e persistência |
-| `tests/components/components.test.tsx` | Button (papel, pressionar, desabilitado), EmptyState, UpcomingCard |
+| `tests/integration/app.test.tsx` | App inteiro com rotas reais e bancos SQLite reais: inicialização, versículo lido do banco, 5 abas com rótulo, ícone e seleção, navegação entre as abas, Perfil → Configurações, rota de entrada, erro de inicialização com nova tentativa |
+| `tests/data/bibleDatabase.test.ts` | T-CON-01/04: contagens, SHA-256 = manifesto, ordem dos livros, sequência de versículos, versículos de controle, FTS5, errata |
+| `tests/data/bibleRepository.test.ts` | Repositório real: metadados, livros, aliases (Jó × João, Jn = Jonas), capítulos, versículo, busca com e sem acento, entradas inválidas |
+| `tests/data/openDatabases.test.ts` | Abertura no app: cópia do banco empacotado, somente leitura, recópia ao mudar de versão, banco do usuário separado e migrado |
+| `tests/data/userDatabase.test.ts` | Migrações (criação, idempotência, v1 → v2), isolamento por identidade, persistência após reabrir, rollback em falha |
+| `tests/data/validationReport.test.ts` | Relatório de validação: coerente com o banco, todas as verificações aprovadas, hash da fonte, pendências registradas |
+| `tests/unit/books.test.ts` · `reference.test.ts` · `legacy.test.ts` | Livros, referências canônicas, compatibilidade com identificadores do protótipo |
+| `tests/unit/search.test.ts` | Montagem segura da consulta FTS |
+| `tests/unit/verseText.test.ts` | Remoção de colchetes editoriais |
+| `tests/unit/editorialDate.test.ts` | Data local (D-012) e ciclo |
+| `tests/unit/theme.test.ts` · `fonts.test.ts` | Contraste AA, cores institucionais, fontes e limites do leitor |
+| `tests/unit/preferencesStore.test.ts` | Preferências espelham o SQLite, com aparelho e identidade separados |
+| `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
-Os testes de dados usam `node:sqlite` (Node 22.13+) e rodam em ambiente Node.
+Os testes de dados e de integração usam `tests/helpers/nodeSqlite.ts`: um adaptador com a API do expo-sqlite sobre o SQLite do Node (D-027). Eles validam SQL, migrações e regras reais, **mas não substituem** a execução do expo-sqlite nativo no aparelho.
+
+Testing Library 14: `render` e `fireEvent` são assíncronos — sempre use `await`.
 
 ## 8. Roteiro T-FND — fundação no aparelho (Etapa 1)
 
@@ -103,7 +109,9 @@ Os testes de dados usam `node:sqlite` (Node 22.13+) e rodam em ambiente Node.
 3. Início: data por extenso em português, "Olá!", cartão "Etapa 3" e cartão "Verificação da fundação" com João 3:16 em fonte serifada (Source Serif 4), sem colchetes, e "66 livros · 1.189 capítulos · 31.102 versículos".
 4. Tocar nas 5 abas: a aba ativa fica com fundo verde claro e traço mais grosso; a barra flutua acima da área segura (gestos/notch).
 5. Diário: ovelha no círculo verde e "Seu diário está em branco".
-6. Tocar no avatar: abre Perfil com botão de voltar; voltar retorna à aba anterior.
+6. Tocar no avatar: abre Perfil com botão de voltar; tocar em Configurações e voltar; tocar em "Entrar ou criar conta": abre como modal, com "Continuar sem conta" fechando a tela.
 7. Ativar o modo avião, fechar e abrir o app: tudo continua funcionando.
 8. Aumentar a fonte do sistema ao máximo: textos não se sobrepõem.
 9. Leitor de tela (TalkBack/VoiceOver): abas anunciadas como guias, com nome e estado selecionado.
+10. Telas: conferir num aparelho pequeno (≈ 5,4") e num grande (≈ 6,7"), em retrato; nada cortado, barra de abas acima da área segura.
+11. Primeira abertura sem internet (modo avião desde a instalação): o banco bíblico abre normalmente.

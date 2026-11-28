@@ -1,0 +1,45 @@
+# VERBUM — Inventário de recursos visuais e de conteúdo
+
+**Atualizado em:** 28/11/2026 · Regra: nenhum recurso vai para uma versão publicada com status diferente de **Verificado**.
+
+Status possíveis: `Verificado` (origem e licença confirmadas) · `Pendente de verificação` (em uso no desenvolvimento, bloqueia publicação) · `Provisório` (substituição prevista).
+
+## 1. Imagens aprovadas do protótipo
+
+As cinco imagens foram copiadas **sem alteração** de `prototype/dist/` para `app/assets/images/` (o SHA-256 das cópias é idêntico ao dos originais). Nenhuma imagem nova foi criada ou substituída.
+
+| Nome | Localização no app | Original | Dimensões / tamanho | SHA-256 (início) | Finalidade | Origem | Licença / autorização | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `vale.webp` | `app/assets/images/` | `prototype/dist/` | 1500×1000 · 119 KB | `0fb1f8425533dd6f` | Capa do devocional (rodízio diário); capa original do protótipo | Não documentada | Não documentada | **Pendente de verificação** |
+| `devocional-livro.webp` | `app/assets/images/` | `prototype/dist/` | 1224×426 · 86 KB | `4c68ef386655aa4c` | Capa do devocional (rodízio diário) | Não documentada | Não documentada | **Pendente de verificação** |
+| `devocional-arco.webp` | `app/assets/images/` | `prototype/dist/` | 1224×361 · 20 KB | `1bbe38d33a5189fb` | Capa do devocional (rodízio diário) | Não documentada | Não documentada | **Pendente de verificação** |
+| `devocional-paginas.webp` | `app/assets/images/` | `prototype/dist/` | 1224×401 · 34 KB | `7b66ab12ae0e1a73` | Capa do devocional (rodízio diário) | Não documentada | Não documentada | **Pendente de verificação** |
+| `ovelha.webp` | `app/assets/images/` | `prototype/dist/` | 420×420 · 19 KB | `1d2376af2f92ee04` | Ilustração afetiva em estados vazios e no onboarding (em uso: Diário vazio) | Não documentada | Não documentada | **Pendente de verificação** |
+
+Ação necessária: informar como cada imagem foi obtida (criação própria, gerada por ferramenta, banco de imagens, contratação) e os termos que permitem distribuí-la num app público. Até lá, as imagens podem ser usadas no desenvolvimento, mas bloqueiam a publicação.
+
+## 2. Identidade
+
+| Nome | Localização | Finalidade | Origem | Licença | Status |
+| --- | --- | --- | --- | --- | --- |
+| Símbolo V (`BrandMark`) | `app/src/components/BrandMark.tsx` | Marca no cabeçalho, abertura e entrada | Reprodução do símbolo CSS do protótipo com Source Serif 4 | Criação do projeto | **Provisório** — falta o logotipo vetorial oficial |
+| `icon.png` (1024×1024) | `app/assets/` | Ícone do app | Gerado na Etapa 1 a partir do símbolo V | Criação do projeto | **Provisório** |
+| `android-icon-foreground/background/monochrome.png` | `app/assets/` | Ícone adaptativo Android | Idem | Criação do projeto | **Provisório** |
+| `splash-icon.png`, `favicon.png` | `app/assets/` | Abertura / web | Idem | Criação do projeto | **Provisório** |
+
+## 3. Fontes e ícones
+
+| Nome | Localização | Finalidade | Origem | Licença | Status |
+| --- | --- | --- | --- | --- | --- |
+| Source Serif 4 (400, 400 itálico, 600, 700) | `@expo-google-fonts/source-serif-4` | Texto bíblico e títulos editoriais (D-009) | Adobe / The Source Serif 4 Project Authors | SIL Open Font License 1.1 | Verificado (incluir aviso nos créditos) |
+| Lucide | `lucide-react-native` | Ícones da interface (D-013) | Lucide Contributors | ISC | Verificado (incluir aviso nos créditos) |
+
+## 4. Conteúdo
+
+| Nome | Localização | Finalidade | Origem | Licença | Status |
+| --- | --- | --- | --- | --- | --- |
+| Bíblia Livre, fev/2018 | `prototype/dist/bible.js` → `app/assets/db/bible-blivre-2018.db` | Texto bíblico | eBible.org (`porbr2018`) | CC BY — versão a confirmar (D-019) | **Pendente**: licença (D-019) e comparação integral com a fonte oficial (D-003) |
+| Errata do VERBUM | `app/scripts/data/errata-blivre-2018.json` | Correções auditáveis | Projeto VERBUM | Obra derivada sob a licença da BLIVRE | Aprovada provisoriamente (D-018) |
+| Devocionais (30) | `prototype/dist/devotionals.js` | Devocional diário | Adaptação própria de C. H. Spurgeon, *Morning and Evening* (domínio público) | Texto próprio | Pendente de revisão editorial; orações ainda não existem (D-020) |
+
+O relatório técnico do banco bíblico está em `app/scripts/reports/bible-validation-report.md`.

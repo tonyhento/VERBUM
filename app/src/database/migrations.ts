@@ -1,7 +1,17 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+
 /**
- * Migrações do banco do usuário (user.db). Cada migração roda uma única vez,
- * em ordem, dentro de uma transação. Nunca altere uma migração já publicada:
- * crie uma nova.
+ * Migrações do banco do usuário (verbum-user.db).
+ *
+ * Versionamento: `PRAGMA user_version` guarda a última migração aplicada.
+ * Cada migração roda uma única vez, em ordem, dentro de uma transação
+ * exclusiva; se falhar, nada dela é gravado. Nunca altere uma migração já
+ * publicada: crie uma nova com o número seguinte.
+ *
+ * Isolamento por identidade (a partir da v2): todo dado pessoal pertence a um
+ * proprietário local (`owners.id`): 'guest' para o modo visitante ou o UUID da
+ * conta, quando a autenticação existir. A tabela `settings` guarda apenas
+ * configurações do aparelho (tema, proprietário ativo).
  */
 export interface Migration {
   version: number;
@@ -12,7 +22,7 @@ export interface Migration {
 export const migrations: readonly Migration[] = [
   {
     version: 1,
-    description: 'Preferências locais (nome, tema, tamanho da fonte do leitor)',
+    description: 'Configurações locais (chave/valor)',
     sql: `
       CREATE TABLE IF NOT EXISTS settings (
         key TEXT PRIMARY KEY NOT NULL,
@@ -21,6 +31,51 @@ export const migrations: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 2,
+    description:
+      'Isolamento por identidade: proprietários locais (visitante ou conta) e preferências por proprietário',
+    sql: `
+      CREATE TABLE IF NOT EXISTS owners (
+        id TEXT PRIMARY KEY NOT NULL,
+        kind TEXT NOT NULL CHECK (kind IN ('guest', 'account')),
+        created_at TEXT NOT NULL
+      );
+      INSERT OR IGNORE INTO owners (id, kind, created_at)
+        VALUES ('guest', 'guest', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'));
+
+      CREATE TABLE IF NOT EXISTS owner_settings (
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        key TEXT NOT NULL,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (owner_id, key)
+      ) WITHOUT ROWID;
+
+      INSERT OR IGNORE INTO owner_settings (owner_id, key, value, updated_at)
+        SELECT 'guest', key, value, updated_at FROM settings
+        WHERE key IN ('displayName', 'readerFontSize');
+      DELETE FROM settings WHERE key IN ('displayName', 'readerFontSize');
+
+      INSERT OR IGNORE INTO settings (key, value, updated_at)
+        VALUES ('activeOwnerId', 'guest', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'));
+    `,
+  },
 ];
 
 export const LATEST_USER_DB_VERSION = migrations.reduce((max, m) => Math.max(max, m.version), 0);
+
+/** Aplica as migrações pendentes usando PRAGMA user_version como controle. */
+export async function migrateUserDatabase(db: SQLiteDatabase): Promise<number> {
+  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  let current = row?.user_version ?? 0;
+  for (const migration of migrations) {
+    if (migration.version <= current) continue;
+    await db.withExclusiveTransactionAsync(async (tx) => {
+      await tx.execAsync(migration.sql);
+      await tx.execAsync(`PRAGMA user_version = ${migration.version}`);
+    });
+    current = migration.version;
+  }
+  return current;
+}

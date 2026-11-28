@@ -38,70 +38,79 @@ Não instalados por não serem necessários ainda: Reanimated, Gesture Handler, 
 
 ```
 VERBUM/
-├─ CLAUDE.md                     instruções permanentes
-├─ README.md                     visão geral e como rodar
-├─ docs/                         documentação permanente
-├─ prototype/                    protótipo web original (somente consulta)
+├─ CLAUDE.md · README.md · .gitignore · .gitattributes
+├─ docs/                          documentação permanente (inclui ASSET_INVENTORY.md)
+├─ prototype/                     protótipo web original (somente consulta)
 │  ├─ dist/  supabase/  BRIEFING-EXPO.md  ERRATA-BIBLIA.md
-│  ├─ README.md                  como abrir o protótipo
-│  └─ CHECKSUMS.sha256           integridade dos arquivos originais
-└─ app/                          aplicativo Expo
-   ├─ app.json                   nome, esquema "verbum", plugins, rotas tipadas
-   ├─ package.json               scripts e dependências
-   ├─ AGENTS.md                  orientações oficiais do template Expo SDK 58
+│  ├─ README.md                   como abrir o protótipo
+│  └─ CHECKSUMS.sha256            integridade dos arquivos originais
+└─ app/                           aplicativo Expo
+   ├─ app.json · package.json · tsconfig.json · eslint.config.js · .prettierrc.json · .env.example
+   ├─ AGENTS.md                   orientações oficiais do template Expo SDK 58
    ├─ assets/
-   │  ├─ db/bible-blivre-2018.db banco bíblico gerado (7,6 MB, FTS5)
-   │  ├─ images/                 capas e ovelha preservadas do protótipo
-   │  └─ *.png                   ícone, ícone adaptativo e favicon PROVISÓRIOS (V)
-   ├─ scripts/                   manutenção e geração de dados (Node.js)
-   │  ├─ build-bible-db.mjs      protótipo → SQLite validado + manifesto
-   │  ├─ extract-errata.mjs      ERRATA-BIBLIA.md → JSON auditável
-   │  └─ data/errata-blivre-2018.json
+   │  ├─ db/bible-blivre-2018.db  banco bíblico gerado (7,6 MB, FTS5)
+   │  ├─ images/                  as 5 imagens aprovadas do protótipo (cópias idênticas)
+   │  └─ *.png                    ícones PROVISÓRIOS gerados a partir do V
+   ├─ scripts/                    MANUTENÇÃO E GERAÇÃO DE DADOS (Node.js 22.13+)
+   │  ├─ build-bible-db.mjs       fonte → SQLite validado + manifesto + relatório
+   │  ├─ extract-errata.mjs       ERRATA-BIBLIA.md → JSON auditável
+   │  ├─ data/errata-blivre-2018.json
+   │  └─ reports/bible-validation-report.{md,json}
    ├─ src/
-   │  ├─ app/                    ROTAS (Expo Router)
-   │  │  ├─ _layout.tsx          provedores: área segura, tema, bancos, fontes; pilha raiz
-   │  │  ├─ (tabs)/_layout.tsx   abas: Início, Bíblia, Explorar, Diário, Caminhada (D-006)
-   │  │  ├─ (tabs)/index.tsx     Início
-   │  │  ├─ (tabs)/biblia.tsx · explorar.tsx · diario.tsx · caminhada.tsx
-   │  │  ├─ perfil.tsx           perfil contextual (aberto pelo avatar)
+   │  ├─ app/                     ROTAS E NAVEGAÇÃO (Expo Router)
+   │  │  ├─ _layout.tsx           provedores (área segura, tema, bancos, fontes), pilha raiz, erro de inicialização
+   │  │  ├─ (tabs)/               5 áreas: index (Início), biblia, explorar, diario, caminhada
+   │  │  ├─ (auth)/entrar.tsx     entrada da autenticação (estrutura; modal)
+   │  │  ├─ perfil.tsx            perfil contextual (avatar)
+   │  │  ├─ configuracoes.tsx     configurações (estrutura)
    │  │  └─ +not-found.tsx
-   │  ├─ components/             componentes de interface do design system
-   │  ├─ features/               regras por domínio (sem interface)
-   │  │  ├─ bible/               books.json (66 livros), books.ts, reference.ts, verseText.ts
-   │  │  └─ devotional/          editorialDate.ts (D-012)
-   │  ├─ theme/                  DESIGN TOKENS: colors, typography, metrics, fonts, ThemeProvider
-   │  ├─ database/               abertura dos bancos, migrações, DatabaseProvider, manifesto
-   │  ├─ repositories/           acesso a dados: bibleRepository, settingsRepository
-   │  ├─ state/                  estado global (Zustand): preferências, toast
-   │  ├─ hooks/                  hooks reutilizáveis (useBibleMeta)
-   │  ├─ services/               integrações externas (vazio na Etapa 1, ver README)
-   │  ├─ types/                  tipos compartilhados (bible, settings)
-   │  └─ utils/                  funções puras (datas, texto)
-   └─ tests/
-      ├─ unit/                   funções puras, tema (contraste AA), store
-      ├─ data/                   banco bíblico, errata, migrações (Node + node:sqlite)
-      ├─ components/             componentes com Testing Library
-      └─ tsconfig.json           tipos de Jest/Node só para os testes
+   │  ├─ components/              COMPONENTES DE INTERFACE (design system, 22)
+   │  ├─ features/                REGRAS POR DOMÍNIO, sem interface
+   │  │  ├─ bible/                books.json, books, reference, legacy, search, verseText
+   │  │  └─ devotional/           editorialDate (D-012)
+   │  ├─ theme/                   DESIGN TOKENS: colors, typography, metrics, fonts, ThemeProvider
+   │  ├─ database/                BANCOS: abertura, migrações, DatabaseProvider, manifesto do banco bíblico
+   │  ├─ repositories/            REPOSITÓRIOS: bible, owner (identidades), settings (aparelho e identidade)
+   │  ├─ state/                   ESTADO GLOBAL (Zustand): preferências (espelho do SQLite), toast
+   │  ├─ hooks/                   HOOKS: useBibleMeta
+   │  ├─ services/                SERVIÇOS externos (vazio na Etapa 1 — ver README)
+   │  ├─ types/                   TIPOS: bible, settings
+   │  └─ utils/                   UTILITÁRIOS: datas, texto
+   └─ tests/                      TESTES (Jest + Testing Library)
+      ├─ unit/                    funções puras, tema, fontes, store
+      ├─ data/                    banco bíblico, relatório, repositórios, banco do usuário, abertura
+      ├─ components/              componentes base
+      ├─ integration/             app inteiro: rotas reais + bancos SQLite reais
+      ├─ helpers/                 adaptador node:sqlite com a API do expo-sqlite; stub de assets
+      └─ tsconfig.json
 ```
 
 Regra das rotas: tudo em `src/app/` é tela. Código que não é tela fica fora dessa pasta.
 
 Importações usam o alias `@/` para `src/` (ex.: `import { useTheme } from '@/theme'`).
 
+Dependência entre camadas: `app/` → `components/`, `hooks/`, `state/` → `repositories/` → `database/`. `features/` e `utils/` são funções puras usadas por todas as camadas. `components/` nunca importa `repositories/` ou `database/`.
+
 ## 4. Dados de conteúdo (somente leitura) ✅
 
-- `scripts/build-bible-db.mjs` lê `prototype/dist/bible.js`, valida (66 livros, 1.189 capítulos, 31.102 versículos, sem vazios, numeração contínua), converte para códigos USFM e grava:
-  - `books`, `verses`, `meta`, `text_changes` (errata auditável) e `verses_fts` (FTS5 sem conteúdo duplicado, texto sem colchetes, busca sem acento).
-  - `src/database/bible-db-manifest.json` com `buildId`, SHA-256 e contagens.
-- A geração é determinística: rodar o script duas vezes produz o mesmo SHA-256.
-- No app, `openBibleDatabase()` copia o banco empacotado para o aparelho na primeira execução e o recopia quando o `buildId` do pacote muda. O banco é aberto com `PRAGMA query_only`.
-- Devocionais, jornadas e estudos em JSON tipado: 🔜 Etapas 3 e 5.
+- `scripts/build-bible-db.mjs` lê `prototype/dist/bible.js` e executa 18 verificações antes e depois de gravar: chaves duplicadas no texto-fonte (leitor próprio, porque o JavaScript descarta duplicatas em silêncio), ordem canônica, 66 livros, 1.189 capítulos, 31.102 versículos, sequências contínuas, textos vazios, referências duplicadas após a normalização, colchetes balanceados, errata presente, ambiguidades de abreviação, texto gravado idêntico à fonte byte a byte, `integrity_check`, busca com e sem acento, colchetes ignorados na busca e índices.
+- Qualquer falha interrompe a geração. O texto bíblico nunca é modificado pelo script.
+- Tabelas: `books` (com `legacy_code` do protótipo), `book_aliases` (resolução explícita de Jó × João), `chapters`, `verses`, `legacy_ids` (`salmo23`, `joao1`, `mateus6`), `text_changes` (errata) e `verses_fts` (FTS5 sem cópia do texto, `remove_diacritics 2`).
+- Saídas: o banco, `src/database/bible-db-manifest.json` (build ID e SHA-256) e o relatório `scripts/reports/bible-validation-report.md` / `.json` com origem, versão e hashes da fonte, da errata e do banco.
+- Geração determinística: duas execuções produzem o mesmo SHA-256.
+- No app, `openBibleDatabase()` copia o banco empacotado para o aparelho na primeira execução, recopia quando o build ID muda e abre com `PRAGMA query_only`.
+- Consultas em `repositories/bibleRepository.ts`: metadados, livros, aliases, capítulos, capítulo completo, versículo, busca textual (FTS5) e contagem de resultados.
+- Pendências obrigatórias antes da publicação: comparação integral com o arquivo oficial do eBible (D-003) e confirmação da licença (D-019).
 
-## 5. Dados do usuário (local) ✅ parcial
+## 5. Dados do usuário (local) ✅
 
-`verbum-user.db` com migrações controladas por `PRAGMA user_version`, cada uma numa transação exclusiva. Migração 1: tabela `settings` (nome, tema, tamanho da fonte do leitor).
+`verbum-user.db`, independente do banco bíblico.
 
-As demais tabelas de [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) entram com as etapas que as usam, sempre como novas migrações.
+- **Versionamento:** `PRAGMA user_version` registra a última migração; cada migração roda uma vez, em ordem, numa transação exclusiva (falha = nada gravado). Migrações publicadas nunca são editadas.
+- **Migração 1:** `settings` (chave/valor).
+- **Migração 2 (D-025):** `owners` (visitante `guest` criado automaticamente; contas futuras pelo UUID) e `owner_settings` (preferências por identidade). Move nome e tamanho da fonte do visitante para `owner_settings`; `settings` passa a guardar só o que é do aparelho (tema, `activeOwnerId`).
+- **Identidade ativa:** `ownerRepository.getActiveOwner()`; `activate()` registra e ativa uma identidade numa transação.
+- **Zustand não persiste nada:** `preferencesStore` carrega do SQLite na abertura e grava no SQLite a cada alteração.
 
 ## 6. Sincronização (D-007 aprovada) 🔜
 
@@ -127,7 +136,11 @@ Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e A
 
 ## 9. Inicialização ✅
 
-`RootLayout` → `SafeAreaProvider` → `ThemeProvider` → `DatabaseProvider` (abre os dois bancos e carrega as preferências) → fontes → pilha de navegação. Enquanto carrega, mostra o símbolo V sobre o fundo do onboarding. Se a abertura do banco falhar, mostra uma mensagem amigável (e o erro técnico somente em desenvolvimento).
+`RootLayout` → `SafeAreaProvider` → `ThemeProvider` → `DatabaseProvider` (abre os dois bancos, identifica a identidade ativa e carrega as preferências) → fontes → pilha de navegação.
+
+- Enquanto carrega: símbolo V sobre o fundo do onboarding.
+- Se a abertura falhar: `ErrorState` com mensagem calma ("Seus dados continuam guardados neste aparelho"), botão **Tentar novamente** e o erro técnico apenas em desenvolvimento.
+- Se as fontes falharem: o app segue com a fonte do sistema.
 
 ## 10. Data editorial ✅
 
@@ -152,5 +165,7 @@ Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e A
 | `dist/devotionals.js` | `src/content/devotionals.json` | 🔜 Etapa 3 |
 | `plans` de `app.js` | `src/content/plans.json` | 🔜 Etapa 5 |
 | Plano anual | `features/plans/annual.ts` | 🔜 Etapa 5 |
-| Busca por referência | `features/bible/search.ts` | 🔜 Etapa 2 |
+| Busca textual offline (FTS5) | `features/bible/search.ts` + `bibleRepository.searchVerses` | ✅ repositório; tela na Etapa 2 |
+| Identificadores antigos (`JOH-3/16`, `salmo23`) | `features/bible/legacy.ts` + tabela `legacy_ids` | ✅ |
+| Busca por referência digitada ("Jo 3:16") | `features/bible/` | 🔜 Etapa 2 (aliases já resolvidos) |
 | `sync.js` / `sync.sql` | Substituídos pela sincronização por entidade | 🔜 |

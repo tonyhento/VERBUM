@@ -85,6 +85,7 @@ export function TabBar({
               ]}
             >
               <Icon
+                testID={`tab-icon-${route.name}`}
                 size={icons.size}
                 color={focused ? colors.brand : colors.textSecondary}
                 strokeWidth={focused ? icons.strokeWidthActive : icons.strokeWidth}

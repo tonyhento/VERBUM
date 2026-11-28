@@ -62,7 +62,10 @@ Estrutura completa e regras de camadas: [docs/ARCHITECTURE.md §3](docs/ARCHITEC
 
 ## Regras de negócio essenciais
 
-- Referência bíblica canônica: `LIVRO.CAPÍTULO.VERSÍCULO` com códigos USFM (ex.: `GEN.41.5`). Todo grifo, favorito, anotação ou registro do diário guarda a referência canônica.
+- Referência bíblica canônica: `LIVRO.CAPÍTULO.VERSÍCULO` com códigos USFM (ex.: `GEN.41.5`). Todo grifo, favorito, anotação ou registro do diário guarda a referência canônica. Identificadores do protótipo (`JOH-3/16`, `salmo23`) são convertidos por `features/bible/legacy.ts`.
+- O texto bíblico nunca é alterado por código nem para resolver indexação; correções só pela errata versionada (D-018).
+- Todo dado pessoal pertence a uma identidade local (`owner_id`: `guest` ou UUID da conta — D-025). Nunca leia ou grave dados pessoais sem a identidade ativa.
+- O SQLite é a fonte da verdade. Stores Zustand apenas espelham o banco para as telas.
 - Colchetes editoriais da Bíblia Livre ficam no dado e são ocultados na exibição (o conteúdo interno aparece como texto normal).
 - Adicionar um versículo ao diário preserva referência + texto do versículo + espaço para reflexão. Grifar e adicionar ao diário são independentes.
 - Plano "Bíblia em um ano": 1.189 capítulos em 365 dias, na ordem canônica; o dia só avança quando todos os capítulos do dia forem marcados; marcação apenas no dia atual.
@@ -82,6 +85,8 @@ npm run build:bible  # regenera assets/db/bible-blivre-2018.db (Node 22.13+)
 npm run build:errata # regenera scripts/data/errata-blivre-2018.json
 ```
 
+Nos testes com Testing Library 14, `render` e `fireEvent` são assíncronos: use sempre `await`.
+
 Instale dependências sempre com `npx expo install <pacote>` e registre a justificativa em DECISIONS.md. Leia `app/AGENTS.md` (orientações oficiais do Expo SDK 58) antes de usar APIs do Expo.
 
 ## Documentação
@@ -99,3 +104,4 @@ Instale dependências sempre com `npx expo install <pacote>` e registre a justif
 | [IMPLEMENTATION_STATUS](docs/IMPLEMENTATION_STATUS.md) | O que existe, de fato |
 | [TESTING](docs/TESTING.md) | Estratégia e roteiros de teste |
 | [CONTENT_AND_LICENSING](docs/CONTENT_AND_LICENSING.md) | Bíblia, devocionais, imagens, licenças |
+| [ASSET_INVENTORY](docs/ASSET_INVENTORY.md) | Inventário de imagens, fontes, ícones e conteúdo, com status de verificação |

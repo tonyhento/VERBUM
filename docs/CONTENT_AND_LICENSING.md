@@ -103,15 +103,9 @@ Jornadas sugeridas no contexto ainda sem conteúdo: Aprendendo a orar, Encontran
 
 ## 4. Imagens
 
-| Arquivo | Uso | Procedência | Licença |
-| --- | --- | --- | --- |
-| `vale.webp` (1500×1000) | Capa do devocional | **Não documentada** | **Pendente** |
-| `devocional-livro.webp` (1224×426) | Capa do devocional | **Não documentada** | **Pendente** |
-| `devocional-arco.webp` (1224×361) | Capa do devocional | **Não documentada** | **Pendente** |
-| `devocional-paginas.webp` (1224×401) | Capa do devocional | **Não documentada** | **Pendente** |
-| `ovelha.webp` (420×420) | Estados vazios / onboarding | **Não documentada** | **Pendente** |
+Inventário completo (nome, localização, finalidade, origem, licença e status): [ASSET_INVENTORY.md](ASSET_INVENTORY.md).
 
-Ação: registrar a origem de cada imagem (gerada, comprada, banco gratuito, autoria própria) e os termos de uso comercial/distribuição em loja antes da publicação.
+As cinco imagens aprovadas do protótipo foram reaproveitadas sem alteração e continuam **pendentes de verificação** de origem e licença. Elas bloqueiam a publicação até essa verificação.
 
 ## 5. Software de terceiros
 

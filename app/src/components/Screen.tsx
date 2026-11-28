@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme';
 
-import { AppHeader } from './AppHeader';
+import { Header } from './Header';
 
 export interface ScreenProps {
   children: ReactNode;
@@ -25,7 +25,7 @@ export function Screen({ children, withHeader = true, withTabBar = true }: Scree
       edges={withHeader ? ['top', 'left', 'right'] : ['left', 'right']}
       style={[styles.root, { backgroundColor: colors.background }]}
     >
-      {withHeader && <AppHeader />}
+      {withHeader && <Header />}
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"

@@ -38,3 +38,9 @@ export interface BibleMeta {
   sourceSha256: string;
   licenseStatus: string;
 }
+
+export interface ChapterInfo {
+  book: BookCode;
+  chapter: number;
+  verseCount: number;
+}

@@ -7,8 +7,8 @@ import { useTheme } from '@/theme';
 import { Avatar } from './Avatar';
 import { BrandLockup } from './BrandMark';
 
-/** Cabeçalho das abas principais: marca à esquerda, perfil à direita (header do protótipo). */
-export function AppHeader() {
+/** Cabeçalho das abas principais (Header): marca à esquerda, perfil à direita (header do protótipo). */
+export function Header() {
   const router = useRouter();
   const displayName = usePreferencesStore((state) => state.displayName);
   const { layout, spacing } = useTheme();

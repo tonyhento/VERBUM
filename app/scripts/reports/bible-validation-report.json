@@ -1,0 +1,217 @@
+{
+  "generatedOn": "2026-11-28",
+  "generator": "app/scripts/build-bible-db.mjs",
+  "source": {
+    "file": "prototype/dist/bible.js",
+    "sha256": "925c48e1a750423733ad8bb43310628e24e84720cf3803cda78caf3c78e395d3",
+    "origin": "eBible.org, identificador porbr2018 (via protótipo do VERBUM)",
+    "edition": "fevereiro de 2018"
+  },
+  "errata": {
+    "file": "app/scripts/data/errata-blivre-2018.json",
+    "sha256": "89f17ba02f34974bf3afa7700d8e44a6b86b215419b16465a079fb0a2f6d7ec2",
+    "changes": 414
+  },
+  "output": {
+    "file": "app/assets/db/bible-blivre-2018.db",
+    "sha256": "727f99fb56d255c67629fa2bc71ae97a4655bdd49d86819e78374280c97717a9",
+    "bytes": 7639040,
+    "buildId": "432b809fbe3b3112",
+    "schemaVersion": 2
+  },
+  "counts": {
+    "books": 66,
+    "oldTestament": 39,
+    "newTestament": 27,
+    "chapters": 1189,
+    "verses": 31102,
+    "versesWithEditorialBrackets": 4838
+  },
+  "normalizedBookCodes": [
+    {
+      "from": "SOL",
+      "to": "SNG",
+      "name": "Cânticos"
+    },
+    {
+      "from": "EZE",
+      "to": "EZK",
+      "name": "Ezequiel"
+    },
+    {
+      "from": "JOE",
+      "to": "JOL",
+      "name": "Joel"
+    },
+    {
+      "from": "NAH",
+      "to": "NAM",
+      "name": "Naum"
+    },
+    {
+      "from": "MAR",
+      "to": "MRK",
+      "name": "Marcos"
+    },
+    {
+      "from": "JOH",
+      "to": "JHN",
+      "name": "João"
+    },
+    {
+      "from": "PHI",
+      "to": "PHP",
+      "name": "Filipenses"
+    },
+    {
+      "from": "JAM",
+      "to": "JAS",
+      "name": "Tiago"
+    },
+    {
+      "from": "1JO",
+      "to": "1JN",
+      "name": "1 João"
+    },
+    {
+      "from": "2JO",
+      "to": "2JN",
+      "name": "2 João"
+    },
+    {
+      "from": "3JO",
+      "to": "3JN",
+      "name": "3 João"
+    }
+  ],
+  "legacyPassageIds": {
+    "salmo23": "PSA.23",
+    "joao1": "JHN.1",
+    "mateus6": "MAT.6"
+  },
+  "ambiguities": [
+    {
+      "alias": "jo",
+      "books": [
+        "JOB",
+        "JHN"
+      ],
+      "resolvedTo": "JHN"
+    }
+  ],
+  "checks": [
+    {
+      "id": "V01",
+      "description": "Sem chaves duplicadas no texto-fonte (livro, capítulo ou versículo)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V02",
+      "description": "Fonte com 66 livros na lista",
+      "ok": true,
+      "detail": "66"
+    },
+    {
+      "id": "V03",
+      "description": "Texto com 66 livros",
+      "ok": true,
+      "detail": "66"
+    },
+    {
+      "id": "V04",
+      "description": "Ordem canônica dos livros igual à da fonte (Gênesis → Apocalipse)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V05",
+      "description": "Códigos USFM únicos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V06",
+      "description": "1189 capítulos e contagem por livro conforme o cânon",
+      "ok": true,
+      "detail": "1189 capítulos"
+    },
+    {
+      "id": "V07",
+      "description": "31102 versículos",
+      "ok": true,
+      "detail": "31102"
+    },
+    {
+      "id": "V08",
+      "description": "Sequência contínua de versículos em todos os capítulos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V09",
+      "description": "Nenhum versículo vazio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V10",
+      "description": "Nenhuma referência canônica duplicada após a normalização",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V11",
+      "description": "Colchetes editoriais balanceados",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V12",
+      "description": "Todas as correções da errata estão presentes no texto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V13",
+      "description": "Ambiguidades de abreviação resolvidas (\"jó\" → Jó, \"jo\" → João)",
+      "ok": true,
+      "detail": "jo: JOB/JHN → JHN"
+    },
+    {
+      "id": "V14",
+      "description": "Texto gravado idêntico à fonte, byte a byte (31.102 comparações)",
+      "ok": true,
+      "detail": "0 diferenças"
+    },
+    {
+      "id": "V15",
+      "description": "integrity_check do SQLite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "V16",
+      "description": "Busca FTS5 encontra o mesmo resultado com e sem acento (\"graça\" = \"graca\")",
+      "ok": true,
+      "detail": "150 / 150 versículos"
+    },
+    {
+      "id": "V17",
+      "description": "Busca ignora colchetes editoriais (frase \"seja com todos\")",
+      "ok": true,
+      "detail": "9 versículos"
+    },
+    {
+      "id": "V18",
+      "description": "Índices de consulta criados (livro/capítulo/versículo, aliases, errata)",
+      "ok": true,
+      "detail": "sqlite_autoindex_meta_1, sqlite_autoindex_books_1, sqlite_autoindex_books_2, sqlite_autoindex_books_3, sqlite_autoindex_verses_1, idx_text_changes_ref"
+    }
+  ],
+  "pendingBeforePublication": [
+    "Comparação integral com o arquivo oficial da Bíblia Livre no eBible.org (D-003).",
+    "Confirmação da licença aplicável à edição usada — CC BY 3.0 BR × 4.0 (D-019).",
+    "Revisão humana das correções da errata que reconstroem trechos (D-018)."
+  ]
+}

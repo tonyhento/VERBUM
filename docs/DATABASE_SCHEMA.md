@@ -20,59 +20,101 @@
 | 1JO / 2JO / 3JO | 1JN / 2JN / 3JN | 1, 2 e 3 João |
 
 - O protótipo também usa as chaves legadas `salmo23`, `joao1` e `mateus6` para três capítulos; elas são convertidas na migração de conteúdo.
-- O alias `jo` aparece duas vezes no protótipo (Jó e João). Na busca nativa: `jó`/`job` → Jó; `jo`/`joão`/`jn` → João (proposta).
+- O alias `jo` aparece duas vezes no protótipo (Jó e João). Resolução implementada: `jó` e `job` → Jó; `jo`, `joão` e `joao` → João; `jn` → Jonas (D-026).
 - IDs de registros do usuário: UUID v7 (ordenável por tempo). Datas: ISO 8601 UTC. Datas editoriais: `YYYY-MM-DD`.
 
-## 2. `bible-blivre-2018.db` (somente leitura, empacotado) — implementado
+## 2. `bible-blivre-2018.db` (somente leitura, empacotado) — implementado, esquema 2
 
-Gerado por `app/scripts/build-bible-db.mjs`. `PRAGMA user_version = 1`.
+Gerado por `app/scripts/build-bible-db.mjs`. `PRAGMA user_version = 2`. Relatório: `app/scripts/reports/bible-validation-report.md`.
 
 ```sql
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
--- schema_version, build_id, translation_id, translation_name, translation_edition,
--- copyright, source, source_sha256, license_status, errata_changes, books, chapters, verses
+-- schema_version, build_id, translation_id, translation_name, translation_edition, copyright,
+-- origin, source_file, source_sha256, errata_file, errata_sha256, license_status,
+-- official_comparison, errata_changes, books, chapters, verses
 
 CREATE TABLE books (
-  code TEXT PRIMARY KEY,                 -- 'GEN' (USFM)
-  ordinal INTEGER NOT NULL UNIQUE,       -- 1..66
-  name TEXT NOT NULL,                    -- 'Gênesis'
-  abbrev TEXT NOT NULL,                  -- 'Gn'
+  code TEXT PRIMARY KEY,                    -- 'JHN' (USFM)
+  ordinal INTEGER NOT NULL UNIQUE,          -- 1..66
+  name TEXT NOT NULL,                       -- 'João'
+  abbrev TEXT NOT NULL,                     -- 'Jo'
   testament TEXT NOT NULL CHECK (testament IN ('OT','NT')),
   chapters INTEGER NOT NULL,
-  aliases TEXT NOT NULL                  -- 'genesis,gn,gen'
+  legacy_code TEXT NOT NULL UNIQUE          -- 'JOH' (código do protótipo, compatibilidade)
 );
 
+CREATE TABLE book_aliases (                 -- resolução de nomes e abreviações digitados
+  alias TEXT PRIMARY KEY,                   -- 'jó' (exato) · 'jo' · 'joao' (sem acento)
+  book TEXT NOT NULL REFERENCES books(code),
+  kind TEXT NOT NULL CHECK (kind IN ('exato','sem acento'))
+) WITHOUT ROWID;
+
+CREATE TABLE chapters (
+  book TEXT NOT NULL REFERENCES books(code),
+  chapter INTEGER NOT NULL,
+  verse_count INTEGER NOT NULL,
+  first_verse_id INTEGER NOT NULL,
+  PRIMARY KEY (book, chapter)
+) WITHOUT ROWID;
+
 CREATE TABLE verses (
-  id INTEGER PRIMARY KEY,                -- ordem canônica 1..31102
+  id INTEGER PRIMARY KEY,                   -- ordem canônica 1..31102
   book TEXT NOT NULL REFERENCES books(code),
   chapter INTEGER NOT NULL,
   verse INTEGER NOT NULL,
-  text TEXT NOT NULL,                    -- texto da fonte, com colchetes editoriais
-  UNIQUE (book, chapter, verse)
+  text TEXT NOT NULL,                       -- idêntico à fonte, com colchetes editoriais
+  UNIQUE (book, chapter, verse)             -- índice de consulta por referência
 );
 
-CREATE TABLE text_changes (              -- errata auditável (D-018)
-  id INTEGER PRIMARY KEY,
-  ref TEXT NOT NULL,                     -- 'GEN.17.17'
-  before TEXT NOT NULL,
-  after TEXT NOT NULL,
-  origin TEXT NOT NULL
+CREATE TABLE legacy_ids (legacy_id TEXT PRIMARY KEY, canonical TEXT NOT NULL) WITHOUT ROWID;
+-- salmo23 → PSA.23 · joao1 → JHN.1 · mateus6 → MAT.6
+
+CREATE TABLE text_changes (                 -- errata auditável (D-018)
+  id INTEGER PRIMARY KEY, ref TEXT NOT NULL, before TEXT NOT NULL, after TEXT NOT NULL, origin TEXT NOT NULL
 );
+CREATE INDEX idx_text_changes_ref ON text_changes(ref);
 
 CREATE VIRTUAL TABLE verses_fts USING fts5(
-  text,                                  -- sem colchetes, minúsculo
-  content = '',                          -- índice sem cópia do texto; rowid = verses.id
-  tokenize = 'unicode61 remove_diacritics 2'
+  text,                                     -- sem colchetes, minúsculo (só no índice)
+  content = '',                             -- sem cópia do texto; rowid = verses.id
+  tokenize = 'unicode61 remove_diacritics 2' -- "graça" e "graca" encontram o mesmo resultado
 );
 ```
 
-Busca por palavra: `SELECT v.* FROM verses_fts f JOIN verses v ON v.id = f.rowid WHERE verses_fts MATCH ?`.
+Busca: `SELECT v.* FROM verses_fts f JOIN verses v ON v.id = f.rowid WHERE verses_fts MATCH ? ORDER BY v.id`. A consulta é montada por `buildFtsQuery()` (termos entre aspas com prefixo, operadores descartados).
 
-Manifesto `app/src/database/bible-db-manifest.json`: `buildId` (hash da versão do esquema + fonte + errata + livros) e SHA-256 do arquivo. O app recopia o banco quando o `buildId` muda.
+Resolução de abreviações: forma exata primeiro (`jó` → JOB), depois sem acento (`jo` → JHN). `jn` → Jonas (D-026).
+
+O app recopia o banco quando o `buildId` do manifesto muda.
 
 ## 3. `user.db` (local, gravável) — arquivo `verbum-user.db`
 
-Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`. **Implementado:** migração 1 (`settings`). O restante desta seção é a proposta para as próximas etapas.
+Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`, cada uma numa transação exclusiva.
+
+**Implementado (versão 2):**
+
+```sql
+-- v1
+CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, updated_at TEXT NOT NULL);
+-- configurações do aparelho: themePreference, activeOwnerId
+
+-- v2 — isolamento por identidade (D-025)
+CREATE TABLE owners (
+  id TEXT PRIMARY KEY NOT NULL,            -- 'guest' ou UUID da conta
+  kind TEXT NOT NULL CHECK (kind IN ('guest', 'account')),
+  created_at TEXT NOT NULL
+);
+CREATE TABLE owner_settings (
+  owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+  key TEXT NOT NULL, value TEXT NOT NULL, updated_at TEXT NOT NULL,
+  PRIMARY KEY (owner_id, key)
+) WITHOUT ROWID;
+-- preferências da identidade: displayName, readerFontSize
+```
+
+A v2 move `displayName` e `readerFontSize` existentes para o visitante e grava `activeOwnerId = 'guest'`.
+
+O restante desta seção é a proposta para as próximas etapas; todas as tabelas de dados pessoais terão `owner_id`.
 
 Toda tabela sincronizável tem:
 
@@ -88,9 +130,8 @@ sync_state  TEXT NOT NULL DEFAULT 'dirty'  -- 'clean' | 'dirty'
 ### Tabelas
 
 ```sql
-CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, updated_at TEXT NOT NULL);
--- implementado: displayName, themePreference ('light'|'dark'|'system'), readerFontSize
--- previsto: onboardingDone, reminderTime, activeOwnerId
+-- settings e owner_settings: ver acima (implementado)
+-- previsto em settings: onboardingDone, reminderTime
 
 CREATE TABLE highlights (
   ...comuns,

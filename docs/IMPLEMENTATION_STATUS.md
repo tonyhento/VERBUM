@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 28/11/2026 · **Etapa atual:** 1 (fundação técnica) — implementada; validação visual no aparelho pendente
+**Atualizado em:** 28/11/2026 · **Etapa atual:** 1 (fundação técnica) — implementada e validada por testes; validação no aparelho pendente
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -8,24 +8,42 @@ Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · 
 
 ### Etapa 1 — fundação técnica
 
+Situação: **implementada e validada por testes automatizados e pelo empacotamento**. **Não foi testada em aparelho físico nem em emulador/simulador** — o roteiro T-FND (TESTING.md §8) continua pendente.
+
 | Item | Status | Evidência |
 | --- | --- | --- |
-| Repositório Git, protótipo em `prototype/` com SHA-256 conferidos | Implementado | Commits `chore: commit inicial…` e `chore: mover protótipo…`; `prototype/CHECKSUMS.sha256` |
-| Projeto Expo SDK 58, TypeScript strict, Expo Router | Implementado | `npm run typecheck` sem erros |
-| Dependências aprovadas (SQLite, Zustand, Lucide, expo-font, Source Serif 4) | Implementado | Versões do mapa do SDK 58 (`npx expo install`) |
-| Design tokens (cores, tipografia, espaçamentos, raios, opacidades, elevações, ícones, movimento, layout) | Implementado | `src/theme/`; teste de contraste AA em 14 pares por tema |
-| Tema escuro | Parcial | Tokens existem como proposta (D-010); não exposto na interface |
-| Componentes base (17) | Implementado | `src/components/`; testes de Button, EmptyState, UpcomingCard |
-| Navegação com 5 abas e barra flutuante do protótipo | Implementado | `src/app/(tabs)`; bundle Android/iOS gerado. **Validação visual no aparelho: pendente** |
-| Cabeçalho com marca V e avatar → Perfil | Implementado | `AppHeader`, rota `perfil` |
-| Banco bíblico SQLite com FTS5 e errata auditável | Implementado | `tests/data/bibleDatabase.test.ts` (66/1.189/31.102, SHA-256, 414 correções conferidas, busca "graca") |
-| Abertura dos bancos no app (Bíblia + usuário com migrações) | Implementado | Tela Início lê João 3:16 e as contagens do banco local. **Execução no Expo Go: pendente de confirmação no aparelho** |
-| Preferências locais (nome, tema, fonte do leitor) | Implementado | `tests/unit/preferencesStore.test.ts` (sem tela de edição ainda) |
-| Data editorial local (D-012) | Implementado | `tests/unit/editorialDate.test.ts` |
-| Ícone e favicon do app | Simulado (provisório) | Gerados a partir do símbolo V do protótipo; aguardam o logotipo vetorial oficial |
-| `expo-doctor` | Parcial | 18 de 20 verificações aprovadas; as 2 restantes exigem acesso à API do Expo, bloqueado no ambiente usado. Rodar `npm run doctor` no computador |
+| Git com commit inicial dos originais e protótipo em `prototype/` | Implementado | 5 commits; `prototype/CHECKSUMS.sha256` confere |
+| Expo SDK 58, TypeScript strict, Expo Router | Implementado | Typecheck sem erros |
+| Dependências aprovadas | Implementado | Ver ARCHITECTURE.md §1; `npm ls` sem conflitos |
+| Design tokens (cores claro/escuro, tipografia, espaçamento, bordas, raios, opacidades, elevações, ícones, durações e curvas) | Implementado | `src/theme/`; contraste AA testado em 14 pares por tema |
+| Tema escuro | Parcial | Tokens prontos e testados; não exposto (D-010 pendente) |
+| Componentes fundamentais (Text, Button, IconButton, Card, Screen, Header, SectionHeader, Divider, TabBar, EmptyState, LoadingState, ErrorState) | Implementado | Testes de componentes e de integração |
+| BottomSheet | Pendente | Adiado para a Etapa 2 (D-024) |
+| Cinco áreas principais | Implementado | Teste de integração navega pelas 5 abas com as rotas reais |
+| Rotas secundárias: perfil, configurações, autenticação | Implementado (estrutura) | Teste de integração abre `/perfil`, `/configuracoes` e `/entrar`; nenhuma autenticação simulada |
+| Banco bíblico (script reproduzível, 18 verificações, relatório) | Implementado | `scripts/reports/bible-validation-report.md`; testes de dados |
+| Banco do usuário com migrações e isolamento por identidade | Implementado | `tests/data/userDatabase.test.ts` |
+| Inventário de recursos | Implementado | `docs/ASSET_INVENTORY.md` (5 imagens pendentes de verificação) |
+| Ícones do app | Provisório | Gerados a partir do V; aguardam o logotipo oficial |
 
-Telas das abas mostram o título e um aviso "Etapa N" (`UpcomingCard`) — nenhuma funcionalidade é simulada.
+### Validação da Etapa 1 (28/11/2026)
+
+| Pedido | Como foi validado | Resultado |
+| --- | --- | --- |
+| Inicialização do Expo | `expo start` (Metro) respondeu ao manifesto e compilou os pacotes de desenvolvimento Android (3.686 módulos) e iOS; `expo export` gerou os pacotes de produção (Hermes) das duas plataformas | ✅ Servidor e compilação. ⚠️ Abertura no Expo Go não verificada |
+| Compilação TypeScript | `tsc --noEmit` (app e testes) | ✅ Sem erros |
+| Lint | `expo lint` | ✅ Sem erros nem avisos |
+| Navegação entre as cinco abas | Teste de integração com as rotas reais (`renderRouter`) | ✅ |
+| Carregamento das fontes | Teste do mapa de fontes + app renderizado após o carregamento; 4 arquivos TTF incluídos nos pacotes exportados | ✅ Automatizado. ⚠️ Aparência real não verificada em aparelho |
+| Exibição dos ícones | Teste de integração confirma os 5 ícones desenhados na barra de abas | ✅ |
+| Diferentes dimensões de tela | Layout sem medidas fixas de tela: larguras flexíveis, `maxWidth` de leitura (680) e da barra (470), áreas seguras e limite de ampliação de fonte | ⚠️ **Não verificado** em telas reais — exige aparelho ou simulador |
+| Abertura dos bancos SQLite | Teste com a lógica real de abertura: cópia do banco empacotado, modo somente leitura, recópia ao mudar de versão, migrações do banco do usuário | ✅ Com SQLite do Node; ⚠️ expo-sqlite nativo não executado |
+| Consulta a livros, capítulos e versículos | Testes do repositório real contra o banco gerado | ✅ |
+| Busca textual offline | FTS5 com e sem acento ("graça" = "GRACA": mesmo número de versículos), várias palavras, entradas inválidas | ✅ |
+| Persistência local | Gravar, fechar, reabrir o arquivo e ler de novo; isolamento entre identidades; migração v1 → v2 | ✅ |
+| Tratamento de erros de inicialização | Teste de integração: falha ao abrir o banco mostra o erro amigável, e "Tentar novamente" recupera | ✅ |
+| Testes automatizados | `npm test` | ✅ 97 testes em 16 suítes |
+| `expo-doctor` | Executado sem acesso à API do Expo | ⚠️ 18 de 20 aprovadas; as 2 restantes dependem de rede — rodar no computador |
 
 ### Etapas seguintes
 
@@ -98,4 +116,5 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | Data | Etapa | Resultado | Evidência |
 | --- | --- | --- | --- |
 | 28/11/2026 | 0 — Diagnóstico | Documentação criada; dados bíblicos validados por script (66/1.189/31.102); divergência de licença identificada | Este documento e CONTENT_AND_LICENSING.md |
-| 28/11/2026 | 1 — Fundação técnica | Git, protótipo preservado, projeto Expo SDK 58, tokens, componentes, 5 abas, banco bíblico, testes | `npm run verify`: typecheck e lint sem erros, 60 testes em 9 suítes aprovados; `expo export` Android e iOS concluído com o banco incluído |
+| 28/11/2026 | 1 — Fundação técnica (parte 1) | Git, protótipo preservado, projeto Expo SDK 58, tokens, componentes, 5 abas, banco bíblico | 60 testes em 9 suítes; `expo export` Android/iOS |
+| 28/11/2026 | 1 — Fundação técnica (parte 2) | Componentes restantes, rotas secundárias, script bíblico com 18 verificações e relatório, isolamento por identidade, inventário, testes de integração | `npm run verify`: 97 testes em 16 suítes; Metro e `expo export` Android/iOS |

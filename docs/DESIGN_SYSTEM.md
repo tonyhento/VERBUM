@@ -153,6 +153,8 @@ A escolha de `Footprints` para a Caminhada é nova e pode ser revista.
 | Excluir | Háptica `warning` na confirmação |
 | Reduzir movimento ativo no sistema | Substituir animações por fades curtos |
 
+Tokens em `motion` (`app/src/theme/metrics.ts`): durações `fast` 150 ms, `base` 250 ms, `slow` 350 ms, `toastDuration` 2 500 ms; curvas cubic-bezier `standard` (0.2, 0, 0, 1), `decelerate` (0, 0, 0, 1), `accelerate` (0.3, 0, 1, 1) e `fade` (0.4, 0, 0.2, 1), para uso com `Easing.bezier(...)`. A háptica entra com a primeira interação que a usa (Etapa 2).
+
 ## 8. Imagens e ilustração
 
 - **Capas aprovadas do protótipo** (preservar): `vale.webp` (vale ao amanhecer, 1500×1000), `devocional-livro.webp` (livro de linho verde sobre pedra, 1224×426), `devocional-arco.webp` (arco de pedra iluminado, 1224×361), `devocional-paginas.webp` (páginas abertas, 1224×401).
@@ -183,6 +185,24 @@ A escolha de `Footprints` para a Caminhada é nova e pode ser revista.
 
 **Fonte do sistema ampliada:** respeitada em todos os textos; títulos grandes limitados a 1,3× (`maxFontSizeMultiplier`).
 
-**Componentes base** (`app/src/components/`): AppText, Button (primary/soft/danger), TextButton, IconButton, Card (default/verse), Tile (brand/warm), ListGroup + ListItem, Chip, ProgressBar, EmptyState, BrandMark + BrandLockup, Avatar, AppHeader, Screen, ScreenIntro, TabBar, Toast, UpcomingCard (aviso temporário de etapa).
+**Componentes base** (`app/src/components/`, 22):
+
+| Pedido na Etapa 1 | Componente | Observação |
+| --- | --- | --- |
+| Text | `AppText` | Variantes de `textVariants`; respeita a fonte do sistema com limite em títulos |
+| Button | `Button` | primary / soft / danger, alvo mínimo 44 pt |
+| IconButton | `IconButton` | Círculo de 44 pt; rótulo de acessibilidade obrigatório |
+| Card | `Card` | default / verse |
+| Screen | `Screen` | Área segura, cabeçalho opcional, rolagem, espaço para a barra de abas |
+| Header | `Header` | Marca V + avatar (abre o Perfil) |
+| SectionHeader | `SectionHeader` | Título de seção como cabeçalho acessível + ação opcional |
+| Divider | `Divider` | Linha fina com recuo; oculta de leitores de tela |
+| TabBar | `TabBar` | Pílula flutuante do protótipo (D-023); ícones decorativos, rótulos acessíveis |
+| EmptyState | `EmptyState` | Com ilustração opcional (ovelha) |
+| LoadingState | `LoadingState` | Indicador + rótulo, anunciado como ocupado |
+| ErrorState | `ErrorState` | Mensagem calma, nova tentativa, detalhe técnico só em desenvolvimento |
+| BottomSheet | — | Adiado para a Etapa 2, quando as ações do versículo precisarem (D-024) |
+
+Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `ProgressBar`, `BrandMark` + `BrandLockup`, `Avatar`, `ScreenIntro`, `Toast`, `UpcomingCard` (aviso temporário de etapa, sem simular funcionalidade).
 
 Regra: nenhum componente usa cor ou tamanho literal; tudo vem de `useTheme()`.
