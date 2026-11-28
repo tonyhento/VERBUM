@@ -70,6 +70,19 @@ describe('consultas ao banco bíblico (repositório real)', () => {
     expect(ids).toEqual([...ids].sort((a, b) => a - b));
   });
 
+  it('frase exata entre aspas e paginação sem repetição', async () => {
+    const phrase = await bible.searchVerses('"Deus amou ao mundo"', 30);
+    expect(phrase.map((v) => `${v.book} ${v.chapter}:${v.verse}`)).toContain('JHN 3:16');
+    // Sem aspas, a ordem das palavras não importa; com aspas, importa.
+    expect(await bible.countSearchResults('mundo amou')).toBeGreaterThan(0);
+    expect(await bible.countSearchResults('"mundo amou"')).toBe(0);
+    const first = await bible.searchVerses('amor', 30, 0);
+    const second = await bible.searchVerses('amor', 30, 30);
+    expect(first).toHaveLength(30);
+    expect(second).toHaveLength(30);
+    expect(second[0]!.id).toBeGreaterThan(first.at(-1)!.id);
+  });
+
   it('não quebra com entradas estranhas', async () => {
     expect(await bible.searchVerses('"(*')).toEqual([]);
     expect(await bible.searchVerses('amor" OR "')).not.toHaveLength(0);

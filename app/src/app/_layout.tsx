@@ -70,6 +70,7 @@ function RootStack() {
         <Stack.Screen name="configuracoes" options={{ title: 'Configurações' }} />
         <Stack.Screen name="livro/[book]" options={{ title: '' }} />
         <Stack.Screen name="leitura/[book]/[chapter]" options={{ headerShown: false }} />
+        <Stack.Screen name="busca" options={{ title: 'Buscar' }} />
         <Stack.Screen name="favoritos" options={{ title: 'Favoritos' }} />
         <Stack.Screen name="grifos" options={{ title: 'Grifos' }} />
         <Stack.Screen name="anotacoes" options={{ title: 'Anotações' }} />
