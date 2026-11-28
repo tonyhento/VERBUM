@@ -2,6 +2,18 @@
 
 Nenhuma funcionalidade é marcada como `Implementado` sem a evidência descrita aqui.
 
+## 0. Tipos de evidência
+
+Todo resultado registrado neste documento indica de onde veio:
+
+| Tipo | Quem executa | Exemplo |
+| --- | --- | --- |
+| **Automatizado** | `npm run verify` (Jest, TypeScript, ESLint) | Testes de unidade, dados e integração com SQLite real |
+| **Ambiente simulado** | Ferramentas sem aparelho | Metro, `expo export`, adaptador `node:sqlite`, `renderRouter` |
+| **Aparelho real** | Responsável pelo produto, no Expo Go | Roteiros T-FND, T-BIB |
+
+Testes em aparelho só são registrados quando o responsável informa o resultado.
+
 ## 1. Camadas
 
 | Camada | Ferramenta | O que cobre |
@@ -103,6 +115,8 @@ Os testes de dados e de integração usam `tests/helpers/nodeSqlite.ts`: um adap
 Testing Library 14: `render` e `fireEvent` são assíncronos — sempre use `await`.
 
 ## 8. Roteiro T-FND — fundação no aparelho (Etapa 1)
+
+**Resultado em aparelho real (28/11/2026):** ✅ aprovado pelo responsável pelo produto — 19 itens do checklist de experiência inicial aprovados, no Expo Go em aparelho físico, após a correção D-028. O checklist detalhado de 19 itens foi conduzido pelo responsável e não foi anexado ao repositório; os 11 passos abaixo são o roteiro de referência proposto pela engenharia.
 
 1. `cd app && npm install && npm run start:go`; abrir no Expo Go (Android e, se possível, iOS).
 2. A abertura mostra o símbolo V e depois a aba Início, sem erro.

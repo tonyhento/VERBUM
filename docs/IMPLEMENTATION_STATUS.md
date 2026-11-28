@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 28/11/2026 · **Etapa atual:** 1 (fundação técnica) — implementada e validada por testes; validação no aparelho pendente
+**Atualizado em:** 28/11/2026 · **Etapa atual:** 2 (Bible Experience) — em andamento. Etapa 1 concluída e validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -8,7 +8,14 @@ Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · 
 
 ### Etapa 1 — fundação técnica
 
-Situação: **implementada e validada por testes automatizados e pelo empacotamento**. **Não foi testada em aparelho físico nem em emulador/simulador** — o roteiro T-FND (TESTING.md §8) continua pendente.
+Situação: **concluída**.
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| Testes automatizados (100 testes, 16 suítes), TypeScript, lint | Automatizado | ✅ |
+| Metro, `expo export` Android/iOS, SQLite via `node:sqlite` | Ambiente simulado | ✅ |
+| Checklist de experiência inicial (19 itens) no Expo Go | **Aparelho físico — responsável pelo produto, 28/11/2026** | ✅ 19/19 aprovados |
+| Primeiro teste no aparelho revelou abertura em `/entrar` (`GO_BACK` sem destino) | Aparelho físico | Corrigido (D-028) antes da aprovação |
 
 | Item | Status | Evidência |
 | --- | --- | --- |
@@ -36,7 +43,7 @@ Situação: **implementada e validada por testes automatizados e pelo empacotame
 | Navegação entre as cinco abas | Teste de integração com as rotas reais (`renderRouter`) | ✅ |
 | Carregamento das fontes | Teste do mapa de fontes + app renderizado após o carregamento; 4 arquivos TTF incluídos nos pacotes exportados | ✅ Automatizado. ⚠️ Aparência real não verificada em aparelho |
 | Exibição dos ícones | Teste de integração confirma os 5 ícones desenhados na barra de abas | ✅ |
-| Diferentes dimensões de tela | Layout sem medidas fixas de tela: larguras flexíveis, `maxWidth` de leitura (680) e da barra (470), áreas seguras e limite de ampliação de fonte | ⚠️ **Não verificado** em telas reais — exige aparelho ou simulador |
+| Diferentes dimensões de tela | Layout flexível; conferido pelo responsável no aparelho físico | ✅ Aparelho real (checklist do responsável) |
 | Abertura dos bancos SQLite | Teste com a lógica real de abertura: cópia do banco empacotado, modo somente leitura, recópia ao mudar de versão, migrações do banco do usuário | ✅ Com SQLite do Node; ⚠️ expo-sqlite nativo não executado |
 | Consulta a livros, capítulos e versículos | Testes do repositório real contra o banco gerado | ✅ |
 | Busca textual offline | FTS5 com e sem acento ("graça" = "GRACA": mesmo número de versículos), várias palavras, entradas inválidas | ✅ |

@@ -9,7 +9,7 @@ Estimativas são relativas (P = pequena, M = média, G = grande) e servem para o
 - Inspeção do protótipo, validação dos dados bíblicos, documentação permanente.
 - **Saída:** decisões pendentes respondidas (ver DECISIONS.md, seção "Aguardando aprovação").
 
-## Etapa 1 — Fundação técnica (M) — implementada, aguardando validação no aparelho
+## Etapa 1 — Fundação técnica (M) — ✅ concluída (validada em aparelho físico em 28/11/2026)
 
 - Mover o protótipo para `prototype/` (somente referência) e iniciar repositório Git.
 - Criar projeto Expo (SDK estável atual) com TypeScript estrito, Expo Router, ESLint, Prettier, Jest.
@@ -20,9 +20,12 @@ Estimativas são relativas (P = pequena, M = média, G = grande) e servem para o
 - Script `build-bible-db.ts`: gera `bible-blivre-2018.db` com normalização USFM, FTS5 e validação (66/1.189/31.102).
 - ~~Script de migração de conteúdo (devocionais e planos → JSON)~~: adiado para as Etapas 3 e 5, onde o conteúdo é usado.
 - **Critério de saída:** app abre no Android e iOS, navega pelas 5 abas, `typecheck`, `lint` e `test` limpos, banco bíblico validado por teste.
-- **Situação:** tudo implementado e verificado por testes e pelo bundle; falta abrir no Expo Go de um aparelho real e conferir o visual (roteiro T-FND em TESTING.md).
+- **Situação:** concluída; checklist de 19 itens aprovado pelo responsável no aparelho.
 
-## Etapa 2 — Bíblia (G)
+## Etapa 2 — Bible Experience (G) — em andamento
+
+Dividida em 2.1 Bible Library · 2.2 Scripture Reader · 2.3 Verse Actions · 2.4 Bible Search · 2.5 Quality Assurance, com commit ao fim de cada parte.
+
 
 - Lista de livros (AT/NT), grade de capítulos, leitor com tipografia editorial e ajuste de fonte.
 - Colchetes editoriais ocultos na exibição.

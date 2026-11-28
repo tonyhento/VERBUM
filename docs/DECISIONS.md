@@ -56,8 +56,8 @@ Source Serif 4 para o texto bíblico e títulos editoriais selecionados; fonte n
 ### D-010 · Paleta do tema escuro · Proposta
 Valores em DESIGN_SYSTEM.md §2, já centralizados nos tokens, a validar com teste de contraste e revisão visual em aparelho.
 
-### D-011 · Cores de grifo · Proposta
-1.0 com uma cor (amarelo, como no protótipo). Múltiplas cores ficam para 1.x, salvo pedido.
+### D-011 · Cores de grifo · **Substituída por D-031**
+Proposta original: uma cor. O briefing da Etapa 2 pediu cinco cores.
 
 ### D-012 · Data do devocional · **Aprovada** · 28/11/2026
 O devocional usa a data local do aparelho (vira à meia-noite de cada pessoa). O ciclo continua ancorado em 26/11/2026. Substitui o fuso fixo `America/Cuiaba` do protótipo.
@@ -110,6 +110,38 @@ Repositórios, migrações e a inicialização do app são testados contra arqui
 
 ### D-028 · Abas como âncora da pilha raiz · **Registrada (correção)** · 28/11/2026
 O Expo Go abre o app por `exp://IP:8081`, sem caminho. Sem âncora, o Expo Router resolvia esse endereço para `(auth)/entrar`, e "Continuar sem conta" gerava `GO_BACK` sem tela anterior (erro relatado no primeiro teste no aparelho). Correção: `unstable_settings = { anchor: '(tabs)' }` no layout raiz, para que as abas fiquem sempre na base da pilha, e "Continuar sem conta" volta se puder; senão, vai para o Início. Coberto por testes de integração.
+
+## Decisões da Etapa 2 (registradas antes da implementação)
+
+### D-029 · BottomSheet próprio, sem bibliotecas de gesto · **Registrada (técnica)** · 28/11/2026
+Implementado com `Modal`, `Animated` e `PanResponder` do próprio React Native: funciona no Expo Go, não adiciona dependências e oferece animação de entrada/saída, fechamento por arraste para baixo, toque no fundo, botão voltar do Android, `KeyboardAvoidingView` para campos de texto, `accessibilityViewIsModal` e respeito a "Reduzir movimento". Também tem um modo **ancorado não modal** (sem fundo escurecido), usado nas ações do versículo para que o leitor continue tocável. `@gorhom/bottom-sheet` não faz parte do mapa do SDK 58 e exigiria Reanimated e Gesture Handler.
+**Revisitar se:** o arraste ficar pouco fluido em aparelhos modestos (aí avaliar Reanimated, que já está no mapa do SDK).
+
+### D-030 · Seleção de versículos consecutivos · **Registrada (técnica)** · 28/11/2026
+Tocar num versículo o seleciona e abre o painel de ações. Tocar em outro versículo do mesmo capítulo estende a seleção até ele (sempre um intervalo contínuo); tocar numa ponta já selecionada encolhe o intervalo; tocar no único selecionado limpa a seleção.
+Modelo de dados: **grifo e favorito continuam por versículo** (aplicar a um intervalo grava uma linha por versículo, cada uma removível sozinha); **anotação e registro do Diário guardam o intervalo** (`verse_start`, `verse_end`); copiar e compartilhar levam o trecho com a referência do intervalo. Assim as ações individuais não mudam de comportamento.
+
+### D-031 · Cinco cores de grifo · **Aprovada (briefing da Etapa 2)** · 28/11/2026
+Amarelo (cor do protótipo), verde, azul, rosa e lavanda, em tons suaves derivados da paleta. Todas com contraste AA ≥ 4,5:1 com o texto principal, verificado por teste. O tema escuro (D-010) tem variantes propostas, não expostas.
+
+### D-032 · Banco do usuário v3: dados da Bíblia · **Registrada (técnica)** · 28/11/2026
+Migração 3, só aditiva: `highlights`, `favorites`, `verse_notes`, `journal_entries`, `journal_entry_refs`, `reading_position`, `chapter_visits` e `chapter_completions`. Toda linha tem `owner_id` (identidade) e `translation_id` (edição: `BLIVRE-2018`). Linhas sincronizáveis têm `id` UUID v7, `created_at`, `updated_at`, `deleted_at` (exclusão lógica) e `sync_state`, já no formato da D-007. Remover um grifo marca só aquela linha como excluída; favoritos, anotações e Diário não são tocados.
+Histórico de leitura: `chapter_visits` agrega por capítulo (primeira e última abertura, número de aberturas), sem crescer sem limite. Capítulo **aberto** ≠ capítulo **concluído**: só `chapter_completions` conta como lido, e só por ação explícita.
+
+### D-033 · Identificadores UUID v7 com `expo-crypto` · **Registrada (técnica)** · 28/11/2026
+IDs gerados no aparelho, ordenáveis por tempo e com bytes aleatórios seguros (`expo-crypto`, presente no Expo Go). Base da idempotência da sincronização futura.
+
+### D-034 · Leitor em tela cheia na pilha raiz · **Registrada (UX)** · 28/11/2026
+O leitor abre sobre as abas (sem a barra inferior) para reduzir distrações, com cabeçalho próprio (voltar, referência que abre o seletor, aparência). Ao voltar, retorna à aba Bíblia. Biblioteca, busca e listas pessoais também ficam na pilha raiz.
+
+### D-035 · Busca: referência × texto · **Registrada (técnica)** · 28/11/2026
+A consulta é primeiro interpretada como referência (livro, livro + capítulo, livro + capítulo + versículo ou intervalo; aceita `Jo 3:16`, `joão 3 16`, `Gn 41.5`, `1 Co 13:4-7`). Se for referência, o resultado principal leva direto à passagem e não há busca textual. Se não, aparecem os livros cujo nome começa pelo termo e os versículos do índice FTS5, paginados (30 por vez), com destaque dos termos e espera de 300 ms durante a digitação. Ambiguidades seguem a D-026: `Jó` → Jó, `Jo` → João, `Jn`/`Jonas` → Jonas.
+
+### D-036 · Aparência da leitura · **Registrada (UX)** · 28/11/2026
+Ajustes: tamanho (18–32, passo 2), entrelinha (compacta 1,5 · padrão 1,7 · ampla 1,9) e fonte (Source Serif 4 ou fonte do sistema). Salvos por identidade e aplicados na hora. Tema escuro fica fora (D-010 pendente).
+
+### D-037 · Dependências da Etapa 2 · **Registrada (técnica)** · 28/11/2026
+`expo-clipboard` (copiar; o React Native não tem mais área de transferência), `expo-crypto` (D-033) e `expo-haptics` (resposta tátil discreta ao selecionar, grifar e salvar). As três estão no mapa do SDK 58 e no Expo Go. Compartilhar usa o `Share` nativo do React Native, sem dependência.
 
 ## Rejeitadas / substituídas
 
