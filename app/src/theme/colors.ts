@@ -66,6 +66,8 @@ export interface SemanticColors {
   tabBarBorder: string;
   pressed: string;
   highlight: string;
+  /** Fundo do versículo selecionado no leitor. */
+  selection: string;
   danger: string;
   dangerTint: string;
   toastBackground: string;
@@ -106,6 +108,7 @@ export const lightColors: SemanticColors = {
   tabBarBorder: palette.gray250,
   pressed: palette.hover,
   highlight: palette.highlight,
+  selection: palette.mint100,
   danger: palette.rose700,
   dangerTint: palette.rose100,
   toastBackground: palette.forest900,
@@ -155,6 +158,7 @@ export const darkColors: SemanticColors = {
   tabBarBorder: '#2C322F',
   pressed: '#232826',
   highlight: '#5A4C1C',
+  selection: '#1E3328',
   danger: '#F2A29C',
   dangerTint: '#3D1F1D',
   toastBackground: '#E4F2E9',
@@ -170,6 +174,36 @@ export const darkColors: SemanticColors = {
   onboardingOutline: '#2C322F',
   mascotBackground: '#1E3328',
   imagePlaceholder: '#2A3A31',
+};
+
+/** Cores de grifo (D-031). Tons suaves; contraste AA com o texto verificado em teste. */
+export const HIGHLIGHT_COLORS = ['yellow', 'green', 'blue', 'pink', 'lavender'] as const;
+export type HighlightColor = (typeof HIGHLIGHT_COLORS)[number];
+
+export const highlightLabels: Record<HighlightColor, string> = {
+  yellow: 'Amarelo',
+  green: 'Verde',
+  blue: 'Azul',
+  pink: 'Rosa',
+  lavender: 'Lavanda',
+};
+
+export const highlightPalettes: Record<ColorScheme, Record<HighlightColor, string>> = {
+  light: {
+    yellow: palette.highlight, // #F9E9AA — cor do protótipo
+    green: '#D3EDD9',
+    blue: '#D3E5F5',
+    pink: '#F7D9E3',
+    lavender: '#E3DCF4',
+  },
+  /** PROPOSTA (D-010) */
+  dark: {
+    yellow: '#5A4C1C',
+    green: '#21432C',
+    blue: '#1F3A52',
+    pink: '#4D2533',
+    lavender: '#362D52',
+  },
 };
 
 export const colorSchemes: Record<ColorScheme, SemanticColors> = {

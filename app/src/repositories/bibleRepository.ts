@@ -77,6 +77,23 @@ export function createBibleRepository(db: SQLiteDatabase) {
       );
     },
 
+    async getVerseCount(book: string, chapter: number): Promise<number> {
+      const row = await db.getFirstAsync<{ n: number }>(
+        'SELECT verse_count AS n FROM chapters WHERE book = ? AND chapter = ?',
+        [book, chapter],
+      );
+      return row?.n ?? 0;
+    },
+
+    /** Versículos de um intervalo contínuo, em ordem. */
+    async getVerseRange(book: string, chapter: number, start: number, end: number): Promise<Verse[]> {
+      return db.getAllAsync<Verse>(
+        `SELECT id, book, chapter, verse, text FROM verses
+         WHERE book = ? AND chapter = ? AND verse BETWEEN ? AND ? ORDER BY verse`,
+        [book, chapter, start, end],
+      );
+    },
+
     async getVerse(ref: VerseRef): Promise<Verse | null> {
       return db.getFirstAsync<Verse>(
         'SELECT id, book, chapter, verse, text FROM verses WHERE book = ? AND chapter = ? AND verse = ?',
@@ -85,7 +102,7 @@ export function createBibleRepository(db: SQLiteDatabase) {
     },
 
     /** Busca textual offline (FTS5), com ou sem acentos, em ordem canônica. */
-    async searchVerses(input: string, limit = 50): Promise<Verse[]> {
+    async searchVerses(input: string, limit = 30, offset = 0): Promise<Verse[]> {
       const query = buildFtsQuery(input);
       if (!query) return [];
       return db.getAllAsync<Verse>(
@@ -93,8 +110,8 @@ export function createBibleRepository(db: SQLiteDatabase) {
          FROM verses_fts f JOIN verses v ON v.id = f.rowid
          WHERE verses_fts MATCH ?
          ORDER BY v.id
-         LIMIT ?`,
-        [query, limit],
+         LIMIT ? OFFSET ?`,
+        [query, limit, offset],
       );
     },
 

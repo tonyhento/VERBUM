@@ -21,3 +21,21 @@ export function formatLongDate(date: Date, locale = 'pt-BR'): string {
     date,
   );
 }
+
+/** "hoje às 14:05", "ontem às 09:10" ou "28 de nov. de 2026" — data e hora locais. */
+export function formatActivityDate(iso: string, now: Date = new Date(), locale = 'pt-BR'): string {
+  const date = new Date(iso);
+  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date);
+  const diff = daysBetween(toLocalIsoDate(date), toLocalIsoDate(now));
+  if (diff === 0) return `hoje às ${time}`;
+  if (diff === 1) return `ontem às ${time}`;
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+}
+
+/** "28 de novembro de 2026 às 14:05" */
+export function formatDateTime(iso: string, locale = 'pt-BR'): string {
+  const date = new Date(iso);
+  const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date);
+  return `${day} às ${time}`;
+}

@@ -61,6 +61,131 @@ export const migrations: readonly Migration[] = [
         VALUES ('activeOwnerId', 'guest', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'));
     `,
   },
+  {
+    version: 3,
+    description:
+      'Dados da Bíblia por identidade: grifos, favoritos, anotações, Diário (origem Bíblia), posição e histórico de leitura',
+    sql: `
+      CREATE TABLE IF NOT EXISTS highlights (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        verse INTEGER NOT NULL,
+        color TEXT NOT NULL CHECK (color IN ('yellow', 'green', 'blue', 'pink', 'lavender')),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, translation_id, book, chapter, verse)
+      );
+      CREATE INDEX IF NOT EXISTS idx_highlights_chapter
+        ON highlights (owner_id, translation_id, book, chapter);
+
+      CREATE TABLE IF NOT EXISTS favorites (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        verse INTEGER NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, translation_id, book, chapter, verse)
+      );
+      CREATE INDEX IF NOT EXISTS idx_favorites_chapter
+        ON favorites (owner_id, translation_id, book, chapter);
+
+      CREATE TABLE IF NOT EXISTS verse_notes (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        verse_start INTEGER NOT NULL,
+        verse_end INTEGER NOT NULL CHECK (verse_end >= verse_start),
+        body TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 5000),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty'))
+      );
+      CREATE INDEX IF NOT EXISTS idx_verse_notes_chapter
+        ON verse_notes (owner_id, translation_id, book, chapter);
+
+      CREATE TABLE IF NOT EXISTS journal_entries (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        kind TEXT NOT NULL CHECK (kind IN ('reflection', 'prayer')),
+        body TEXT NOT NULL DEFAULT '' CHECK (length(body) <= 10000),
+        source TEXT NOT NULL CHECK (source IN ('bible', 'free', 'devotional', 'plan')),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty'))
+      );
+      CREATE INDEX IF NOT EXISTS idx_journal_entries_owner
+        ON journal_entries (owner_id, created_at);
+
+      CREATE TABLE IF NOT EXISTS journal_entry_refs (
+        id TEXT PRIMARY KEY NOT NULL,
+        entry_id TEXT NOT NULL REFERENCES journal_entries(id) ON DELETE CASCADE,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        verse_start INTEGER NOT NULL,
+        verse_end INTEGER NOT NULL CHECK (verse_end >= verse_start),
+        quoted_text TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty'))
+      );
+      CREATE INDEX IF NOT EXISTS idx_journal_entry_refs_entry ON journal_entry_refs (entry_id);
+
+      CREATE TABLE IF NOT EXISTS reading_position (
+        owner_id TEXT PRIMARY KEY NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        verse INTEGER NOT NULL DEFAULT 1,
+        updated_at TEXT NOT NULL,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty'))
+      );
+
+      CREATE TABLE IF NOT EXISTS chapter_visits (
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        first_opened_at TEXT NOT NULL,
+        last_opened_at TEXT NOT NULL,
+        open_count INTEGER NOT NULL DEFAULT 1,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        PRIMARY KEY (owner_id, translation_id, book, chapter)
+      ) WITHOUT ROWID;
+      CREATE INDEX IF NOT EXISTS idx_chapter_visits_recent
+        ON chapter_visits (owner_id, last_opened_at);
+
+      CREATE TABLE IF NOT EXISTS chapter_completions (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        translation_id TEXT NOT NULL,
+        book TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        completed_at TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, translation_id, book, chapter)
+      );
+    `,
+  },
 ];
 
 export const LATEST_USER_DB_VERSION = migrations.reduce((max, m) => Math.max(max, m.version), 0);

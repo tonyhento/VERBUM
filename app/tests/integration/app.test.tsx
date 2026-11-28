@@ -77,7 +77,7 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     const router = await renderRouter(appDir, { initialUrl: '/' });
     await screen.findAllByRole('tab');
     const expected: [string, string, RegExp][] = [
-      ['Bíblia', '/biblia', /39 livros no Antigo Testamento e 27 no Novo Testamento/],
+      ['Bíblia', '/biblia', /Suas marcações/],
       ['Explorar', '/explorar', /Encontre uma leitura guiada/],
       ['Diário', '/diario', /Seu diário está em branco/],
       ['Caminhada', '/caminhada', /Acompanhe sua constância/],
@@ -112,5 +112,23 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     mockState.failOpen = false;
     await fireEvent.press(screen.getByRole('button', { name: 'Tentar novamente' }));
     expect(await screen.findByText(/Porque Deus amou ao mundo/)).toBeTruthy();
+  });
+
+  it('biblioteca: estados iniciais reais, testamentos e livros', async () => {
+    const router = await renderRouter(appDir, { initialUrl: '/biblia' });
+    expect(await screen.findByText(/Escolha um livro abaixo para começar/)).toBeTruthy();
+    expect(screen.getAllByText('Nenhum ainda')).toHaveLength(2);
+    expect(screen.getByText('Nenhuma ainda')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Gênesis, 50 capítulos' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Mateus/ })).toBeNull();
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Novo Testamento' }));
+    expect(await screen.findByRole('button', { name: 'Mateus, 28 capítulos' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Apocalipse, 22 capítulos' })).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Apocalipse, 22 capítulos' }));
+    await waitFor(() => expect(router.getPathname()).toBe('/livro/REV'));
+    expect(await screen.findByRole('button', { name: 'Capítulo 22' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Capítulo 23' })).toBeNull();
   });
 });

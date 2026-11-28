@@ -20,3 +20,5 @@ export { TextButton } from './TextButton';
 export { Tile } from './Tile';
 export { Toast } from './Toast';
 export { UpcomingCard } from './UpcomingCard';
+export { SearchField } from './SearchField';
+export { SegmentedControl } from './SegmentedControl';

@@ -84,3 +84,10 @@ export const readerFontSize = {
   default: 22,
   lineHeightRatio: 1.7,
 } as const;
+
+/** Entrelinha do leitor (D-036). */
+export const READER_LINE_HEIGHTS = { compact: 1.5, regular: 1.7, relaxed: 1.9 } as const;
+export type ReaderLineHeight = keyof typeof READER_LINE_HEIGHTS;
+
+/** Fonte do leitor (D-036): Source Serif 4 ou fonte do sistema. */
+export type ReaderFontFamily = 'serif' | 'sans';

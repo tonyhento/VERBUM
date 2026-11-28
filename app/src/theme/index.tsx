@@ -1,7 +1,13 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { colorSchemes, type ColorScheme, type SemanticColors } from './colors';
+import {
+  colorSchemes,
+  highlightPalettes,
+  type ColorScheme,
+  type HighlightColor,
+  type SemanticColors,
+} from './colors';
 import { elevation, iconography, layout, motion, opacity, radii, spacing } from './metrics';
 import { fontFamilies, readerFontSize, textVariants } from './typography';
 
@@ -15,6 +21,7 @@ export type ThemePreference = 'light' | 'dark' | 'system';
 export interface Theme {
   scheme: ColorScheme;
   colors: SemanticColors;
+  highlights: Record<HighlightColor, string>;
   text: typeof textVariants;
   fonts: typeof fontFamilies;
   spacing: typeof spacing;
@@ -31,6 +38,7 @@ export function buildTheme(scheme: ColorScheme): Theme {
   return {
     scheme,
     colors: colorSchemes[scheme],
+    highlights: highlightPalettes[scheme],
     text: textVariants,
     fonts: fontFamilies,
     spacing,

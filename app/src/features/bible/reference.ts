@@ -22,7 +22,27 @@ export function toCanonicalRef(ref: VerseRef): string {
 
 /** Referência para leitura humana: 'Gênesis 41:5' (Salmos no singular: 'Salmo 23:1'). */
 export function formatRef(ref: VerseRef): string {
-  const book = getBook(ref.book);
-  const name = ref.book === 'PSA' ? 'Salmo' : (book?.name ?? ref.book);
-  return `${name} ${ref.chapter}:${ref.verse}`;
+  return `${formatChapter(ref.book, ref.chapter)}:${ref.verse}`;
+}
+
+/** Nome do livro para exibição: "Salmo" no singular quando há capítulo. */
+export function bookLabel(book: string, withChapter = true): string {
+  if (book === 'PSA' && withChapter) return 'Salmo';
+  return getBook(book)?.name ?? book;
+}
+
+/** "João 3" */
+export function formatChapter(book: string, chapter: number): string {
+  return `${bookLabel(book)} ${chapter}`;
+}
+
+/** "João 3:16" ou "João 3:16–18" */
+export function formatRange(range: {
+  book: string;
+  chapter: number;
+  verseStart: number;
+  verseEnd: number;
+}): string {
+  const base = `${formatChapter(range.book, range.chapter)}:${range.verseStart}`;
+  return range.verseEnd > range.verseStart ? `${base}–${range.verseEnd}` : base;
 }

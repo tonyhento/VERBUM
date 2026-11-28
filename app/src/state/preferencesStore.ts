@@ -5,7 +5,13 @@ import type {
   OwnerSettingsRepository,
   SettingsRepository,
 } from '@/repositories/settingsRepository';
-import { readerFontSize, type ThemePreference } from '@/theme';
+import {
+  READER_LINE_HEIGHTS,
+  readerFontSize,
+  type ReaderFontFamily,
+  type ReaderLineHeight,
+  type ThemePreference,
+} from '@/theme';
 import type { Preferences } from '@/types/settings';
 
 /** Tema claro por padrão: interface prioritariamente clara; o escuro é proposta (D-010). */
@@ -13,6 +19,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   displayName: '',
   themePreference: 'light',
   readerFontSize: readerFontSize.default,
+  readerLineHeight: 'regular',
+  readerFontFamily: 'serif',
 };
 
 const DISPLAY_NAME_LIMIT = 30;
@@ -32,6 +40,8 @@ interface PreferencesState extends Preferences {
   setDisplayName: (name: string) => Promise<void>;
   setThemePreference: (preference: ThemePreference) => Promise<void>;
   setReaderFontSize: (size: number) => Promise<void>;
+  setReaderLineHeight: (value: ReaderLineHeight) => Promise<void>;
+  setReaderFontFamily: (value: ReaderFontFamily) => Promise<void>;
 }
 
 function parseTheme(value: string | undefined): ThemePreference {
@@ -39,6 +49,10 @@ function parseTheme(value: string | undefined): ThemePreference {
     ? value
     : DEFAULT_PREFERENCES.themePreference;
 }
+
+const parseLineHeight = (v: string | undefined): ReaderLineHeight =>
+  v && v in READER_LINE_HEIGHTS ? (v as ReaderLineHeight) : 'regular';
+const parseFontFamily = (v: string | undefined): ReaderFontFamily => (v === 'sans' ? 'sans' : 'serif');
 
 function clampFontSize(value: number): number {
   if (!Number.isFinite(value)) return readerFontSize.default;
@@ -69,6 +83,8 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       readerFontSize: owner.readerFontSize
         ? clampFontSize(Number(owner.readerFontSize))
         : readerFontSize.default,
+      readerLineHeight: parseLineHeight(owner.readerLineHeight),
+      readerFontFamily: parseFontFamily(owner.readerFontFamily),
     });
   },
 
@@ -87,5 +103,15 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
     const value = clampFontSize(size);
     set({ readerFontSize: value });
     await get().repositories?.owner.set('readerFontSize', String(value));
+  },
+
+  async setReaderLineHeight(readerLineHeight) {
+    set({ readerLineHeight });
+    await get().repositories?.owner.set('readerLineHeight', readerLineHeight);
+  },
+
+  async setReaderFontFamily(readerFontFamily) {
+    set({ readerFontFamily });
+    await get().repositories?.owner.set('readerFontFamily', readerFontFamily);
   },
 }));

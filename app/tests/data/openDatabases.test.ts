@@ -67,7 +67,7 @@ describe('abertura dos bancos no app', () => {
 
   it('abre o banco do usuário separado do bíblico e aplica as migrações', async () => {
     const db = await openUserDatabase();
-    expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 2 });
+    expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 3 });
     expect(
       await db.getFirstAsync("SELECT name FROM sqlite_master WHERE name = 'verses'"),
     ).toBeNull();

@@ -2,7 +2,7 @@
 
 Integrações com o sistema operacional e serviços externos, isoladas das telas.
 
-Nenhum serviço externo é configurado na Etapa 1 (decisão da Etapa 1). Previstos:
+Nenhum serviço externo (rede) está configurado. Serviços do sistema operacional e previstos:
 
 | Serviço                                      | Etapa                        | Observação                       |
 | -------------------------------------------- | ---------------------------- | -------------------------------- |
