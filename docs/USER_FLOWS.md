@@ -29,32 +29,40 @@ Home ──► cartão "Devocional do dia" ──► [1 Palavra] ──► [2 Le
 - Concluído: o dia é marcado na Caminhada e no calendário semanal da Home.
 - Rever: devocional concluído abre em modo leitura com "Rever".
 
-## F3. Leitura da Bíblia (protótipo + ampliação)
+## F3. Leitura da Bíblia — ✅ implementado (Etapa 2)
 
 ```
-Bíblia ──► busca ("Jo 3", "Jo 3:16", "graça") ──► resultados agrupados (livros · referências · versículos)
-   └─► lista AT/NT ──► livro ──► grade de capítulos ──► leitor
-Leitor: título · A− A+ · capítulo anterior/próximo · posição salva automaticamente
+Bíblia ──► campo de busca ──► Buscar (referência · livros · versículos)
+   ├─► Continuar leitura (capítulo e versículo da última leitura)
+   ├─► Suas marcações: Favoritos · Grifos · Anotações (contagens reais)
+   └─► Antigo/Novo Testamento ──► livro ──► grade de capítulos (atual · lidos · visitados) ──► leitor
+Leitor (tela cheia): voltar · "João 3 ▾" (livro → capítulo → versículo) · Aparência · Buscar
+   texto integral · capítulo anterior/próximo (atravessa livros) · Marcar capítulo como lido
+   posição salva automaticamente (último versículo visível)
 ```
 
-- "Continuar leitura" na Home abre o último capítulo na posição do último versículo visível.
-- Leituras abertas a partir do plano anual não alteram "Continuar leitura" (regra do protótipo).
+- Busca: "Jo 3:16" abre o versículo; "Salmos 23" abre o capítulo; "Jó" mostra o livro e os versículos com a palavra; "graça" e "graca" dão o mesmo resultado; aspas buscam frase exata. Passagem inexistente explica o que existe.
+- Abrir um capítulo registra a visita; só "Marcar capítulo como lido" conta como concluído.
+- "Continuar leitura" na aba Bíblia abre o último capítulo no último versículo visível. (Na Home, Etapa 3.)
+- Leituras abertas a partir do plano anual não alteram "Continuar leitura" (regra do protótipo; Etapa 5).
 
-## F4. Ações em um versículo (protótipo + ampliação)
+## F4. Ações em um versículo — ✅ implementado (Etapa 2)
 
 ```
-Toque no versículo ──► seleção (pode somar mais versículos)
-  ──► bottom sheet: Grifar | Favoritar | Copiar | Compartilhar | Anotação | Adicionar ao diário
-       ├─ Grifar/Remover grifo ──► versículo muda de cor (fecha sheet, háptica leve)
-       ├─ Favoritar/Remover ──► aparece em Diário › Favoritos
-       ├─ Copiar ──► "“texto” — Gênesis 41:5 (BLIVRE)" na área de transferência + toast
+Toque no versículo ──► seleção; tocar em outro estende até ele (trecho contínuo, D-030)
+  ──► painel ancorado (o texto continua visível e tocável):
+       ├─ 5 cores de grifo ──► aplica na hora; a seleção fica aberta para trocar a cor
+       ├─ Remover grifo ──► só o grifo sai (favorito, anotação e Diário ficam)
+       ├─ Favoritar / Remover dos favoritos ──► aparece em Bíblia › Favoritos
+       ├─ Copiar ──► "“texto” — João 3:16–17 (BLIVRE)" + aviso "Trecho copiado"
        ├─ Compartilhar ──► folha nativa com o mesmo texto
-       ├─ Anotação ──► editor curto; ícone discreto ao lado do versículo no leitor
-       └─ Adicionar ao diário ──► novo registro com referência + texto citado + campo de reflexão
-                                  (rascunho próprio por versículo, como no protótipo)
+       ├─ Anotar / Editar anotação ──► editor (excluir pede confirmação); ícone discreto no leitor
+       └─ Adicionar ao Diário ──► citação + reflexão opcional ──► aba Diário ──► registro (abrir na Bíblia)
 ```
 
-Exemplo: em Gênesis 41:5 o usuário grifa o versículo e depois, independentemente, adiciona-o ao diário. O registro guarda `GEN.41.5`, o texto e a reflexão.
+Exemplo: em Gênesis 41:5 o usuário grifa o versículo e depois, independentemente, adiciona-o ao Diário. O registro guarda livro, capítulo, versículo, edição (`BLIVRE-2018`), o texto citado, a reflexão, a data e a identidade. Remover o grifo depois não altera o registro.
+
+Rascunho por versículo (protótipo) e o Diário completo ficam para a Etapa 4.
 
 ## F5. Diário (protótipo + ampliação)
 

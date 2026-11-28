@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 28/11/2026 · **Etapa atual:** 2 (Bible Experience) — em andamento. Etapa 1 concluída e validada em aparelho físico.
+**Atualizado em:** 28/11/2026 · **Etapa atual:** 2 (Bible Experience) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-BIB em TESTING.md §9). Etapa 1 concluída e validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -25,7 +25,7 @@ Situação: **concluída**.
 | Design tokens (cores claro/escuro, tipografia, espaçamento, bordas, raios, opacidades, elevações, ícones, durações e curvas) | Implementado | `src/theme/`; contraste AA testado em 14 pares por tema |
 | Tema escuro | Parcial | Tokens prontos e testados; não exposto (D-010 pendente) |
 | Componentes fundamentais (Text, Button, IconButton, Card, Screen, Header, SectionHeader, Divider, TabBar, EmptyState, LoadingState, ErrorState) | Implementado | Testes de componentes e de integração |
-| BottomSheet | Pendente | Adiado para a Etapa 2 (D-024) |
+| BottomSheet | Implementado na Etapa 2 | D-029; usado nas ações do versículo, aparência, seletor e editores |
 | Cinco áreas principais | Implementado | Teste de integração navega pelas 5 abas com as rotas reais |
 | Rotas secundárias: perfil, configurações, autenticação | Implementado (estrutura) | Teste de integração abre `/perfil`, `/configuracoes` e `/entrar`; nenhuma autenticação simulada |
 | Banco bíblico (script reproduzível, 18 verificações, relatório) | Implementado | `scripts/reports/bible-validation-report.md`; testes de dados |
@@ -52,11 +52,56 @@ Situação: **concluída**.
 | Testes automatizados | `npm test` | ✅ 100 testes em 16 suítes |
 | `expo-doctor` | Executado sem acesso à API do Expo | ⚠️ 18 de 20 aprovadas; as 2 restantes dependem de rede — rodar no computador |
 
+### Etapa 2 — Bible Experience
+
+Situação: **implementada**; testes automatizados e de ambiente simulado aprovados; **nenhum teste em aparelho físico ainda** (o roteiro T-BIB aguarda o responsável pelo produto).
+
+Commits: `55d801f` 2.1 Bible Library · `2846852` 2.2 Scripture Reader · `566d0e3` 2.3 Verse Actions · `65e8f4e` 2.4 Bible Search · 2.5 QA (este documento).
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| 181 testes em 23 suítes, TypeScript (app + testes), lint | Automatizado (2 execuções completas seguidas) | ✅ |
+| `expo export` Android e iOS (Hermes, 5,6 MB cada; banco bíblico de 7,6 MB empacotado) | Ambiente simulado | ✅ |
+| `expo-doctor` sem acesso à API do Expo | Ambiente simulado | ⚠️ 18/20; as 2 restantes dependem de rede |
+| SQLite: SQL, migração v3, FTS5, isolamento | Simulado (`node:sqlite`, D-027) | ✅ — ⚠️ expo-sqlite nativo não executado |
+| Leitura, ações, busca, modo avião, fontes ampliadas, VoiceOver/TalkBack, Android e iOS | **Aparelho físico** | ⏳ Pendente (roteiro T-BIB) |
+
+#### Critérios de aceite
+
+| Critério | Status | Evidência |
+| --- | --- | --- |
+| Abrir os 66 livros; primeiro e último capítulo de cada | Implementado | `allChapters.test.ts`: 132 capítulos conferidos com o banco; percorre os 1.189 por "próximo" |
+| Navegação entre capítulos e livros | Implementado | `reader.test.tsx` (Malaquias 4 ↔ Mateus 1; seletor livro → capítulo) |
+| Texto não truncado | Implementado (automatizado) | Leitor renderiza o capítulo inteiro sem `numberOfLines`; ⏳ conferir no aparelho com fonte máxima |
+| Busca por referência e por texto, com e sem acento | Implementado | `referenceQuery.test.ts` (16 formatos, Jó/João/Jonas), `search.test.tsx` (Jo 3:16, genesis 41:5, Salmos 23, Graça = Graca) |
+| Seleção de versículos | Implementado | `selection.test.ts`, `verseActions.test.tsx` (trecho 16–17) |
+| Grifo: criar, alterar e remover | Implementado | `verseActions.test.tsx`; remover não afeta favorito nem anotação |
+| Favorito: adicionar e remover | Implementado | `verseActions.test.tsx`, `userBibleData.test.ts` |
+| Anotação: criar, editar e excluir | Implementado | `verseActions.test.tsx` (com confirmação) e tela Anotações |
+| Registro no Diário | Implementado | `verseActions.test.tsx`: referência, edição, texto citado, reflexão, identidade; consulta e "Abrir na Bíblia" |
+| Compartilhamento nativo e cópia | Implementado (simulado) | `Share.share` e área de transferência simulados; ⏳ folha nativa no aparelho |
+| Persistência após reinício; preferências de leitura restauradas | Implementado | `userBibleData.test.ts` (reabrir arquivo), `reader.test.tsx` (aparência e posição após remontar o app) |
+| Isolamento por identidade | Implementado | `userBibleData.test.ts`: outra identidade não vê grifos, favoritos, anotações, Diário nem leitura |
+| Modo avião | Implementado (por construção) | Nenhuma chamada de rede no app; ⏳ confirmar no aparelho |
+| Fontes ampliadas | Parcial | Textos respeitam a fonte do sistema (versículo até 1,6×); ⏳ conferir no aparelho |
+| Android e iOS | Parcial | Pacotes das duas plataformas gerados; ⏳ execução em aparelho |
+| Sem regressão nas cinco abas | Implementado | `app.test.tsx` (5 abas); Diário agora lista registros da Bíblia e mantém a ovelha quando vazio |
+
+| Item | Status | Observação |
+| --- | --- | --- |
+| 2.1 Biblioteca: busca, continuar leitura, marcações com contagens reais, AT/NT, livros | Implementado | |
+| 2.2 Leitor: referência, seletor, aparência (D-036), números, texto do SQLite, anterior/próximo, posição, lidos | Implementado | Sem títulos inventados nem comentários no texto |
+| 2.3 Ações do versículo, Favoritos, Grifos, Anotações, registro do Diário | Implementado | Diário completo (oração, texto livre, edição) é da Etapa 4 |
+| 2.4 Busca | Implementado | Ordem canônica; sem ranqueamento (D-035) |
+| Histórico: última leitura, capítulos visitados, posição aproximada, lidos, última atividade | Implementado | `chapter_visits` agregado; aberto ≠ concluído |
+| Tema escuro | Parcial | Variantes de grifo propostas e testadas; não exposto (D-010) |
+| Testes E2E (Maestro) | Pendente | Sem Maestro neste ambiente; o roteiro T-BIB cobre os fluxos |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
 | --- | --- | --- |
-| Bíblia (leitura, busca, ações do versículo) | Pendente | Etapa 2 |
+| Bíblia (leitura, busca, ações do versículo) | Implementado | Etapa 2; aguarda T-BIB no aparelho |
 | Onboarding / Início / Devocional | Pendente | Etapa 3; orações dependem de D-020 |
 | Diário | Pendente | Etapa 4 |
 | Explorar / Caminhada | Pendente | Etapa 5 |
@@ -126,3 +171,5 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 28/11/2026 | 1 — Fundação técnica (parte 1) | Git, protótipo preservado, projeto Expo SDK 58, tokens, componentes, 5 abas, banco bíblico | 60 testes em 9 suítes; `expo export` Android/iOS |
 | 28/11/2026 | 1 — Correção após o 1º teste no aparelho | O app abria em `/entrar` no Expo Go e "Continuar sem conta" gerava `GO_BACK` sem destino (D-028) | Reproduzido em teste com `exp://IP:8081`; corrigido; 100 testes |
 | 28/11/2026 | 1 — Fundação técnica (parte 2) | Componentes restantes, rotas secundárias, script bíblico com 18 verificações e relatório, isolamento por identidade, inventário, testes de integração | `npm run verify`: 97 testes em 16 suítes; Metro e `expo export` Android/iOS |
+| 28/11/2026 | 1 — Validação no aparelho | Checklist de 19 itens aprovado pelo responsável pelo produto no Expo Go | Aparelho físico (responsável) |
+| 28/11/2026 | 2 — Bible Experience (2.1–2.5) | Biblioteca, leitor, ações do versículo, Favoritos/Grifos/Anotações, registro no Diário, busca por referência e texto, banco do usuário v3 | `npm run verify`: 181 testes em 23 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-BIB no aparelho |

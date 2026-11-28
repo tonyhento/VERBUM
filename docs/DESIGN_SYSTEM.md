@@ -57,9 +57,19 @@ Implementado nos tokens (`darkColors`) e aprovado no teste de contraste AA, mas 
 
 Todos os pares texto/fundo devem passar AA (4,5:1 para texto normal). Validar com ferramenta de contraste antes de aprovar.
 
-### Cores de grifo **(proposta — D-011)**
+### Cores de grifo **(aprovadas — D-031, substitui a D-011)**
 
-Versão 1.0 com uma cor (amarelo, aprovada no protótipo). Se aprovado mais de uma: amarelo, verde, azul, rosa — cada uma com variante clara e escura.
+| Cor | Claro (aprovado) | Escuro (proposta D-010) |
+| --- | --- | --- |
+| Amarelo | `#F9E9AA` (cor do protótipo) | ver `highlightPalettes.dark` |
+| Verde | `#D3EDD9` | idem |
+| Azul | `#D3E5F5` | idem |
+| Rosa | `#F7D9E3` | idem |
+| Lavanda | `#E3DCF4` | idem |
+
+Grifo é fundo atrás do texto, nunca cor do texto. Contraste do texto principal sobre cada cor ≥ 4,5:1 nos dois temas (`tests/unit/theme.test.ts`). A cor nunca é a única pista: o leitor de tela anuncia "grifado em amarelo", e as listas mostram o nome da cor.
+
+Seleção de versículos: borda e sublinhado na cor da marca (não é um sexto grifo), para não se confundir com um grifo existente.
 
 ## 3. Tipografia
 
@@ -153,7 +163,9 @@ A escolha de `Footprints` para a Caminhada é nova e pode ser revista.
 | Excluir | Háptica `warning` na confirmação |
 | Reduzir movimento ativo no sistema | Substituir animações por fades curtos |
 
-Tokens em `motion` (`app/src/theme/metrics.ts`): durações `fast` 150 ms, `base` 250 ms, `slow` 350 ms, `toastDuration` 2 500 ms; curvas cubic-bezier `standard` (0.2, 0, 0, 1), `decelerate` (0, 0, 0, 1), `accelerate` (0.3, 0, 1, 1) e `fade` (0.4, 0, 0.2, 1), para uso com `Easing.bezier(...)`. A háptica entra com a primeira interação que a usa (Etapa 2).
+Tokens em `motion` (`app/src/theme/metrics.ts`): durações `fast` 150 ms, `base` 250 ms, `slow` 350 ms, `toastDuration` 2 500 ms; curvas cubic-bezier `standard` (0.2, 0, 0, 1), `decelerate` (0, 0, 0, 1), `accelerate` (0.3, 0, 1, 1) e `fade` (0.4, 0, 0.2, 1), para uso com `Easing.bezier(...)`. Háptica (Etapa 2, `services/feedback.ts`): seleção leve ao tocar num versículo; impacto leve ao grifar, favoritar e copiar; sucesso ao salvar anotação ou registro no Diário. Nada vibra ao rolar ou navegar.
+
+BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, aparece sem animação.
 
 ## 8. Imagens e ilustração
 
@@ -169,7 +181,7 @@ Tokens em `motion` (`app/src/theme/metrics.ts`): durações `fast` 150 ms, `base
 - No protótipo, a marca é texto CSS. No app, `BrandMark` reproduz o símbolo com Source Serif 4.
 - **Provisório:** `app/assets/icon.png`, ícone adaptativo Android e favicon foram gerados a partir desse símbolo apenas para não exibir o logotipo do Expo. **Pendente:** arquivo vetorial oficial do logotipo, ícone final e splash.
 
-## 10. Implementação (Etapa 1)
+## 10. Implementação (Etapas 1 e 2)
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -185,7 +197,7 @@ Tokens em `motion` (`app/src/theme/metrics.ts`): durações `fast` 150 ms, `base
 
 **Fonte do sistema ampliada:** respeitada em todos os textos; títulos grandes limitados a 1,3× (`maxFontSizeMultiplier`).
 
-**Componentes base** (`app/src/components/`, 22):
+**Componentes base** (`app/src/components/`, 25):
 
 | Pedido na Etapa 1 | Componente | Observação |
 | --- | --- | --- |
@@ -201,8 +213,21 @@ Tokens em `motion` (`app/src/theme/metrics.ts`): durações `fast` 150 ms, `base
 | EmptyState | `EmptyState` | Com ilustração opcional (ovelha) |
 | LoadingState | `LoadingState` | Indicador + rótulo, anunciado como ocupado |
 | ErrorState | `ErrorState` | Mensagem calma, nova tentativa, detalhe técnico só em desenvolvimento |
-| BottomSheet | — | Adiado para a Etapa 2, quando as ações do versículo precisarem (D-024) |
+| BottomSheet | `BottomSheet` | Etapa 2 (D-029): modal (fundo escurecido, fecha ao tocar fora) ou ancorado sem fundo (o texto continua tocável); alça "Fechar", arrastar para baixo fecha, respeita teclado, área segura e "reduzir movimento" |
 
-Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `ProgressBar`, `BrandMark` + `BrandLockup`, `Avatar`, `ScreenIntro`, `Toast`, `UpcomingCard` (aviso temporário de etapa, sem simular funcionalidade).
+Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `ProgressBar`, `BrandMark` + `BrandLockup`, `Avatar`, `ScreenIntro`, `Toast`, `UpcomingCard` (aviso temporário de etapa, sem simular funcionalidade), `SearchField` (campo ou botão que leva à busca), `SegmentedControl` (grupo de opções acessível como radiogroup).
+
+**Componentes da Bíblia** (`app/src/features/bible/components/`, Etapa 2):
+
+| Componente | Uso |
+| --- | --- |
+| `VerseItem` | Versículo no leitor: número, texto sem colchetes, grifo como fundo, ícones discretos de favorito e anotação; rótulo acessível com o estado |
+| `ChapterGrid` | Grade de capítulos com atual, lidos e visitados (rótulos "Capítulo 3, lido") |
+| `AppearanceSheet` | Tamanho, entrelinha e fonte do leitor (D-036), aplicados na hora |
+| `PassagePickerSheet` | Livro → capítulo → versículo |
+| `VerseActionsPanel` | Cores do grifo (radiogroup), remover grifo, favoritar, copiar, compartilhar, anotar, Diário e anotações do trecho |
+| `NoteEditorSheet` · `JournalSheet` | Editor de anotação (exclusão com confirmação) · registro no Diário com citação e reflexão opcional |
+| `PassageCard` · `PersonalList` | Item e lista paginada de Favoritos, Grifos, Anotações e Diário, com estados vazio, carregando e erro |
+| `HighlightedText` | Resultado de busca com os termos em negrito sobre o amarelo do grifo |
 
 Regra: nenhum componente usa cor ou tamanho literal; tudo vem de `useTheme()`.

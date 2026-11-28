@@ -63,25 +63,36 @@ VERBUM/
    │  │  ├─ (auth)/entrar.tsx     entrada da autenticação (estrutura; modal)
    │  │  ├─ perfil.tsx            perfil contextual (avatar)
    │  │  ├─ configuracoes.tsx     configurações (estrutura)
+   │  │  ├─ livro/[book].tsx      grade de capítulos de um livro
+   │  │  ├─ leitura/[book]/[chapter].tsx  leitor em tela cheia (D-034), ações do versículo
+   │  │  ├─ busca.tsx             busca: referência, livros e texto (D-035)
+   │  │  ├─ favoritos.tsx · grifos.tsx · anotacoes.tsx  listas pessoais paginadas
+   │  │  ├─ registro/[id].tsx     consulta de um registro do Diário
    │  │  └─ +not-found.tsx
-   │  ├─ components/              COMPONENTES DE INTERFACE (design system, 22)
-   │  ├─ features/                REGRAS POR DOMÍNIO, sem interface
-   │  │  ├─ bible/                books.json, books, reference, legacy, search, verseText
+   │  ├─ components/              COMPONENTES DE INTERFACE (design system, 25, incl. BottomSheet)
+   │  ├─ features/                REGRAS POR DOMÍNIO
+   │  │  ├─ bible/                books.json, books, reference, referenceQuery, legacy, search,
+   │  │  │                        verseText, selection, navigation, quote
+   │  │  │  └─ components/        componentes da Bíblia: VerseItem, ChapterGrid, AppearanceSheet,
+   │  │  │                        PassagePickerSheet, VerseActionsPanel, NoteEditorSheet,
+   │  │  │                        JournalSheet, PassageCard, PersonalList, HighlightedText
    │  │  └─ devotional/           editorialDate (D-012)
    │  ├─ theme/                   DESIGN TOKENS: colors, typography, metrics, fonts, ThemeProvider
    │  ├─ database/                BANCOS: abertura, migrações, DatabaseProvider, manifesto do banco bíblico
-   │  ├─ repositories/            REPOSITÓRIOS: bible, owner (identidades), settings (aparelho e identidade)
-   │  ├─ state/                   ESTADO GLOBAL (Zustand): preferências (espelho do SQLite), toast
-   │  ├─ hooks/                   HOOKS: useBibleMeta
-   │  ├─ services/                SERVIÇOS externos (vazio na Etapa 1 — ver README)
-   │  ├─ types/                   TIPOS: bible, settings
-   │  └─ utils/                   UTILITÁRIOS: datas, texto
+   │  ├─ repositories/            REPOSITÓRIOS: bible, owner, settings, annotations (grifos,
+   │  │                           favoritos, anotações), reading (posição, histórico, lidos), journal
+   │  ├─ state/                   ESTADO GLOBAL (Zustand): preferências (espelho do SQLite), toast,
+   │  │                           userData (sinal de "dados mudaram"; não guarda dados)
+   │  ├─ hooks/                   HOOKS: useBibleMeta, useRepositories, useAsyncData, usePagedList, useVerseTexts
+   │  ├─ services/                SERVIÇOS do aparelho: share (copiar/compartilhar), feedback (háptica)
+   │  ├─ types/                   TIPOS: bible, settings, userData
+   │  └─ utils/                   UTILITÁRIOS: datas, texto, ids (UUID v7)
    └─ tests/                      TESTES (Jest + Testing Library)
       ├─ unit/                    funções puras, tema, fontes, store
       ├─ data/                    banco bíblico, relatório, repositórios, banco do usuário, abertura
       ├─ components/              componentes base
       ├─ integration/             app inteiro: rotas reais + bancos SQLite reais
-      ├─ helpers/                 adaptador node:sqlite com a API do expo-sqlite; stub de assets
+      ├─ helpers/                 adaptador node:sqlite com a API do expo-sqlite; harness do app; `until`; stub de assets
       └─ tsconfig.json
 ```
 
@@ -89,7 +100,9 @@ Regra das rotas: tudo em `src/app/` é tela. Código que não é tela fica fora 
 
 Importações usam o alias `@/` para `src/` (ex.: `import { useTheme } from '@/theme'`).
 
-Dependência entre camadas: `app/` → `components/`, `hooks/`, `state/` → `repositories/` → `database/`. `features/` e `utils/` são funções puras usadas por todas as camadas. `components/` nunca importa `repositories/` ou `database/`.
+Dependência entre camadas: `app/` → `components/`, `hooks/`, `state/` → `repositories/` → `database/`. `features/` e `utils/` são funções puras usadas por todas as camadas. `components/` nunca importa `repositories/` ou `database/`. Os componentes de `features/bible/components/` também não: recebem dados e ações por propriedades; quem consulta o SQLite são as telas, pelos hooks.
+
+Leitura dos dados pessoais: as telas consultam o SQLite pelos repositórios (`useRepositories`, ligado à identidade ativa). Depois de uma alteração, a tela chama `bump()` em `state/userDataStore`, e as telas abertas recarregam do banco. O Zustand só carrega esse sinal, nunca os dados (D-009).
 
 ## 4. Dados de conteúdo (somente leitura) ✅
 
@@ -165,7 +178,7 @@ Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e A
 | `dist/devotionals.js` | `src/content/devotionals.json` | 🔜 Etapa 3 |
 | `plans` de `app.js` | `src/content/plans.json` | 🔜 Etapa 5 |
 | Plano anual | `features/plans/annual.ts` | 🔜 Etapa 5 |
-| Busca textual offline (FTS5) | `features/bible/search.ts` + `bibleRepository.searchVerses` | ✅ repositório; tela na Etapa 2 |
+| Busca textual offline (FTS5) | `features/bible/search.ts` + `bibleRepository.searchVerses` + `app/busca.tsx` | ✅ |
 | Identificadores antigos (`JOH-3/16`, `salmo23`) | `features/bible/legacy.ts` + tabela `legacy_ids` | ✅ |
-| Busca por referência digitada ("Jo 3:16") | `features/bible/` | 🔜 Etapa 2 (aliases já resolvidos) |
+| Busca por referência digitada ("Jo 3:16") | `features/bible/referenceQuery.ts` | ✅ |
 | `sync.js` / `sync.sql` | Substituídos pela sincronização por entidade | 🔜 |

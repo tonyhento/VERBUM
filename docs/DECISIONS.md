@@ -120,6 +120,7 @@ Implementado com `Modal`, `Animated` e `PanResponder` do próprio React Native: 
 ### D-030 · Seleção de versículos consecutivos · **Registrada (técnica)** · 28/11/2026
 Tocar num versículo o seleciona e abre o painel de ações. Tocar em outro versículo do mesmo capítulo estende a seleção até ele (sempre um intervalo contínuo); tocar numa ponta já selecionada encolhe o intervalo; tocar no único selecionado limpa a seleção.
 Modelo de dados: **grifo e favorito continuam por versículo** (aplicar a um intervalo grava uma linha por versículo, cada uma removível sozinha); **anotação e registro do Diário guardam o intervalo** (`verse_start`, `verse_end`); copiar e compartilhar levam o trecho com a referência do intervalo. Assim as ações individuais não mudam de comportamento.
+**Complemento (2.3):** depois de grifar, a seleção continua aberta para permitir trocar a cor com um toque; as demais ações (remover grifo, favoritar, copiar, compartilhar, salvar anotação, adicionar ao Diário) encerram a seleção, porque a tarefa terminou.
 
 ### D-031 · Cinco cores de grifo · **Aprovada (briefing da Etapa 2)** · 28/11/2026
 Amarelo (cor do protótipo), verde, azul, rosa e lavanda, em tons suaves derivados da paleta. Todas com contraste AA ≥ 4,5:1 com o texto principal, verificado por teste. O tema escuro (D-010) tem variantes propostas, não expostas.
@@ -136,6 +137,7 @@ O leitor abre sobre as abas (sem a barra inferior) para reduzir distrações, co
 
 ### D-035 · Busca: referência × texto · **Registrada (técnica)** · 28/11/2026
 A consulta é primeiro interpretada como referência (livro, livro + capítulo, livro + capítulo + versículo ou intervalo; aceita `Jo 3:16`, `joão 3 16`, `Gn 41.5`, `1 Co 13:4-7`). Se for referência, o resultado principal leva direto à passagem e não há busca textual. Se não, aparecem os livros cujo nome começa pelo termo e os versículos do índice FTS5, paginados (30 por vez), com destaque dos termos e espera de 300 ms durante a digitação. Ambiguidades seguem a D-026: `Jó` → Jó, `Jo` → João, `Jn`/`Jonas` → Jonas.
+**Complemento (2.4):** palavras sem aspas são combinadas com E, em qualquer ordem e por prefixo; um trecho entre aspas (`"Deus amou ao mundo"`) busca a frase exata. Referência impossível não vira busca textual: a tela diz o que existe ("Gênesis tem 50 capítulos"; "João 3 tem 36 versículos") e oferece o livro ou o capítulo. Além da rolagem, o rodapé mostra "Mostrando N de M" e o botão "Mostrar mais resultados", útil para leitores de tela. A ordem dos resultados é a canônica (Gênesis → Apocalipse), sem ranqueamento.
 
 ### D-036 · Aparência da leitura · **Registrada (UX)** · 28/11/2026
 Ajustes: tamanho (18–32, passo 2), entrelinha (compacta 1,5 · padrão 1,7 · ampla 1,9) e fonte (Source Serif 4 ou fonte do sistema). Salvos por identidade e aplicados na hora. Tema escuro fica fora (D-010 pendente).

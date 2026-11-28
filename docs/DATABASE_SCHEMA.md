@@ -91,7 +91,7 @@ O app recopia o banco quando o `buildId` do manifesto muda.
 
 Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`, cada uma numa transação exclusiva.
 
-**Implementado (versão 2):**
+**Implementado (versão 3):**
 
 ```sql
 -- v1
@@ -114,6 +114,21 @@ CREATE TABLE owner_settings (
 
 A v2 move `displayName` e `readerFontSize` existentes para o visitante e grava `activeOwnerId = 'guest'`.
 
+**v3 — dados da Bíblia (D-032, Etapa 2), só aditiva.** Toda linha tem `owner_id` (identidade, `REFERENCES owners ON DELETE CASCADE`) e `translation_id` (`'BLIVRE-2018'`). As linhas sincronizáveis têm `id` UUID v7 (D-033), `created_at`, `updated_at`, `deleted_at` (exclusão lógica) e `sync_state` (`'clean' | 'dirty'`).
+
+| Tabela | Chave e restrições | Observação |
+| --- | --- | --- |
+| `highlights` | `UNIQUE (owner_id, translation_id, book, chapter, verse)`; `color IN ('yellow','green','blue','pink','lavender')` | Um por versículo (D-030); trocar a cor atualiza a linha; remover marca `deleted_at`; regrifar reaproveita a linha |
+| `favorites` | mesmo `UNIQUE` | Um por versículo |
+| `verse_notes` | `verse_start ≤ verse_end`; `length(body) BETWEEN 1 AND 5000` | Intervalo contínuo (D-030) |
+| `journal_entries` | `kind IN ('reflection','prayer')`; `source IN ('bible','free','devotional','plan')`; `length(body) ≤ 10000` | Na Etapa 2 só `source = 'bible'` é criado |
+| `journal_entry_refs` | `entry_id REFERENCES journal_entries ON DELETE CASCADE` | Intervalo + `quoted_text` congelado no momento da citação |
+| `reading_position` | `owner_id` PK | Último capítulo/versículo da leitura livre |
+| `chapter_visits` | PK `(owner_id, translation_id, book, chapter)`, `WITHOUT ROWID` | Agregado: primeira e última abertura, `open_count` (não cresce sem limite) |
+| `chapter_completions` | `UNIQUE (owner_id, translation_id, book, chapter)` | Capítulo **lido** só por ação explícita; abrir ≠ concluir |
+
+Índices: `(owner_id, translation_id, book, chapter)` em grifos, favoritos e anotações (carregar um capítulo); `(owner_id, created_at)` no Diário; `entry_id` nas referências; última abertura em `chapter_visits`. Testes: `tests/data/userDatabase.test.ts` (migração v2 → v3 preserva dados) e `tests/data/userBibleData.test.ts`.
+
 O restante desta seção é a proposta para as próximas etapas; todas as tabelas de dados pessoais terão `owner_id`.
 
 Toda tabela sincronizável tem:
@@ -133,42 +148,10 @@ sync_state  TEXT NOT NULL DEFAULT 'dirty'  -- 'clean' | 'dirty'
 -- settings e owner_settings: ver acima (implementado)
 -- previsto em settings: onboardingDone, reminderTime
 
-CREATE TABLE highlights (
-  ...comuns,
-  ref         TEXT NOT NULL,      -- 'GEN.41.5'
-  color       TEXT NOT NULL DEFAULT 'yellow',
-  UNIQUE (owner_id, ref)
-);
-
-CREATE TABLE favorites (
-  ...comuns,
-  ref         TEXT NOT NULL,
-  UNIQUE (owner_id, ref)
-);
-
-CREATE TABLE verse_notes (        -- anotação curta presa ao versículo, visível no leitor
-  ...comuns,
-  ref         TEXT NOT NULL,      -- versículo ou intervalo
-  body        TEXT NOT NULL CHECK (length(body) <= 2000)
-);
-
-CREATE TABLE journal_entries (
-  ...comuns,
-  kind        TEXT NOT NULL CHECK (kind IN ('reflection','prayer')),
-  title       TEXT,
-  body        TEXT NOT NULL CHECK (length(body) <= 10000),
-  source      TEXT,               -- 'bible' | 'devotional' | 'plan' | 'free'
-  source_id   TEXT,               -- ex.: data do devocional ou id da leitura
-  entry_date  TEXT NOT NULL       -- data local do registro
-);
-
-CREATE TABLE journal_entry_refs (  -- versículos citados no registro (texto congelado)
-  ...comuns,
-  entry_id    TEXT NOT NULL REFERENCES journal_entries(id),
-  ref         TEXT NOT NULL,
-  quoted_text TEXT NOT NULL,      -- texto do versículo no momento da citação
-  translation TEXT NOT NULL DEFAULT 'BLIVRE-2018'
-);
+-- highlights, favorites, verse_notes, journal_entries, journal_entry_refs e
+-- reading_position: implementados na v3 (tabela acima). reading_history foi
+-- substituído por chapter_visits + chapter_completions.
+-- Previsto na Etapa 4: title e entry_date em journal_entries.
 
 CREATE TABLE drafts (              -- rascunhos não sincronizados
   key         TEXT PRIMARY KEY,   -- 'journal:new' | 'journal:ref:GEN.41.5'
@@ -182,13 +165,6 @@ CREATE TABLE reading_position (
   ref         TEXT NOT NULL,      -- último capítulo/versículo da leitura livre
   updated_at  TEXT NOT NULL,
   sync_state  TEXT NOT NULL DEFAULT 'dirty'
-);
-
-CREATE TABLE reading_history (
-  ...comuns,
-  book        TEXT NOT NULL,
-  chapter     INTEGER NOT NULL,
-  read_on     TEXT NOT NULL       -- data local
 );
 
 CREATE TABLE plan_progress (       -- jornadas, estudos e plano anual
@@ -212,7 +188,7 @@ CREATE TABLE devotional_progress (
 CREATE TABLE sync_cursor (owner_id TEXT PRIMARY KEY, table_name TEXT, cursor TEXT);
 ```
 
-Índices: `(owner_id, ref)` em highlights/favorites/verse_notes; `(owner_id, entry_date DESC)` em journal_entries; `(owner_id, sync_state)` em todas as sincronizáveis.
+Índices previstos: `(owner_id, sync_state)` em todas as sincronizáveis (Etapa 6).
 
 Busca no diário: tabela FTS5 `journal_fts` mantida por triggers (somente local).
 

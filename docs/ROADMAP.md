@@ -22,9 +22,9 @@ Estimativas são relativas (P = pequena, M = média, G = grande) e servem para o
 - **Critério de saída:** app abre no Android e iOS, navega pelas 5 abas, `typecheck`, `lint` e `test` limpos, banco bíblico validado por teste.
 - **Situação:** concluída; checklist de 19 itens aprovado pelo responsável no aparelho.
 
-## Etapa 2 — Bible Experience (G) — em andamento
+## Etapa 2 — Bible Experience (G) — ✅ implementada; aguarda validação no aparelho (roteiro T-BIB)
 
-Dividida em 2.1 Bible Library · 2.2 Scripture Reader · 2.3 Verse Actions · 2.4 Bible Search · 2.5 Quality Assurance, com commit ao fim de cada parte.
+Dividida em 2.1 Bible Library · 2.2 Scripture Reader · 2.3 Verse Actions · 2.4 Bible Search · 2.5 Quality Assurance, com commit ao fim de cada parte (todas concluídas e testadas automaticamente).
 
 
 - Lista de livros (AT/NT), grade de capítulos, leitor com tipografia editorial e ajuste de fonte.

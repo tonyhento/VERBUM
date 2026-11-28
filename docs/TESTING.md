@@ -45,12 +45,7 @@ Testes em aparelho só são registrados quando o responsável informa o resultad
 ## 4. Roteiros manuais
 
 ### T-BIB — Bíblia
-1. Em modo avião, abrir Gênesis 1, Salmo 119 e Apocalipse 22.
-2. Buscar "Jo 3:16", "Sl 23", "graça"; abrir resultados.
-3. Selecionar Gênesis 41:5 → grifar → sair e voltar: grifo mantido.
-4. No mesmo versículo, "Adicionar ao diário" → registro com referência, texto e reflexão; o grifo continua.
-5. Copiar e compartilhar: texto inclui referência e "(BLIVRE)".
-6. Ajustar fonte até o mínimo e o máximo; fechar o app; reabrir em "Continuar leitura" na mesma posição.
+Roteiro completo de validação no aparelho: §9.
 
 ### T-DEV — Devocional
 1. Iniciar, sair na etapa Reflexão, voltar pela Home: retoma em Reflexão.
@@ -90,9 +85,9 @@ npm test
 npm run doctor      # expo-doctor, precisa de internet
 ```
 
-E2E (Maestro) ainda não configurado: entra quando houver fluxos navegáveis (Etapa 2).
+E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes (Etapa 1) — 97 testes em 16 suítes
+## 7. Suítes existentes — 181 testes em 23 suítes (Etapas 1 e 2)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -103,16 +98,27 @@ E2E (Maestro) ainda não configurado: entra quando houver fluxos navegáveis (Et
 | `tests/data/userDatabase.test.ts` | Migrações (criação, idempotência, v1 → v2), isolamento por identidade, persistência após reabrir, rollback em falha |
 | `tests/data/validationReport.test.ts` | Relatório de validação: coerente com o banco, todas as verificações aprovadas, hash da fonte, pendências registradas |
 | `tests/unit/books.test.ts` · `reference.test.ts` · `legacy.test.ts` | Livros, referências canônicas, compatibilidade com identificadores do protótipo |
-| `tests/unit/search.test.ts` | Montagem segura da consulta FTS |
+| `tests/unit/search.test.ts` | Montagem segura da consulta FTS, frase entre aspas, destaque sem acento |
+| `tests/unit/referenceQuery.test.ts` | 16 formatos de referência, Jó × João × Jonas, texto ≠ referência, capítulo inexistente, busca de livros |
+| `tests/unit/selection.test.ts` | Seleção contínua: estender, encolher, limpar; anotações que tocam o trecho |
+| `tests/data/userBibleData.test.ts` | Repositórios da Etapa 2 no SQLite real: UUID v7, grifos (5 cores, troca, remoção independente), favoritos, anotações por trecho, Diário com citação congelada, posição, visitas, lidos, isolamento por identidade, persistência |
+| `tests/data/allChapters.test.ts` | Primeiro e último capítulo dos 66 livros; navegação "próximo" percorre os 1.189 capítulos |
+| `tests/integration/reader.test.tsx` | Leitor: texto integral sem colchetes, lido × aberto, anterior/próximo atravessando livros, último capítulo, Obadias, seletor, ir ao versículo e "Continuar leitura", aparência restaurada após reiniciar, passagem inexistente |
+| `tests/integration/verseActions.test.tsx` | Seleção de trecho, copiar e compartilhar com referência, grifar/trocar cor/remover sem afetar favorito e anotação, anotação criar/editar/excluir, Diário (gravação, lista, consulta, abrir na Bíblia), listas e estados vazios |
+| `tests/integration/search.test.tsx` | Orientação inicial, Jo 3:16, genesis 41:5, Salmos 23, Jó/João/Jonas, Graça = Graca com destaque e paginação, frase exata, passagem inexistente, nada encontrado |
 | `tests/unit/verseText.test.ts` | Remoção de colchetes editoriais |
 | `tests/unit/editorialDate.test.ts` | Data local (D-012) e ciclo |
-| `tests/unit/theme.test.ts` · `fonts.test.ts` | Contraste AA, cores institucionais, fontes e limites do leitor |
+| `tests/unit/theme.test.ts` · `fonts.test.ts` | Contraste AA (14 pares por tema + 5 grifos por tema), cores institucionais, fontes e limites do leitor |
 | `tests/unit/preferencesStore.test.ts` | Preferências espelham o SQLite, com aparelho e identidade separados |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
 Os testes de dados e de integração usam `tests/helpers/nodeSqlite.ts`: um adaptador com a API do expo-sqlite sobre o SQLite do Node (D-027). Eles validam SQL, migrações e regras reais, **mas não substituem** a execução do expo-sqlite nativo no aparelho.
 
 Testing Library 14: `render` e `fireEvent` são assíncronos — sempre use `await`.
+
+Não use `waitFor(async () => …consulta ao banco…)`: as chamadas de `act()` se sobrepõem e o renderizador fica inconsistente para os testes seguintes do arquivo. Use `until()` de `tests/helpers/until.ts`. Confirmações (`Alert.alert`) são capturadas e acionadas dentro de `await act(async () => …)`.
+
+O que os testes **não** cobrem: expo-sqlite nativo, folha de compartilhamento real, háptica real, gestos de arraste do BottomSheet, rolagem infinita (o teste usa o botão "Mostrar mais resultados"), renderização real das fontes e leitores de tela reais.
 
 ## 8. Roteiro T-FND — fundação no aparelho (Etapa 1)
 
@@ -129,3 +135,50 @@ Testing Library 14: `render` e `fireEvent` são assíncronos — sempre use `awa
 9. Leitor de tela (TalkBack/VoiceOver): abas anunciadas como guias, com nome e estado selecionado.
 10. Telas: conferir num aparelho pequeno (≈ 5,4") e num grande (≈ 6,7"), em retrato; nada cortado, barra de abas acima da área segura.
 11. Primeira abertura sem internet (modo avião desde a instalação): o banco bíblico abre normalmente.
+
+## 9. Roteiro T-BIB — Bíblia no aparelho (Etapa 2)
+
+**Resultado em aparelho real:** ⏳ pendente — ainda não executado. Registre aqui data, aparelho, sistema e resultado de cada bloco.
+
+Preparação: `cd app && npm install && npx expo start --go --clear`; abrir no Expo Go. Fazer em Android e, se possível, em iPhone.
+
+**A. Biblioteca e leitor (offline)**
+1. Ligar o modo avião antes de abrir o app. Aba Bíblia: aparecem "Antigo/Novo Testamento", a lista de livros com "N capítulos" e "Suas marcações" com "Nenhum ainda" / "Nenhuma ainda".
+2. Abrir Gênesis → capítulo 1: texto completo, números dos versículos, nenhum colchete, nenhum título inventado.
+3. Rolar até o fim: "Próximo capítulo: Gênesis 2". Ir de Malaquias 4 para "Próximo capítulo: Mateus 1".
+4. Abrir Salmo 119 (176 versículos): rolagem fluida até o fim.
+5. Apocalipse 22: não existe "Próximo capítulo". Obadias 1 abre direto.
+6. Tocar em "João 3 ▾": escolher livro → capítulo → versículo; o leitor vai ao versículo e o destaca por um instante.
+7. Aparência (ícone "A"): aumentar até 32 e diminuir até 18; entrelinha Compacto/Padrão/Amplo; Serifada/Sem serifa. Muda na hora.
+8. Ler até o meio de João 3, fechar o app pelo multitarefa e reabrir: a aparência continua; na aba Bíblia, "Continuar leitura" mostra "João 3 · Versículo N" e abre na mesma região.
+9. "Marcar capítulo como lido": aparece "Capítulo lido"; na grade de capítulos do livro, o capítulo aparece como lido. "Desmarcar" desfaz. Só abrir um capítulo não o marca como lido.
+
+**B. Ações do versículo**
+10. Tocar em João 3:16: o versículo fica marcado e o painel aparece embaixo; o texto continua rolável e tocável acima dele. Tocar em 3:17: o trecho 16–17 fica selecionado.
+11. Copiar: aviso "Trecho copiado"; colar num app de notas: "“…” — João 3:16–17 (BLIVRE)".
+12. Selecionar só 3:16 → Compartilhar: abre a folha nativa com o mesmo formato.
+13. Selecionar Gênesis 41:5 → amarelo; sem fechar, tocar em lavanda: a cor muda. Testar as 5 cores: o texto continua legível em todas.
+14. No mesmo versículo: Favoritar (ícone discreto aparece), Anotar ("Salvar anotação"; ícone de anotação aparece), Adicionar ao Diário com uma reflexão.
+15. Remover grifo: o grifo sai; o favorito, a anotação e o registro do Diário continuam.
+16. Editar a anotação e depois "Excluir anotação": pede confirmação; ao confirmar, o ícone some.
+17. Bíblia › Favoritos, Grifos e Anotações: cada item mostra a referência e o texto e abre a passagem certa; listas vazias mostram uma mensagem acolhedora, sem exemplos falsos.
+18. Aba Diário: o registro mostra referência, data e hora; ao abrir: citação, "Bíblia Livre (BLIVRE), 2018", reflexão e "Abrir na Bíblia".
+19. Fechar o app à força e reabrir: grifos, favoritos, anotações, Diário e capítulos lidos continuam.
+
+**C. Busca (offline)**
+20. Buscar "Jo 3:16" (abre João 3:16), "Jó" (livro Jó primeiro), "João", "Jonas", "Gênesis 41:5", "genesis 41 5", "Salmos 23" (abre o capítulo), "1 Co 13:4-7".
+21. Buscar "Graça" e "Graca": o mesmo total; termos destacados; tocar abre o versículo.
+22. Buscar "amor": rolar até o fim carrega mais resultados ("Mostrando 60 de …"); "Mostrar mais resultados" também funciona.
+23. Buscar "Gênesis 51" e "João 3:99": a tela explica o que existe. Buscar "xyzwq": "Nada encontrado".
+24. Digitar rápido: a busca espera a pausa e não trava o teclado.
+
+**D. Acessibilidade e telas**
+25. Fonte do sistema no máximo: leitor, painel de ações, listas e busca sem textos cortados ou sobrepostos.
+26. TalkBack/VoiceOver: o versículo é anunciado com número, texto e estado ("grifado em amarelo, favorito, com anotação, selecionado"); cores do grifo anunciadas como opções; "Fechar" nos painéis.
+27. "Reduzir movimento" ligado: painéis aparecem sem animação.
+28. Tela pequena (≈ 5,4") e grande (≈ 6,7"): painel e botões acima da área segura; nada atrás do notch.
+
+**E. Regressão**
+29. As cinco abas abrem; Perfil, Configurações e "Entrar ou criar conta" continuam como na Etapa 1.
+
+Desempenho (T-PERF), anotar se perceber lentidão: troca de capítulo ≤ 150 ms; busca por palavra ≤ 300 ms após a pausa.
