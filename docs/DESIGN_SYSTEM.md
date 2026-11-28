@@ -1,0 +1,157 @@
+# VERBUM — Design System
+
+Direção criativa: **Native Editorial / Sacred Editorial**. Qualidade de app nativo Apple, sofisticação editorial, baixa densidade de informação, sensibilidade espiritual sem decoração religiosa excessiva.
+
+Origem dos valores: tokens extraídos de `dist/style.css` do protótipo aprovado. Itens marcados **(proposta)** ainda precisam de aprovação.
+
+## 1. Princípios visuais
+
+1. **Uma coisa importante por vez.** Cada tela tem um foco claro; o resto recua.
+2. **Texto bíblico é protagonista.** Serifa, entrelinha generosa, nada competindo com ele.
+3. **Nativo, não genérico.** Listas agrupadas no estilo iOS, botões em pílula, cantos suaves, ícones de traço fino.
+4. **Cor com intenção.** Verde floresta para ação e identidade; cores quentes pontuais; sem gradientes chamativos.
+5. **Movimento funcional.** Animações curtas que explicam mudança de estado; nunca bloqueiam a leitura.
+
+Evitar: gradientes excessivos, glassmorphism desnecessário (a barra de navegação com desfoque do protótipo é a única exceção aprovada), sombras pesadas, excesso de cartões, visual de dashboard, decoração religiosa excessiva, imagens repetitivas só de natureza.
+
+## 2. Cores
+
+### Tema claro (aprovado — protótipo)
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `color.background` | `#F5F5F7` | Fundo das telas ("paper") |
+| `color.surface` | `#FFFFFF` | Cartões, grupos, campos |
+| `color.text.primary` | `#17191A` | Texto principal ("ink") |
+| `color.text.secondary` | `#545961` | Texto auxiliar ("dim") |
+| `color.brand` | `#176344` | Verde floresta: botões, links, item ativo |
+| `color.brand.deep` | `#133F31` | Marca V, onboarding, botão primário do onboarding |
+| `color.brand.tint` | `#E4F2E9` | Fundos de versículo, botão secundário, item ativo da navegação |
+| `color.separator` | `#DADDE0` | Linhas e bordas |
+| `color.warm.tint` | `#F4EBDD` | Tile quente (jornadas) |
+| `color.warm.ink` | `#775826` | Ícone sobre tile quente |
+| `color.highlight` | `#F9E9AA` | Grifo de versículo |
+| `color.danger.tint` | `#FBE7E5` | Botão destrutivo (fundo) |
+| `color.danger` | `#982824` | Botão destrutivo (texto) |
+| `color.toast` | `#173B2B` | Toast |
+| `color.onboarding.background` | `#F8F7F3` | Fundo do onboarding |
+| `color.onboarding.secondary` | `#E4EDE0` | Botão "Usar sem conta" |
+| `color.mascot.background` | `#E7EEE5` | Círculo atrás da ovelha |
+
+Alto contraste (aprovado — `prefers-contrast: more`): `text.secondary #30353A`, `separator #73797D`, `brand #104D34`, cartões com borda de 1 px.
+
+### Tema escuro **(proposta — D-010)**
+
+| Token | Valor proposto |
+| --- | --- |
+| `color.background` | `#0F1211` |
+| `color.surface` | `#1A1E1C` |
+| `color.text.primary` | `#ECEFEC` |
+| `color.text.secondary` | `#A3ABA6` |
+| `color.brand` | `#5FBF8F` |
+| `color.brand.tint` | `#1E3328` |
+| `color.separator` | `#2C322F` |
+| `color.highlight` | `#5A4C1C` (texto sobre ele: `text.primary`) |
+
+Todos os pares texto/fundo devem passar AA (4,5:1 para texto normal). Validar com ferramenta de contraste antes de aprovar.
+
+### Cores de grifo **(proposta — D-011)**
+
+Versão 1.0 com uma cor (amarelo, aprovada no protótipo). Se aprovado mais de uma: amarelo, verde, azul, rosa — cada uma com variante clara e escura.
+
+## 3. Tipografia
+
+| Papel | Protótipo (web) | Proposta nativa (D-009) |
+| --- | --- | --- |
+| Interface | `-apple-system`, Segoe UI, system-ui | Fonte do sistema: SF Pro (iOS) e Roboto (Android) |
+| Texto bíblico e títulos editoriais | `ui-serif`, Georgia | Serifa embarcada com licença OFL (ex.: Source Serif 4 ou Literata), pois Android não tem serifa editorial equivalente |
+| Marca V | Serifa | Desenho vetorial próprio (SVG) |
+
+### Escala (valores do protótipo convertidos para pt, base 16)
+
+| Token | Tamanho / altura de linha | Peso | Uso |
+| --- | --- | --- | --- |
+| `type.display` | 35–56 / 1,06, tracking −4,9% | 760 → Bold | Título de tela (`h1`) |
+| `type.hero` | 30–48 / 1,05, tracking −4,6% | Bold | Título do devocional na Home |
+| `type.title` | 21 / 1,17, tracking −2,5% | Semibold | Título de cartão e seção |
+| `type.body` | 16 / 1,55 | Regular | Texto corrido |
+| `type.callout` | 15 / — | Semibold | Botões |
+| `type.footnote` | 14 / — | Medium | Rótulos, eyebrow, legendas |
+| `type.caption` | 13 / — | Semibold | Chips |
+| `type.scripture` | 18–32 (ajustável, padrão 22) / 1,7 | Regular serif | Leitor bíblico |
+| `type.scripture.heading` | 30–42 / 1,15 | Bold serif | Título do capítulo |
+| `type.verseNumber` | 12 / 1 | Bold sans | Número do versículo (sobrescrito) |
+| `type.quote` | 22–31 / 1,2 | Regular serif | Palavra do dia |
+
+Respeitar o tamanho de fonte do sistema (Dynamic Type / escala de fonte do Android) com limite máximo para não quebrar layout. O ajuste de fonte do leitor é independente e soma-se a isso.
+
+## 4. Espaçamento, raios e elevação
+
+| Token | Valor |
+| --- | --- |
+| `space.1…8` | 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 |
+| Margem lateral da tela | 18–20 (telefone) |
+| Largura máxima de leitura | 680 (tablets) |
+| `radius.sm` | 8 (versículo selecionado) |
+| `radius.md` | 12–14 (campos, tiles, grade de capítulos) |
+| `radius.lg` | 20 (cartões e grupos) |
+| `radius.xl` | 22–26 (capa do devocional) |
+| `radius.pill` | 999 (botões, navegação) |
+| `elevation.nav` | sombra `0 5 24` com 11% de opacidade verde escuro |
+| `elevation.fab` | sombra `0 6 18` com 18% de opacidade |
+
+Sem outras sombras. Cartões são separados do fundo por cor, não por sombra.
+
+## 5. Componentes base
+
+| Componente | Descrição (do protótipo) |
+| --- | --- |
+| `Button` | Pílula, altura mín. 44. Variantes: `primary` (verde), `soft` (tint), `danger` |
+| `TextButton` | Link verde sem fundo, alvo 44 |
+| `IconButton` | Círculo 44, fundo `surface` |
+| `ListGroup` / `ListItem` | Grupo arredondado 20, itens 70 de altura, tile 40 à esquerda, chevron à direita, separador recuado |
+| `Tile` | Quadrado 40, raio 11, ícone 22 |
+| `Card` | Raio 20, padding 20, fundo `surface` (ou `brand.tint` para versículo) |
+| `HeroDevotional` | Capa + título + referência + botão; empilhado no telefone |
+| `SegmentedFilter` | Trilho cinza `#E7E8EB`, segmento ativo branco |
+| `ProgressBar` | 9 de altura, verde |
+| `Chip` | Pílula tint, texto 13 |
+| `TabBar` | Flutuante, pílula, 5 itens, item ativo com fundo tint e traço 2,35 |
+| `Toast` | Pílula verde escura acima da tab bar, some em 2,5 s |
+| `Sheet` / `Dialog` | Ações do versículo e confirmação de exclusão; no nativo usar bottom sheet |
+| `VerseText` | Número sobrescrito + texto serifado; estado grifado e selecionado |
+| `EmptyState` | Ilustração em círculo + título + texto curto + dica |
+| `FAB` | Botão circular 58 verde para novo registro no Diário |
+| `Avatar` | Inicial do nome em círculo tint |
+
+## 6. Iconografia
+
+Traço de 1,7 (ativo 2,35), cantos e terminações arredondados, grade 24×24, sem preenchimento. Recomendação: conjunto consistente de traço fino (ex.: Lucide via `lucide-react-native` ou SF Symbols/Material Symbols nativos) — decisão D-013. Os 8 ícones do protótipo (início, bíblia, devocional, explorar, calendário, check, diário, salvar) devem ser preservados ou substituídos por equivalentes do conjunto escolhido.
+
+## 7. Movimento e háptica
+
+| Situação | Comportamento |
+| --- | --- |
+| Transição entre telas | Push nativo (stack) |
+| Abrir ações do versículo | Bottom sheet com mola suave (~250 ms) |
+| Grifar/favoritar | Fade de cor 150 ms + háptica leve (`selection`) |
+| Concluir devocional ou dia do plano | Háptica `success` + microanimação de check |
+| Excluir | Háptica `warning` na confirmação |
+| Reduzir movimento ativo no sistema | Substituir animações por fades curtos |
+
+## 8. Imagens e ilustração
+
+- **Capas aprovadas do protótipo** (preservar): `vale.webp` (vale ao amanhecer, 1500×1000), `devocional-livro.webp` (livro de linho verde sobre pedra, 1224×426), `devocional-arco.webp` (arco de pedra iluminado, 1224×361), `devocional-paginas.webp` (páginas abertas, 1224×401).
+- **Ovelha** (`ovelha.webp`, 420×420): ovelha creme com lenço verde, estilo flat suave. Usar só em estados vazios e onboarding, dentro do círculo `mascot.background`. Nunca como personagem falante ou elemento recorrente da interface.
+- Novas capas devem variar com o conteúdo do devocional (objetos, arquitetura, luz, texturas, pessoas sem rosto identificável), mantendo paleta terrosa/verde e luz natural lateral.
+- A procedência e a licença de todas as imagens devem constar em CONTENT_AND_LICENSING.md antes da publicação.
+- Gerar versões @2x/@3x adequadas; capas atuais têm 1224 px de largura, suficiente para telefones, mas a proporção panorâmica precisa ser reavaliada para o recorte vertical do hero no celular.
+
+## 9. Marca
+
+- Logotipo: letra **V** serifada em quadrado arredondado (`#133F31`, raio ~30% do lado) + wordmark "VERBUM" com tracking largo.
+- No protótipo, a marca é texto CSS. **Pendente:** arquivo vetorial oficial (SVG), ícone do app (1024×1024, adaptive icon Android) e splash screen.
+
+## 10. Implementação
+
+Os tokens ficam em `app/src/theme/` (cores, tipografia, espaçamento, raios, movimento) e são consumidos por um hook `useTheme()`. Nenhum componente usa valores literais de cor ou tamanho.

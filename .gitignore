@@ -1,0 +1,48 @@
+# Dependências
+node_modules/
+
+# Expo / Metro
+.expo/
+dist-export/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Builds nativos (gerados por prebuild / EAS)
+/app/ios/
+/app/android/
+*.apk
+*.aab
+*.ipa
+
+# Credenciais e ambiente — nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.keystore
+*.jks
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+credentials.json
+service-account*.json
+supabase/.temp/
+app/supabase/.temp/
+
+# Testes e cobertura
+coverage/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
+yarn-error.log*

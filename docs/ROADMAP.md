@@ -1,0 +1,79 @@
+# VERBUM — Roadmap de implementação
+
+Cada etapa termina com: testes passando, roteiro manual executado no Android (Expo Go ou development build), documentação atualizada e status registrado em IMPLEMENTATION_STATUS.md. Uma etapa só começa quando a anterior foi validada.
+
+Estimativas são relativas (P = pequena, M = média, G = grande) e servem para ordenar, não para prometer prazo.
+
+## Etapa 0 — Diagnóstico e documentação ✅
+
+- Inspeção do protótipo, validação dos dados bíblicos, documentação permanente.
+- **Saída:** decisões pendentes respondidas (ver DECISIONS.md, seção "Aguardando aprovação").
+
+## Etapa 1 — Fundação técnica (M)
+
+- Mover o protótipo para `prototype/` (somente referência) e iniciar repositório Git.
+- Criar projeto Expo (SDK estável atual) com TypeScript estrito, Expo Router, ESLint, Prettier, Jest.
+- Tokens do design system (`src/theme/`) com tema claro; estrutura para tema escuro.
+- Componentes base: Button, TextButton, IconButton, Card, ListGroup/ListItem, Tile, Chip, ProgressBar, Toast, EmptyState.
+- Tab bar com as 5 áreas (telas vazias com título), cabeçalho com marca V e avatar.
+- Fontes embarcadas (após D-009) e ícones (após D-013).
+- Script `build-bible-db.ts`: gera `bible-blivre-2018.db` com normalização USFM, FTS5 e validação (66/1.189/31.102).
+- Script de migração de conteúdo: devocionais e planos → JSON tipado, com teste de referências.
+- **Critério de saída:** app abre no Android e iOS, navega pelas 5 abas, `typecheck`, `lint` e `test` limpos, banco bíblico validado por teste.
+
+## Etapa 2 — Bíblia (G)
+
+- Lista de livros (AT/NT), grade de capítulos, leitor com tipografia editorial e ajuste de fonte.
+- Colchetes editoriais ocultos na exibição.
+- Capítulo anterior/próximo, posição de leitura salva, "Continuar leitura".
+- Busca: livro, capítulo, versículo (Jo 3:16) e palavra (FTS5).
+- Seleção de versículos e bottom sheet: grifar, favoritar, copiar, compartilhar, anotação, adicionar ao diário (o destino do diário é concluído na Etapa 4; aqui grava o registro).
+- Histórico de leitura.
+- **Critério de saída:** roteiros T-BIB de TESTING.md aprovados, offline em modo avião.
+
+## Etapa 3 — Onboarding, Início e Devocional (M)
+
+- Boas-vindas, nome, configuração opcional (preservando o visual do protótipo).
+- Home: saudação, data, calendário semanal, devocional do dia com capa, palavra do dia, continuar leitura, jornada atual.
+- Devocional em 4 etapas com retomada e conclusão; data editorial conforme D-012.
+- **Dependência:** conteúdo da etapa "Oração" para os devocionais (CONTENT_AND_LICENSING.md).
+
+## Etapa 4 — Diário (M)
+
+- Lista, filtros (reflexões, orações, favoritos), busca local, criar/editar/excluir, rascunhos.
+- Registros vinculados a referências (citação congelada).
+- Estado vazio com a ovelha.
+
+## Etapa 5 — Explorar e Caminhada (M)
+
+- Jornadas, estudos e "Bíblia em um ano" com as regras do protótipo.
+- Conteúdo introdutório "Por onde começar".
+- Caminhada: jornada atual, planos, calendário, histórico, indicadores sem punição, tempo dedicado.
+
+## Etapa 6 — Perfil, tema escuro, conta e sincronização (G)
+
+- Perfil completo, aparência (sistema/claro/escuro), preferências de leitura.
+- **Bloqueada até:** projeto Supabase criado, credenciais Google (e Apple, se D-005) configuradas, decisões D-004, D-005 e D-007.
+- Migrações Postgres com RLS, login Google nativo (development build), conta própria e/ou Apple.
+- Sincronização por entidade com fila offline; importação explícita de dados de visitante.
+- Exclusão de conta via Edge Function.
+- Testes de isolamento com duas contas.
+
+## Etapa 7 — Qualidade para publicação (M)
+
+- Lembrete diário local (notificações), se aprovado.
+- Acessibilidade completa (VoiceOver, TalkBack, fontes grandes, alto contraste, reduzir movimento).
+- Performance (NFR-01 a NFR-03), tamanho do app, consumo de memória no leitor.
+- Política de privacidade, termos de uso, tela Sobre, créditos finais.
+- Ícone do app, splash, imagens finais com procedência registrada.
+
+## Etapa 8 — Beta e publicação (M)
+
+- Contas de desenvolvedor Apple e Google Play, bundle identifiers, assinatura.
+- Builds EAS, TestFlight e teste interno do Play, testadores convidados.
+- Formulários das lojas: privacidade (App Privacy, Data Safety), classificação etária, capturas de tela.
+- Correções do beta e lançamento.
+
+## Fora do roadmap
+
+Itens do escopo excluído (igrejas, grupos, comunidade, chat, IA, atlas, comparação de traduções, áudio, premium, anúncios).
