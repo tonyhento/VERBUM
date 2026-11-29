@@ -102,8 +102,8 @@ Commits: `55d801f` 2.1 Bible Library · `2846852` 2.2 Scripture Reader · `566d0
 | Item | Situação real |
 | --- | --- |
 | Implementação 2.1–2.5 | Concluída; 184 testes em 24 suítes, TypeScript e lint aprovados (último commit `43e5d16`) |
-| Teste em aparelho físico | Um relato do responsável (Android): linhas sobrepostas no leitor. Corrigido em `43e5d16`; **a correção não foi confirmada no aparelho** |
-| Roteiro T-BIB (29 passos) | **Sem resultados registrados.** Não considerado aprovado |
+| Teste em aparelho físico | Um relato do responsável (Android): linhas sobrepostas no leitor. Corrigido em `43e5d16`; **correção confirmada no aparelho pelo responsável (29/11/2026)** |
+| Roteiro T-BIB (29 passos) | **Não executado** (informado pelo responsável em 29/11/2026). Não considerado aprovado |
 | iOS | Nunca executado em aparelho |
 | expo-sqlite nativo, folha de compartilhar, háptica, gestos, TalkBack/VoiceOver | Não verificados em aparelho |
 | `expo-doctor` | 18/20 sem rede; as 2 restantes nunca rodaram com internet |

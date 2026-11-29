@@ -145,6 +145,12 @@ Ajustes: tamanho (18–32, passo 2), entrelinha (compacta 1,5 · padrão 1,7 · 
 ### D-037 · Dependências da Etapa 2 · **Registrada (técnica)** · 28/11/2026
 `expo-clipboard` (copiar; o React Native não tem mais área de transferência), `expo-crypto` (D-033) e `expo-haptics` (resposta tátil discreta ao selecionar, grifar e salvar). As três estão no mapa do SDK 58 e no Expo Go. Compartilhar usa o `Share` nativo do React Native, sem dependência.
 
+### D-038 · Conteúdo dos devocionais: usar só o que existe · **Aprovada (responsável)** · 29/11/2026
+Os 30 devocionais do protótipo têm título, um versículo (livro, capítulo, versículo) e um parágrafo de reflexão (adaptações curtas de *Morning and Evening*, de Spurgeon; fonte CCEL citada no arquivo). Na Etapa 3 não se escreve conteúdo espiritual novo: campos ausentes (introdução, tema, referências complementares, pergunta de reflexão, oração, duração) ficam vazios e marcados com status de revisão pendente. A etapa Oração mostra apenas um convite neutro à oração pessoal, sem texto de oração (respeita a D-020). O texto bíblico vem sempre do SQLite, nunca dos arquivos editoriais.
+
+### D-039 · Trecho da etapa Leitura · **Aprovada (responsável), provisória** · 29/11/2026
+A etapa Leitura mostra o versículo central com alguns versículos vizinhos do mesmo capítulo, lidos do SQLite, marcados como trecho provisório até a curadoria editorial definir cada passagem, além de "Abrir capítulo". O intervalo exato fica registrado nos dados de cada devocional para poder ser substituído sem mudar código.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

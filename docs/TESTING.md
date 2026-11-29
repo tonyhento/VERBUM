@@ -140,7 +140,8 @@ O que os testes **não** cobrem: expo-sqlite nativo, folha de compartilhamento r
 ## 9. Roteiro T-BIB — Bíblia no aparelho (Etapa 2)
 
 **Resultado em aparelho real:** ⏳ em andamento.
-- 29/11/2026, Android (responsável): leitor com linhas sobrepostas, ilegível (Mateus 27). Causa: entrelinha 12 do número do versículo aplicada ao parágrafo inteiro no Android. Corrigido; teste de regressão em `tests/components/verseItem.test.tsx`. Repetir o roteiro a partir do bloco A.
+- 29/11/2026, Android (responsável): leitor com linhas sobrepostas, ilegível (Mateus 27). Causa: entrelinha 12 do número do versículo aplicada ao parágrafo inteiro no Android. Corrigido; teste de regressão em `tests/components/verseItem.test.tsx`.
+- 29/11/2026, Android (responsável): correção confirmada — texto legível. Roteiro completo ainda não executado.
 
 Registre aqui data, aparelho, sistema e resultado de cada bloco.
 
