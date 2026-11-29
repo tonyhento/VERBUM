@@ -186,6 +186,34 @@ export const migrations: readonly Migration[] = [
       );
     `,
   },
+  {
+    version: 4,
+    description:
+      'Devocional diário: uma sessão por identidade e data, com etapa atual, etapa mais avançada e conclusão; vínculo idempotente de registros do Diário com a origem',
+    sql: `
+      CREATE TABLE IF NOT EXISTS devotional_sessions (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        editorial_date TEXT NOT NULL CHECK (editorial_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+        devotional_id TEXT NOT NULL,
+        content_version TEXT NOT NULL,
+        current_step TEXT NOT NULL CHECK (current_step IN ('word', 'reading', 'reflection', 'prayer')),
+        furthest_step TEXT NOT NULL CHECK (furthest_step IN ('word', 'reading', 'reflection', 'prayer')),
+        started_at TEXT NOT NULL,
+        completed_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, editorial_date)
+      );
+
+      ALTER TABLE journal_entries ADD COLUMN source_ref TEXT;
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_journal_entries_source_ref
+        ON journal_entries (owner_id, source, source_ref, kind)
+        WHERE source_ref IS NOT NULL AND deleted_at IS NULL;
+    `,
+  },
 ];
 
 export const LATEST_USER_DB_VERSION = migrations.reduce((max, m) => Math.max(max, m.version), 0);

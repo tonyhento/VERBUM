@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useDatabases } from '@/database/DatabaseProvider';
 import { createAnnotationsRepository } from '@/repositories/annotationsRepository';
 import { createBibleRepository } from '@/repositories/bibleRepository';
+import { createDevotionalRepository } from '@/repositories/devotionalRepository';
 import { createJournalRepository } from '@/repositories/journalRepository';
 import { createReadingRepository } from '@/repositories/readingRepository';
 import { usePreferencesStore } from '@/state/preferencesStore';
@@ -17,6 +18,7 @@ export function useRepositories() {
       annotations: createAnnotationsRepository(user, ownerId),
       reading: createReadingRepository(user, ownerId),
       journal: createJournalRepository(user, ownerId),
+      devotional: createDevotionalRepository(user, ownerId),
     }),
     [bible, user, ownerId],
   );

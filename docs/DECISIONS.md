@@ -151,6 +151,12 @@ Os 30 devocionais do protótipo têm título, um versículo (livro, capítulo, v
 ### D-039 · Trecho da etapa Leitura · **Aprovada (responsável), provisória** · 29/11/2026
 A etapa Leitura mostra o versículo central com alguns versículos vizinhos do mesmo capítulo, lidos do SQLite, marcados como trecho provisório até a curadoria editorial definir cada passagem, além de "Abrir capítulo". O intervalo exato fica registrado nos dados de cada devocional para poder ser substituído sem mudar código.
 
+### D-040 · Sessões do devocional e Diário idempotente · **Registrada (técnica)** · 29/11/2026
+Banco do usuário v4 (só aditiva): `devotional_sessions`, uma linha por identidade e data editorial (`UNIQUE (owner_id, editorial_date)`), com o devocional e a versão do conteúdo daquele dia, a etapa atual, a etapa mais avançada (só cresce), início e conclusão (`completed_at`, gravada uma vez e nunca desfeita). Não iniciado = sem linha; em andamento = linha sem conclusão; concluído = com conclusão. Revisitar um dia concluído muda apenas a etapa atual. O histórico de conclusões (base da Caminhada) é a lista de sessões concluídas. `journal_entries` ganha `source_ref` (`<devocional>@<data>`) com índice único parcial por identidade, origem, `source_ref` e tipo: há no máximo uma reflexão e uma oração por devocional e data; salvar de novo atualiza o texto.
+
+### D-041 · Datas, fuso horário e capas dos devocionais · **Registrada (técnica)** · 29/11/2026
+A data editorial é a data local do aparelho (D-012), lida no momento do uso. O devocional de uma data é `ciclo[(dias desde 26/11/2026) mod 30]`, sem estado salvo, então reiniciar o app nunca muda o conteúdo de um dia. Mudar o fuso ou a data do aparelho muda o "hoje" na hora; sessões já gravadas continuam presas à data em que foram abertas e mantêm o devocional e a versão do conteúdo registrados nelas. Dias futuros não podem ser abertos nem concluídos. Capas: cada devocional tem uma capa fixa nos dados (escolhida pelo tema do título), entre as 4 imagens aprovadas; nenhuma capa se repete em dias seguidos, inclusive na volta do 30 para o 1. O protótipo trocava a capa pela data, o que mudava a imagem do mesmo devocional a cada ciclo.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

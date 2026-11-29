@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.11.1",
+  "cycleStart": "2026-11-26",
+  "source": {
+    "file": "prototype/dist/devotionals.js",
+    "sha256": "d25d072fb29c37dc602f50578e8fa673a50aaed340e8e6b73ac65ee56f6317a8",
+    "origin": "https://www.ccel.org/s/spurgeon/morn_eve/ME01AM.html",
+    "description": "Adaptações curtas, em português, das leituras matinais de janeiro de Morning and Evening (C. H. Spurgeon)."
+  },
+  "covers": {
+    "livro": {
+      "file": "devocional-livro.webp",
+      "alt": "Livro de linho verde sobre pedra clara"
+    },
+    "vale": {
+      "file": "vale.webp",
+      "alt": "Vale entre montanhas iluminado pelo amanhecer"
+    },
+    "arco": {
+      "file": "devocional-arco.webp",
+      "alt": "Arco de pedra clara iluminado de lado"
+    },
+    "paginas": {
+      "file": "devocional-paginas.webp",
+      "alt": "Detalhe das páginas abertas de um livro"
+    }
+  },
+  "devotionals": [
+    {
+      "id": "dev-001-o-descanso-prometido",
+      "order": 1,
+      "title": "O descanso prometido",
+      "theme": null,
+      "reference": {
+        "book": "JOS",
+        "chapter": 5,
+        "verse": 12
+      },
+      "reading": {
+        "book": "JOS",
+        "chapter": 5,
+        "verseStart": 10,
+        "verseEnd": 14,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Israel comeu do fruto da terra prometida quando terminou sua longa caminhada. Spurgeon vê nessa chegada uma imagem do descanso com Cristo. Enquanto seguimos pelo caminho, já podemos experimentar algo dessa paz na comunhão com ele.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-002-perseverar-em-oracao",
+      "order": 2,
+      "title": "Perseverar em oração",
+      "theme": null,
+      "reference": {
+        "book": "COL",
+        "chapter": 4,
+        "verse": 2
+      },
+      "reading": {
+        "book": "COL",
+        "chapter": 4,
+        "verseStart": 1,
+        "verseEnd": 4,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Da oração de Daniel à de Paulo e Silas na prisão, a Bíblia mostra pessoas que buscam a Deus em circunstâncias muito diferentes. Se a oração aparece tantas vezes nas Escrituras, vale dar a ela espaço na nossa rotina. Reserve hoje um momento para falar com Deus com sinceridade.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-003-o-que-recebemos-em-cristo",
+      "order": 3,
+      "title": "O que recebemos em Cristo",
+      "theme": null,
+      "reference": {
+        "book": "ISA",
+        "chapter": 49,
+        "verse": 8
+      },
+      "reading": {
+        "book": "ISA",
+        "chapter": 49,
+        "verseStart": 6,
+        "verseEnd": 10,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon convida o leitor a pensar na grandeza do que recebe em Cristo. Nossa esperança tem um rosto: o do próprio Jesus. Ao orar hoje, agradeça por uma maneira concreta em que a presença dele tem sustentado você.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-004-crescer-na-graca",
+      "order": 4,
+      "title": "Crescer na graça",
+      "theme": null,
+      "reference": {
+        "book": "2PE",
+        "chapter": 3,
+        "verse": 18
+      },
+      "reading": {
+        "book": "2PE",
+        "chapter": 3,
+        "verseStart": 16,
+        "verseEnd": 18,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Crescer na graça envolve toda a vida. Podemos confiar nas promessas de Deus com mais constância, amar com mais generosidade e conhecer melhor Jesus. Escolha uma situação concreta em que você possa praticar esse crescimento hoje.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-005-quando-deus-faz-luz",
+      "order": 5,
+      "title": "Quando Deus faz luz",
+      "theme": null,
+      "reference": {
+        "book": "GEN",
+        "chapter": 1,
+        "verse": 4
+      },
+      "reading": {
+        "book": "GEN",
+        "chapter": 1,
+        "verseStart": 2,
+        "verseEnd": 6,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Ao criar a luz, Deus a chamou de boa. Spurgeon parte dessa luz visível para lembrar a clareza que Deus também traz ao coração. Agradeça pelo que já consegue enxergar e peça direção para aquilo que ainda parece escuro.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-006-entregue-o-peso",
+      "order": 6,
+      "title": "Entregue o peso",
+      "theme": null,
+      "reference": {
+        "book": "1PE",
+        "chapter": 5,
+        "verse": 7
+      },
+      "reading": {
+        "book": "1PE",
+        "chapter": 5,
+        "verseStart": 5,
+        "verseEnd": 9,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Há consolo em lembrar que Deus cuida de você. O que pesa demais para carregar sozinho pode ser apresentado ao Pai em oração. Nomeie uma preocupação e diga a Deus, com suas próprias palavras, como ela tem afetado você.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-007-cristo-no-centro",
+      "order": 7,
+      "title": "Cristo no centro",
+      "theme": null,
+      "reference": {
+        "book": "PHP",
+        "chapter": 1,
+        "verse": 21
+      },
+      "reading": {
+        "book": "PHP",
+        "chapter": 1,
+        "verseStart": 19,
+        "verseEnd": 23,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Para Paulo, Cristo dava sentido à própria vida. Spurgeon convida o leitor a levar essa convicção ao cotidiano. Pense em uma decisão de hoje e pergunte como ela pode expressar seu amor por Jesus.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-008-um-coracao-presente",
+      "order": 8,
+      "title": "Um coração presente",
+      "theme": null,
+      "reference": {
+        "book": "EXO",
+        "chapter": 28,
+        "verse": 38
+      },
+      "reading": {
+        "book": "EXO",
+        "chapter": 28,
+        "verseStart": 36,
+        "verseEnd": 40,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Até na adoração podemos agir por hábito enquanto o coração está longe. Spurgeon usa essa passagem para convidar a um exame sincero da nossa devoção. Antes de seguir o dia, faça uma pausa e ofereça a Deus sua atenção.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-009-o-deus-que-nos-chama-para-perto",
+      "order": 9,
+      "title": "O Deus que nos chama para perto",
+      "theme": null,
+      "reference": {
+        "book": "JER",
+        "chapter": 31,
+        "verse": 33
+      },
+      "reading": {
+        "book": "JER",
+        "chapter": 31,
+        "verseStart": 31,
+        "verseEnd": 35,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Na promessa de Jeremias, Deus se compromete com seu povo e escreve sua lei no coração. Spurgeon encontra consolo na expressão “serei o seu Deus”. Releia a promessa devagar e pense em como ela muda a forma de enfrentar este dia.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-010-esperanca-ate-o-fim",
+      "order": 10,
+      "title": "Esperança até o fim",
+      "theme": null,
+      "reference": {
+        "book": "2TI",
+        "chapter": 4,
+        "verse": 8
+      },
+      "reading": {
+        "book": "2TI",
+        "chapter": 4,
+        "verseStart": 6,
+        "verseEnd": 10,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Ao olhar para o fim da caminhada, Paulo fala com esperança. Spurgeon recorda a imagem de alguém que se prepara para voltar para casa. Em meio às incertezas, reserve um momento para lembrar da esperança que Cristo oferece.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-011-uma-fe-com-raizes",
+      "order": 11,
+      "title": "Uma fé com raízes",
+      "theme": null,
+      "reference": {
+        "book": "LUK",
+        "chapter": 8,
+        "verse": 13
+      },
+      "reading": {
+        "book": "LUK",
+        "chapter": 8,
+        "verseStart": 11,
+        "verseEnd": 15,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Na parábola, algumas pessoas recebem a Palavra com alegria, mas as raízes são rasas. Spurgeon propõe olhar além da primeira impressão. Que atitude concreta ajudaria a Palavra a criar raízes em você hoje?",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-012-pertencer-a-cristo",
+      "order": 12,
+      "title": "Pertencer a Cristo",
+      "theme": null,
+      "reference": {
+        "book": "1CO",
+        "chapter": 3,
+        "verse": 23
+      },
+      "reading": {
+        "book": "1CO",
+        "chapter": 3,
+        "verseStart": 21,
+        "verseEnd": 23,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon medita sobre a segurança de pertencer a Cristo. Essa identidade alcança o modo como oramos, servimos e tratamos as pessoas. Pense em um gesto de cuidado que expresse hoje a quem você pertence.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-013-quando-os-planos-mudam",
+      "order": 13,
+      "title": "Quando os planos mudam",
+      "theme": null,
+      "reference": {
+        "book": "1KI",
+        "chapter": 22,
+        "verse": 48
+      },
+      "reading": {
+        "book": "1KI",
+        "chapter": 22,
+        "verseStart": 46,
+        "verseEnd": 50,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Os navios de Josafá nunca chegaram ao destino. A história leva Spurgeon a refletir sobre os planos que fracassam e as expectativas que se desfazem. Leve a Deus um plano que mudou e peça sabedoria para o próximo passo.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-014-poderoso-para-salvar",
+      "order": 14,
+      "title": "Poderoso para salvar",
+      "theme": null,
+      "reference": {
+        "book": "ISA",
+        "chapter": 63,
+        "verse": 1
+      },
+      "reading": {
+        "book": "ISA",
+        "chapter": 63,
+        "verseStart": 1,
+        "verseEnd": 3,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon lê essa expressão como um convite a confiar no poder de Cristo ao longo de toda a vida de fé. A graça que nos encontra no começo também nos sustenta no caminho. Peça ajuda para uma área em que você precisa continuar crescendo.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-015-orar-a-partir-das-promessas",
+      "order": 15,
+      "title": "Orar a partir das promessas",
+      "theme": null,
+      "reference": {
+        "book": "2SA",
+        "chapter": 7,
+        "verse": 25
+      },
+      "reading": {
+        "book": "2SA",
+        "chapter": 7,
+        "verseStart": 23,
+        "verseEnd": 27,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Davi leva a Deus a promessa que recebeu. Spurgeon sugere fazer o mesmo em oração: lembrar o que Deus disse e responder com confiança. Escolha uma promessa em seu contexto e transforme a leitura em uma oração.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-016-eu-te-ajudarei",
+      "order": 16,
+      "title": "Eu te ajudarei",
+      "theme": null,
+      "reference": {
+        "book": "ISA",
+        "chapter": 41,
+        "verse": 14
+      },
+      "reading": {
+        "book": "ISA",
+        "chapter": 41,
+        "verseStart": 12,
+        "verseEnd": 16,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon imagina o Senhor falando essa promessa diretamente a alguém que precisa de ajuda. Recordar o cuidado recebido torna mais fácil pedir novamente. Que pedido você precisa apresentar hoje?",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-017-o-cordeiro-no-centro",
+      "order": 17,
+      "title": "O Cordeiro no centro",
+      "theme": null,
+      "reference": {
+        "book": "REV",
+        "chapter": 14,
+        "verse": 1
+      },
+      "reading": {
+        "book": "REV",
+        "chapter": 14,
+        "verseStart": 1,
+        "verseEnd": 3,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Na visão de João, o olhar repousa sobre o Cordeiro. Para Spurgeon, a cena orienta nossa adoração para Jesus. Reserve alguns instantes para agradecer pelo que Cristo fez e voltar a ele sua atenção.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-018-um-descanso-que-permanece",
+      "order": 18,
+      "title": "Um descanso que permanece",
+      "theme": null,
+      "reference": {
+        "book": "HEB",
+        "chapter": 4,
+        "verse": 9
+      },
+      "reading": {
+        "book": "HEB",
+        "chapter": 4,
+        "verseStart": 7,
+        "verseEnd": 11,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "O cansaço faz parte da caminhada, mesmo quando desejamos servir com alegria. Spurgeon encontra em Hebreus a esperança de um descanso que Deus reserva ao seu povo. Reconheça seus limites e peça forças para o serviço de hoje.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-019-retomar-a-comunhao",
+      "order": 19,
+      "title": "Retomar a comunhão",
+      "theme": null,
+      "reference": {
+        "book": "SNG",
+        "chapter": 3,
+        "verse": 1
+      },
+      "reading": {
+        "book": "SNG",
+        "chapter": 3,
+        "verseStart": 1,
+        "verseEnd": 3,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon toma a busca do poema como imagem da saudade de Cristo. Quando a oração foi ficando de lado, retomar esse encontro pode ser o primeiro passo. Comece com uma oração simples e honesta.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-020-consagrar-o-trabalho",
+      "order": 20,
+      "title": "Consagrar o trabalho",
+      "theme": null,
+      "reference": {
+        "book": "GEN",
+        "chapter": 4,
+        "verse": 2
+      },
+      "reading": {
+        "book": "GEN",
+        "chapter": 4,
+        "verseStart": 1,
+        "verseEnd": 4,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Abel cuidava de ovelhas. Spurgeon observa como seu trabalho cotidiano também fazia parte de sua vida de adoração. Pense em uma tarefa comum que você pode realizar hoje com gratidão e atenção a Deus.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-021-fruto-e-humildade",
+      "order": 21,
+      "title": "Fruto e humildade",
+      "theme": null,
+      "reference": {
+        "book": "EZK",
+        "chapter": 15,
+        "verse": 2
+      },
+      "reading": {
+        "book": "EZK",
+        "chapter": 15,
+        "verseStart": 1,
+        "verseEnd": 4,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "A imagem da videira leva Spurgeon a lembrar que o fruto é motivo de gratidão. Aquilo que cresce em nós depende do cuidado de Deus. Reconheça hoje uma oportunidade de servir que você recebeu pela graça.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-022-cristo-perto-de-nos",
+      "order": 22,
+      "title": "Cristo perto de nós",
+      "theme": null,
+      "reference": {
+        "book": "PSA",
+        "chapter": 89,
+        "verse": 19
+      },
+      "reading": {
+        "book": "PSA",
+        "chapter": 89,
+        "verseStart": 17,
+        "verseEnd": 21,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon vê nessa passagem uma ocasião para meditar sobre como Cristo se aproxima do seu povo. Ele conhece nossa condição humana. Leve a Jesus algo que você tem dificuldade de explicar a outras pessoas.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-023-livramento-no-caminho",
+      "order": 23,
+      "title": "Livramento no caminho",
+      "theme": null,
+      "reference": {
+        "book": "PSA",
+        "chapter": 91,
+        "verse": 3
+      },
+      "reading": {
+        "book": "PSA",
+        "chapter": 91,
+        "verseStart": 1,
+        "verseEnd": 5,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon distingue o livramento de um perigo e o livramento depois que já caímos nele. Os dois podem nos ensinar a reconhecer o cuidado de Deus. Peça discernimento para identificar uma armadilha e coragem para procurar ajuda se precisar.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-024-lembrar-da-bondade",
+      "order": 24,
+      "title": "Lembrar da bondade",
+      "theme": null,
+      "reference": {
+        "book": "ISA",
+        "chapter": 63,
+        "verse": 7
+      },
+      "reading": {
+        "book": "ISA",
+        "chapter": 63,
+        "verseStart": 5,
+        "verseEnd": 9,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Mesmo em um dia difícil, podemos recordar o cuidado que já recebemos. Spurgeon convida a trazer essas lembranças à oração. Escolha uma misericórdia concreta e registre por que ela foi importante para você.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-025-o-cuidado-do-pai",
+      "order": 25,
+      "title": "O cuidado do Pai",
+      "theme": null,
+      "reference": {
+        "book": "MAT",
+        "chapter": 6,
+        "verse": 26
+      },
+      "reading": {
+        "book": "MAT",
+        "chapter": 6,
+        "verseStart": 24,
+        "verseEnd": 28,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Jesus aponta para as aves e convida os discípulos a confiar no cuidado do Pai. Spurgeon se detém nessa palavra: Pai. Ao olhar para uma necessidade de hoje, lembre-se de que você pode apresentá-la a Deus.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-026-graca-sobre-graca",
+      "order": 26,
+      "title": "Graça sobre graça",
+      "theme": null,
+      "reference": {
+        "book": "JHN",
+        "chapter": 1,
+        "verse": 16
+      },
+      "reading": {
+        "book": "JHN",
+        "chapter": 1,
+        "verseStart": 14,
+        "verseEnd": 18,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon volta o olhar para a plenitude de Cristo, de quem recebemos graça. Você pode se aproximar dele mesmo quando se sente sem forças. Faça um pedido simples e agradeça por algo que já recebeu.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-027-maturidade-em-cristo",
+      "order": 27,
+      "title": "Maturidade em Cristo",
+      "theme": null,
+      "reference": {
+        "book": "COL",
+        "chapter": 1,
+        "verse": 28
+      },
+      "reading": {
+        "book": "COL",
+        "chapter": 1,
+        "verseStart": 26,
+        "verseEnd": 29,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Ao perceber nossas falhas, podemos lembrar que a maturidade cristã se desenvolve em Cristo. Spurgeon convida o leitor a abandonar a autossuficiência. Identifique uma atitude que precisa mudar e peça ajuda a Deus para começar.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-028-o-que-os-olhos-nao-veem",
+      "order": 28,
+      "title": "O que os olhos não veem",
+      "theme": null,
+      "reference": {
+        "book": "2CO",
+        "chapter": 4,
+        "verse": 18
+      },
+      "reading": {
+        "book": "2CO",
+        "chapter": 4,
+        "verseStart": 16,
+        "verseEnd": 18,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon sugere olhar adiante quando as circunstâncias ocupam toda a atenção. A esperança cristã põe as dificuldades do presente em outra perspectiva. Qual situação você precisa considerar hoje à luz do que permanece?",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-029-atencao-e-acao",
+      "order": 29,
+      "title": "Atenção e ação",
+      "theme": null,
+      "reference": {
+        "book": "2SA",
+        "chapter": 5,
+        "verse": 24
+      },
+      "reading": {
+        "book": "2SA",
+        "chapter": 5,
+        "verseStart": 22,
+        "verseEnd": 25,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Davi esperou pela direção de Deus e agiu quando ela chegou. Spurgeon leva essa imagem à vida de oração e ao serviço da igreja. Pense em um passo concreto que você pode dar depois de buscar a direção de Deus.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    },
+    {
+      "id": "dev-030-descanso-na-justica-de-cristo",
+      "order": 30,
+      "title": "Descanso na justiça de Cristo",
+      "theme": null,
+      "reference": {
+        "book": "JER",
+        "chapter": 23,
+        "verse": 6
+      },
+      "reading": {
+        "book": "JER",
+        "chapter": 23,
+        "verseStart": 4,
+        "verseEnd": 8,
+        "provisional": true
+      },
+      "complementaryRefs": [],
+      "intro": null,
+      "reflection": "Spurgeon encontra paz em contemplar a justiça de Cristo. Quando a culpa ocupa seus pensamentos, volte a atenção para Jesus e para a esperança que ele oferece. Em oração, reconheça suas falhas e descanse na graça.",
+      "reflectionQuestion": null,
+      "prayer": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "theme",
+          "intro",
+          "reflectionQuestion",
+          "prayer",
+          "complementaryRefs",
+          "durationMinutes",
+          "reading"
+        ]
+      }
+    }
+  ]
+}
