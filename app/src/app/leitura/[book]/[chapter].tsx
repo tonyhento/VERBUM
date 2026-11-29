@@ -16,30 +16,19 @@ import {
 } from '@/components';
 import { getBook } from '@/features/bible/books';
 import { AppearanceSheet } from '@/features/bible/components/AppearanceSheet';
-import { JournalSheet } from '@/features/bible/components/JournalSheet';
-import { NoteEditorSheet } from '@/features/bible/components/NoteEditorSheet';
 import { PassagePickerSheet } from '@/features/bible/components/PassagePickerSheet';
-import { VerseActionsPanel } from '@/features/bible/components/VerseActionsPanel';
 import { VerseItem, type ReaderAppearance } from '@/features/bible/components/VerseItem';
 import { bibleRoutes, nextChapter, previousChapter, readerHref } from '@/features/bible/navigation';
-import { passageText, shareableQuote } from '@/features/bible/quote';
-import { formatChapter, formatRange } from '@/features/bible/reference';
-import {
-  overlaps,
-  selectionVerses,
-  toggleVerse,
-  type VerseSelection,
-} from '@/features/bible/selection';
+import { formatChapter } from '@/features/bible/reference';
+import { useVerseActions } from '@/features/bible/useVerseActions';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRepositories } from '@/hooks/useRepositories';
 import { feedback } from '@/services/feedback';
-import { copyText, shareText } from '@/services/share';
 import { usePreferencesStore } from '@/state/preferencesStore';
 import { useToastStore } from '@/state/toastStore';
 import { useUserDataStore } from '@/state/userDataStore';
-import { READER_LINE_HEIGHTS, useTheme, type HighlightColor } from '@/theme';
+import { READER_LINE_HEIGHTS, useTheme } from '@/theme';
 import type { Verse } from '@/types/bible';
-import type { NoteRecord, VerseRange } from '@/types/userData';
 
 const POSITION_SAVE_DELAY = 600;
 const FLASH_DURATION = 1600;
@@ -74,9 +63,6 @@ export default function ReaderScreen() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [flashVerse, setFlashVerse] = useState<number | undefined>(undefined);
-  const [selection, setSelection] = useState<VerseSelection | null>(null);
-  const [noteEditor, setNoteEditor] = useState<{ note: NoteRecord | null } | null>(null);
-  const [journalOpen, setJournalOpen] = useState(false);
   const listRef = useRef<FlatList<Verse>>(null);
   const scrolledFor = useRef<string | null>(null);
 
@@ -94,13 +80,6 @@ export default function ReaderScreen() {
         : undefined;
     return { verses, annotations, completed: completed.has(chapter), restored };
   }, [repos, book?.code, chapter, validChapter]);
-
-  // Trocar de capítulo limpa a seleção.
-  const [selectionFor, setSelectionFor] = useState(`${params.book}.${params.chapter}`);
-  if (selectionFor !== `${params.book}.${params.chapter}`) {
-    setSelectionFor(`${params.book}.${params.chapter}`);
-    setSelection(null);
-  }
 
   // Registra a abertura (não conta como lido) e a posição inicial.
   useEffect(() => {
@@ -181,89 +160,16 @@ export default function ReaderScreen() {
     bump();
   };
 
-  const range: VerseRange | null =
-    selection && book
-      ? { book: book.code, chapter, verseStart: selection.start, verseEnd: selection.end }
-      : null;
-  const selectedVerses = (data.data?.verses ?? []).filter(
-    (v) => selection && v.verse >= selection.start && v.verse <= selection.end,
-  );
-
-  /** Depois de uma ação concluída: avisa, recarrega do SQLite e encerra a seleção (exceto ao grifar, para permitir trocar a cor). */
-  const afterChange = (message: string, keepSelection = false) => {
-    showToast(message);
-    if (!keepSelection) setSelection(null);
-    data.reload();
-    bump();
-  };
-
-  const onVersePress = useCallback((verse: number) => {
-    feedback.selection();
-    setAppearanceOpen(false);
-    setSelection((current) => toggleVerse(current, verse));
-  }, []);
-
-  const actions = {
-    highlight: async (color: HighlightColor) => {
-      if (!range) return;
-      await repos.annotations.setHighlight(range, color);
-      feedback.light();
-      afterChange('Grifo aplicado', true);
-    },
-    removeHighlight: async () => {
-      if (!range) return;
-      await repos.annotations.removeHighlight(range);
-      afterChange('Grifo removido');
-    },
-    toggleFavorite: async (allFavorite: boolean) => {
-      if (!range) return;
-      if (allFavorite) {
-        await repos.annotations.removeFavorite(range);
-        afterChange('Removido dos favoritos');
-      } else {
-        await repos.annotations.addFavorite(range);
-        feedback.light();
-        afterChange('Adicionado aos favoritos');
-      }
-    },
-    copy: async () => {
-      if (!range) return;
-      await copyText(shareableQuote(range, selectedVerses));
-      feedback.light();
-      showToast(selectedVerses.length > 1 ? 'Trecho copiado' : 'Versículo copiado');
-      setSelection(null);
-    },
-    share: async () => {
-      if (!range) return;
-      await shareText(shareableQuote(range, selectedVerses)).catch(() => false);
-      setSelection(null);
-    },
-    saveNote: async (body: string) => {
-      if (!noteEditor) return;
-      if (noteEditor.note) await repos.annotations.updateNote(noteEditor.note.id, body);
-      else if (range) await repos.annotations.createNote(range, body);
-      setNoteEditor(null);
-      feedback.success();
-      afterChange('Anotação salva');
-    },
-    deleteNote: async () => {
-      if (!noteEditor?.note) return;
-      await repos.annotations.deleteNote(noteEditor.note.id);
-      setNoteEditor(null);
-      afterChange('Anotação excluída');
-    },
-    saveJournal: async (reflection: string) => {
-      if (!range) return;
-      await repos.journal.createFromBible({
-        range,
-        quotedText: passageText(selectedVerses),
-        reflection,
-      });
-      setJournalOpen(false);
-      feedback.success();
-      afterChange('Adicionado ao Diário');
-    },
-  };
+  const closeAppearance = useCallback(() => setAppearanceOpen(false), []);
+  const verseActions = useVerseActions({
+    book: book?.code,
+    chapter,
+    verses: data.data?.verses ?? [],
+    annotations: data.data?.annotations,
+    reload: data.reload,
+    onBeforeSelect: closeAppearance,
+  });
+  const selection = verseActions.selection;
 
   if (!validChapter) {
     return (
@@ -283,24 +189,7 @@ export default function ReaderScreen() {
   const prev = previousChapter({ book: book.code, chapter });
   const next = nextChapter({ book: book.code, chapter });
   const annotations = data.data?.annotations;
-  const selectionList = selection ? selectionVerses(selection) : [];
-  const colorsInSelection = new Set(selectionList.map((v) => annotations?.highlights.get(v)));
-  const activeColor =
-    colorsInSelection.size === 1 ? ([...colorsInSelection][0] ?? undefined) : undefined;
-  const anyHighlighted = selectionList.some((v) => annotations?.highlights.has(v));
-  const allFavorite =
-    selectionList.length > 0 && selectionList.every((v) => annotations?.favorites.has(v));
-  const touchingNotes = selection
-    ? (annotations?.notes ?? []).filter((n) => overlaps(selection, n))
-    : [];
-  const exactNote = touchingNotes.find(
-    (n) => selection && n.verseStart === selection.start && n.verseEnd === selection.end,
-  );
-  const notedVerses = new Set(
-    (annotations?.notes ?? []).flatMap((n) =>
-      Array.from({ length: n.verseEnd - n.verseStart + 1 }, (_, i) => n.verseStart + i),
-    ),
-  );
+  const notedVerses = verseActions.notedVerses;
 
   return (
     <SafeAreaView
@@ -334,7 +223,7 @@ export default function ReaderScreen() {
           accessibilityLabel="Aparência da leitura"
           transparent
           onPress={() => {
-            setSelection(null);
+            verseActions.clearSelection();
             setAppearanceOpen((v) => !v);
           }}
         />
@@ -405,8 +294,8 @@ export default function ReaderScreen() {
               favorite={annotations?.favorites.has(item.verse)}
               hasNote={notedVerses.has(item.verse)}
               flash={flashVerse === item.verse}
-              selected={!!selection && item.verse >= selection.start && item.verse <= selection.end}
-              onPress={onVersePress}
+              selected={verseActions.isSelected(item.verse)}
+              onPress={verseActions.onVersePress}
             />
           )}
           ListFooterComponent={
@@ -470,42 +359,7 @@ export default function ReaderScreen() {
         }}
       />
       <AppearanceSheet visible={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
-      <VerseActionsPanel
-        visible={!!selection && !noteEditor && !journalOpen}
-        reference={range ? formatRange(range) : ''}
-        activeColor={activeColor}
-        anyHighlighted={anyHighlighted}
-        allFavorite={allFavorite}
-        notes={touchingNotes}
-        hasExactNote={!!exactNote}
-        onHighlight={actions.highlight}
-        onRemoveHighlight={actions.removeHighlight}
-        onToggleFavorite={() => actions.toggleFavorite(allFavorite)}
-        onCopy={actions.copy}
-        onShare={actions.share}
-        onNote={() => setNoteEditor({ note: exactNote ?? null })}
-        onEditNote={(note) => setNoteEditor({ note })}
-        onJournal={() => setJournalOpen(true)}
-        onClose={() => setSelection(null)}
-      />
-      <NoteEditorSheet
-        visible={!!noteEditor}
-        reference={
-          noteEditor?.note ? formatRange(noteEditor.note) : range ? formatRange(range) : ''
-        }
-        initialBody={noteEditor?.note?.body ?? ''}
-        editing={!!noteEditor?.note}
-        onSave={actions.saveNote}
-        onDelete={actions.deleteNote}
-        onClose={() => setNoteEditor(null)}
-      />
-      <JournalSheet
-        visible={journalOpen}
-        reference={range ? formatRange(range) : ''}
-        quotedText={passageText(selectedVerses)}
-        onSave={actions.saveJournal}
-        onClose={() => setJournalOpen(false)}
-      />
+      {verseActions.sheets}
     </SafeAreaView>
   );
 }
