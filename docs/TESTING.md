@@ -87,7 +87,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 181 testes em 23 suítes (Etapas 1 e 2)
+## 7. Suítes existentes — 184 testes em 24 suítes (Etapas 1 e 2)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -110,6 +110,7 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/unit/editorialDate.test.ts` | Data local (D-012) e ciclo |
 | `tests/unit/theme.test.ts` · `fonts.test.ts` | Contraste AA (14 pares por tema + 5 grifos por tema), cores institucionais, fontes e limites do leitor |
 | `tests/unit/preferencesStore.test.ts` | Preferências espelham o SQLite, com aparelho e identidade separados |
+| `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
 Os testes de dados e de integração usam `tests/helpers/nodeSqlite.ts`: um adaptador com a API do expo-sqlite sobre o SQLite do Node (D-027). Eles validam SQL, migrações e regras reais, **mas não substituem** a execução do expo-sqlite nativo no aparelho.
@@ -138,7 +139,10 @@ O que os testes **não** cobrem: expo-sqlite nativo, folha de compartilhamento r
 
 ## 9. Roteiro T-BIB — Bíblia no aparelho (Etapa 2)
 
-**Resultado em aparelho real:** ⏳ pendente — ainda não executado. Registre aqui data, aparelho, sistema e resultado de cada bloco.
+**Resultado em aparelho real:** ⏳ em andamento.
+- 29/11/2026, Android (responsável): leitor com linhas sobrepostas, ilegível (Mateus 27). Causa: entrelinha 12 do número do versículo aplicada ao parágrafo inteiro no Android. Corrigido; teste de regressão em `tests/components/verseItem.test.tsx`. Repetir o roteiro a partir do bloco A.
+
+Registre aqui data, aparelho, sistema e resultado de cada bloco.
 
 Preparação: `cd app && npm install && npx expo start --go --clear`; abrir no Expo Go. Fazer em Android e, se possível, em iPhone.
 

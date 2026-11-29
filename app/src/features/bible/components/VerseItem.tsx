@@ -56,6 +56,9 @@ export const VerseItem = memo(function VerseItem({
     .filter(Boolean)
     .join(', ');
   const iconSize = Math.round(appearance.fontSize * 0.55);
+  // No Android, o lineHeight de um Text aninhado vale para o parágrafo inteiro.
+  // Por isso o número do versículo usa exatamente a mesma entrelinha do texto.
+  const lineHeight = Math.round(appearance.fontSize * appearance.lineHeight);
 
   return (
     <Pressable
@@ -80,7 +83,7 @@ export const VerseItem = memo(function VerseItem({
         style={{
           color: colors.textPrimary,
           fontSize: appearance.fontSize,
-          lineHeight: appearance.fontSize * appearance.lineHeight,
+          lineHeight,
           fontFamily: appearance.fontFamily,
           textDecorationLine: selected ? 'underline' : 'none',
           textDecorationColor: colors.brand,
@@ -89,7 +92,7 @@ export const VerseItem = memo(function VerseItem({
         <Text
           style={[
             type.verseNumber,
-            { color: colors.textSecondary, fontSize: Math.max(11, appearance.fontSize * 0.55) },
+            { color: colors.textSecondary, fontSize: Math.max(11, appearance.fontSize * 0.55), lineHeight },
           ]}
         >
           {verse}
