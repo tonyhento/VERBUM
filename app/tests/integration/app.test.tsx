@@ -37,18 +37,17 @@ beforeEach(() => {
 const tabs = ['Início', 'Bíblia', 'Explorar', 'Diário', 'Caminhada'];
 
 describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
-  it('inicia, abre os bancos e mostra a aba Início com um versículo lido do banco', async () => {
+  it('inicia, abre os bancos e mostra o devocional do dia no Início', async () => {
     await renderRouter(appDir, { initialUrl: '/' });
-    expect(await screen.findByText(/Porque Deus amou ao mundo de tal maneira/)).toBeTruthy();
-    expect(screen.getByText('João 3:16 · BLIVRE-2018')).toBeTruthy();
-    expect(screen.getByText(/66 livros · 1\.189 capítulos · 31\.102 versículos/)).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Começar meu momento' })).toBeTruthy();
+    expect(screen.getByText('Devocional de hoje')).toBeTruthy();
   });
 
   it.each(['exp://192.168.0.10:8081', undefined])(
     'abre no Início pelo endereço do Expo Go (%s)',
     async (initialUrl) => {
       const router = await renderRouter(appDir, initialUrl ? { initialUrl } : {});
-      expect(await screen.findByText('Seu momento com Deus')).toBeTruthy();
+      expect(await screen.findByText('Devocional de hoje')).toBeTruthy();
       expect(router.getPathname()).toBe('/');
     },
   );
@@ -57,7 +56,7 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     const router = await renderRouter(appDir, { initialUrl: '/entrar' });
     await fireEvent.press(await screen.findByRole('button', { name: 'Continuar sem conta' }));
     await waitFor(() => expect(router.getPathname()).toBe('/'));
-    expect(await screen.findByText('Seu momento com Deus')).toBeTruthy();
+    expect(await screen.findByText('Devocional de hoje')).toBeTruthy();
   });
 
   it('mostra as cinco abas com rótulo, ícone e estado selecionado', async () => {
@@ -81,7 +80,7 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
       ['Explorar', '/explorar', /Encontre uma leitura guiada/],
       ['Diário', '/diario', /Seu diário está em branco/],
       ['Caminhada', '/caminhada', /Acompanhe sua constância/],
-      ['Início', '/', /Seu momento com Deus/],
+      ['Início', '/', /Devocional de hoje/],
     ];
     for (const [label, path, content] of expected) {
       await fireEvent.press(screen.getByRole('tab', { name: label }));
@@ -111,7 +110,7 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     expect(await screen.findByText('Não foi possível abrir o VERBUM')).toBeTruthy();
     mockState.failOpen = false;
     await fireEvent.press(screen.getByRole('button', { name: 'Tentar novamente' }));
-    expect(await screen.findByText(/Porque Deus amou ao mundo/)).toBeTruthy();
+    expect(await screen.findByText('Devocional de hoje')).toBeTruthy();
   });
 
   it('biblioteca: estados iniciais reais, testamentos e livros', async () => {
