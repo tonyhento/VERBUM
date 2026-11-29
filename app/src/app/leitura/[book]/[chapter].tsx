@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ALargeSmall, ChevronDown, ChevronLeft, Search } from 'lucide-react-native';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,17 +17,17 @@ import {
 import { getBook } from '@/features/bible/books';
 import { AppearanceSheet } from '@/features/bible/components/AppearanceSheet';
 import { PassagePickerSheet } from '@/features/bible/components/PassagePickerSheet';
-import { VerseItem, type ReaderAppearance } from '@/features/bible/components/VerseItem';
+import { VerseItem } from '@/features/bible/components/VerseItem';
 import { bibleRoutes, nextChapter, previousChapter, readerHref } from '@/features/bible/navigation';
 import { formatChapter } from '@/features/bible/reference';
+import { useReaderAppearance } from '@/features/bible/useReaderAppearance';
 import { useVerseActions } from '@/features/bible/useVerseActions';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRepositories } from '@/hooks/useRepositories';
 import { feedback } from '@/services/feedback';
-import { usePreferencesStore } from '@/state/preferencesStore';
 import { useToastStore } from '@/state/toastStore';
 import { useUserDataStore } from '@/state/userDataStore';
-import { READER_LINE_HEIGHTS, useTheme } from '@/theme';
+import { useTheme } from '@/theme';
 import type { Verse } from '@/types/bible';
 
 const POSITION_SAVE_DELAY = 600;
@@ -43,22 +43,12 @@ export default function ReaderScreen() {
     !!book && Number.isInteger(chapter) && chapter >= 1 && chapter <= book.chapters;
 
   const router = useRouter();
-  const { colors, layout, spacing, text, fonts } = useTheme();
+  const { colors, layout, spacing, text } = useTheme();
   const repos = useRepositories();
   const bump = useUserDataStore((s) => s.bump);
   const showToast = useToastStore((s) => s.show);
 
-  const fontSize = usePreferencesStore((s) => s.readerFontSize);
-  const lineHeight = usePreferencesStore((s) => s.readerLineHeight);
-  const fontFamily = usePreferencesStore((s) => s.readerFontFamily);
-  const appearance = useMemo<ReaderAppearance>(
-    () => ({
-      fontSize,
-      lineHeight: READER_LINE_HEIGHTS[lineHeight],
-      fontFamily: fontFamily === 'serif' ? fonts.serifRegular : undefined,
-    }),
-    [fontSize, lineHeight, fontFamily, fonts.serifRegular],
-  );
+  const appearance = useReaderAppearance();
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
