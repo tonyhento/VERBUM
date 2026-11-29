@@ -7,6 +7,7 @@ type EntryRow = {
   id: string;
   kind: 'reflection' | 'prayer';
   body: string;
+  source_ref: string | null;
   source: JournalEntry['source'];
   created_at: string;
   updated_at: string;
@@ -40,6 +41,7 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
       kind: r.kind,
       body: r.body,
       source: r.source,
+      sourceRef: r.source_ref ?? null,
       createdAt: r.created_at,
       updatedAt: r.updated_at,
       refs: refs
@@ -57,7 +59,7 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
 
   async function findBySourceRef(sourceRef: string, kind: JournalEntry['kind']): Promise<JournalEntry | null> {
     const rows = await db.getAllAsync<EntryRow>(
-      `SELECT id, kind, body, source, created_at, updated_at FROM journal_entries
+      `SELECT id, kind, body, source, source_ref, created_at, updated_at FROM journal_entries
        WHERE owner_id = ? AND source = 'devotional' AND source_ref = ? AND kind = ? AND deleted_at IS NULL`,
       [ownerId, sourceRef, kind],
     );
@@ -161,7 +163,7 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
 
     async list(limit = 50, offset = 0): Promise<JournalEntry[]> {
       const rows = await db.getAllAsync<EntryRow>(
-        `SELECT id, kind, body, source, created_at, updated_at FROM journal_entries
+        `SELECT id, kind, body, source, source_ref, created_at, updated_at FROM journal_entries
          WHERE owner_id = ? AND deleted_at IS NULL ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`,
         [ownerId, limit, offset],
       );
@@ -170,7 +172,7 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
 
     async get(id: string): Promise<JournalEntry | null> {
       const rows = await db.getAllAsync<EntryRow>(
-        `SELECT id, kind, body, source, created_at, updated_at FROM journal_entries
+        `SELECT id, kind, body, source, source_ref, created_at, updated_at FROM journal_entries
          WHERE id = ? AND owner_id = ? AND deleted_at IS NULL`,
         [id, ownerId],
       );

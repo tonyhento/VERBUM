@@ -5,6 +5,7 @@ import { EmptyState, ErrorState, LoadingState, Screen, ScreenIntro } from '@/com
 import { PassageCard } from '@/features/bible/components/PassageCard';
 import { bibleRoutes } from '@/features/bible/navigation';
 import { formatRange } from '@/features/bible/reference';
+import { journalOrigin } from '@/features/devotional/journalOrigin';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRepositories } from '@/hooks/useRepositories';
 import { useTheme } from '@/theme';
@@ -35,7 +36,7 @@ export default function JournalScreen() {
           illustration={sheep}
           title="Seu diário está em branco"
           description="Um lugar para guardar suas orações e o que ficou com você depois da leitura."
-          hint="Na leitura, toque num versículo e escolha “Adicionar ao Diário”."
+          hint="No devocional do dia ou na leitura da Bíblia, você pode guardar reflexões e orações aqui."
         />
       ) : (
         <View style={{ gap: spacing.md }}>
@@ -46,7 +47,7 @@ export default function JournalScreen() {
                 key={entry.id}
                 reference={ref ? formatRange(ref) : 'Registro'}
                 text={entry.body || (ref ? `“${ref.quotedText}”` : undefined)}
-                meta={formatDateTime(entry.createdAt)}
+                meta={`${journalOrigin(entry)} · ${formatDateTime(entry.createdAt)}`}
                 onPress={() => router.push(bibleRoutes.journalEntry(entry.id))}
               />
             );

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { AppText, Button, Card, EmptyState, ErrorState, LoadingState, Screen } from '@/components';
 import { readerHref } from '@/features/bible/navigation';
 import { formatRange } from '@/features/bible/reference';
+import { journalOrigin } from '@/features/devotional/journalOrigin';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRepositories } from '@/hooks/useRepositories';
 import { useTheme } from '@/theme';
@@ -34,7 +35,7 @@ export default function JournalEntryScreen() {
         <Screen>
           <View style={{ gap: spacing.lg }}>
             <AppText variant="footnote" color="textSecondary">
-              {formatDateTime(data.data.createdAt)}
+              {journalOrigin(data.data)} · {formatDateTime(data.data.createdAt)}
             </AppText>
             {data.data.refs.map((ref) => (
               <Card key={`${ref.book}.${ref.chapter}.${ref.verseStart}`}>
@@ -52,7 +53,7 @@ export default function JournalEntryScreen() {
             {data.data.body ? (
               <View style={{ gap: spacing.xs }}>
                 <AppText variant="section" accessibilityRole="header">
-                  Reflexão
+                  {data.data.kind === 'prayer' ? 'Oração' : 'Reflexão'}
                 </AppText>
                 <AppText>{data.data.body}</AppText>
               </View>

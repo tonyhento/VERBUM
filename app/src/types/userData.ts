@@ -48,6 +48,8 @@ export interface JournalEntry {
   kind: 'reflection' | 'prayer';
   body: string;
   source: 'bible' | 'free' | 'devotional' | 'plan';
+  /** Origem do registro, ex.: "<devocional>@<data>" (D-040). */
+  sourceRef: string | null;
   createdAt: string;
   updatedAt: string;
   refs: (VerseRange & { translationId: string; quotedText: string })[];
