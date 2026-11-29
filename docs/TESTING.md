@@ -48,9 +48,7 @@ Testes em aparelho só são registrados quando o responsável informa o resultad
 Roteiro completo de validação no aparelho: §9.
 
 ### T-DEV — Devocional
-1. Iniciar, sair na etapa Reflexão, voltar pela Home: retoma em Reflexão.
-2. Concluir: Home, calendário semanal e Caminhada refletem a conclusão.
-3. Alterar a data do aparelho para o dia seguinte: novo devocional e nova capa.
+Roteiro completo no aparelho: §10.
 
 ### T-DIA — Diário
 Criar reflexão e oração; editar; excluir com confirmação; rascunho sobrevive ao fechamento forçado do app; estado vazio mostra a ovelha.
@@ -87,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 184 testes em 24 suítes (Etapas 1 e 2)
+## 7. Suítes existentes — 223 testes em 29 suítes (Etapas 1 a 3)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -110,6 +108,11 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/unit/editorialDate.test.ts` | Data local (D-012) e ciclo |
 | `tests/unit/theme.test.ts` · `fonts.test.ts` | Contraste AA (14 pares por tema + 5 grifos por tema), cores institucionais, fontes e limites do leitor |
 | `tests/unit/preferencesStore.test.ts` | Preferências espelham o SQLite, com aparelho e identidade separados |
+| `tests/unit/devotionalContent.test.ts` | 30 devocionais: ids estáveis, título e reflexão idênticos ao protótipo, nada de texto bíblico nem oração inventada, referências e trechos válidos, capas sem repetição em dias seguidos, procedência; data → devocional (ciclo, mês, ano, antes do início) |
+| `tests/unit/week.test.ts` | Semana de segunda a domingo, troca de mês e ano, ano bissexto, rótulo do mês, dias futuros, saudação por horário e nome |
+| `tests/data/devotionalData.test.ts` | Sessões no SQLite real: abrir idempotente, etapa mais avançada, conclusão permanente após reabrir, semana, isolamento, data inválida; Diário idempotente; migração v3 → v4 preserva o Diário |
+| `tests/integration/home.test.tsx` | Home: primeiro acesso, estados reais (em andamento, concluído, última leitura), dia anterior, dias futuros e semana seguinte bloqueados |
+| `tests/integration/devotional.test.tsx` | Fluxo completo: começar pela Home, Palavra do SQLite, sem barra de abas, sair e retomar (inclusive após reiniciar), Leitura com os registros do leitor e retorno, Reflexão e Oração no Diário sem duplicar, conclusão e Home atualizada, revisita sem duplicar, datas futuras e inválidas |
 | `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
@@ -187,3 +190,41 @@ Preparação: `cd app && npm install && npx expo start --go --clear`; abrir no E
 29. As cinco abas abrem; Perfil, Configurações e "Entrar ou criar conta" continuam como na Etapa 1.
 
 Desempenho (T-PERF), anotar se perceber lentidão: troca de capítulo ≤ 150 ms; busca por palavra ≤ 300 ms após a pausa.
+
+## 10. Roteiro T-DEV — Home e devocional no aparelho (Etapa 3)
+
+**Resultado em aparelho real:** ⏳ pendente — ainda não executado. Registre data, aparelho, sistema e resultado de cada bloco.
+
+Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx expo start --go --clear`. Fazer em Android e, se possível, em iPhone. Ligar o modo avião antes de abrir o app.
+
+**A. Home**
+1. Abrir o app: o Início mostra a data por extenso, "Bom dia!", "Boa tarde!" ou "Boa noite!" conforme o horário do aparelho (com o primeiro nome, se houver nome no Perfil).
+2. Calendário: segunda a domingo, hoje com anel verde, dias futuros esmaecidos e sem resposta ao toque; o mês aparece em cima. "Semana anterior" volta uma semana; "Próxima semana" só funciona depois de voltar.
+3. Cartão do devocional: capa, "Devocional de hoje", título, referência, as quatro etapas e "Começar meu momento". A capa ocupa o topo sem distorção.
+4. "Sua caminhada": sem leitura anterior, "Comece a ler a Bíblia" abre a aba Bíblia. Depois de ler um capítulo, volta ao Início: "Continuar leitura · Livro N · versículo X" abre no mesmo ponto.
+5. "Conheça as jornadas" leva a Explorar (as jornadas chegam na Etapa 4).
+
+**B. Devocional**
+6. "Começar meu momento": tela cheia sem a barra de abas; em cima, X e "Palavra · 1 de 4" com a barra de progresso.
+7. Palavra: capa, título, versículo entre aspas em fonte serifada e a referência. Conferir o versículo na Bíblia: é o mesmo texto.
+8. "Continuar": a troca de etapa é suave (sem animação com "Reduzir movimento" ligado).
+9. Leitura: alguns versículos e o aviso de trecho sugerido. Tocar num versículo → favoritar e grifar; "Abrir capítulo completo" mostra o capítulo com o mesmo grifo e favorito; voltar retorna à Leitura.
+10. Reflexão: o texto do devocional; escrever algo e "Salvar no Diário" → "Salvo no Diário". Alterar o texto → "Atualizar no Diário". Também dá para continuar sem escrever.
+11. Sair pelo X na Reflexão: a Home mostra "Continuar meu momento" e "Próxima etapa: Reflexão"; o calendário mostra o ponto de "em andamento". Fechar o app à força e reabrir: retoma na Reflexão.
+12. Oração: "Um momento de oração pessoal", sem oração pronta. Escrever uma oração e salvar; "Concluir meu momento".
+13. Encerramento: "Seu momento de hoje está guardado", sem confetes; "Voltar ao início": o cartão mostra "Rever devocional" e o dia fica com ✓ no calendário.
+14. Diário: aparecem a reflexão e a oração, com "Devocional “Título”" e a data; abrir um registro mostra a citação e "Abrir na Bíblia". Não há registros repetidos.
+15. "Rever devocional": abre na Palavra; ir até o fim e "Encerrar": continua um único dia concluído.
+16. Tocar num dia anterior da semana: o cartão mostra o devocional daquele dia (outro título e outra capa) e permite começar.
+
+**C. Datas**
+17. Deixar o app aberto e mudar a data do aparelho para o dia seguinte (ou esperar a meia-noite) e voltar ao app: o calendário e o cartão passam para o novo dia; o dia anterior mantém seu estado.
+18. Mudar o fuso horário do aparelho: o "hoje" segue a data local; dias já registrados não mudam de devocional.
+
+**D. Acessibilidade e telas**
+19. Fonte do sistema no máximo: Home, cartão, calendário e as quatro etapas sem textos cortados ou sobrepostos.
+20. TalkBack/VoiceOver: cada dia é anunciado com data, "hoje" e estado; as etapas com "concluída/atual/a fazer"; o X como "Sair do devocional".
+21. Tela pequena (≈ 5,4") e grande (≈ 6,7"): nada atrás do notch ou da barra de gestos.
+
+**E. Regressão**
+22. Repetir os blocos A e B do roteiro T-BIB (§9): leitor, ações do versículo e busca continuam iguais.

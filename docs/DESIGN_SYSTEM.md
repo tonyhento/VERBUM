@@ -230,4 +230,14 @@ Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `Progres
 | `PassageCard` · `PersonalList` | Item e lista paginada de Favoritos, Grifos, Anotações e Diário, com estados vazio, carregando e erro |
 | `HighlightedText` | Resultado de busca com os termos em negrito sobre o amarelo do grifo |
 
+**Componentes do devocional** (`app/src/features/devotional/components/`, Etapa 3):
+
+| Componente | Uso |
+| --- | --- |
+| `WeekCalendar` | Semana de segunda a domingo: hoje (anel verde), concluído (círculo verde com ✓), em andamento (ponto verde), não iniciado (neutro), futuro (esmaecido e bloqueado). Sem vermelho nem cores de erro para dias sem devocional. Rótulo acessível com dia, "hoje" e estado |
+| `StepIndicator` | Palavra · Leitura · Reflexão · Oração com concluída (✓), atual (verde claro) e a fazer |
+| `DevotionalCard` | Hero do protótipo no telefone: capa em cima (fundo `imagePlaceholder` se faltar a imagem), título, referência, etapas e "Começar / Continuar meu momento" ou "Rever devocional" |
+| `DevotionalSteps` | As quatro etapas e o encerramento (✓ discreto, sem confetes, pontos ou rankings) |
+| `JournalNoteBox` | Campo opcional que salva/atualiza um único registro no Diário |
+
 Regra: nenhum componente usa cor ou tamanho literal; tudo vem de `useTheme()`.

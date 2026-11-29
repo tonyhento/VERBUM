@@ -66,6 +66,7 @@ VERBUM/
    │  │  ├─ livro/[book].tsx      grade de capítulos de um livro
    │  │  ├─ leitura/[book]/[chapter].tsx  leitor em tela cheia (D-034), ações do versículo
    │  │  ├─ busca.tsx             busca: referência, livros e texto (D-035)
+   │  │  ├─ devocional/[date].tsx experiência imersiva do devocional (sem abas)
    │  │  ├─ favoritos.tsx · grifos.tsx · anotacoes.tsx  listas pessoais paginadas
    │  │  ├─ registro/[id].tsx     consulta de um registro do Diário
    │  │  └─ +not-found.tsx
@@ -76,11 +77,16 @@ VERBUM/
    │  │  │  └─ components/        componentes da Bíblia: VerseItem, ChapterGrid, AppearanceSheet,
    │  │  │                        PassagePickerSheet, VerseActionsPanel, NoteEditorSheet,
    │  │  │                        JournalSheet, PassageCard, PersonalList, HighlightedText
-   │  │  └─ devotional/           editorialDate (D-012)
+   │  │  └─ devotional/           editorialDate (D-012), content (30 devocionais, capas), week
+   │  │     │                     (semana e saudação), navigation, journalOrigin
+   │  │     └─ components/        WeekCalendar, StepIndicator, DevotionalCard, DevotionalSteps
+   │  │                           (Palavra, Leitura, Reflexão, Oração, encerramento), JournalNoteBox
+   │  ├─ content/                 CONTEÚDO EDITORIAL VERSIONADO: devotionals.json (gerado)
    │  ├─ theme/                   DESIGN TOKENS: colors, typography, metrics, fonts, ThemeProvider
    │  ├─ database/                BANCOS: abertura, migrações, DatabaseProvider, manifesto do banco bíblico
    │  ├─ repositories/            REPOSITÓRIOS: bible, owner, settings, annotations (grifos,
-   │  │                           favoritos, anotações), reading (posição, histórico, lidos), journal
+   │  │                           favoritos, anotações), reading (posição, histórico, lidos), journal,
+   │  │                           devotional (sessões por data, D-040)
    │  ├─ state/                   ESTADO GLOBAL (Zustand): preferências (espelho do SQLite), toast,
    │  │                           userData (sinal de "dados mudaram"; não guarda dados)
    │  ├─ hooks/                   HOOKS: useBibleMeta, useRepositories, useAsyncData, usePagedList, useVerseTexts
@@ -175,8 +181,8 @@ Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e A
 | Tokens CSS | `src/theme/` | ✅ |
 | Imagens WebP | `assets/images/` | ✅ copiadas |
 | `plainVerse` | `features/bible/verseText.ts` | ✅ |
-| `dist/devotionals.js` | `src/content/devotionals.json` | 🔜 Etapa 3 |
-| `plans` de `app.js` | `src/content/plans.json` | 🔜 Etapa 5 |
+| `dist/devotionals.js` | `src/content/devotionals.json` via `scripts/build-devotionals.mjs` | ✅ |
+| `plans` de `app.js` | `src/content/plans.json` | 🔜 Etapa 4 (Explore & Journeys) |
 | Plano anual | `features/plans/annual.ts` | 🔜 Etapa 5 |
 | Busca textual offline (FTS5) | `features/bible/search.ts` + `bibleRepository.searchVerses` + `app/busca.tsx` | ✅ |
 | Identificadores antigos (`JOH-3/16`, `salmo23`) | `features/bible/legacy.ts` + tabela `legacy_ids` | ✅ |

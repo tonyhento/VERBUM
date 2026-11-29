@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 29/11/2026 · **Etapa atual:** 3 (Home & Devotional) — preparação. Etapa 2 **informada como concluída pelo responsável pelo produto em 29/11/2026**; o roteiro T-BIB não tem resultados registrados (ver §Revisão da Etapa 2). Etapa 1 concluída e validada em aparelho físico.
+**Atualizado em:** 29/11/2026 · **Etapa atual:** 3 (Home & Devotional) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-DEV em TESTING.md §10). Etapa 2 informada como concluída pelo responsável (roteiro T-BIB não executado). Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -111,14 +111,73 @@ Commits: `55d801f` 2.1 Bible Library · `2846852` 2.2 Scripture Reader · `566d0
 
 A Etapa 3 começa com essas pendências em aberto; nenhuma delas bloqueia o desenvolvimento local, mas os itens de aparelho devem ser executados antes de publicar.
 
+### Etapa 3 — Home & Devotional
+
+Situação: **implementada**; testes automatizados e de ambiente simulado aprovados; **nenhum teste em aparelho físico ainda** (roteiro T-DEV aguarda o responsável).
+
+Commits: `1b42d78` 3.1 · `7b5293a` refatoração das ações do versículo · `ae6db6f` 3.2 · `b31bb6d` 3.3 · `a84a77b` 3.4 · `3461fdc` 3.5 · 3.6 QA (documentação).
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| 223 testes em 29 suítes, TypeScript (app + testes), lint | Automatizado (2 execuções completas seguidas) | ✅ |
+| `expo export` Android e iOS (Hermes, 5,7 MB cada; 5 imagens e banco bíblico empacotados) | Ambiente simulado | ✅ |
+| `expo-doctor` sem acesso à API do Expo | Ambiente simulado | ⚠️ 18/20; as 2 restantes dependem de rede |
+| SQLite: migração v4, sessões, Diário idempotente, isolamento | Simulado (`node:sqlite`, D-027) | ✅ — ⚠️ expo-sqlite nativo não executado |
+| Revisão visual, modo avião, fontes ampliadas, leitores de tela, telas pequena e grande, Android e iOS | **Aparelho físico** | ⏳ Pendente (roteiro T-DEV) |
+
+#### Critérios de aceite
+
+| Critério | Status | Evidência |
+| --- | --- | --- |
+| Carregamento da Home | Implementado | `home.test.tsx`, `app.test.tsx` |
+| Saudação pelo horário local | Implementado | `week.test.ts` (5h, 11h, 12h, 17h, 18h, 0h, 4h; nome) |
+| Calendário semanal, troca de mês e ano | Implementado | `week.test.ts` (seg–dom, nov→dez, dez→jan, 29/02); `home.test.tsx` |
+| Seleção de dias anteriores | Implementado | `home.test.tsx` (dia anterior concluído → "Rever devocional"); futuros bloqueados |
+| Troca do devocional diário e associação estável data → conteúdo | Implementado | `devotionalContent.test.ts` (ciclo, mês, ano, antes do início, 120 dias sem repetição) |
+| Alternância de imagens | Implementado | Capa fixa por devocional, nunca igual em dias seguidos (teste) |
+| Navegação pelas quatro etapas | Implementado | `devotional.test.tsx` |
+| Saída e retomada | Implementado | `devotional.test.tsx` (sair na Reflexão → Home "Continuar" → reabrir na Reflexão) |
+| Conclusão persistente, sem duplicação | Implementado | `devotionalData.test.ts` (reabrir arquivo), `devotional.test.tsx` (revisita) |
+| Integração com o leitor bíblico | Implementado | Favorito feito na Leitura aparece no leitor; "Abrir capítulo completo" e retorno à etapa |
+| Reflexões no Diário; oração pessoal | Implementado | `devotional.test.tsx` (salvar, atualizar sem duplicar, oração, origem no Diário) |
+| Atualização da Home após conclusão | Implementado | `devotional.test.tsx` (cartão "Rever devocional", calendário "concluído") |
+| Continuação da leitura bíblica | Implementado | `home.test.tsx` (posição real; sem histórico: orientação, sem referência fictícia) |
+| Isolamento por identidade | Implementado | `devotionalData.test.ts` |
+| Modo avião | Implementado (por construção) | Nenhuma chamada de rede; ⏳ confirmar no aparelho |
+| Sem regressão na Etapa 2 | Implementado | Testes do leitor, ações e busca aprovados após a refatoração `useVerseActions` |
+| Acessibilidade; dimensões de tela | Parcial | Rótulos (dias, etapas, progresso), alvos ≥ 44 pt, reduzir movimento; ⏳ conferir no aparelho |
+
+| Item | Status | Observação |
+| --- | --- | --- |
+| 30 devocionais versionados (D-038) | Implementado | Texto do protótipo intacto; procedência e hash registrados |
+| Introdução, tema, pergunta, oração, duração, referências complementares | Pendente (editorial) | `null` com status de revisão; nada inventado |
+| Trecho da Leitura | Provisório | Versículo central ± 2, sinalizado na tela (D-039) |
+| Oração (D-020) | Parcial | Estrutura pronta; convite à oração pessoal e registro opcional; orações não escritas |
+| Jornada ativa na Home | Pendente (Etapa 4) | Estado vazio funcional que leva a Explorar |
+| Onboarding (boas-vindas, nome) e "Palavra do dia" | Pendente | Previstos no roadmap antigo, não pedidos no briefing da Etapa 3 |
+| Indicadores da Caminhada | Parcial | Dados prontos (`completedHistory`, `completedCount`); tela na Etapa 4 |
+
+#### Pendências que continuam bloqueando a publicação (29/11/2026)
+
+| Pendência | Referência | Bloqueia |
+| --- | --- | --- |
+| Licença da Bíblia Livre (CC BY 3.0 BR × 4.0) e texto de créditos | D-019 | Publicação |
+| Comparação integral com a fonte oficial e revisão humana da errata (414 correções) | D-003, D-018 | Publicação |
+| Procedência e licença das 5 imagens | ASSET_INVENTORY.md §1 | Publicação (não os testes locais) |
+| Logotipo e ícones definitivos | ASSET_INVENTORY.md §2 | Publicação |
+| Tema escuro | D-010 | Exposição do tema escuro |
+| Orações dos 30 devocionais e revisão editorial (introduções, perguntas, trechos) | D-020, D-038, D-039 | Conteúdo definitivo do devocional |
+| Validação em aparelho: T-BIB (Etapa 2) e T-DEV (Etapa 3) | TESTING.md §9–10 | Considerar as etapas aprovadas em aparelho |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
 | --- | --- | --- |
 | Bíblia (leitura, busca, ações do versículo) | Implementado | Etapa 2; aguarda T-BIB no aparelho |
-| Onboarding / Início / Devocional | Pendente | Etapa 3; orações dependem de D-020 |
-| Diário | Pendente | Etapa 4 |
-| Explorar / Caminhada | Pendente | Etapa 5 |
+| Início / Devocional | Implementado | Etapa 3; aguarda T-DEV; orações dependem de D-020 |
+| Onboarding | Pendente | Não incluído no briefing da Etapa 3 |
+| Diário completo | Pendente | Etapa 5 (registros da Bíblia e do devocional já existem) |
+| Explorar / Jornadas / Caminhada | Pendente | Etapa 4 — Explore & Journeys |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
 | Login (Apple, Google, e-mail com código) | Bloqueado | Supabase e credenciais não configurados (fora do escopo da Etapa 1) |
 | Sincronização | Bloqueado | Supabase não configurado |
@@ -188,3 +247,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 28/11/2026 | 1 — Validação no aparelho | Checklist de 19 itens aprovado pelo responsável pelo produto no Expo Go | Aparelho físico (responsável) |
 | 28/11/2026 | 2 — Bible Experience (2.1–2.5) | Biblioteca, leitor, ações do versículo, Favoritos/Grifos/Anotações, registro no Diário, busca por referência e texto, banco do usuário v3 | `npm run verify`: 181 testes em 23 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-BIB no aparelho |
 | 29/11/2026 | 2 — Correção após o 1º teste no aparelho | No Android, as linhas dos versículos se sobrepunham no leitor: o número do versículo (Text aninhado) tinha entrelinha 12, e o Android aplica a entrelinha do trecho aninhado ao parágrafo inteiro | Aparelho físico (responsável); corrigido; teste de regressão `tests/components/verseItem.test.tsx` |
+| 29/11/2026 | 3 — Home & Devotional (3.1–3.6) | Conteúdo versionado dos 30 devocionais, Home com calendário e saudação, fluxo em 4 etapas, integração com Bíblia e Diário, retomada e conclusão, banco do usuário v4 | `npm run verify`: 223 testes em 29 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-DEV no aparelho |

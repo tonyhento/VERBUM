@@ -1,6 +1,6 @@
 # VERBUM — Inventário de recursos visuais e de conteúdo
 
-**Atualizado em:** 28/11/2026 · Regra: nenhum recurso vai para uma versão publicada com status diferente de **Verificado**.
+**Atualizado em:** 29/11/2026 · Regra: nenhum recurso vai para uma versão publicada com status diferente de **Verificado**.
 
 Status possíveis: `Verificado` (origem e licença confirmadas) · `Pendente de verificação` (em uso no desenvolvimento, bloqueia publicação) · `Provisório` (substituição prevista).
 
@@ -10,11 +10,13 @@ As cinco imagens foram copiadas **sem alteração** de `prototype/dist/` para `a
 
 | Nome | Localização no app | Original | Dimensões / tamanho | SHA-256 (início) | Finalidade | Origem | Licença / autorização | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `vale.webp` | `app/assets/images/` | `prototype/dist/` | 1500×1000 · 119 KB | `0fb1f8425533dd6f` | Capa do devocional (rodízio diário); capa original do protótipo | Não documentada | Não documentada | **Pendente de verificação** |
-| `devocional-livro.webp` | `app/assets/images/` | `prototype/dist/` | 1224×426 · 86 KB | `4c68ef386655aa4c` | Capa do devocional (rodízio diário) | Não documentada | Não documentada | **Pendente de verificação** |
-| `devocional-arco.webp` | `app/assets/images/` | `prototype/dist/` | 1224×361 · 20 KB | `1bbe38d33a5189fb` | Capa do devocional (rodízio diário) | Não documentada | Não documentada | **Pendente de verificação** |
-| `devocional-paginas.webp` | `app/assets/images/` | `prototype/dist/` | 1224×401 · 34 KB | `7b66ab12ae0e1a73` | Capa do devocional (rodízio diário) | Não documentada | Não documentada | **Pendente de verificação** |
-| `ovelha.webp` | `app/assets/images/` | `prototype/dist/` | 420×420 · 19 KB | `1d2376af2f92ee04` | Ilustração afetiva em estados vazios e no onboarding (em uso: Diário vazio) | Não documentada | Não documentada | **Pendente de verificação** |
+| `vale.webp` | `app/assets/images/` | `prototype/dist/` | 1500×1000 · 119 KB | `0fb1f8425533dd6f` | Capa fixa de 10 devocionais (temas de descanso, esperança e caminho); capa original do protótipo | Não documentada | Não documentada | **Pendente de verificação** |
+| `devocional-livro.webp` | `app/assets/images/` | `prototype/dist/` | 1224×426 · 86 KB | `4c68ef386655aa4c` | Capa fixa de 5 devocionais (crescimento, fé, trabalho) | Não documentada | Não documentada | **Pendente de verificação** |
+| `devocional-arco.webp` | `app/assets/images/` | `prototype/dist/` | 1224×361 · 20 KB | `1bbe38d33a5189fb` | Capa fixa de 9 devocionais (Cristo, graça, salvação) | Não documentada | Não documentada | **Pendente de verificação** |
+| `devocional-paginas.webp` | `app/assets/images/` | `prototype/dist/` | 1224×401 · 34 KB | `7b66ab12ae0e1a73` | Capa fixa de 6 devocionais (oração, Palavra, lembrança) | Não documentada | Não documentada | **Pendente de verificação** |
+| `ovelha.webp` | `app/assets/images/` | `prototype/dist/` | 420×420 · 19 KB | `1d2376af2f92ee04` | Ilustração afetiva em estados vazios e no onboarding (em uso: Diário vazio; não usada na Home) | Não documentada | Não documentada | **Pendente de verificação** |
+
+Distribuição das capas (Etapa 3, D-041): definida por devocional em `app/src/content/devotionals.json` (campo `cover`) e conferida por teste — nenhuma capa se repete em dias seguidos, inclusive do 30 para o 1. Nenhuma imagem nova foi baixada ou criada.
 
 Ação necessária: informar como cada imagem foi obtida (criação própria, gerada por ferramenta, banco de imagens, contratação) e os termos que permitem distribuí-la num app público. Até lá, as imagens podem ser usadas no desenvolvimento, mas bloqueiam a publicação.
 
@@ -40,6 +42,6 @@ Ação necessária: informar como cada imagem foi obtida (criação própria, ge
 | --- | --- | --- | --- | --- | --- |
 | Bíblia Livre, fev/2018 | `prototype/dist/bible.js` → `app/assets/db/bible-blivre-2018.db` | Texto bíblico | eBible.org (`porbr2018`) | CC BY — versão a confirmar (D-019) | **Pendente**: licença (D-019) e comparação integral com a fonte oficial (D-003) |
 | Errata do VERBUM | `app/scripts/data/errata-blivre-2018.json` | Correções auditáveis | Projeto VERBUM | Obra derivada sob a licença da BLIVRE | Aprovada provisoriamente (D-018) |
-| Devocionais (30) | `prototype/dist/devotionals.js` | Devocional diário | Adaptação própria de C. H. Spurgeon, *Morning and Evening* (domínio público) | Texto próprio | Pendente de revisão editorial; orações ainda não existem (D-020) |
+| Devocionais (30) | `prototype/dist/devotionals.js` → `app/src/content/devotionals.json` (gerado por `scripts/build-devotionals.mjs`, SHA-256 da origem registrado) | Devocional diário | Adaptação própria de C. H. Spurgeon, *Morning and Evening* (domínio público; fonte CCEL citada) | Texto próprio | Pendente de revisão editorial; orações, introduções, perguntas e curadoria dos trechos ainda não existem (D-020, D-038, D-039) |
 
 O relatório técnico do banco bíblico está em `app/scripts/reports/bible-validation-report.md`.

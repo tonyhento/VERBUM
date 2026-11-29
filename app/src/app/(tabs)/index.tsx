@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { BookOpen, Compass } from 'lucide-react-native';
-import { useState } from 'react';
-import { View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AppState, View } from 'react-native';
 
 import { ErrorState, ListGroup, ListItem, LoadingState, Screen, ScreenIntro, SectionHeader } from '@/components';
 import { bibleRoutes, readerHref } from '@/features/bible/navigation';
@@ -50,6 +50,15 @@ export default function HomeScreen() {
     ]);
     return { sessions, position, selectedSession };
   }, [devotional, reading, weekStart, selected]);
+
+  // Ao voltar do segundo plano, relê os dados (e o "hoje", caso a data tenha mudado).
+  const reload = data.reload;
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') reload();
+    });
+    return () => sub.remove();
+  }, [reload]);
 
   const statuses: Record<string, DayStatus> = {};
   for (const s of data.data?.sessions ?? []) statuses[s.editorialDate] = statusOf(s);

@@ -16,18 +16,23 @@ Boas-vindas ("Um momento com Deus")
 - Sem Supabase configurado, Google e conta própria aparecem desativados com a mensagem "Disponível em breve. Você já pode usar o VERBUM sem conta." (nunca simular sucesso).
 - Reaberturas posteriores vão direto para a Home.
 
-## F2. Momento diário (proposta, evolui o protótipo)
+## F2. Momento diário — ✅ implementado (Etapa 3)
 
 ```
-Home ──► cartão "Devocional do dia" ──► [1 Palavra] ──► [2 Leitura] ──► [3 Reflexão] ──► [4 Oração] ──► Concluído
-                                          versículo-     passagem        texto +          oração        check + háptica
-                                          chave          completa        pergunta         sugerida      "Escrever no diário"
+Home ──► calendário semanal (seg–dom; dias anteriores revisitáveis, futuros bloqueados)
+     ──► cartão do devocional: Começar / Continuar meu momento / Rever devocional
+     ──► /devocional/[data] (sem barra de abas; X para sair; progresso "Etapa · n de 4")
+          [1 Palavra]     capa · título · versículo central do SQLite · introdução (quando houver)
+          [2 Leitura]     trecho do SQLite (provisório, D-039) · mesmas ações do leitor · Abrir capítulo completo
+          [3 Reflexão]    texto do devocional · pergunta (quando houver) · registro opcional no Diário
+          [4 Oração]      convite à oração pessoal (D-020) · oração opcional no Diário · Concluir meu momento
+     ──► Encerramento: "Seu momento de hoje está guardado" · Voltar ao início · Rever devocional
 ```
 
-- O progresso de etapa é salvo; ao voltar, o botão mostra "Continuar" e abre na etapa onde parou.
-- Em Reflexão e Oração: "Escrever no diário" cria um registro do tipo correspondente já vinculado à referência do dia.
-- Concluído: o dia é marcado na Caminhada e no calendário semanal da Home.
-- Rever: devocional concluído abre em modo leitura com "Rever".
+- Cada mudança de etapa é gravada; sair e voltar (ou reiniciar o app) retoma na mesma etapa. A Home mostra "Continuar meu momento" e a próxima etapa.
+- Concluir grava a data uma única vez. Rever um dia concluído abre na Palavra e não desfaz nem duplica nada.
+- Reflexão e oração vão ao Diário como registros ligados ao devocional, à data e ao versículo central; salvar de novo atualiza o mesmo registro.
+- Depois de "Abrir capítulo completo", voltar retorna à etapa Leitura.
 
 ## F3. Leitura da Bíblia — ✅ implementado (Etapa 2)
 

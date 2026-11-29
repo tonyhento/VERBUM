@@ -91,7 +91,7 @@ O app recopia o banco quando o `buildId` do manifesto muda.
 
 Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`, cada uma numa transação exclusiva.
 
-**Implementado (versão 3):**
+**Implementado (versão 4):**
 
 ```sql
 -- v1
@@ -128,6 +128,15 @@ A v2 move `displayName` e `readerFontSize` existentes para o visitante e grava `
 | `chapter_completions` | `UNIQUE (owner_id, translation_id, book, chapter)` | Capítulo **lido** só por ação explícita; abrir ≠ concluir |
 
 Índices: `(owner_id, translation_id, book, chapter)` em grifos, favoritos e anotações (carregar um capítulo); `(owner_id, created_at)` no Diário; `entry_id` nas referências; última abertura em `chapter_visits`. Testes: `tests/data/userDatabase.test.ts` (migração v2 → v3 preserva dados) e `tests/data/userBibleData.test.ts`.
+
+**v4 — devocional diário (D-040, Etapa 3), só aditiva.**
+
+| Tabela / coluna | Chave e restrições | Observação |
+| --- | --- | --- |
+| `devotional_sessions` | `UNIQUE (owner_id, editorial_date)`; `editorial_date` no formato AAAA-MM-DD; `current_step` e `furthest_step IN ('word','reading','reflection','prayer')` | Uma sessão por identidade e dia; guarda `devotional_id` e `content_version` do dia; `completed_at` gravado uma vez; não iniciado = sem linha |
+| `journal_entries.source_ref` | índice único parcial `(owner_id, source, source_ref, kind) WHERE source_ref IS NOT NULL AND deleted_at IS NULL` | `"<devocional>@<data>"`: no máximo uma reflexão e uma oração por devocional e dia |
+
+Histórico de conclusões = sessões com `completed_at` (base da Caminhada). Testes: `tests/data/devotionalData.test.ts` (inclui migração v3 → v4).
 
 O restante desta seção é a proposta para as próximas etapas; todas as tabelas de dados pessoais terão `owner_id`.
 
@@ -175,15 +184,7 @@ CREATE TABLE plan_progress (       -- jornadas, estudos e plano anual
   UNIQUE (owner_id, plan_id, item_id)
 );
 
-CREATE TABLE devotional_progress (
-  ...comuns,
-  editorial_date TEXT NOT NULL,   -- '2026-11-28'
-  devotional_id  TEXT NOT NULL,
-  current_step   TEXT NOT NULL CHECK (current_step IN ('word','reading','reflection','prayer')),
-  completed_at   TEXT,
-  seconds_spent  INTEGER NOT NULL DEFAULT 0,
-  UNIQUE (owner_id, editorial_date)
-);
+-- devotional_progress: substituída por devotional_sessions (v4, implementada).
 
 CREATE TABLE sync_cursor (owner_id TEXT PRIMARY KEY, table_name TEXT, cursor TEXT);
 ```

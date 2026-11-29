@@ -78,11 +78,14 @@ Perfil → Fontes, licenças e créditos. Ao copiar ou compartilhar um versícul
 | Fonte citada | ccel.org (`spurgeon/morn_eve`) |
 | Natureza do texto no app | Adaptações curtas e originais em português, escritas para o VERBUM |
 | Ciclo | 30 dias, a partir de 26/11/2026 |
+| No app (Etapa 3) | `app/src/content/devotionals.json`, gerado por `app/scripts/build-devotionals.mjs` sem alterar título nem reflexão; registra o SHA-256 do arquivo de origem, a versão do conteúdo (`contentVersion`) e, por devocional, `editorialVersion` e `review` (status e campos pendentes) |
+| Texto bíblico | Não é copiado: o versículo central e o trecho da Leitura são lidos do banco SQLite validado |
 
 **Pendências de conteúdo:**
 
-1. Escrever a etapa **Oração** para os 30 devocionais (requisito DEV-01).
-2. Definir o versículo-chave (Palavra) e a passagem ampliada (Leitura) de cada dia.
+1. Escrever a etapa **Oração** para os 30 devocionais (requisito DEV-01, D-020). Até lá o app mostra só um convite à oração pessoal; ao preencher o campo `prayer`, a oração aparece sem mudar o fluxo.
+2. Definir a passagem ampliada (Leitura) de cada dia: hoje é provisória — versículo central ± 2 (D-039) — e sinalizada como em revisão na tela.
+2a. Introduções, temas, perguntas de reflexão, referências complementares e duração estimada: não existem no protótipo e não foram escritas (D-038).
 3. Revisão editorial interdenominacional: Spurgeon foi pregador batista de tradição reformada; as adaptações atuais são pastorais e sem pontos de disputa, mas toda nova adaptação deve evitar temas controversos entre denominações.
 4. Marcar sempre, na interface, o que é texto bíblico e o que é reflexão.
 

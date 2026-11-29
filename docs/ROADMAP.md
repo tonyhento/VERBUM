@@ -35,24 +35,29 @@ Dividida em 2.1 Bible Library · 2.2 Scripture Reader · 2.3 Verse Actions · 2.
 - Histórico de leitura.
 - **Critério de saída:** roteiros T-BIB de TESTING.md aprovados, offline em modo avião.
 
-## Etapa 3 — Onboarding, Início e Devocional (M)
+## Etapa 3 — Home & Devotional (M) — ✅ implementada (29/11/2026); aguarda validação no aparelho (roteiro T-DEV)
 
-- Boas-vindas, nome, configuração opcional (preservando o visual do protótipo).
-- Home: saudação, data, calendário semanal, devocional do dia com capa, palavra do dia, continuar leitura, jornada atual.
-- Devocional em 4 etapas com retomada e conclusão; data editorial conforme D-012.
-- **Dependência:** conteúdo da etapa "Oração" para os devocionais (CONTENT_AND_LICENSING.md).
+Partes: 3.1 Daily Content Engine · 3.2 Home Experience · 3.3 Devotional Flow · 3.4 Bible & Journal Integration · 3.5 Progress & Completion · 3.6 Quality Assurance.
 
-## Etapa 4 — Diário (M)
+- Home: saudação pelo horário, data, calendário semanal, devocional do dia com capa e três estados, continuar leitura, sugestão de jornadas.
+- Devocional em 4 etapas com retomada e conclusão; data editorial conforme D-012 e D-041.
+- **Não incluídos nesta etapa** (o briefing da Etapa 3 não os pediu): onboarding (boas-vindas e nome) e o cartão "Palavra do dia" do protótipo. Ficam pendentes para uma etapa a definir.
+- **Dependência editorial que continua:** orações dos 30 devocionais (D-020), introduções, perguntas de reflexão e curadoria dos trechos de leitura (D-038, D-039).
 
-- Lista, filtros (reflexões, orações, favoritos), busca local, criar/editar/excluir, rascunhos.
-- Registros vinculados a referências (citação congelada).
-- Estado vazio com a ovelha.
+> **Ordem das próximas etapas:** o briefing da Etapa 3 chama a etapa seguinte de "Etapa 4 — Explore & Journeys". Por isso, Explorar passou a ser a Etapa 4 e o Diário completo a Etapa 5 (antes era o contrário).
 
-## Etapa 5 — Explorar e Caminhada (M)
+## Etapa 4 — Explore & Journeys (M)
 
 - Jornadas, estudos e "Bíblia em um ano" com as regras do protótipo.
 - Conteúdo introdutório "Por onde começar".
-- Caminhada: jornada atual, planos, calendário, histórico, indicadores sem punição, tempo dedicado.
+- Cartão de jornada ativa na Home (hoje é um estado vazio funcional que leva a Explorar).
+- Caminhada: jornada atual, planos, calendário, histórico (já há o histórico de devocionais concluídos), indicadores sem punição, tempo dedicado.
+
+## Etapa 5 — Diário (M)
+
+- Lista, filtros (reflexões, orações, favoritos), busca local, criar/editar/excluir, rascunhos.
+- Registros vinculados a referências (citação congelada) — já usados pela Bíblia e pelo devocional.
+- Estado vazio com a ovelha.
 
 ## Etapa 6 — Perfil, tema escuro, conta e sincronização (G)
 
