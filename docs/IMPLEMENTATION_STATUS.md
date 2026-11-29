@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 28/11/2026 · **Etapa atual:** 2 (Bible Experience) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-BIB em TESTING.md §9). Etapa 1 concluída e validada em aparelho físico.
+**Atualizado em:** 29/11/2026 · **Etapa atual:** 3 (Home & Devotional) — preparação. Etapa 2 **informada como concluída pelo responsável pelo produto em 29/11/2026**; o roteiro T-BIB não tem resultados registrados (ver §Revisão da Etapa 2). Etapa 1 concluída e validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -96,6 +96,20 @@ Commits: `55d801f` 2.1 Bible Library · `2846852` 2.2 Scripture Reader · `566d0
 | Histórico: última leitura, capítulos visitados, posição aproximada, lidos, última atividade | Implementado | `chapter_visits` agregado; aberto ≠ concluído |
 | Tema escuro | Parcial | Variantes de grifo propostas e testadas; não exposto (D-010) |
 | Testes E2E (Maestro) | Pendente | Sem Maestro neste ambiente; o roteiro T-BIB cobre os fluxos |
+
+#### Revisão da Etapa 2 antes da Etapa 3 (29/11/2026)
+
+| Item | Situação real |
+| --- | --- |
+| Implementação 2.1–2.5 | Concluída; 184 testes em 24 suítes, TypeScript e lint aprovados (último commit `43e5d16`) |
+| Teste em aparelho físico | Um relato do responsável (Android): linhas sobrepostas no leitor. Corrigido em `43e5d16`; **a correção não foi confirmada no aparelho** |
+| Roteiro T-BIB (29 passos) | **Sem resultados registrados.** Não considerado aprovado |
+| iOS | Nunca executado em aparelho |
+| expo-sqlite nativo, folha de compartilhar, háptica, gestos, TalkBack/VoiceOver | Não verificados em aparelho |
+| `expo-doctor` | 18/20 sem rede; as 2 restantes nunca rodaram com internet |
+| Pendências que continuam | D-003 (fonte oficial), revisão humana da errata, D-019 (licença e créditos), D-010 (tema escuro), Maestro/E2E não configurado |
+
+A Etapa 3 começa com essas pendências em aberto; nenhuma delas bloqueia o desenvolvimento local, mas os itens de aparelho devem ser executados antes de publicar.
 
 ### Etapas seguintes
 
