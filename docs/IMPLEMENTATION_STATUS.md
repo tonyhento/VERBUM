@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — **6.1 Cloud Foundation implementada**; projeto Supabase `verbum-dev` criado pelo responsável e app ligado a ele (`app/.env`); migrações aplicadas, Security Advisor sem problemas e 175 verificações de RLS aprovadas no projeto real; falta só confirmar a leitura pelo app (`npm run check:cloud`) antes da 6.2. v1.0 somente Android por APK (D-053). Etapa 5 concluída (confirmada pelo responsável). Etapa 4 implementada, T-EXP não executado. Etapa 3 aprovada. Etapa 1 validada em aparelho físico.
+**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — **6.1 Cloud Foundation concluída e validada no projeto real**; projeto Supabase `verbum-dev` criado pelo responsável e app ligado a ele (`app/.env`); migrações aplicadas, Security Advisor sem problemas, 175 verificações de RLS aprovadas no projeto real e conexão do app confirmada (`npm run check:cloud`). Próxima: 6.2. v1.0 somente Android por APK (D-053). Etapa 5 concluída (confirmada pelo responsável). Etapa 4 implementada, T-EXP não executado. Etapa 3 aprovada. Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -274,7 +274,7 @@ Escopo de plataforma alterado pelo responsável (D-053): v1.0 só Android, por A
 
 #### 6.1 — Cloud Foundation (30/11/2026)
 
-Situação: **implementada e testada localmente.** Projeto `verbum-dev` (plano Free) criado pelo responsável em 30/11/2026, e o app ligado a ele por `app/.env` (fora do Git). Em 30/11/2026, no PC do responsável (o ambiente do Claude não alcança `*.supabase.co`), foram feitos três passos. Saída registrada pelo responsável:
+Situação: **concluída** — testada localmente e validada no projeto real `verbum-dev`. Projeto `verbum-dev` (plano Free) criado pelo responsável em 30/11/2026, e o app ligado a ele por `app/.env` (fora do Git). Em 30/11/2026, no PC do responsável (o ambiente do Claude não alcança `*.supabase.co`), foram feitos três passos. Saída registrada pelo responsável:
 
 - migrações aplicadas com o CLI 3.4.0;
 - Security Advisor rodado;
@@ -292,7 +292,7 @@ Situação: **implementada e testada localmente.** Projeto `verbum-dev` (plano F
 | Migrações aplicadas (`db push --remote`); `migration list --remote` mostra 20261130160000 e 20261130160100 em Local e Remote | PC do responsável, projeto `verbum-dev` | ✅ |
 | Security Advisor (`db advisors --remote --type security --level warn`): "No issues found" | Projeto `verbum-dev` | ✅ |
 | 175 verificações de RLS no projeto real (`db query --remote`): "RLS: todas as verificações passaram" | Projeto `verbum-dev` (Postgres e `auth` do Supabase) | ✅ |
-| Conexão pelo app (`npm run check:cloud`) | PC do responsável | ⏳ Repetir: a 1ª tentativa não leu o `.env` (gravado com BOM pelo PowerShell 5.1; o verificador usava o leitor do Node; corrigido para usar o leitor do Expo, que é o mesmo do app) |
+| Conexão pelo app (`npm run check:cloud`): `.env` lido, serviço respondendo, chave aceita, e-mail ligado, Google desligado (6.3), 13 tabelas existentes e fechadas para visitantes, "tudo certo" | PC do responsável, 30/11/2026 | ✅ (a 1ª tentativa falhou: o verificador usava o leitor de `.env` do Node, que não tolera o BOM do PowerShell 5.1; corrigido para usar o leitor do Expo) |
 | Migrações conferidas contra a skill oficial `supabase/agent-skills` (RLS em todas as tabelas, GRANTs explícitos, UPDATE com USING + WITH CHECK e política de SELECT, ownership com `(select auth.uid())`, SECURITY DEFINER só em esquema não exposto e sem EXECUTE público) | Revisão | ✅ |
 
 Dependência adicionada: `@supabase/supabase-js` 2.120.0 (JavaScript puro, sem código nativo). Polyfill de URL não é necessário no Expo atual. Ainda não é importada por nenhuma tela: o cliente só passa a ser usado na 6.2.

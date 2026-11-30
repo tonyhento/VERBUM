@@ -23,7 +23,9 @@ Estado em 30/11/2026:
 - **Migrações:** ✅ aplicadas.
 - **Security Advisor:** ✅ sem problemas.
 - **Testes de RLS:** ✅ aprovados no projeto.
-- **`npm run check:cloud`:** ⏳ repetir.
+- **`npm run check:cloud`:** ✅ tudo certo (30/11/2026).
+
+**Parte 1 concluída.**
 
 O ambiente do Claude não alcança `*.supabase.co`: o proxy bloqueia. Por isso os comandos abaixo rodam no seu PC.
 
