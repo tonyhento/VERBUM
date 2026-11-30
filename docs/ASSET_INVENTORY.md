@@ -18,6 +18,8 @@ As cinco imagens foram copiadas **sem alteração** de `prototype/dist/` para `a
 
 Distribuição das capas (Etapa 3, D-041): definida por devocional em `app/src/content/devotionals.json` (campo `cover`) e conferida por teste — nenhuma capa se repete em dias seguidos, inclusive do 30 para o 1. Nenhuma imagem nova foi baixada ou criada.
 
+Explorar (Etapa 4): as mesmas imagens servem de capa para jornadas, estudos e o plano anual (definidas em `explore.json` e `plan-biblia-em-um-ano.json`); nenhuma imagem nova.
+
 Ação necessária: informar como cada imagem foi obtida (criação própria, gerada por ferramenta, banco de imagens, contratação) e os termos que permitem distribuí-la num app público. Até lá, as imagens podem ser usadas no desenvolvimento, mas bloqueiam a publicação.
 
 ## 2. Identidade

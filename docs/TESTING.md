@@ -85,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 223 testes em 29 suítes (Etapas 1 a 3)
+## 7. Suítes existentes — 247 testes em 32 suítes (Etapas 1 a 4)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -113,6 +113,9 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/data/devotionalData.test.ts` | Sessões no SQLite real: abrir idempotente, etapa mais avançada, conclusão permanente após reabrir, semana, isolamento, data inválida; Diário idempotente; migração v3 → v4 preserva o Diário |
 | `tests/integration/home.test.tsx` | Home: primeiro acesso, estados reais (em andamento, concluído, última leitura), dia anterior, dias futuros e semana seguinte bloqueados |
 | `tests/integration/devotional.test.tsx` | Fluxo completo: começar pela Home, Palavra do SQLite, sem barra de abas, sair e retomar (inclusive após reiniciar), Leitura com os registros do leitor e retorno, Reflexão e Oração no Diário sem duplicar, conclusão e Home atualizada, revisita sem duplicar, datas futuras e inválidas |
+| `tests/unit/exploreCatalog.test.ts` | Catálogo idêntico ao protótipo (títulos, lições, perguntas, orientações), ids estáveis, nada inventado, passagens no banco, plano anual (365 dias, 1.189 capítulos únicos), busca local |
+| `tests/data/contentData.test.ts` | Participação idempotente, jornada principal, abrir ≠ concluir, conclusão e reabertura do arquivo, pausa/encerramento/recomeço com histórico, plano (marcar/desmarcar), salvos, isolamento, catálogo × diário, migração v4 → v5 |
+| `tests/integration/explore.test.tsx` | Explorar, jornada com passagem do banco e Diário, Início com a jornada principal, pausa e encerramento com confirmação, plano (dia atual e dias seguintes), busca, salvos, devocional pelo catálogo, origem no Diário |
 | `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
@@ -228,3 +231,42 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
 
 **E. Regressão**
 22. Repetir os blocos A e B do roteiro T-BIB (§9): leitor, ações do versículo e busca continuam iguais.
+
+## 11. Roteiro T-EXP — Explorar no aparelho (Etapa 4)
+
+**Resultado em aparelho real:** ⏳ pendente — ainda não executado. Registre data, aparelho, sistema e resultado de cada bloco.
+
+Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --go --clear`. Ligar o modo avião antes de abrir.
+
+**A. Explorar**
+1. Aba Explorar: "Explorar", texto de introdução, busca, "Seus salvos · Nenhum ainda", quatro categorias com cores diferentes, "Comece por aqui" com capa e as seções Jornadas (3), Estudos bíblicos (2), Planos de leitura (1) e Devocionais.
+2. Tocar em cada categoria: a lista abre com o título da categoria; nada cortado a 360 dp.
+
+**B. Jornada**
+3. Abrir "Conhecendo Jesus": capa, "Jornada · 7 etapas", descrição, passagens e as 7 etapas.
+4. "Começar jornada": abre a Etapa 1 com Marcos 1:14–20 em fonte serifada, "Abrir na Bíblia", "Para refletir".
+5. Tocar num versículo, grifar e favoritar; "Abrir na Bíblia" mostra o mesmo grifo; voltar retorna à etapa.
+6. Escrever uma resposta e "Salvar no Diário"; "Concluir etapa": vai para a Etapa 2. Voltar à jornada: "1 de 7 etapas concluídas".
+7. Início: "Sua jornada" mostra "Conhecendo Jesus", "Etapa 2 de 7 · Jesus acolhe quem precisa", a barra de progresso e "Continuar jornada".
+8. Na jornada: "Pausar" → "Retomar"; o progresso continua. "Encerrar": aparece a confirmação explicando que etapas e Diário ficam guardados; confirmar → "Começar de novo"; o Início volta ao convite.
+9. Fechar o app à força e reabrir: participação, etapas concluídas e Diário continuam.
+
+**C. Estudo**
+10. "Como ler a Bíblia" → Lição 1: passagem (Lucas 10:25–37), "Explicação" separada do texto bíblico e "Para refletir".
+
+**D. Plano**
+11. "Bíblia em um ano": progresso "0 de 365 dias", "Começar plano" → Dia 1 (Gênesis 1–3).
+12. Tocar em "Gênesis 1" abre o leitor; voltar: continua "0 de 3" (ler não marca). Marcar ✓ em Gênesis 1: "1 de 3".
+13. Abrir o Dia 3: aparece "Para marcar estes capítulos, conclua primeiro o dia 1." e não há botões de marcar.
+14. Rolar a lista dos 365 dias: fluida, sem travar.
+
+**E. Devocionais, busca e salvos**
+15. Devocionais: buscar "graça" e abrir "Crescer na graça"; ir até "Concluir meu momento" → "Leitura guardada". No Início, o devocional de hoje **não** aparece como concluído (salvo se for o mesmo e já estivesse concluído).
+16. Busca de Explorar: "Marcos" encontra "Conhecendo Jesus"; "xyzwq" mostra "Nada encontrado".
+17. Salvar um estudo (marcador no topo) e um devocional; "Seus salvos" lista os dois; remover um. Salvar não inicia o conteúdo.
+18. Diário: a reflexão da jornada aparece como "Reflexão · Jornada “Conhecendo Jesus”, etapa 1".
+
+**F. Acessibilidade e telas**
+19. Fonte do sistema no máximo: Explorar, detalhe, etapa e dia do plano sem cortes nem sobreposição.
+20. TalkBack/VoiceOver: cartões anunciam tipo, título, estado e progresso; marcar capítulo é anunciado como caixa de seleção marcada/desmarcada.
+21. Repetir os blocos A e B do T-DEV (§10) e A do T-BIB (§9): sem regressões.

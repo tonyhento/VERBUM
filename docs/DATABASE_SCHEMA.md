@@ -91,7 +91,7 @@ O app recopia o banco quando o `buildId` do manifesto muda.
 
 Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`, cada uma numa transação exclusiva.
 
-**Implementado (versão 4):**
+**Implementado (versão 5):**
 
 ```sql
 -- v1
@@ -138,6 +138,17 @@ A v2 move `displayName` e `readerFontSize` existentes para o visitante e grava `
 
 Histórico de conclusões = sessões com `completed_at` (base da Caminhada). Testes: `tests/data/devotionalData.test.ts` (inclui migração v3 → v4).
 
+**v5 — Explorar (D-044, Etapa 4), só aditiva.** `content_kind IN ('journey','study','plan','devotional')`.
+
+| Tabela | Chave e restrições | Observação |
+| --- | --- | --- |
+| `content_enrollments` | `UNIQUE (owner_id, content_kind, content_id)`; `status IN ('active','paused','completed','ended')`; índice único parcial: uma `is_primary = 1` por identidade | Participação; `current_step_id` (retomada), `content_version`, datas de início, última atividade, pausa, conclusão e encerramento |
+| `content_step_completions` | `UNIQUE (owner_id, content_kind, content_id, step_id)` | Conclusão explícita; desfazer marca `deleted_at`; refazer reaproveita a linha |
+| `saved_content` | `UNIQUE (owner_id, content_kind, content_id)` | Salvos de Explorar (≠ favoritos de versículos) |
+| `activity_log` | `action IN ('started','paused','resumed','step_completed','step_uncompleted','completed','ended','restarted')` | Só inclusão; histórico para a Caminhada |
+
+Diário: registros de Explorar usam `source = 'plan'` e `source_ref = "<tipo>:<conteúdo>/<etapa>"` (D-047). Testes: `tests/data/contentData.test.ts` (inclui migração v4 → v5).
+
 O restante desta seção é a proposta para as próximas etapas; todas as tabelas de dados pessoais terão `owner_id`.
 
 Toda tabela sincronizável tem:
@@ -176,13 +187,7 @@ CREATE TABLE reading_position (
   sync_state  TEXT NOT NULL DEFAULT 'dirty'
 );
 
-CREATE TABLE plan_progress (       -- jornadas, estudos e plano anual
-  ...comuns,
-  plan_id     TEXT NOT NULL,      -- 'conhecendo-jesus' | 'biblia-em-um-ano'
-  item_id     TEXT NOT NULL,      -- 'leitura-3' | 'MRK.4'
-  completed_at TEXT NOT NULL,
-  UNIQUE (owner_id, plan_id, item_id)
-);
+-- plan_progress: substituída por content_enrollments + content_step_completions (v5, implementada).
 
 -- devotional_progress: substituída por devotional_sessions (v4, implementada).
 

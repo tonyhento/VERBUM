@@ -91,6 +91,8 @@ Perfil → Fontes, licenças e créditos. Ao copiar ou compartilhar um versícul
 
 ## 3. Jornadas e estudos
 
+**No app (Etapa 4):** `app/src/content/explore.json` e `plan-biblia-em-um-ano.json`, gerados por `app/scripts/build-explore.mjs` sem alterar o texto; auditoria em `app/scripts/reports/explore-content-report.md`. Pendências editoriais: objetivo espiritual, introdução, oração, tema e duração estimada de cada jornada e estudo (não existem e não foram escritos); revisão editorial das orientações de "Como ler a Bíblia" e das perguntas de reflexão (status `prototype`). As explicações aparecem rotuladas como "Explicação", separadas do texto bíblico.
+
 Conteúdo original do VERBUM, em `app.js` do protótipo:
 
 | Plano | Tipo | Leituras |

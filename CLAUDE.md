@@ -59,6 +59,8 @@ Estrutura completa e regras de camadas: [docs/ARCHITECTURE.md §3](docs/ARCHITEC
 - **Conteúdo espiritual:** os devocionais vêm de `app/src/content/devotionals.json`, gerado por `npm run build:devotionals` a partir do protótipo. Não edite títulos, reflexões nem invente orações, introduções ou perguntas; campos ausentes ficam `null` com status de revisão (D-038). Texto bíblico nunca vai para arquivos editoriais: é sempre lido do SQLite.
 - **Dados pessoais:** grifos, favoritos, anotações, Diário e progresso passam pelos repositórios (`useRepositories`) e pelo SQLite; o Zustand só sinaliza mudanças (`useUserDataStore.bump`). Ações de versículo usam `useVerseActions` — não crie sistemas paralelos.
 - **Testes de integração:** use `until()` (tests/helpers) para esperar o banco; nunca `waitFor(async …)`.
+- **Transações:** use `exclusive(db, …)` (`app/src/database/exclusive.ts`), nunca `db.withExclusiveTransactionAsync` direto nos repositórios.
+- **Explorar:** catálogo em `src/content/explore.json` e `plan-biblia-em-um-ano.json` (`npm run build:explore`); progresso só em `content_*` via `createContentRepository`. Não invente jornadas, estudos, objetivos ou orações.
 - **Acessibilidade:** alvos de toque ≥ 44 pt, rótulos de acessibilidade em todo controle, suporte a tamanho de fonte do sistema, contraste AA.
 - **Textos de interface** em português brasileiro, tom acolhedor, frases curtas, sem jargão.
 - **Datas:** a data editorial (devocional do dia, palavra do dia) é a data local do aparelho (D-012).

@@ -67,6 +67,11 @@ VERBUM/
    │  │  ├─ leitura/[book]/[chapter].tsx  leitor em tela cheia (D-034), ações do versículo
    │  │  ├─ busca.tsx             busca: referência, livros e texto (D-035)
    │  │  ├─ devocional/[date].tsx experiência imersiva do devocional (sem abas)
+   │  │  ├─ catalogo/[id].tsx     devocional pelo catálogo (mesmo fluxo, progresso separado)
+   │  │  ├─ categoria/[slug].tsx  jornadas · estudos · planos · devocionais
+   │  │  ├─ conteudo/[id].tsx · conteudo/[id]/etapa/[step].tsx  jornada/estudo e etapa
+   │  │  ├─ plano/[id].tsx · plano/[id]/dia/[day].tsx  plano de leitura e dia
+   │  │  ├─ explorar-busca.tsx · salvos.tsx  busca local e conteúdos salvos
    │  │  ├─ favoritos.tsx · grifos.tsx · anotacoes.tsx  listas pessoais paginadas
    │  │  ├─ registro/[id].tsx     consulta de um registro do Diário
    │  │  └─ +not-found.tsx
@@ -81,12 +86,16 @@ VERBUM/
    │  │     │                     (semana e saudação), navigation, journalOrigin
    │  │     └─ components/        WeekCalendar, StepIndicator, DevotionalCard, DevotionalSteps
    │  │                           (Palavra, Leitura, Reflexão, Oração, encerramento), JournalNoteBox
-   │  ├─ content/                 CONTEÚDO EDITORIAL VERSIONADO: devotionals.json (gerado)
+   │  ├─ content/                 CONTEÚDO EDITORIAL VERSIONADO (gerado por scripts): devotionals.json,
+   │  │                           explore.json (jornadas e estudos), plan-biblia-em-um-ano.json
+   │  ├─ features/explore/        catalog (tipos, busca local, rótulos), navigation, identity,
+   │  │                           useExploreState; components/ExploreCards
    │  ├─ theme/                   DESIGN TOKENS: colors, typography, metrics, fonts, ThemeProvider
    │  ├─ database/                BANCOS: abertura, migrações, DatabaseProvider, manifesto do banco bíblico
    │  ├─ repositories/            REPOSITÓRIOS: bible, owner, settings, annotations (grifos,
    │  │                           favoritos, anotações), reading (posição, histórico, lidos), journal,
-   │  │                           devotional (sessões por data, D-040)
+   │  │                           devotional (sessões por data, D-040), content (participação, etapas,
+   │  │                           salvos e histórico, D-044)
    │  ├─ state/                   ESTADO GLOBAL (Zustand): preferências (espelho do SQLite), toast,
    │  │                           userData (sinal de "dados mudaram"; não guarda dados)
    │  ├─ hooks/                   HOOKS: useBibleMeta, useRepositories, useAsyncData, usePagedList, useVerseTexts
@@ -182,9 +191,30 @@ Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e A
 | Imagens WebP | `assets/images/` | ✅ copiadas |
 | `plainVerse` | `features/bible/verseText.ts` | ✅ |
 | `dist/devotionals.js` | `src/content/devotionals.json` via `scripts/build-devotionals.mjs` | ✅ |
-| `plans` de `app.js` | `src/content/plans.json` | 🔜 Etapa 4 (Explore & Journeys) |
+| `plans` e `reflections` de `app.js` | `src/content/explore.json` via `scripts/build-explore.mjs` | ✅ |
+| Plano anual (`annualDays`) | `src/content/plan-biblia-em-um-ano.json` (validado) | ✅ |
 | Plano anual | `features/plans/annual.ts` | 🔜 Etapa 5 |
 | Busca textual offline (FTS5) | `features/bible/search.ts` + `bibleRepository.searchVerses` + `app/busca.tsx` | ✅ |
 | Identificadores antigos (`JOH-3/16`, `salmo23`) | `features/bible/legacy.ts` + tabela `legacy_ids` | ✅ |
 | Busca por referência digitada ("Jo 3:16") | `features/bible/referenceQuery.ts` | ✅ |
 | `sync.js` / `sync.sql` | Substituídos pela sincronização por entidade | 🔜 |
+
+## 13. Explorar e contratos para a Caminhada (Etapa 4)
+
+Catálogo (só leitura, versionado) e progresso pessoal (SQLite, por identidade) ficam separados: o catálogo tem `contentVersion`, `editorialVersion` e `review`; o progresso guarda `content_version` na participação, então atualizar o catálogo não apaga histórico. Transações de escrita passam por `database/exclusive.ts` (uma por vez por conexão).
+
+**Contratos para a Etapa 5 (Caminhada)** — `createContentRepository(db, ownerId)`:
+
+| Dado | Chamada | Retorno |
+| --- | --- | --- |
+| Jornadas ativas / pausadas | `list({ kind: 'journey', status: ['active', 'paused'] })` | participações com `completedSteps` |
+| Jornadas concluídas | `list({ kind: 'journey', status: ['completed'] })` | idem, com `completedAt` |
+| Estudos iniciados / concluídos | `list({ kind: 'study', status: [...] })` | idem |
+| Planos ativos | `list({ kind: 'plan', status: ['active', 'paused'] })` | idem (etapas = capítulos) |
+| Leituras concluídas de um conteúdo | `completedSteps(kind, id)` | `Map<etapa, data>` |
+| Jornada principal | `primaryJourney()` | participação ou `null` |
+| Histórico de atividades | `activity(limit, offset)` | `started · paused · resumed · step_completed · step_uncompleted · completed · ended · restarted`, mais recentes primeiro |
+| Progresso por conteúdo | `contentSteps(kind, id)` (catálogo) + `completedCount(kind, id)` | total e concluídas |
+| Devocionais diários concluídos | `createDevotionalRepository(...).completedHistory()` / `completedCount()` | sessões por data (Etapa 3) |
+
+Nada disso calcula sequências, metas ou atrasos: a Caminhada deve mostrar constância sem punição (princípio 9 do CLAUDE.md).

@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 29/11/2026 · **Etapa atual:** 4 (Explore & Journeys) — em andamento. **Etapa 3 e refinamento visual da Home aprovados pelo responsável pelo produto (29/11/2026)**; ajustes visuais futuros ficam para a revisão geral. Etapa 2 informada como concluída (T-BIB não executado). Etapa 1 validada em aparelho físico.
+**Atualizado em:** 29/11/2026 · **Etapa atual:** 4 (Explore & Journeys) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-EXP em TESTING.md §11). Etapa 3 e refinamento visual aprovados pelo responsável. Etapa 2 informada como concluída (T-BIB não executado). Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -177,6 +177,50 @@ Commits: `1b42d78` 3.1 · `7b5293a` refatoração das ações do versículo · `
 | Orações dos 30 devocionais e revisão editorial (introduções, perguntas, trechos) | D-020, D-038, D-039 | Conteúdo definitivo do devocional |
 | Validação em aparelho: T-BIB (Etapa 2) e T-DEV (Etapa 3) | TESTING.md §9–10 | Considerar as etapas aprovadas em aparelho |
 
+### Etapa 4 — Explore & Journeys
+
+Situação: **implementada**; testes automatizados e de ambiente simulado aprovados; **nenhum teste em aparelho físico ainda** (roteiro T-EXP).
+
+Commits: `2756174` 4.1 · `7af3c60` fila de transações · `68e022f` 4.2 · `2dc2b98` 4.3–4.4 · `b392bbf` 4.5 · `278c0e4` 4.6 · `c73c133` 4.7 · 4.8 QA (documentação).
+
+**Inventário do conteúdo:** 3 jornadas (Primeiros passos na fé — 3 etapas; Descanso para a alma — 2; Conhecendo Jesus — 7), 2 estudos (A luz em João — 1 lição; Como ler a Bíblia — 3 lições, com explicações), plano Bíblia em um ano (365 dias, 1.189 capítulos validados) e 30 devocionais. Todas as etapas têm passagem conferida no banco e pergunta de reflexão; nenhuma tem objetivo, introdução, oração ou duração (pendências editoriais).
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| 247 testes em 32 suítes, TypeScript (app + testes), lint | Automatizado (2 execuções completas) | ✅ |
+| `expo export` Android e iOS (Hermes, 5,8 MB cada) | Ambiente simulado | ✅ |
+| Capturas de Explorar a 360/390/414 dp comparadas ao protótipo | Chrome (cópia com react-native-web e banco simulado) | ✅ revisão visual — ⚠️ aprovação visual pendente |
+| SQLite: migração v5, participação, etapas, salvos, histórico, isolamento | Simulado (`node:sqlite`, D-027) | ✅ — ⚠️ expo-sqlite nativo não executado |
+| Modo avião, fontes ampliadas, leitores de tela, Android e iOS | **Aparelho físico** | ⏳ Pendente (roteiro T-EXP) |
+
+#### Critérios de aceite
+
+| Critério | Status | Evidência |
+| --- | --- | --- |
+| Carregamento de Explorar; quatro categorias | Implementado | `explore.test.tsx` |
+| Busca local | Implementado | `exploreCatalog.test.ts`, `explore.test.tsx` (Marcos, graca, sem resultado) |
+| Abertura dos conteúdos; início e retomada de jornadas | Implementado | `explore.test.tsx`, `contentData.test.ts` |
+| Conclusão de etapas; progresso persistente; sem duplicações | Implementado | `contentData.test.ts` (reabrir arquivo, idempotência) |
+| Pausa e retomada; encerramento com confirmação | Implementado | `explore.test.tsx`, `contentData.test.ts` |
+| Estudos bíblicos (explicação separada do texto bíblico) | Implementado | `explore.test.tsx` |
+| Planos de leitura; validação das referências do plano | Implementado | `exploreCatalog.test.ts` (365 dias, 1.189 capítulos únicos), `explore.test.tsx` |
+| Conteúdos salvos | Implementado | `contentData.test.ts`, `explore.test.tsx` |
+| Catálogo de devocionais sem marcar o diário | Implementado | `contentData.test.ts`, `explore.test.tsx` |
+| Integração com a Bíblia e com o Diário | Implementado | Passagem do SQLite com ações do leitor; reflexão no Diário com origem |
+| Jornada na Home | Implementado | `explore.test.tsx` (etapa atual e progresso reais; sem jornada, convite) |
+| Isolamento por identidade | Implementado | `contentData.test.ts` |
+| Modo avião | Implementado (por construção) | Sem rede; ⏳ confirmar no aparelho |
+| Tamanhos de tela; fidelidade visual | Parcial | Capturas 360/390/414 dp; ⏳ aprovação no aparelho |
+| Sem regressões | Implementado | Todas as suítes das Etapas 1–3 aprovadas |
+
+| Item | Status | Observação |
+| --- | --- | --- |
+| Várias participações ativas, uma jornada principal (D-044) | Implementado | |
+| Contratos para a Caminhada | Implementado | ARCHITECTURE.md §13 |
+| Objetivo, introdução, oração, duração de jornadas e estudos | Pendente (editorial) | `null`; nada inventado |
+| Capas de jornadas e estudos | Provisório | Reutilizam as 4 imagens aprovadas (procedência pendente) |
+| E2E (Maestro) | Pendente | Não disponível no ambiente |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -185,7 +229,8 @@ Commits: `1b42d78` 3.1 · `7b5293a` refatoração das ações do versículo · `
 | Início / Devocional | Implementado | Etapa 3; aguarda T-DEV; orações dependem de D-020 |
 | Onboarding | Pendente | Não incluído no briefing da Etapa 3 |
 | Diário completo | Pendente | Etapa 5 (registros da Bíblia e do devocional já existem) |
-| Explorar / Jornadas / Caminhada | Pendente | Etapa 4 — Explore & Journeys |
+| Explorar / Jornadas / Planos | Implementado | Etapa 4; aguarda T-EXP |
+| Caminhada | Pendente | Etapa 5 — dados e contratos prontos (ARCHITECTURE.md §13) |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
 | Login (Apple, Google, e-mail com código) | Bloqueado | Supabase e credenciais não configurados (fora do escopo da Etapa 1) |
 | Sincronização | Bloqueado | Supabase não configurado |
@@ -259,3 +304,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 29/11/2026 | 3.7 — Ajuste pedido pelo responsável | Home sem data e sem calendário semanal (D-042) | 222 testes; ⏳ aprovação visual no aparelho |
 | 29/11/2026 | 3.7 — Refinamento visual | Capa fora do texto, cartão mais baixo, calendário compacto, etapas em régua, títulos serifados, seções independentes, barra de abas mais leve | Capturas comparativas no Chrome; 223 testes; ⏳ aprovação visual no aparelho |
 | 29/11/2026 | 3 — Aprovação | Etapa 3 e refinamento visual da Home aprovados pelo responsável pelo produto | Aprovação do responsável (aparelho); roteiro T-DEV não registrado passo a passo |
+| 29/11/2026 | 4 — Explore & Journeys (4.1–4.8) | Catálogo versionado, Explorar, jornadas, estudos, plano anual, catálogo de devocionais, busca, salvos, Home e Diário integrados, banco v5 | `npm run verify`: 247 testes em 32 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-EXP no aparelho |

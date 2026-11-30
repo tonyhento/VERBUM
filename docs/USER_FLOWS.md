@@ -78,15 +78,21 @@ Diário ──► filtro [Tudo | Reflexões | Orações | Favoritos] · busca
    └─ registro ──► leitura ──► Editar | Excluir (confirmação, exclusão permanente após sincronizar)
 ```
 
-## F6. Explorar e planos (protótipo)
+## F6. Explorar, jornadas, estudos e planos — ✅ implementado (Etapa 4)
 
 ```
-Explorar ──► filtro [Tudo | Jornadas | Estudos | Planos]
-   ├─ Jornada/Estudo ──► lista de leituras + progresso ──► leitura (passagem + orientação + pergunta) ──► Concluir ──► Próxima
-   │     └─ ao concluir tudo: "Próximo passo" sugerido
-   └─ Bíblia em um ano ──► dia pendente ──► capítulos do dia (marcar só no dia atual) ──► dia concluído
-         permite rever dias anteriores e consultar o próximo dia
+Explorar ──► Buscar (local) · Seus salvos · Jornadas | Estudos | Planos | Devocionais · destaque · seções
+  Jornada/estudo ──► detalhe (capa, passagens, etapas, progresso) ──► Começar / Continuar / Retomar / Rever
+        ├─ Pausar (mantém tudo) · Encerrar (confirmação; mantém etapas e Diário) · Destacar no Início
+        └─ Etapa ──► passagem do SQLite (ações do leitor) · Abrir na Bíblia · Explicação · Para refletir
+                     (resposta opcional no Diário) · Concluir etapa ──► próxima etapa
+  Plano ──► progresso · Continuar no dia N ──► Dia: capítulos · Ler (leitor) · marcar ✓ (explícito)
+  Devocionais ──► catálogo (busca) ──► mesmo fluxo de 4 etapas; concluir não marca o devocional diário
+Início ──► "Sua jornada": jornada principal (etapa atual, progresso, Continuar) ou convite para Explorar
 ```
+
+- Várias participações ativas; uma jornada principal (D-044). Sem prazos, atrasos nem espera de 24 horas.
+- Abrir uma etapa ou um capítulo nunca conclui nada.
 
 ## F7. Caminhada (proposta, nova aba)
 

@@ -46,7 +46,7 @@ Partes: 3.1 Daily Content Engine · 3.2 Home Experience · 3.3 Devotional Flow �
 
 > **Ordem das próximas etapas:** o briefing da Etapa 3 chama a etapa seguinte de "Etapa 4 — Explore & Journeys". Por isso, Explorar passou a ser a Etapa 4 e o Diário completo a Etapa 5 (antes era o contrário).
 
-## Etapa 4 — Explore & Journeys (M) — em andamento
+## Etapa 4 — Explore & Journeys (M) — ✅ implementada (29/11/2026); aguarda validação no aparelho (roteiro T-EXP)
 
 - Jornadas, estudos e "Bíblia em um ano" com as regras do protótipo.
 - Conteúdo introdutório "Por onde começar".

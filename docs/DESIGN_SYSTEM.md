@@ -267,3 +267,18 @@ Auditoria feita contra o protótipo renderizado no Chrome (360, 390 e 414 dp) e 
 - Cores, raios e espaçamentos: sem mudança (conferidos com o CSS do protótipo; já eram fiéis).
 - Componentes: `TabBar`, `WeekCalendar`, `StepIndicator`, `DevotionalCard`, novo `CoverImage`, novos `ContinueReadingCard` e `JourneyCard` (`HomeSections.tsx`), `WordStep` (capa e título).
 - Impacto nas telas da Bíblia: só a barra de abas (mais leve); leitor, busca e listas sem mudança — testes da Etapa 2 aprovados.
+
+## 12. Explorar (Etapa 4)
+
+Referência: telas `explorar`, `plano/n`, `plano/n/m` e `biblia-em-um-ano` do protótipo, capturadas no Chrome a 390 dp. O protótipo não tinha imagens nem categorias visuais para Explorar; foram acrescentadas com recursos existentes.
+
+| Componente | Uso |
+| --- | --- |
+| `KindBadge` | Selo da categoria (ícone Lucide 1,8 pt em quadrado de raio `tile`) |
+| `CategoryGrid` | Quatro categorias em grade 2 × 2 (ícone, nome, quantidade); o nome se ajusta sem cortar a 360 dp |
+| `ContentCard` | `.explore-card` do protótipo: rótulo ("Jornada · 3 etapas", "Em andamento · 1 de 7 etapas"), título, descrição e ação em texto (Abrir, Continuar, Retomar, Rever) |
+| `FeaturedCard` | Destaque com capa, título serifado (`editorialTitle`), progresso e botão |
+| `SaveToggle` | Marcador no cabeçalho (preenchido = salvo) |
+| Etapa/lição | Passagem em cartão verde claro (`.card.verse`), explicação em cartão branco com rótulo "Explicação", "Para refletir" como no protótipo |
+
+Identidade das categorias (só tokens existentes): jornadas `warmTint`/`warmIcon`; estudos `brandTint`/`tileIcon`; planos `highlights.blue`/`brandDeep`; devocionais `highlights.lavender`/`brandDeep`. Capas: as 4 imagens aprovadas, reutilizadas (sem imagens novas).
