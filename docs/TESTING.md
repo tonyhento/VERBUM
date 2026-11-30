@@ -339,7 +339,9 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 | Onde | Como | Resultado |
 | --- | --- | --- |
 | Postgres 16 + imitação do `auth` | `supabase/rls-tests/run-local-postgres.sh` | ✅ 175 verificações (30/11/2026) |
-| Pilha local do Supabase (Docker) | `npx supabase start && npx supabase db reset` e `psql … -f supabase/rls-tests/rls_policies.sql` | ⏳ pendente |
-| Projeto de teste hospedado | idem, com a string de conexão do projeto de teste | ⏳ pendente |
+| Projeto `verbum-dev` (desenvolvimento, sem usuários reais) | `npx supabase@3.4.0 db query --remote -f supabase/rls-tests/rls_policies.sql` (SUPABASE_SETUP 1.4) | ⏳ pendente |
+| Pilha local do Supabase (Docker) | `npx supabase@3.4.0 start && npx supabase@3.4.0 db reset && npx supabase@3.4.0 db query -f supabase/rls-tests/rls_policies.sql` | opcional |
+
+Conexão do app com o projeto: `npm run check:cloud` (pasta `app/`). Faz só leituras públicas: confere o serviço, a chave e se as 13 tabelas existem e estão fechadas para visitantes. Não grava nada.
 
 Regra: a segurança só é considerada validada no Supabase depois de uma das duas últimas linhas.

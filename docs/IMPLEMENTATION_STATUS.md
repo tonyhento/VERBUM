@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — **6.1 Cloud Foundation implementada**; aguardando o responsável criar o projeto Supabase (docs/SUPABASE_SETUP.md, Parte 1) antes da 6.2. v1.0 somente Android por APK (D-053). Etapa 5 concluída (confirmada pelo responsável). Etapa 4 implementada, T-EXP não executado. Etapa 3 aprovada. Etapa 1 validada em aparelho físico.
+**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — **6.1 Cloud Foundation implementada**; projeto Supabase `verbum-dev` criado pelo responsável e app ligado a ele (`app/.env`); aguardando aplicar as migrações e validar a infraestrutura no projeto (docs/SUPABASE_SETUP.md, Parte 1) antes da 6.2. v1.0 somente Android por APK (D-053). Etapa 5 concluída (confirmada pelo responsável). Etapa 4 implementada, T-EXP não executado. Etapa 3 aprovada. Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -274,7 +274,7 @@ Escopo de plataforma alterado pelo responsável (D-053): v1.0 só Android, por A
 
 #### 6.1 — Cloud Foundation (30/11/2026)
 
-Situação: **implementada e testada localmente.** O projeto Supabase real **ainda não existe**: nada foi aplicado nem testado no Supabase hospedado.
+Situação: **implementada e testada localmente.** Projeto `verbum-dev` (plano Free) criado pelo responsável em 30/11/2026, e o app ligado a ele por `app/.env` (fora do Git). **As migrações ainda não foram aplicadas e a conexão ainda não foi testada:** o ambiente do Claude não alcança `*.supabase.co` (bloqueio do proxy), então a verificação roda no PC do responsável (`npm run check:cloud`).
 
 | Evidência | Origem | Resultado |
 | --- | --- | --- |
@@ -284,7 +284,11 @@ Situação: **implementada e testada localmente.** O projeto Supabase real **ain
 | Teste de sabotagem (política aberta inserida de propósito é detectada) | Postgres real | ✅ |
 | Migrações reconhecidas pelo Supabase CLI 3.4.0 (`migration list`) | CLI contra Postgres local | ✅ (aplicação pelo CLI não executada: pede confirmação para escrever) |
 | Configuração do cliente, recusa de secret/service_role, classificação de falhas, tipos = migrações, nenhuma credencial no app | 27 testes novos (`cloudConfig`, `remoteSchema`, `noSecrets`) | ✅ — 305 testes em 39 suítes |
-| Projeto Supabase hospedado, Security Advisor | **Responsável pelo produto** | ⏳ Pendente (SUPABASE_SETUP Parte 1) |
+| Projeto Supabase `verbum-dev` criado, URL e publishable key no `app/.env` | Responsável pelo produto | ✅ |
+| Conexão com o projeto (`npm run check:cloud`: serviço, chave pública, tabelas fechadas para visitantes) | PC do responsável | ⏳ Pendente — bloqueado no ambiente do Claude |
+| Migrações aplicadas no projeto (`db push --remote`) e Security Advisor | PC do responsável (CLI 3.4.0) | ⏳ Pendente (SUPABASE_SETUP 1.2–1.4) |
+| 175 verificações de RLS no projeto (`db query --remote`) | PC do responsável | ⏳ Pendente |
+| Migrações conferidas contra a skill oficial `supabase/agent-skills` (RLS em todas as tabelas, GRANTs explícitos, UPDATE com USING + WITH CHECK e política de SELECT, ownership com `(select auth.uid())`, SECURITY DEFINER só em esquema não exposto e sem EXECUTE público) | Revisão | ✅ |
 
 Dependência adicionada: `@supabase/supabase-js` 2.120.0 (JavaScript puro, sem código nativo). Polyfill de URL não é necessário no Expo atual. Ainda não é importada por nenhuma tela: o cliente só passa a ser usado na 6.2.
 

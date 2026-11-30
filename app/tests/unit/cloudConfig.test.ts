@@ -13,6 +13,27 @@ function fakeJwt(payload: object): string {
   return `${enc({ alg: 'HS256', typ: 'JWT' })}.${enc(payload)}.assinatura`;
 }
 
+/**
+ * Define as variáveis só durante `fn`, alterando o próprio process.env (nunca trocando o
+ * objeto: o código do app pode guardar uma referência a ele).
+ */
+function withEnv(vars: { url: string; key: string }, fn: () => void): void {
+  const names = ['EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'] as const;
+  const saved = names.map((n) => process.env[n]);
+  process.env.EXPO_PUBLIC_SUPABASE_URL = vars.url;
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = vars.key;
+  try {
+    fn();
+  } finally {
+    names.forEach((n, i) => {
+      const value = saved[i];
+      if (value === undefined) delete process.env[n];
+      else process.env[n] = value;
+    });
+    resetCloudClientForTests();
+  }
+}
+
 const memoryStorage = () => {
   const m = new Map<string, string>();
   return {
@@ -81,29 +102,25 @@ describe('configuração da nuvem', () => {
     );
   });
 
-  it('sem configuração no ambiente de teste, não há cliente nem chamada de rede', () => {
+  it('sem as variáveis, não há cliente nem chamada de rede (modo só no aparelho)', () => {
     resetCloudClientForTests();
-    expect(readCloudConfig()).toEqual({ status: 'not_configured' });
-    configureCloudStorage(memoryStorage());
-    expect(getCloudClient()).toBeNull();
+    withEnv({ url: '', key: '' }, () => {
+      expect(readCloudConfig()).toEqual({ status: 'not_configured' });
+      configureCloudStorage(memoryStorage());
+      expect(getCloudClient()).toBeNull();
+    });
   });
 
   it('com configuração válida e armazenamento definido, cria um único cliente', () => {
     resetCloudClientForTests();
-    const before = { ...process.env };
-    process.env.EXPO_PUBLIC_SUPABASE_URL = URL_OK;
-    process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = PUBLISHABLE;
-    try {
+    withEnv({ url: URL_OK, key: PUBLISHABLE }, () => {
       expect(getCloudClient()).toBeNull(); // sem armazenamento seguro, nada de sessão
       configureCloudStorage(memoryStorage());
       const client = getCloudClient();
       expect(client).not.toBeNull();
       expect(getCloudClient()).toBe(client);
       expect(typeof client?.from('journal_entries').select).toBe('function');
-    } finally {
-      process.env = before;
-      resetCloudClientForTests();
-    }
+    });
   });
 });
 

@@ -14,82 +14,85 @@ Este guia é para o responsável pelo produto. Cada parte só é feita quando a 
 
 ---
 
-## Parte 1 — Projeto e banco (Etapa 6.1) ⏳ fazer agora
+## Parte 1 — Projeto e banco (Etapa 6.1)
 
-### 1.1 Criar o projeto
+Estado em 30/11/2026:
 
-1. Acesse https://supabase.com/dashboard e entre (ou crie a conta).
-2. **New project**:
-   - **Name:** `verbum`;
-   - **Database password:** clique em *Generate a password* e **guarde-a** no gerenciador de senhas;
-   - **Region:** *South America (São Paulo)*, mais perto dos usuários;
-   - em *Security / Data API*, mantenha o **Data API ligado**. As migrações concedem as permissões explicitamente, então tanto faz se a exposição automática de tabelas novas estiver ligada ou desligada;
-   - **Plano:** o Free serve para desenvolvimento. Projetos Free são **pausados após cerca de uma semana sem uso**; antes de distribuir o APK a usuários reais, decida o plano (pendência registrada).
-3. Espere o projeto ficar pronto (alguns minutos).
+- **Projeto criado** pelo responsável: organização `VERBUM`, projeto `verbum-dev`, plano Free.
+- **`app/.env`** criado com a URL e a publishable key. O arquivo fica fora do Git.
+- **Migrações:** ⏳ ainda não aplicadas.
 
-### 1.2 Aplicar as migrações (tabelas, RLS e permissões)
+O ambiente do Claude não alcança `*.supabase.co`: o proxy bloqueia. Por isso os comandos abaixo rodam no seu PC.
 
-No PowerShell, na pasta `VERBUM` (a que contém `supabase` e `app`):
+Os comandos usam o CLI **fixado na versão 3.4.0** (`npx supabase@3.4.0`), a mesma usada para preparar os arquivos. Rode tudo no **PowerShell, na pasta `VERBUM`** (a que contém `supabase` e `app`). No CLI 3, sem `--remote` o comando vale para o banco local; com `--remote`, para o projeto ligado.
+
+### 1.1 Conferir a ligação do app (antes das migrações)
 
 ```powershell
-npx supabase login
-npx supabase link --project-ref SEU_PROJECT_REF
-npx supabase db push
-npx supabase migration list
+cd app
+npm install
+npm run check:cloud
+cd ..
 ```
 
-- **`login`:** abre o navegador para autorizar o CLI.
-- **`SEU_PROJECT_REF`:** é o código do endereço do painel. Em `https://supabase.com/dashboard/project/abcdefghijklmnop`, o ref é `abcdefghijklmnop`.
-- **`link`:** pede a **senha do banco**. Digite no próprio terminal.
-- **`db push`:** mostra as 2 migrações (`20261130160000_sync_foundation` e `20261130160100_personal_tables`) e pede confirmação.
-- **`migration list`:** as duas devem aparecer nas colunas *Local* e *Remote*.
+Esperado agora: configuração ✔, serviço respondendo ✔, chave aceita ✔ e as 13 tabelas marcadas como "não existe (migrações ainda não aplicadas)".
 
-### 1.3 Conferir no painel
+### 1.2 Ligar o CLI ao projeto
 
-- **Table Editor:**
-  - 13 tabelas em `public`: `profiles`, `user_preferences`, `highlights`, `favorites`, `verse_notes`, `chapter_completions`, `journal_entries`, `journal_entry_refs`, `devotional_sessions`, `content_enrollments`, `content_step_completions`, `saved_content`, `activity_log`;
-  - todas sem o aviso "RLS disabled";
-  - todas vazias.
-- **Advisors → Security Advisor:** não deve haver erros (nível *Error*) sobre as tabelas do VERBUM. Se aparecer algum, copie o **título** do aviso (sem dados) e me mande.
+```powershell
+npx supabase@3.4.0 login
+npx supabase@3.4.0 link --project-ref wketnhijteyiebbmjvby
+```
 
-### 1.4 Ligar o app ao projeto
+- **`login`:** abre o navegador.
+- **`link`:** pode pedir a **senha do banco**. Digite no terminal; não mande a ninguém. Se esqueceu a senha, redefina em *Project Settings → Database → Reset database password*.
 
-1. No painel, abra **Project Settings → API Keys** e copie a **Publishable key** (`sb_publishable_...`). Pegue a **Project URL** em **Project Settings → Data API** (ou no botão *Connect*), no formato `https://abcdefghijklmnop.supabase.co`.
-2. Em `VERBUM\app`, copie `.env.example` para **`.env.local`** e preencha:
+> **Não rode `supabase config push`.** O `supabase/config.jsonc` descreve o ambiente local. Enviá-lo mudaria as configurações de autenticação do projeto (por exemplo, ligaria o Google sem credenciais). As configurações do projeto hospedado são feitas pelo painel, nas Partes 2 e 3.
 
-   ```
-   EXPO_PUBLIC_SUPABASE_URL=https://abcdefghijklmnop.supabase.co
-   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-   ```
+### 1.3 Aplicar as migrações
 
-   O `.env.local` não é versionado (está no `.gitignore`).
-3. Reinicie o servidor do Expo com `--clear`. Nesta parte o app ainda não usa a nuvem: as telas de entrada chegam na 6.2.
+```powershell
+npx supabase@3.4.0 db push --remote --dry-run
+npx supabase@3.4.0 db push --remote
+npx supabase@3.4.0 migration list --remote
+```
 
-### 1.5 Testes de segurança contra o Supabase de verdade (recomendado)
+- **`--dry-run`:** só mostra o que seria aplicado. Devem aparecer exatamente `20261130160000_sync_foundation.sql` e `20261130160100_personal_tables.sql`.
+- **`db push --remote`:** aplica as duas migrações. Confirme quando perguntar.
+- **`migration list`:** as duas versões devem aparecer em *Local* e em *Remote*.
 
-As políticas já foram testadas num Postgres 16 real com uma imitação do esquema `auth` do Supabase (175 verificações, `supabase/rls-tests`). Para repeti-las na pilha oficial:
+**Alternativa sem CLI** (só se o CLI não funcionar): no painel, abra *SQL Editor*, cole e execute o conteúdo de cada arquivo de `supabase/migrations`, na ordem. Depois rode `npx supabase@3.4.0 migration repair --status applied 20261130160000 20261130160100 --remote`, para o histórico ficar correto. Sem isso, o próximo `db push` tentaria aplicar tudo de novo.
 
-- **Opção A (preferida):** usar o Supabase local, que exige o Docker Desktop no Windows. Na pasta `VERBUM`:
+### 1.4 Conferir a segurança
 
-  ```powershell
-  npx supabase start
-  npx supabase db reset
-  psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f supabase/rls-tests/rls_policies.sql
-  ```
+```powershell
+npx supabase@3.4.0 db advisors --remote --type security --level warn
+npx supabase@3.4.0 db query --remote -f supabase/rls-tests/rls_policies.sql
+cd app
+npm run check:cloud
+```
 
-  O resultado esperado termina em `RLS: todas as verificações passaram`. O `psql` vem com o instalador do PostgreSQL. Se não tiver, me avise e preparo outra forma.
-- **Opção B:** um segundo projeto, só de teste, nunca o de produção. O script cria e desfaz duas contas fictícias dentro de uma transação. Alguns projetos hospedados não permitem criar usuários em `auth.users` por SQL; nesse caso, use a opção A.
+- **`db advisors`:** o Security Advisor do Supabase. Não deve haver nada sobre as tabelas do VERBUM.
+- **`db query`:** as 175 verificações de RLS com duas contas fictícias, rodadas no projeto. Tudo acontece numa transação desfeita no fim: nada fica gravado. O CLI pede confirmação porque é um projeto hospedado.
+  - Resultado esperado: `RLS: todas as verificações passaram`.
+  - Se aparecer `FALHOU: …` ou um erro de permissão em `auth.users`, me mande a linha.
+  - Rode **só no `verbum-dev`**, nunca num projeto com usuários reais.
+- **`check:cloud`:** agora deve mostrar as 13 tabelas como "existe e está fechada para visitantes".
+
+### 1.5 No painel
+
+*Authentication → Sign In / Providers:* deixe **Allow anonymous sign-ins desligado**. O VERBUM não usa entrada anônima; o visitante funciona sem servidor.
 
 ### 1.6 O que me mandar
 
-- "Parte 1 concluída".
-- A saída de `npx supabase migration list`.
-- Quantas tabelas aparecem e se o Security Advisor mostrou algum erro (só o título).
-- Se rodou o teste da 1.5, a última linha da saída.
+A saída (pode colar inteira; não contém segredos) de:
 
-**Não mande** chaves, senhas nem o conteúdo do `.env.local`.
+- `npm run check:cloud` (antes e depois das migrações);
+- `migration list --remote`;
+- `db advisors`;
+- a última linha do `db query`.
 
----
+**Não mande** a senha do banco, a secret key, o token do `supabase login` nem o conteúdo do `.env`.
 
 ## Parte 2 — Autenticação por e-mail (Etapa 6.4) · depois
 

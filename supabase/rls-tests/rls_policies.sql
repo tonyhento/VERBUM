@@ -4,17 +4,17 @@
 -- com uma sessão sem identidade, incluindo tentativas de acesso indevido.
 -- Tudo roda numa transação desfeita no final (ROLLBACK): nada fica gravado.
 --
--- Como rodar:
+-- SQL puro (sem comandos do psql), para rodar por qualquer cliente:
 --   * Postgres puro (sem Supabase): supabase/rls-tests/run-local-postgres.sh
---   * Pilha local do Supabase (Docker):  supabase start && supabase db reset &&
---       psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
---            -v ON_ERROR_STOP=1 -f supabase/rls-tests/rls_policies.sql
---   * Projeto remoto: NÃO rode contra produção com dados reais; use um projeto de teste.
+--   * Projeto Supabase de desenvolvimento (sem dados reais), na pasta VERBUM:
+--       npx supabase@3.4.0 db query --remote -f supabase/rls-tests/rls_policies.sql
+--   * Pilha local do Supabase (Docker): npx supabase@3.4.0 start && npx supabase@3.4.0 db reset &&
+--       npx supabase@3.4.0 db query -f supabase/rls-tests/rls_policies.sql
+--   Nunca rode contra um projeto de produção com usuários reais.
 -- Qualquer verificação que falhar interrompe o script com "FALHOU: ...".
 -- O PostgREST do Supabase identifica o usuário pelas mesmas configurações usadas aqui
 -- (role + request.jwt.claims), então as políticas avaliadas são exatamente as reais.
 
-\set ON_ERROR_STOP 1
 set client_min_messages = notice;
 
 begin;
@@ -191,14 +191,14 @@ end;
 $$;
 
 -- UPDATE com revisão nova: aceito e com versão do servidor maior
-select server_version as before_version from public.highlights
- where id = '0193a000-0000-7000-8000-00000000a001' \gset
+select set_config('verbum_rls_test.before_version', server_version::text, true)
+  from public.highlights where id = '0193a000-0000-7000-8000-00000000a001';
 select verbum_rls_test.ok(
   verbum_rls_test.affected($$update public.highlights set color = 'green', revision = 2, updated_at = now()
                               where id = '0193a000-0000-7000-8000-00000000a001'$$) = 1,
   'A: UPDATE da própria linha com revisão nova');
 select verbum_rls_test.ok(
-  (select color = 'green' and revision = 2 and server_version > :before_version
+  (select color = 'green' and revision = 2 and server_version > current_setting('verbum_rls_test.before_version')::bigint
      from public.highlights where id = '0193a000-0000-7000-8000-00000000a001'),
   'A: alteração gravada com versão do servidor maior');
 
@@ -415,5 +415,5 @@ select verbum_rls_test.ok(
   (select count(*) from public.journal_entries where owner_id = 'bbbbbbbb-0000-4000-8000-000000000002') = 1,
   'conta B não é afetada pela exclusão de A');
 
-\echo 'RLS: todas as verificações passaram'
+select 'RLS: todas as verificações passaram (nada foi gravado: a transação é desfeita a seguir)' as resultado;
 rollback;

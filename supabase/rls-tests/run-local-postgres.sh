@@ -31,6 +31,6 @@ for m in "$ROOT"/supabase/migrations/*.sql; do
   echo "migração: $(basename "$m")"
   "${PSQL[@]}" -f "$m"
 done
-OUT="$("${PSQL[@]}" -o /dev/null -f "$HERE/rls_policies.sql" 2>&1)" || { echo "$OUT" | grep -v 'NOTICE:  ok - ' ; exit 1; }
+OUT="$("${PSQL[@]}" -f "$HERE/rls_policies.sql" 2>&1)" || { echo "$OUT" | grep -v 'NOTICE:  ok - ' ; exit 1; }
 echo "$OUT" | grep -c 'NOTICE:  ok - ' | xargs -I{} echo "{} verificações aprovadas"
-echo "$OUT" | grep -v 'NOTICE:  ok - ' || true
+echo "$OUT" | grep -o "RLS: todas as verificações passaram" || { echo "resultado final não encontrado"; exit 1; }

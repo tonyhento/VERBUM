@@ -20,6 +20,7 @@
     "build:bible": "node scripts/build-bible-db.mjs",
     "build:devotionals": "node scripts/build-devotionals.mjs",
     "build:explore": "node scripts/build-explore.mjs",
+    "check:cloud": "node scripts/check-supabase.mjs",
     "doctor": "expo-doctor",
     "verify": "npm run typecheck && npm run lint && npm test"
   },
