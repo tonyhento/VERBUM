@@ -50,3 +50,6 @@ yarn-error.log*
 
 # Saída do expo export dentro de app/
 /app/dist/
+
+# Pasta de entregas do app Claude no Windows (não faz parte do projeto)
+Claude outputs/

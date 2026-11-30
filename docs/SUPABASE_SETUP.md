@@ -19,8 +19,11 @@ Este guia é para o responsável pelo produto. Cada parte só é feita quando a 
 Estado em 30/11/2026:
 
 - **Projeto criado** pelo responsável: organização `VERBUM`, projeto `verbum-dev`, plano Free.
-- **`app/.env`** criado com a URL e a publishable key. O arquivo fica fora do Git.
-- **Migrações:** ⏳ ainda não aplicadas.
+- **`app/.env`** criado com a URL e a publishable key. O arquivo fica fora do Git. No PowerShell 5.1, prefira `Set-Content -Encoding ascii` para criar `.env`: `-Encoding utf8` grava um BOM. O Expo e o verificador toleram o BOM, mas outras ferramentas podem não tolerar.
+- **Migrações:** ✅ aplicadas.
+- **Security Advisor:** ✅ sem problemas.
+- **Testes de RLS:** ✅ aprovados no projeto.
+- **`npm run check:cloud`:** ⏳ repetir.
 
 O ambiente do Claude não alcança `*.supabase.co`: o proxy bloqueia. Por isso os comandos abaixo rodam no seu PC.
 

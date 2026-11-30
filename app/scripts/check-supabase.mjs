@@ -11,7 +11,8 @@
  *   3. as 13 tabelas do VERBUM existem e estão FECHADAS para quem não tem conta.
  * Não cria usuários, não grava nada e nunca imprime a chave.
  */
-import { existsSync } from 'node:fs';
+import { Buffer } from 'node:buffer';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import process from 'node:process';
 
@@ -31,14 +32,20 @@ const TABLES = [
   'activity_log',
 ];
 
+// Lê .env, .env.local etc. com o mesmo leitor do Expo (@expo/env), para enxergar
+// exatamente o que o app enxerga (inclusive arquivos salvos com BOM pelo PowerShell).
 const appDir = join(import.meta.dirname, '..');
-for (const name of ['.env.local', '.env']) {
-  const file = join(appDir, name);
-  if (existsSync(file)) process.loadEnvFile(file);
-}
+const { parseProjectEnv } = createRequire(import.meta.url)('@expo/env');
+const { env: fileEnv, files } = parseProjectEnv(appDir, { silent: true });
 
-const url = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim().replace(/\/+$/, '');
-const key = (process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
+const url = (process.env.EXPO_PUBLIC_SUPABASE_URL || fileEnv.EXPO_PUBLIC_SUPABASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+const key = (
+  process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  fileEnv.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  ''
+).trim();
 
 let problems = 0;
 const ok = (msg) => console.log(`  ✔ ${msg}`);
@@ -50,6 +57,9 @@ const info = (msg) => console.log(`  · ${msg}`);
 
 console.log('VERBUM · verificação do Supabase\n');
 console.log('Configuração');
+info(
+  `arquivos lidos: ${files.length ? files.map((f) => f.split(/[\\/]/).pop()).join(', ') : 'nenhum'}`,
+);
 if (!url || !key) {
   fail(
     'EXPO_PUBLIC_SUPABASE_URL e EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY precisam estar em app/.env (ou .env.local).',

@@ -200,7 +200,7 @@ O Supabase guarda só os dados pessoais autorizados: 13 tabelas em `public` que 
 - **Proteção:** RLS ligada em todas as tabelas, com políticas de leitura, inclusão e alteração por `owner_id = auth.uid()`. Visitantes sem conta (`anon`) não têm nenhuma permissão. Não há DELETE pela API: a exclusão é lógica (tombstone), para que um item excluído não volte por outro aparelho.
 - **Remoção definitiva:** acontece só na exclusão da conta ou na limpeza de tombstones com mais de 180 dias (`private.purge_tombstones`, a agendar no servidor).
 - **Passagens do Diário:** a chave estrangeira composta (`entry_id`, `owner_id`) impede ligar uma passagem ao registro de outra conta.
-- **Validação:** 175 verificações com duas contas, anon e sessão sem identidade, num Postgres 16 real com imitação do esquema `auth` do Supabase (supabase/rls-tests). **Falta repetir na pilha do Supabase ou no projeto de teste.**
+- **Validação:** 175 verificações com duas contas, anon e sessão sem identidade, num Postgres 16 real com imitação do esquema `auth` do Supabase (supabase/rls-tests). Repetidas e aprovadas no projeto real `verbum-dev` em 30/11/2026, com o Security Advisor sem problemas.
 
 ### D-055 · Ordem da sincronização sem depender do relógio do aparelho · **Registrada (técnica)** · 30/11/2026
 Cada gravação no servidor recebe um `server_version` de uma sequência global e o `server_updated_at` do servidor, carimbados por gatilho e impossíveis de forjar pelo app. O checkpoint de cada aparelho é o maior `server_version` recebido por tabela: o pull pede "o que mudou depois de N", sem trazer o histórico inteiro.
