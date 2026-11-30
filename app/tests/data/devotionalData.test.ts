@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { migrateUserDatabase, migrations } from '@/database/migrations';
+import { LATEST_USER_DB_VERSION, migrateUserDatabase, migrations } from '@/database/migrations';
 import { CONTENT_VERSION, devotionalForDate } from '@/features/devotional/content';
 import { createDevotionalRepository, statusOf } from '@/repositories/devotionalRepository';
 import { createJournalRepository } from '@/repositories/journalRepository';
@@ -131,9 +131,14 @@ describe('Diário a partir do devocional (3.1)', () => {
     for (const m of migrations.filter((x) => x.version <= 3)) {
       await db.execAsync(m.sql + `PRAGMA user_version = ${m.version};`);
     }
-    const journal = createJournalRepository(db, 'guest');
-    await journal.createFromBible({ range, quotedText: 'Texto', reflection: 'Antes da v4' });
-    expect(await migrateUserDatabase(db)).toBe(5);
+    // Linha como a Etapa 2 gravava (sem as colunas das versões seguintes).
+    const t = new Date().toISOString();
+    await db.runAsync(
+      `INSERT INTO journal_entries (id, owner_id, kind, body, source, created_at, updated_at)
+       VALUES ('old', 'guest', 'reflection', 'Antes da v4', 'bible', ?, ?)`,
+      [t, t],
+    );
+    expect(await migrateUserDatabase(db)).toBe(LATEST_USER_DB_VERSION);
     const list = await createJournalRepository(db, 'guest').list();
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({ body: 'Antes da v4', source: 'bible' });

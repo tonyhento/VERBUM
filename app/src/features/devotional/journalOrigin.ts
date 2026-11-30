@@ -6,8 +6,9 @@ import { getDevotional } from './content';
 import { fromIsoDate } from './week';
 
 /** Descrição da origem de um registro do Diário: "Oração · Devocional “Título”, 29 de novembro". */
-export function journalOrigin(entry: Pick<JournalEntry, 'kind' | 'source' | 'sourceRef'>): string {
+export function journalOrigin(entry: Pick<JournalEntry, 'kind' | 'source' | 'sourceRef'> & { category?: JournalEntry['category'] }): string {
   const kind = entry.kind === 'prayer' ? 'Oração' : 'Reflexão';
+  if (entry.source === 'free') return 'Escrito no Diário';
   if (entry.source === 'devotional' && entry.sourceRef) {
     const [id, date] = entry.sourceRef.split('@');
     const devotional = id ? getDevotional(id) : undefined;
@@ -31,6 +32,6 @@ export function journalOrigin(entry: Pick<JournalEntry, 'kind' | 'source' | 'sou
       return `${kind} · ${label}${c ? ` “${c.title}”` : ''}${step ? `, ${type === 'journey' ? 'etapa' : 'lição'} ${step.order}` : ''}`;
     }
   }
-  if (entry.source === 'bible') return `${kind} · Leitura da Bíblia`;
+  if (entry.source === 'bible') return entry.category && entry.category !== 'verse' ? `${kind} · Leitura da Bíblia` : 'Versículo · Leitura da Bíblia';
   return kind;
 }

@@ -213,7 +213,8 @@ export const migrations: readonly Migration[] = [
         ON journal_entries (owner_id, source, source_ref, kind)
         WHERE source_ref IS NOT NULL AND deleted_at IS NULL;
     `,
-  },  {
+  },
+  {
     version: 5,
     description:
       'Explorar: participação em jornadas, estudos, planos e leituras do catálogo; etapas concluídas; conteúdos salvos; histórico de atividades',
@@ -282,6 +283,47 @@ export const migrations: readonly Migration[] = [
         sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty'))
       );
       CREATE INDEX IF NOT EXISTS idx_activity_log_owner ON activity_log (owner_id, occurred_at);
+    `,
+  },
+  {
+    version: 6,
+    description:
+      'Diário e Caminhada: categoria, título, data do registro, revisão e texto de busca nos registros; rascunhos locais; índices por data para os indicadores',
+    sql: `
+      ALTER TABLE journal_entries ADD COLUMN category TEXT
+        CHECK (category IS NULL OR category IN ('reflection', 'prayer', 'verse', 'gratitude', 'free'));
+      ALTER TABLE journal_entries ADD COLUMN title TEXT CHECK (title IS NULL OR length(title) <= 120);
+      ALTER TABLE journal_entries ADD COLUMN entry_date TEXT
+        CHECK (entry_date IS NULL OR entry_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]');
+      ALTER TABLE journal_entries ADD COLUMN revision INTEGER NOT NULL DEFAULT 1;
+      ALTER TABLE journal_entries ADD COLUMN search_text TEXT;
+
+      UPDATE journal_entries SET category = CASE
+          WHEN source = 'bible' THEN 'verse'
+          WHEN kind = 'prayer' THEN 'prayer'
+          ELSE 'reflection' END
+        WHERE category IS NULL;
+      UPDATE journal_entries SET entry_date = date(created_at, 'localtime') WHERE entry_date IS NULL;
+
+      CREATE INDEX IF NOT EXISTS idx_journal_entries_timeline
+        ON journal_entries (owner_id, entry_date, created_at);
+      CREATE INDEX IF NOT EXISTS idx_journal_entries_category
+        ON journal_entries (owner_id, category, created_at);
+
+      CREATE TABLE IF NOT EXISTS journal_drafts (
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        draft_key TEXT NOT NULL,
+        payload TEXT NOT NULL CHECK (length(payload) <= 20000),
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (owner_id, draft_key)
+      ) WITHOUT ROWID;
+
+      CREATE INDEX IF NOT EXISTS idx_chapter_completions_time
+        ON chapter_completions (owner_id, translation_id, completed_at);
+      CREATE INDEX IF NOT EXISTS idx_content_step_completions_time
+        ON content_step_completions (owner_id, completed_at);
+      CREATE INDEX IF NOT EXISTS idx_devotional_sessions_completed
+        ON devotional_sessions (owner_id, completed_at);
     `,
   },
 ];

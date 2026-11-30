@@ -6,6 +6,7 @@ import { createBibleRepository } from '@/repositories/bibleRepository';
 import { createContentRepository } from '@/repositories/contentRepository';
 import { createDevotionalRepository } from '@/repositories/devotionalRepository';
 import { createJournalRepository } from '@/repositories/journalRepository';
+import { createProgressRepository } from '@/repositories/progressRepository';
 import { createReadingRepository } from '@/repositories/readingRepository';
 import { usePreferencesStore } from '@/state/preferencesStore';
 
@@ -21,6 +22,7 @@ export function useRepositories() {
       journal: createJournalRepository(user, ownerId),
       devotional: createDevotionalRepository(user, ownerId),
       content: createContentRepository(user, ownerId),
+      progress: createProgressRepository(user, ownerId),
     }),
     [bible, user, ownerId],
   );

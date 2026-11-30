@@ -43,16 +43,30 @@ export interface ChapterAnnotations {
   notes: NoteRecord[];
 }
 
+/** Categoria de um registro do Diário (D-048). */
+export type JournalCategory = 'reflection' | 'prayer' | 'verse' | 'gratitude' | 'free';
+
+/** Passagem citada num registro: referência, edição e texto congelado. */
+export type JournalRef = VerseRange & { translationId: string; quotedText: string };
+
 export interface JournalEntry {
   id: string;
+  /** Vaga da origem (reflexão ou oração do devocional/etapa); não muda ao editar (D-048). */
   kind: 'reflection' | 'prayer';
+  /** Classificação visível e editável. */
+  category: JournalCategory;
+  title: string | null;
   body: string;
+  /** Data do registro (AAAA-MM-DD, local). */
+  entryDate: string;
+  /** Aumenta a cada edição (preparação para sincronização, D-052). */
+  revision: number;
   source: 'bible' | 'free' | 'devotional' | 'plan';
   /** Origem do registro, ex.: "<devocional>@<data>" (D-040). */
   sourceRef: string | null;
   createdAt: string;
   updatedAt: string;
-  refs: (VerseRange & { translationId: string; quotedText: string })[];
+  refs: JournalRef[];
 }
 
 export interface ReadingPosition {

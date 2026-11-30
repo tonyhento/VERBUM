@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { migrateUserDatabase, migrations } from '@/database/migrations';
+import { LATEST_USER_DB_VERSION, migrateUserDatabase, migrations } from '@/database/migrations';
 import { CATALOG_VERSION, contentSteps, getGuided, PLANS } from '@/features/explore/catalog';
 import { createContentRepository } from '@/repositories/contentRepository';
 import { createDevotionalRepository } from '@/repositories/devotionalRepository';
@@ -158,7 +158,7 @@ describe('participação em conteúdos (4.1)', () => {
     const db = openNodeDatabase(file);
     for (const m of migrations.filter((x) => x.version <= 4)) await db.execAsync(m.sql + `PRAGMA user_version = ${m.version};`);
     await createDevotionalRepository(db, 'guest').open('2026-11-29', 'dev-004-crescer-na-graca', '2026.11.1');
-    expect(await migrateUserDatabase(db)).toBe(5);
+    expect(await migrateUserDatabase(db)).toBe(LATEST_USER_DB_VERSION);
     expect(await createDevotionalRepository(db, 'guest').get('2026-11-29')).not.toBeNull();
     await db.closeAsync();
   });
