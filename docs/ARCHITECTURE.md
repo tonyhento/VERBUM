@@ -218,3 +218,75 @@ Catálogo (só leitura, versionado) e progresso pessoal (SQLite, por identidade)
 | Devocionais diários concluídos | `createDevotionalRepository(...).completedHistory()` / `completedCount()` | sessões por data (Etapa 3) |
 
 Nada disso calcula sequências, metas ou atrasos: a Caminhada deve mostrar constância sem punição (princípio 9 do CLAUDE.md).
+
+## 14. Diário, Caminhada, privacidade e preparação para sincronização (Etapa 5)
+
+### Rotas e módulos
+
+| Rota | Tela |
+| --- | --- |
+| `(tabs)/diario` | Diário: busca, filtros por categoria, lista agrupada por período, botão de novo registro |
+| `registro/novo` | Editor de novo registro (`?categoria=` e `?ref=JHN.3.16-18` opcionais) |
+| `registro/[id]` | Registro completo: texto, passagens, origem, editar, excluir |
+| `registro/[id]/editar` | Editor de um registro existente |
+| `(tabs)/caminhada` | Caminhada: jornada principal, semana, calendário, Bíblia, conteúdos, histórico |
+| `caminhada-biblia` | Progresso por livro |
+| `caminhada-historico` | Histórico completo, paginado |
+
+- `features/journal/`: categorias (D-048), busca (`buildJournalSearch`), agrupamento, origem (`journalOriginLink`), editor e cartões.
+- `features/progress/`: tipos, motor de cálculo puro (`engine.ts`), descrição das atividades e componentes da Caminhada.
+- `repositories/journalRepository.ts`: criar, editar, excluir (lógico), listar com filtro e busca parametrizada, rascunhos.
+- `repositories/progressRepository.ts`: somente leitura; uma consulta `UNION ALL` sobre as tabelas de origem, por intervalo de datas ou paginada (histórico), mais agregados por livro. Nada é guardado em tabela de agregados.
+
+### Fórmulas (D-051)
+
+| Indicador | Fórmula |
+| --- | --- |
+| Capítulos lidos (semana) | Capítulos únicos com `chapter_completions.completed_at` na semana, não desmarcados |
+| Devocionais concluídos | `devotional_sessions.completed_at` + conclusões do catálogo (`content_step_completions`, tipo `devotional`); mesmo devocional no mesmo dia conta 1 |
+| Orações / reflexões | Registros criados (`journal_entries.created_at`) com categoria `prayer` / `reflection`; edições não contam |
+| Etapas e lições | `content_step_completions` de jornadas e estudos |
+| Dias do plano | Dias cujos capítulos estão todos marcados; data = último capítulo marcado |
+| Progresso bíblico | `count(DISTINCT chapter)` por livro, limitado ao número de capítulos do livro; total 1.189 (AT 929, NT 260) |
+| Calendário | Um ponto por dia com qualquer atividade acima (data local do aparelho) |
+
+Semana de segunda a domingo (igual ao Início). Sem sequência de dias e sem tempo dedicado.
+
+### Auditoria de privacidade (5.7)
+
+| Item | Situação |
+| --- | --- |
+| Isolamento por identidade | Toda consulta e escrita do Diário, dos rascunhos e da Caminhada filtra por `owner_id`; testes cobrem leitura, edição e exclusão por outra identidade |
+| Compartilhamento público | Não existe; nenhum registro sai do aparelho |
+| Rede e serviços externos | Nenhuma chamada de rede no app; nenhum SDK de análise ou de erros |
+| Logs | Nenhum `console.*` no código do app |
+| Mensagens de diagnóstico | Telas do Diário e da Caminhada mostram mensagens fixas, sem texto do usuário; erros do SQLite não trazem valores |
+| Histórico da Caminhada | Mostra só a categoria do registro; o texto aparece apenas ao abrir o registro |
+| Exclusão | Lógica e confirmada; remove também as citações e o rascunho de edição; não toca grifos, favoritos ou anotações |
+| Consultas | Todas parametrizadas; a busca escapa `%`, `_` e `\` |
+| Criptografia | **Não implementada.** O SQLite local não é criptografado; a proteção é a do próprio sistema (sandbox do app, bloqueio do aparelho) |
+
+Medidas necessárias antes da publicação (pendentes, não implementadas):
+
+1. Decidir sobre cópia de segurança do sistema: no Android, `allowBackup` padrão permite que o banco vá para o backup do Google; avaliar desligar ou excluir o banco do backup, e o equivalente no iCloud.
+2. Avaliar ocultar o conteúdo do Diário na tela de apps recentes (Android `FLAG_SECURE` / desfoque no iOS) e, se desejado, bloqueio opcional do Diário por biometria.
+3. Avaliar criptografia do banco (SQLCipher) e o impacto em desempenho e migração.
+4. Política de privacidade descrevendo o armazenamento local e, a partir da Etapa 6, a sincronização.
+
+### Preparação para sincronização (Etapa 6 — contratos, não implementados)
+
+| Entidade | Id estável | Dono | Datas | Exclusão | Versão / conflito | Idempotência | Sincroniza? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `journal_entries` | UUID v7 | `owner_id` | `created_at`, `updated_at`, `entry_date` | lógica | `revision` + `updated_at` | `source_ref` único por origem e tipo | Sim |
+| `journal_entry_refs` | UUID v7 | `owner_id` | criação/edição | lógica (com o registro) | segue o registro | — | Sim, com o registro |
+| `journal_drafts` | (dono, chave) | `owner_id` | `updated_at` | física | — | uma por chave | **Não** (local) |
+| `chapter_completions` | UUID v7 | `owner_id` | `completed_at`, edição | lógica | `updated_at` | único por capítulo | Sim |
+| `devotional_sessions` | UUID v7 | `owner_id` | início, conclusão | lógica | `updated_at` | único por data | Sim |
+| `content_enrollments` | UUID v7 | `owner_id` | início, pausa, conclusão, fim | lógica | `updated_at` | único por conteúdo | Sim |
+| `content_step_completions` | UUID v7 | `owner_id` | `completed_at` | lógica | `updated_at` | único por etapa | Sim |
+| `saved_content` | UUID v7 | `owner_id` | criação/edição | lógica | `updated_at` | único por conteúdo | Sim |
+| `activity_log` | UUID v7 | `owner_id` | `occurred_at` | — (só inclusão) | — | id | Sim (só inclusão) |
+| `highlights`, `favorites`, `verse_notes` | UUID v7 | `owner_id` | criação/edição | lógica | `updated_at` | único por versículo (grifo/favorito) | Sim |
+| `chapter_visits`, `reading_position` | chave composta | `owner_id` | aberturas | — | — | — | A decidir (podem ficar locais) |
+
+Política proposta (D-052): por registro, vence a edição mais recente (`updated_at`, desempate por `revision`); exclusão mais recente que a edição vence; o texto citado nunca é alterado pelo servidor; ao entrar numa conta, os dados do visitante são associados à conta só com confirmação (D-005).
