@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 29/11/2026 · **Etapa atual:** 4 (Explore & Journeys) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-EXP em TESTING.md §11). Etapa 3 e refinamento visual aprovados pelo responsável. Etapa 2 informada como concluída (T-BIB não executado). Etapa 1 validada em aparelho físico.
+**Atualizado em:** 30/11/2026 · **Etapa atual:** 5 (Journal & Progress) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-JRN em TESTING.md §12). Etapa 4 implementada, T-EXP ainda não executado. Etapa 3 e refinamento visual aprovados pelo responsável. Etapa 2 informada como concluída (T-BIB não executado). Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -155,7 +155,7 @@ Commits: `1b42d78` 3.1 · `7b5293a` refatoração das ações do versículo · `
 | Oração (D-020) | Parcial | Estrutura pronta; convite à oração pessoal e registro opcional; orações não escritas |
 | Jornada ativa na Home | Pendente (Etapa 4) | Estado vazio funcional que leva a Explorar |
 | Onboarding (boas-vindas, nome) e "Palavra do dia" | Pendente | Previstos no roadmap antigo, não pedidos no briefing da Etapa 3 |
-| Indicadores da Caminhada | Parcial | Dados prontos (`completedHistory`, `completedCount`); tela na Etapa 4 |
+| Indicadores da Caminhada | Implementado | Etapa 5 |
 
 #### Etapa 3.7 — Refinamento visual da Home (29/11/2026)
 
@@ -221,6 +221,53 @@ Commits: `2756174` 4.1 · `7af3c60` fila de transações · `68e022f` 4.2 · `2d
 | Capas de jornadas e estudos | Provisório | Reutilizam as 4 imagens aprovadas (procedência pendente) |
 | E2E (Maestro) | Pendente | Não disponível no ambiente |
 
+### Etapa 5 — Journal & Progress
+
+Situação: **implementada**; testes automatizados e de ambiente simulado aprovados; **nenhum teste em aparelho físico** (roteiro T-JRN). Revisão da Etapa 4 antes de começar: implementada, 247 testes aprovados, T-EXP não executado (docs/reports/etapa-5-auditoria-dados.md).
+
+Commits: `c4cbabd` 5.1 · `466acd6` 5.2–5.3 · `bb3f9b1` 5.4–5.5 · `484625a` 5.6 · `249cfaf` 5.7 · 5.8 QA (ajustes visuais e documentação).
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| 278 testes em 36 suítes, TypeScript (app + testes), lint | Automatizado (2 execuções completas) | ✅ |
+| `expo export` Android e iOS (Hermes, 5,9 MB cada) | Ambiente simulado | ✅ |
+| `expo-doctor` | Sem rede | 18/20 (as 2 falhas exigem a API da Expo) |
+| Capturas do Diário, editor, registro e Caminhada a 360 e 390 dp | Chrome (cópia com react-native-web e banco simulado) | ✅ revisão visual (docs/visual/etapa-5-*.png) — ⚠️ aprovação visual pendente |
+| SQLite: migração v6 com backfill, registros, busca, rascunhos, progresso, isolamento | Simulado (`node:sqlite`, D-027) | ✅ — ⚠️ expo-sqlite nativo não executado |
+| Teclado, modo avião, fontes ampliadas, leitores de tela, Android e iOS | **Aparelho físico** | ⏳ Pendente (roteiro T-JRN) |
+
+#### Critérios de aceite
+
+| Critério | Status | Evidência |
+| --- | --- | --- |
+| Criação, edição e exclusão de registros | Implementado | `journalData.test.ts`, `journal.test.tsx` |
+| Recuperação de rascunhos | Implementado | `journal.test.tsx` (grava sozinho, pergunta ao sair, recupera, descarta com confirmação); persistência após reabrir em `journalData.test.ts` |
+| Categorias e filtros | Implementado | 5 categorias (D-048); filtros e estados vazios por categoria |
+| Busca (título, texto, categoria, referência, conteúdo de origem) | Implementado | `journalData.test.ts` (6 casos + sem resultado + caracteres especiais) |
+| Registros da Bíblia, dos devocionais e das jornadas | Implementado | `journal.test.tsx`, `verseActions.test.tsx`, `explore.test.tsx` |
+| Abertura de referências bíblicas | Implementado | "Abrir … na Bíblia" leva ao leitor no versículo |
+| Persistência após reiniciar | Implementado (simulado) | Reabrir o arquivo SQLite nos testes de dados |
+| Isolamento por identidade | Implementado | `journalData.test.ts`, `progressData.test.ts` |
+| Calendário mensal; mudança de mês e ano | Implementado | `walk.test.tsx`, `progressData.test.ts` (grade, ano bissexto, dezembro) |
+| Resumo semanal; ausência de contagens duplicadas | Implementado | `progressData.test.ts` (devocional diário + catálogo = 1; edição não conta; desmarcar não conta) |
+| Progresso bíblico; capítulos únicos | Implementado | `progressData.test.ts` (1.189 / 929 / 260; limite de 100%) |
+| Jornadas ativas e concluídas; estudos e planos | Implementado | Seção "Seus conteúdos" (ativos, pausados, concluídos); `walk.test.tsx` |
+| Histórico espiritual | Implementado | Paginado, sem texto pessoal (`progressData.test.ts`, `walk.test.tsx`) |
+| Atualização imediata das interfaces | Implementado | Recarrega no foco e a cada alteração (`userDataStore`) |
+| Modo avião | Implementado (por construção) | Nenhuma chamada de rede; ⏳ confirmar no aparelho |
+| Diferentes dimensões de tela | Parcial | Capturas a 360 e 390 dp; ⏳ aparelho |
+| Acessibilidade | Parcial | Rótulos, estados selecionados, cabeçalhos; ⏳ TalkBack/VoiceOver |
+| Fidelidade visual ao protótipo | Parcial | Diário segue o protótipo (título, cartões, ovelha, botão +); a Caminhada não existe no protótipo e reutiliza os componentes da Home; ⏳ aprovação |
+| Sem regressões | Implementado | Todas as suítes das Etapas 1–4 aprovadas (3 testes ajustados à nova lista do Diário e à nova descrição da Caminhada) |
+
+| Item | Status | Observação |
+| --- | --- | --- |
+| Gratidão | Implementado como categoria | D-048 |
+| Sequência de dias, tempo dedicado | Fora (decisão) | D-051: sem indicador anterior nem medição confiável |
+| Data do registro editável | Pendente | `entry_date` = data local de criação (D-049) |
+| Criptografia do banco local | Não implementada | Ver ARCHITECTURE.md §14 (medidas antes da publicação) |
+| Sincronização | Contratos documentados | ARCHITECTURE.md §14; implementação na Etapa 6 |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -228,9 +275,9 @@ Commits: `2756174` 4.1 · `7af3c60` fila de transações · `68e022f` 4.2 · `2d
 | Bíblia (leitura, busca, ações do versículo) | Implementado | Etapa 2; aguarda T-BIB no aparelho |
 | Início / Devocional | Implementado | Etapa 3; aguarda T-DEV; orações dependem de D-020 |
 | Onboarding | Pendente | Não incluído no briefing da Etapa 3 |
-| Diário completo | Pendente | Etapa 5 (registros da Bíblia e do devocional já existem) |
+| Diário completo | Implementado | Etapa 5; aguarda T-JRN |
 | Explorar / Jornadas / Planos | Implementado | Etapa 4; aguarda T-EXP |
-| Caminhada | Pendente | Etapa 5 — dados e contratos prontos (ARCHITECTURE.md §13) |
+| Caminhada | Implementado | Etapa 5; aguarda T-JRN |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
 | Login (Apple, Google, e-mail com código) | Bloqueado | Supabase e credenciais não configurados (fora do escopo da Etapa 1) |
 | Sincronização | Bloqueado | Supabase não configurado |
@@ -305,3 +352,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 29/11/2026 | 3.7 — Refinamento visual | Capa fora do texto, cartão mais baixo, calendário compacto, etapas em régua, títulos serifados, seções independentes, barra de abas mais leve | Capturas comparativas no Chrome; 223 testes; ⏳ aprovação visual no aparelho |
 | 29/11/2026 | 3 — Aprovação | Etapa 3 e refinamento visual da Home aprovados pelo responsável pelo produto | Aprovação do responsável (aparelho); roteiro T-DEV não registrado passo a passo |
 | 29/11/2026 | 4 — Explore & Journeys (4.1–4.8) | Catálogo versionado, Explorar, jornadas, estudos, plano anual, catálogo de devocionais, busca, salvos, Home e Diário integrados, banco v5 | `npm run verify`: 247 testes em 32 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-EXP no aparelho |
+| 29/11/2026 | 5 — Journal & Progress (5.1–5.8) | Diário completo (categorias, editor, rascunhos, busca, filtros, origem), Caminhada (jornada principal, semana, calendário, Bíblia por livro, conteúdos, histórico), banco v6, auditoria de privacidade e contratos de sincronização | `npm run verify`: 278 testes em 36 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-JRN no aparelho |

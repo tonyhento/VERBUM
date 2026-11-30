@@ -45,7 +45,7 @@ export function describeActivity(e: ActivityEvent): ActivityDescription {
       const step = c?.steps.find((s) => s.id === e.stepId);
       const noun = e.type === 'journey_step' ? 'etapa' : 'lição';
       return {
-        title: e.type === 'journey_step' ? 'Etapa de jornada concluída' : 'Lição de estudo concluída',
+        title: e.type === 'journey_step' ? 'Etapa concluída' : 'Lição concluída',
         detail: c ? `${c.title}${step ? ` · ${noun} ${step.order}` : ''}` : null,
         href: c && step ? exploreRoutes.step(c.id, step.id) : c ? exploreRoutes.content(c.id) : null,
       };

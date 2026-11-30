@@ -288,6 +288,7 @@ export function JournalEditor({
           </AppText>
           <FilterChips<JournalCategory>
             accessibilityLabel="Categoria do registro"
+            wrap
             value={values.category}
             onChange={(category) => setValues((v) => ({ ...v, category }))}
             options={JOURNAL_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c].one }))}
@@ -368,9 +369,11 @@ export function JournalEditor({
                   autoCorrect={false}
                   accessibilityLabel="Adicionar passagem bíblica"
                   returnKeyType="done"
-                  style={[field, styles.flex, { minHeight: 48 }]}
+                  style={[field, styles.flex, { minHeight: 48, minWidth: 0 }]}
                 />
-                <Button label="Adicionar" variant="soft" disabled={!refInput.trim()} onPress={() => void addRef()} />
+                <View style={styles.noShrink}>
+                  <Button label="Adicionar" variant="soft" disabled={!refInput.trim()} onPress={() => void addRef()} />
+                </View>
               </View>
               {refError ? (
                 <AppText variant="footnote" color="danger" accessibilityLiveRegion="polite">
@@ -396,4 +399,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
   center: { textAlign: 'center' },
+  noShrink: { flexShrink: 0 },
 });

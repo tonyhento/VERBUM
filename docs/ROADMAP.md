@@ -53,7 +53,11 @@ Partes: 3.1 Daily Content Engine · 3.2 Home Experience · 3.3 Devotional Flow �
 - Cartão de jornada ativa na Home (hoje é um estado vazio funcional que leva a Explorar).
 - Caminhada: jornada atual, planos, calendário, histórico (já há o histórico de devocionais concluídos), indicadores sem punição, tempo dedicado.
 
-## Etapa 5 — Diário (M)
+## Etapa 5 — Journal & Progress (M) — ✅ implementada (30/11/2026); aguarda validação no aparelho (roteiro T-JRN)
+
+- Diário completo e Caminhada com dados reais. Ver IMPLEMENTATION_STATUS.md.
+
+Escopo original:
 
 - Lista, filtros (reflexões, orações, favoritos), busca local, criar/editar/excluir, rascunhos.
 - Registros vinculados a referências (citação congelada) — já usados pela Bíblia e pelo devocional.

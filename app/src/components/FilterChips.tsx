@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme';
 
@@ -18,22 +18,17 @@ export function FilterChips<T extends string>({
   value,
   onChange,
   accessibilityLabel,
+  wrap = false,
 }: {
   options: FilterChipOption<T>[];
   value: T;
   onChange: (value: T) => void;
   accessibilityLabel: string;
+  /** Quebra em linhas em vez de rolar (poucas opções, ex.: no editor). */
+  wrap?: boolean;
 }) {
   const { colors, radii, spacing, layout } = useTheme();
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      accessibilityLabel={accessibilityLabel}
-      contentContainerStyle={{ gap: spacing.sm, paddingRight: spacing.lg }}
-      style={styles.bleed}
-    >
-      {options.map((o) => {
+  const chips = options.map((o) => {
         const selected = o.value === value;
         return (
           <Pressable
@@ -57,9 +52,25 @@ export function FilterChips<T extends string>({
             </AppText>
           </Pressable>
         );
-      })}
+  });
+  if (wrap) {
+    return (
+      <View accessibilityLabel={accessibilityLabel} style={[styles.wrap, { gap: spacing.sm }]}>
+        {chips}
+      </View>
+    );
+  }
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      accessibilityLabel={accessibilityLabel}
+      contentContainerStyle={{ gap: spacing.sm, paddingRight: spacing.lg }}
+      style={styles.bleed}
+    >
+      {chips}
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({ bleed: { flexGrow: 0 } });
+const styles = StyleSheet.create({ bleed: { flexGrow: 0 }, wrap: { flexDirection: 'row', flexWrap: 'wrap' } });

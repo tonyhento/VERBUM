@@ -85,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 247 testes em 32 suítes (Etapas 1 a 4)
+## 7. Suítes existentes — 278 testes em 36 suítes (Etapas 1 a 5)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -116,6 +116,10 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/unit/exploreCatalog.test.ts` | Catálogo idêntico ao protótipo (títulos, lições, perguntas, orientações), ids estáveis, nada inventado, passagens no banco, plano anual (365 dias, 1.189 capítulos únicos), busca local |
 | `tests/data/contentData.test.ts` | Participação idempotente, jornada principal, abrir ≠ concluir, conclusão e reabertura do arquivo, pausa/encerramento/recomeço com histórico, plano (marcar/desmarcar), salvos, isolamento, catálogo × diário, migração v4 → v5 |
 | `tests/integration/explore.test.tsx` | Explorar, jornada com passagem do banco e Diário, Início com a jornada principal, pausa e encerramento com confirmação, plano (dia atual e dias seguintes), busca, salvos, devocional pelo catálogo, origem no Diário |
+| `tests/data/journalData.test.ts` | Migração v6 preserva registros antigos (categoria, data, revisão), criar/editar/excluir, passagens bíblicas imutáveis, exclusão independente de grifos/favoritos/anotações, idempotência pelo devocional, ordenação e paginação, filtros e contagens, busca parametrizada, rascunhos persistentes, isolamento |
+| `tests/data/progressData.test.ts` | Resumo da semana (só ações explícitas, sem duplicar, edição não conta), progresso bíblico por capítulos únicos (1.189 / 929 / 260, limite de 100%), dia de plano, histórico paginado sem texto pessoal, isolamento, grade do mês começando na segunda, deduplicação |
+| `tests/integration/journal.test.tsx` | Diário vazio com a ovelha, criação com categoria/título/passagem, passagem inexistente, rascunho (salvamento automático, saída, recuperação), lista agrupada, filtros, busca, registro da Bíblia (citação, edição, leitor, exclusão com confirmação), origem de jornada e devocional |
+| `tests/integration/walk.test.tsx` | Caminhada no primeiro acesso (sem dados fictícios, nada negativo) e com atividade real (semana, calendário, Bíblia, jornada igual ao Início, histórico sem texto pessoal) |
 | `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
@@ -270,3 +274,45 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 19. Fonte do sistema no máximo: Explorar, detalhe, etapa e dia do plano sem cortes nem sobreposição.
 20. TalkBack/VoiceOver: cartões anunciam tipo, título, estado e progresso; marcar capítulo é anunciado como caixa de seleção marcada/desmarcada.
 21. Repetir os blocos A e B do T-DEV (§10) e A do T-BIB (§9): sem regressões.
+
+## 12. Roteiro T-JRN — Diário e Caminhada no aparelho (Etapa 5)
+
+**Resultado em aparelho real:** ⏳ pendente — ainda não executado. Registre data, aparelho, sistema e resultado de cada bloco.
+
+Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --go --clear`. Para os blocos A a F, ligar o modo avião antes de abrir.
+
+**A. Registros antigos (migração v6)**
+1. Abrir o Diário: todos os registros feitos antes (versículos da Bíblia, reflexões e orações de devocionais, reflexões de jornadas) aparecem, cada um com categoria e data.
+
+**B. Diário**
+2. Título "Diário", texto de introdução, busca, filtros Todos / Reflexões / Orações / Versículos / Gratidão / Registros livres e o botão +.
+3. Registros agrupados por dia (Hoje, Ontem, datas), do mais recente ao mais antigo.
+4. Tocar em cada filtro: só a categoria escolhida; uma categoria sem registros mostra um convite próprio (ovelha), sem cobrança.
+5. Buscar por uma palavra do texto, por um título, por "Romanos" e pelo nome de uma jornada: os resultados batem. "xyzwq" mostra "Nada encontrado".
+
+**C. Escrever**
+6. Tocar em +: o editor abre com o teclado sem cobrir o campo de texto nem o botão "Salvar registro" (testar com o texto longo e rolando).
+7. Escolher Oração, escrever título e texto, adicionar "João 3:16"; "Salvar registro": o registro aparece no topo do Diário.
+8. Adicionar "João 30:1": aparece um aviso e a passagem não entra.
+9. Começar um registro novo, escrever algumas linhas e tocar em voltar: aparece a pergunta (manter rascunho / descartar). Escolher manter. Fechar o app à força, reabrir e tocar em +: o rascunho é oferecido e recuperado.
+10. Descartar um rascunho pede confirmação.
+
+**D. Registro**
+11. Abrir um registro de versículo: citação, edição bíblica, texto pessoal e data. "Abrir … na Bíblia" leva ao versículo no leitor.
+12. Editar o texto pessoal e a categoria: a citação bíblica não muda. Salvar e voltar: a lista mostra a alteração.
+13. Excluir: aparece a confirmação. Depois, no leitor, o grifo, o favorito e a anotação desse versículo continuam lá.
+14. Abrir um registro de jornada e um de devocional: a origem aparece e o atalho volta à etapa ou ao devocional.
+
+**E. Caminhada**
+15. Primeiro acesso (ou outra identidade): nenhum número inventado, nenhum vermelho, convites discretos.
+16. Com atividade: "Sua jornada" mostra a mesma jornada do Início. "Esta semana" (segunda a domingo) bate com o que foi feito; editar um registro não aumenta a contagem.
+17. Calendário: o dia de hoje destacado, pontos só nos dias com atividade; trocar de mês e passar de dezembro para janeiro; tocar num dia lista as atividades daquele dia.
+18. Leitura da Bíblia: marcar um capítulo como lido no leitor e voltar: o total e o Testamento sobem 1. Marcar de novo o mesmo capítulo não aumenta. "Ver progresso por livro" lista os 66 livros.
+19. "Seus conteúdos": jornadas e estudos em andamento, pausados e concluídos; tocar abre o conteúdo no ponto certo.
+20. Histórico: mostra só o tipo da atividade e o nome do conteúdo, nunca o texto de uma oração ou reflexão; tocar abre o registro ou o conteúdo; rolar carrega mais.
+
+**F. Persistência e acessibilidade**
+21. Fechar o app à força e reabrir: registros, rascunhos e indicadores continuam iguais.
+22. Fonte do sistema no máximo: Diário, editor, registro e Caminhada sem cortes nem sobreposição; telas de 360 dp e maiores.
+23. TalkBack/VoiceOver: filtros anunciam o estado selecionado; cartões anunciam categoria, data e título; dias do calendário anunciam se há atividade.
+24. Repetir o bloco A do T-EXP (§11), o bloco A do T-DEV (§10) e o bloco A do T-BIB (§9): sem regressões.
