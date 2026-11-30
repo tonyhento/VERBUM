@@ -10,6 +10,8 @@ import { ContinueReadingCard, JourneyCard } from '@/features/devotional/componen
 import { editorialDate } from '@/features/devotional/editorialDate';
 import { devotionalHref } from '@/features/devotional/navigation';
 import { greeting } from '@/features/devotional/week';
+import { getGuided } from '@/features/explore/catalog';
+import { exploreRoutes } from '@/features/explore/navigation';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRepositories } from '@/hooks/useRepositories';
 import { statusOf } from '@/repositories/devotionalRepository';
@@ -24,15 +26,19 @@ export default function HomeScreen() {
   const router = useRouter();
   const { spacing } = useTheme();
   const displayName = usePreferencesStore((s) => s.displayName);
-  const { devotional, reading } = useRepositories();
+  const { devotional, reading, content } = useRepositories();
 
   const now = new Date();
   const today = editorialDate(now);
 
   const data = useAsyncData(async () => {
-    const [session, position] = await Promise.all([devotional.get(today), reading.getPosition()]);
-    return { session, position };
-  }, [devotional, reading, today]);
+    const [session, position, primary] = await Promise.all([
+      devotional.get(today),
+      reading.getPosition(),
+      content.primaryJourney(),
+    ]);
+    return { session, position, primary };
+  }, [devotional, reading, content, today]);
 
   // Ao voltar do segundo plano, relê os dados (e o "hoje", caso a data tenha mudado).
   const reload = data.reload;
@@ -46,6 +52,11 @@ export default function HomeScreen() {
   const session = data.data?.session ?? null;
   const status = statusOf(session);
   const position = data.data?.position ?? null;
+  const primary = data.data?.primary ?? null;
+  const journey = primary ? getGuided(primary.contentId) : undefined;
+  const journeyStep = journey
+    ? (journey.steps.find((s) => s.id === primary?.currentStepId) ?? journey.steps[Math.min(primary?.completedSteps ?? 0, journey.steps.length - 1)])
+    : undefined;
   const welcome =
     status === 'completed'
       ? 'Seu momento de hoje está guardado.'
@@ -86,7 +97,22 @@ export default function HomeScreen() {
 
         <View style={{ gap: spacing.md - 1 }}>
           <SectionHeader title="Sua jornada" />
-          <JourneyCard onExplore={() => router.push('/explorar')} />
+          <JourneyCard
+            journey={
+              journey && journeyStep && primary
+                ? {
+                    title: journey.title,
+                    cover: journey.cover,
+                    stepLabel: `Etapa ${journeyStep.order} de ${journey.steps.length} · ${journeyStep.title}`,
+                    done: primary.completedSteps,
+                    total: journey.steps.length,
+                    paused: primary.status === 'paused',
+                  }
+                : null
+            }
+            onExplore={() => router.push('/explorar')}
+            onContinue={() => journey && router.push(exploreRoutes.content(journey.id))}
+          />
         </View>
       </View>
     </Screen>

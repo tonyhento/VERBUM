@@ -1,10 +1,13 @@
 import { BookOpen, Compass } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Tile } from '@/components';
+import { AppText, Button, ProgressBar, Tile } from '@/components';
 import { formatChapter } from '@/features/bible/reference';
 import { useTheme } from '@/theme';
 import type { ReadingPosition } from '@/types/userData';
+
+import type { CoverId } from '../content';
+import { CoverImage } from './CoverImage';
 
 /** "Continue lendo": última leitura real, com a referência em destaque editorial. */
 export function ContinueReadingCard({
@@ -61,12 +64,63 @@ export function ContinueReadingCard({
   );
 }
 
+export interface ActiveJourney {
+  title: string;
+  cover: CoverId | null;
+  /** Ex.: "Etapa 2 de 7 · Jesus acolhe quem precisa". */
+  stepLabel: string;
+  done: number;
+  total: number;
+  paused: boolean;
+}
+
 /**
- * "Sua jornada": sem jornada ativa (a infraestrutura chega na Etapa 4), um
- * convite discreto para conhecer as jornadas em Explorar — sem progresso inventado.
+ * "Sua jornada": a jornada principal real (D-044) com etapa atual e progresso;
+ * sem jornada ativa, um convite discreto para conhecer as jornadas em Explorar.
  */
-export function JourneyCard({ onExplore }: { onExplore: () => void }) {
+export function JourneyCard({
+  journey,
+  onExplore,
+  onContinue,
+}: {
+  journey?: ActiveJourney | null;
+  onExplore: () => void;
+  onContinue?: () => void;
+}) {
   const { colors, radii, spacing } = useTheme();
+  if (journey) {
+    return (
+      <View style={[styles.card, { backgroundColor: colors.surface, borderRadius: radii.card, overflow: 'hidden' }]}>
+        <View style={[styles.row, { padding: spacing.lg + 2, gap: spacing.md + 2 }]}>
+          <View style={[styles.thumb, { borderRadius: radii.tile }]}>
+            <CoverImage cover={journey.cover} min={56} max={56} />
+          </View>
+          <View style={[styles.flex, { gap: 2 }]}>
+            <AppText variant="eyebrow" color="textSecondary">
+              {journey.paused ? 'Jornada pausada' : 'Jornada em andamento'}
+            </AppText>
+            <AppText variant="editorialSubtitle">{journey.title}</AppText>
+            <AppText variant="footnote" color="textSecondary" numberOfLines={1}>
+              {journey.stepLabel}
+            </AppText>
+          </View>
+        </View>
+        <View style={{ paddingHorizontal: spacing.lg + 2, paddingBottom: spacing.lg + 2, gap: spacing.md }}>
+          <ProgressBar
+            value={journey.done}
+            max={journey.total}
+            accessibilityLabel={`${journey.done} de ${journey.total} etapas concluídas`}
+          />
+          <Button
+            label={journey.paused ? 'Retomar jornada' : 'Continuar jornada'}
+            variant="soft"
+            fullWidth
+            onPress={onContinue}
+          />
+        </View>
+      </View>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
@@ -101,4 +155,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
   icon: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  thumb: { width: 56, height: 56, overflow: 'hidden' },
 });
