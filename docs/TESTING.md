@@ -22,7 +22,7 @@ Testes em aparelho só são registrados quando o responsável informa o resultad
 | Unidade | Jest + `jest-expo` | Funções puras: referências, data editorial, plano anual, remoção de colchetes, merge de sincronização |
 | Dados | Jest + SQLite em memória | Build do banco bíblico, migrações, repositórios, FTS5 |
 | Componentes | React Native Testing Library | Telas e componentes com rótulos de acessibilidade |
-| Ponta a ponta | Maestro | Fluxos críticos em emulador Android e simulador iOS |
+| Ponta a ponta | Maestro | Fluxos críticos em emulador Android (iOS adiado — D-053) |
 | Segurança | Testes SQL no Supabase (duas contas) | RLS: uma conta não lê nem altera dados da outra |
 | Manual | Roteiros abaixo, em aparelho real | Toque, háptica, legibilidade, desempenho |
 
@@ -71,7 +71,7 @@ Abertura a frio ≤ 2 s; troca de capítulo ≤ 150 ms; busca por palavra ≤ 30
 
 ## 5. Matriz de aparelhos
 
-Mínimo: 1 Android intermediário real, 1 iPhone real (ou simulador até haver conta Apple), tela pequena (≈ 5,4") e grande (≈ 6,7"), tablet opcional.
+Mínimo (v1.0, só Android — D-053): 1 Android intermediário real, tela pequena (≈ 5,4") e grande (≈ 6,7"), Android 10 ou mais recente; tablet opcional. iPhone fora da v1.0.
 
 ## 6. Comandos (pasta `app/`)
 

@@ -63,14 +63,17 @@ Escopo original:
 - Registros vinculados a referências (citação congelada) — já usados pela Bíblia e pelo devocional.
 - Estado vazio com a ovelha.
 
-## Etapa 6 — Perfil, tema escuro, conta e sincronização (G)
+## Etapa 6 — Authentication & Cloud (G) — 🔄 em andamento (6.1 a partir de 30/11/2026)
 
-- Perfil completo, aparência (sistema/claro/escuro), preferências de leitura.
-- **Bloqueada até:** projeto Supabase criado, credenciais Google (e Apple, se D-005) configuradas, decisões D-004, D-005 e D-007.
-- Migrações Postgres com RLS, login Google nativo (development build), conta própria e/ou Apple.
-- Sincronização por entidade com fila offline; importação explícita de dados de visitante.
-- Exclusão de conta via Edge Function.
-- Testes de isolamento com duas contas.
+- **Escopo de plataforma (D-053):** v1.0 só Android, distribuída por APK; iOS, App Store, Google Play e login com Apple adiados.
+- 6.1 Cloud Foundation: migrações Postgres versionadas, RLS, cliente Supabase por variáveis de ambiente, tipos do banco remoto.
+- 6.2 Experiência de autenticação (Google, e-mail, continuar sem conta), sessão e modo visitante.
+- 6.3 Google no Android (development build) · 6.4 E-mail com código de 6 dígitos e SMTP.
+- 6.5 Migração do visitante para a conta, só com confirmação · 6.6 Sincronização por entidade com fila persistente.
+- 6.7 Conta: perfil, sincronização manual, sair, exclusão de conta via Edge Function.
+- 6.8 Builds Android (EAS: development, preview APK, release APK assinado) e testes em aparelho.
+- **Depende do responsável pelo produto:** criar o projeto Supabase, OAuth no Google Cloud, SMTP e conta Expo/EAS.
+- Perfil completo e tema escuro continuam fora desta etapa (D-010 pendente).
 
 ## Etapa 7 — Qualidade para publicação (M)
 
@@ -82,9 +85,8 @@ Escopo original:
 
 ## Etapa 8 — Beta e publicação (M)
 
-- Contas de desenvolvedor Apple e Google Play, bundle identifiers, assinatura.
-- Builds EAS, TestFlight e teste interno do Play, testadores convidados.
-- Formulários das lojas: privacidade (App Privacy, Data Safety), classificação etária, capturas de tela.
+- v1.0 (D-053): APK de release assinado, distribuído diretamente a testadores e usuários; mesma chave de assinatura em todas as atualizações.
+- Adiados: conta Google Play e App Store, TestFlight, formulários das lojas (Data Safety, App Privacy), iOS.
 - Correções do beta e lançamento.
 
 ## Fora do roadmap

@@ -8,7 +8,7 @@ Origem: contexto oficial do projeto (28/11/2026) e briefing do protótipo.
 
 | ID | Decisão | Data |
 | --- | --- | --- |
-| A-01 | App mobile Android e iOS em React Native + Expo + TypeScript | 28/11/2026 |
+| A-01 | App mobile em React Native + Expo + TypeScript. **v1.0 somente Android, distribuída por APK** (D-053, 30/11/2026); iOS adiado | 28/11/2026 |
 | A-02 | Gratuito, sem anúncios, Bíblia gratuita para sempre, cadastro opcional, modo visitante completo | 28/11/2026 |
 | A-03 | Abordagem protestante interdenominacional; cânon de 66 livros | 28/11/2026 |
 | A-04 | Navegação principal: Início, Bíblia, Explorar, Diário, Caminhada; perfil contextual | 28/11/2026 |
@@ -38,8 +38,8 @@ Gerar o banco a partir do arquivo oficial da Bíblia Livre publicado no eBible.o
 ### D-004 · Conta própria por e-mail com código · **Aprovada** · 28/11/2026
 Criar conta e entrar por e-mail com código temporário de 6 dígitos (OTP), sem senha. Implementação na etapa de autenticação.
 
-### D-005 · Entrar com Apple no iOS · **Aprovada** · 28/11/2026
-Opções de acesso: Apple (somente iOS), Google, e-mail com código e modo visitante. Atende à diretriz 4.8 da App Store. Implementação na etapa de autenticação.
+### D-005 · Opções de acesso · **Aprovada; atualizada em 30/11/2026** · 28/11/2026
+Opções de acesso da v1.0: **Google, e-mail com código e modo visitante**. O login com Apple saiu do escopo da v1.0 junto com o iOS (D-053): nenhuma biblioteca, certificado, credencial ou serviço da Apple é configurado. *Texto original (28/11/2026): Apple (somente iOS), Google, e-mail com código e modo visitante, atendendo à diretriz 4.8 da App Store.* Se o iOS voltar ao escopo, o login com Apple volta a ser obrigatório ao lado do Google (diretriz 4.8).
 
 ### D-006 · Navegação principal · **Aprovada** · 28/11/2026
 Abas: Início, Bíblia, Explorar, Diário e Caminhada. A aba Devocional do protótipo deixa de existir; o devocional é acessado pela tela Início.
@@ -189,6 +189,9 @@ Tudo é calculado a partir dos registros de origem (sem tabela de agregados), po
 
 ### D-052 · Preparação dos dados pessoais para sincronização · **Registrada (técnica)** · 29/11/2026
 Todas as entidades pessoais já têm id UUID v7, `owner_id`, datas de criação/edição em ISO UTC, exclusão lógica e `sync_state`. A v6 acrescenta `revision` aos registros do Diário (aumenta a cada edição ou exclusão) para detectar conflitos. Rascunhos, visitas de capítulo e posição de leitura são locais. A política de conflito proposta para a Etapa 6 (última edição vence por registro, com `revision` e `updated_at`; exclusão vence edição antiga) está em ARCHITECTURE.md §14 e **não está implementada**.
+
+### D-053 · v1.0 somente Android, distribuída por APK · **Aprovada (responsável pelo produto)** · 30/11/2026
+O VERBUM v1.0 é oficialmente suportado só no Android e distribuído inicialmente como **APK instalável**. A publicação na Google Play e na App Store fica adiada, e o desenvolvimento e a validação para iOS também. Login com Apple sai da v1.0 (D-005 atualizada); Google, e-mail com código, modo visitante e acesso gratuito continuam. Nada específico do iOS é instalado ou configurado. O código continua multiplataforma (React Native/Expo), sem recursos dedicados ao iOS, para permitir a expansão futura. Consequências: o identificador do pacote Android e a chave de assinatura precisam ser preservados em todas as atualizações do APK (senão a atualização falha ou exige desinstalar, perdendo os dados locais); os testes em aparelho passam a ser só em Android.
 
 ## Rejeitadas / substituídas
 

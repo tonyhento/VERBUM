@@ -1,6 +1,6 @@
 # VERBUM
 
-Aplicativo mobile (Android e iOS) de leitura bíblica, devocional diário e diário espiritual, em português brasileiro. Gratuito, sem anúncios, com uso completo sem cadastro.
+Aplicativo mobile (v1.0 somente Android, distribuída por APK; iOS adiado) de leitura bíblica, devocional diário e diário espiritual, em português brasileiro. Gratuito, sem anúncios, com uso completo sem cadastro.
 
 > Estado atual: **Etapa 3 — Home & Devotional implementada** (Bíblia offline da Etapa 2 e devocional diário em 4 etapas). Validação em aparelho e pendências editoriais em [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md); próximas etapas em [docs/ROADMAP.md](docs/ROADMAP.md).
 

@@ -18,7 +18,7 @@ Prioridade: **P0** obrigatório para publicar · **P1** desejado na 1.0 · **P2*
 | AUTH-02 | Informar o nome (até 30 caracteres), editável depois | P0 | Real |
 | AUTH-03 | Continuar com Google (Supabase Auth) | P0 | Parcial — código web pronto, serviço não configurado |
 | AUTH-04 | Criar conta própria e entrar em conta existente | P0 | Ausente — método a definir (D-004) |
-| AUTH-05 | Login equivalente exigido pela App Store quando houver login social (Guideline 4.8) | P0 (iOS) | Ausente — ver D-005 |
+| AUTH-05 | Login equivalente exigido pela App Store quando houver login social (Guideline 4.8) | **Adiado** (iOS fora da v1.0 — D-053, D-005) | Ausente |
 | AUTH-06 | Etapas opcionais de configuração inicial (ex.: lembrete diário, tamanho da fonte), todas puláveis | P1 | Ausente |
 | AUTH-07 | Vincular depois a experiência local a uma conta, com importação explícita | P0 | Real (web) |
 | AUTH-08 | Nenhuma funcionalidade essencial bloqueada por falta de conta | P0 | Real |
@@ -143,7 +143,7 @@ Catálogo editorial final: pendente (ver CONTENT_AND_LICENSING.md).
 | NFR-05 | Acessibilidade: VoiceOver/TalkBack, Dynamic Type, contraste AA, alvos ≥ 44 pt |
 | NFR-06 | Isolamento de dados por conta via RLS; nenhum segredo no cliente |
 | NFR-07 | Nenhuma perda de dados local por falha de rede ou conflito de sincronização |
-| NFR-08 | Paridade funcional Android/iOS |
+| NFR-08 | ~~Paridade funcional Android/iOS~~ — adiado: a v1.0 é só Android (D-053); o código continua multiplataforma |
 | NFR-09 | LGPD: base legal, finalidade, exclusão e portabilidade dos dados |
 
 ## Escopo excluído

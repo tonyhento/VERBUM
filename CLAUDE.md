@@ -4,7 +4,7 @@ Este arquivo orienta qualquer sessão de desenvolvimento do VERBUM. Leia-o antes
 
 ## O que é o VERBUM
 
-Aplicativo mobile (Android e iOS) de leitura bíblica, devocional diário e diário espiritual, em português brasileiro, gratuito, sem anúncios, com abordagem cristã protestante interdenominacional e cânon de 66 livros.
+Aplicativo mobile (v1.0 somente Android, distribuída por APK — D-053; iOS adiado) de leitura bíblica, devocional diário e diário espiritual, em português brasileiro, gratuito, sem anúncios, com abordagem cristã protestante interdenominacional e cânon de 66 livros.
 
 Visão completa: [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md).
 

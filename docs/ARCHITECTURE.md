@@ -154,7 +154,7 @@ Por entidade, com:
 
 ## 7. Autenticação (D-004, D-005 aprovadas) 🔜
 
-Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP), Google e Apple (somente iOS). Login nativo Google/Apple exige development build; o Expo Go continua servindo para o restante. Exclusão de conta por Edge Function com a service role apenas no servidor.
+Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP) e Google (D-005 atualizada; Apple fora da v1.0 — D-053). Login nativo com Google exige development build Android; o Expo Go continua servindo para o restante. Exclusão de conta por Edge Function com a service role apenas no servidor.
 
 ## 8. Tema ✅
 
