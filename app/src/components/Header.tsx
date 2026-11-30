@@ -1,16 +1,14 @@
-import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { usePreferencesStore } from '@/state/preferencesStore';
 import { useTheme } from '@/theme';
 
-import { Avatar } from './Avatar';
 import { BrandLockup } from './BrandMark';
 
-/** Cabeçalho das abas principais (Header): marca à esquerda, perfil à direita (header do protótipo). */
+/**
+ * Cabeçalho das abas principais: marca à esquerda. O acesso ao perfil, que era o avatar
+ * à direita no protótipo, passou a ser a aba Perfil (D-058).
+ */
 export function Header() {
-  const router = useRouter();
-  const displayName = usePreferencesStore((state) => state.displayName);
   const { layout, spacing } = useTheme();
   return (
     <View
@@ -24,7 +22,6 @@ export function Header() {
       ]}
     >
       <BrandLockup />
-      <Avatar name={displayName} onPress={() => router.push('/perfil')} />
     </View>
   );
 }

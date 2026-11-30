@@ -1,15 +1,16 @@
 import { Tabs } from 'expo-router/tabs';
-import { BookOpen, Compass, Footprints, House, NotebookPen } from 'lucide-react-native';
+import { BookOpen, House, UserRound } from 'lucide-react-native';
 
 import { TabBar, type TabDefinition } from '@/components';
 
-/** Navegação principal aprovada (D-006): Início, Bíblia, Explorar, Diário, Caminhada. */
+/**
+ * Navegação principal (D-058, substitui a D-006): Início, Bíblia e Perfil.
+ * Diário, Caminhada e Explorar são telas próprias, abertas pelo Perfil.
+ */
 const TABS: Record<string, TabDefinition> = {
   index: { label: 'Início', icon: House },
   biblia: { label: 'Bíblia', icon: BookOpen },
-  explorar: { label: 'Explorar', icon: Compass },
-  diario: { label: 'Diário', icon: NotebookPen },
-  caminhada: { label: 'Caminhada', icon: Footprints },
+  perfil: { label: 'Perfil', icon: UserRound },
 };
 
 export default function TabsLayout() {
@@ -20,9 +21,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: 'Início' }} />
       <Tabs.Screen name="biblia" options={{ title: 'Bíblia' }} />
-      <Tabs.Screen name="explorar" options={{ title: 'Explorar' }} />
-      <Tabs.Screen name="diario" options={{ title: 'Diário' }} />
-      <Tabs.Screen name="caminhada" options={{ title: 'Caminhada' }} />
+      <Tabs.Screen name="perfil" options={{ title: 'Perfil' }} />
     </Tabs>
   );
 }

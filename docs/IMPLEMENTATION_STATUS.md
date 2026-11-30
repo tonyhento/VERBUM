@@ -26,7 +26,7 @@ Situação: **concluída**.
 | Tema escuro | Parcial | Tokens prontos e testados; não exposto (D-010 pendente) |
 | Componentes fundamentais (Text, Button, IconButton, Card, Screen, Header, SectionHeader, Divider, TabBar, EmptyState, LoadingState, ErrorState) | Implementado | Testes de componentes e de integração |
 | BottomSheet | Implementado na Etapa 2 | D-029; usado nas ações do versículo, aparência, seletor e editores |
-| Cinco áreas principais | Implementado | Teste de integração navega pelas 5 abas com as rotas reais |
+| Áreas principais | Implementado | 5 abas até 30/11/2026; agora 3 abas (D-058), teste navega pelas 3 e pelos atalhos do Perfil |
 | Rotas secundárias: perfil, configurações, autenticação | Implementado (estrutura) | Teste de integração abre `/perfil`, `/configuracoes` e `/entrar`; nenhuma autenticação simulada |
 | Banco bíblico (script reproduzível, 18 verificações, relatório) | Implementado | `scripts/reports/bible-validation-report.md`; testes de dados |
 | Banco do usuário com migrações e isolamento por identidade | Implementado | `tests/data/userDatabase.test.ts` |
@@ -313,6 +313,18 @@ Situação: **implementada**; testes automatizados aprovados; **nenhum login rea
 
 Dependência adicionada: `expo-secure-store` ~58.0.3 (D-057), com o plugin `configureAndroidBackup` no `app.json`.
 
+#### Navegação em 3 abas (D-058, 30/11/2026)
+
+A pedido do responsável, a navegação passou de 5 para 3 abas: Início, Bíblia e Perfil. Diário, Caminhada e Explorar são abertos pelo Perfil. A proposta foi mostrada em imagem e aprovada antes do código.
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| 3 abas com rótulo, ícone e seleção; navegação entre elas; sem avatar no cabeçalho | `app.test.tsx` | ✅ |
+| Perfil abre Diário, Caminhada e Explorar como telas próprias, sem barra de abas, e volta ao Perfil; guardados e conta no Perfil | `app.test.tsx` | ✅ |
+| Fluxos existentes (devocional → Diário, Explorar, Caminhada, conta) | todas as suítes; `devotional.test.tsx` abre o Diário pelo Perfil | ✅ — 323 testes em 42 suítes |
+| Captura do Perfil e do Diário (botão + sem barra de abas) | Chrome (react-native-web) — `docs/visual/navegacao-3-abas.png` | ✅ revisão visual |
+| No aparelho | **Aparelho físico** | ⏳ Pendente (T-NAV, TESTING.md §15) |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -400,3 +412,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 29/11/2026 | 5 — Journal & Progress (5.1–5.8) | Diário completo (categorias, editor, rascunhos, busca, filtros, origem), Caminhada (jornada principal, semana, calendário, Bíblia por livro, conteúdos, histórico), banco v6, auditoria de privacidade e contratos de sincronização | `npm run verify`: 278 testes em 36 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-JRN no aparelho |
 | 30/11/2026 | 6.1 — Cloud Foundation | Escopo Android/APK (D-053, D-005); auditoria das entidades; migrações Postgres com RLS, versão do servidor e tombstones (D-054, D-055); cliente Supabase por variáveis de ambiente; tipos remotos; guia de configuração | `npm run verify`: 305 testes em 39 suítes; 175 verificações de RLS em Postgres 16; ⏳ projeto Supabase real |
 | 30/11/2026 | 6.2 — Authentication Experience | Tela de entrada (Google/e-mail em breve, sem Apple), sessão no armazenamento seguro, restauração e renovação, visitante × conta sem misturar dados, sessão encerrada × sem internet, sair com confirmação (D-056, D-057) | `npm run verify`: 322 testes em 42 suítes; `expo export` Android; ⏳ T-AUTH no aparelho |
+| 30/11/2026 | Navegação em 3 abas (D-058) | Início, Bíblia e Perfil; Diário, Caminhada e Explorar como telas próprias abertas pelo Perfil; guardados e conta no Perfil; avatar removido do cabeçalho | `npm run verify`: 323 testes em 42 suítes; captura no Chrome; ⏳ T-NAV no aparelho |

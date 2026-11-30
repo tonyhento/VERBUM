@@ -71,7 +71,9 @@ function RootStack() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="perfil" options={{ title: 'Perfil' }} />
+        <Stack.Screen name="diario" options={{ title: '' }} />
+        <Stack.Screen name="caminhada" options={{ title: '' }} />
+        <Stack.Screen name="explorar" options={{ title: '' }} />
         <Stack.Screen name="configuracoes" options={{ title: 'Configurações' }} />
         <Stack.Screen name="livro/[book]" options={{ title: '' }} />
         <Stack.Screen name="leitura/[book]/[chapter]" options={{ headerShown: false }} />

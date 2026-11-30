@@ -6,20 +6,25 @@ import { useTheme } from '@/theme';
 
 /**
  * Botão circular de ação principal (.journal-add do protótipo): 58 pt,
- * verde, acima da barra de abas e respeitando a área segura.
+ * verde, acima da barra de abas (quando houver) e respeitando a área segura.
  */
 export function FloatingActionButton({
   icon: Icon,
   accessibilityLabel,
   onPress,
+  aboveTabBar = true,
 }: {
   icon: LucideIcon;
   accessibilityLabel: string;
   onPress: () => void;
+  /** A tela tem a barra de abas embaixo (abas principais). */
+  aboveTabBar?: boolean;
 }) {
   const { colors, layout, elevation, opacity } = useTheme();
   const insets = useSafeAreaInsets();
-  const tabBar = layout.tabBarItemHeight + layout.tabBarPadding * 2 + layout.tabBarBottomGap;
+  const tabBar = aboveTabBar
+    ? layout.tabBarItemHeight + layout.tabBarPadding * 2 + layout.tabBarBottomGap
+    : 0;
   return (
     <Pressable
       accessibilityRole="button"

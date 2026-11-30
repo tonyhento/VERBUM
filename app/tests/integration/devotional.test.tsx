@@ -50,7 +50,11 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     expect(await stepHeader('Reflexão')).toBeTruthy();
 
     const saved = await until(
-      () => query<{ current_step: string }>('SELECT current_step FROM devotional_sessions WHERE editorial_date = ?', [today]),
+      () =>
+        query<{ current_step: string }>(
+          'SELECT current_step FROM devotional_sessions WHERE editorial_date = ?',
+          [today],
+        ),
       (r) => r?.current_step === 'reflection',
     );
     expect(saved?.current_step).toBe('reflection');
@@ -68,7 +72,9 @@ describe('fluxo do devocional (3.3–3.5)', () => {
   it('Leitura usa os mesmos registros do leitor e volta ao devocional depois da Bíblia', async () => {
     const router = await renderRouter(appDir, { initialUrl: `/devocional/${today}?etapa=reading` });
     expect(await stepHeader('Leitura')).toBeTruthy();
-    const verse = await screen.findByRole('button', { name: new RegExp(`^Versículo ${dev.reference.verse}\\.`) });
+    const verse = await screen.findByRole('button', {
+      name: new RegExp(`^Versículo ${dev.reference.verse}\\.`),
+    });
     await fireEvent.press(verse);
     await fireEvent.press(await screen.findByRole('button', { name: 'Favoritar' }));
     const fav = await until(
@@ -82,15 +88,21 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     expect(fav?.n).toBe(1);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Abrir capítulo completo' }));
-    await waitFor(() => expect(router.getPathname()).toBe(`/leitura/${dev.reference.book}/${dev.reference.chapter}`));
-    const inReader = await screen.findByRole('button', { name: new RegExp(`^Versículo ${dev.reference.verse}\\.`) });
+    await waitFor(() =>
+      expect(router.getPathname()).toBe(`/leitura/${dev.reference.book}/${dev.reference.chapter}`),
+    );
+    const inReader = await screen.findByRole('button', {
+      name: new RegExp(`^Versículo ${dev.reference.verse}\\.`),
+    });
     expect(inReader.props.accessibilityLabel).toMatch(/favorito/);
     await fireEvent.press(screen.getByRole('button', { name: 'Voltar' }));
     expect(await stepHeader('Leitura')).toBeTruthy();
   });
 
   it('Reflexão e Oração opcionais no Diário, sem duplicar; conclusão atualiza a Home', async () => {
-    const router = await renderRouter(appDir, { initialUrl: `/devocional/${today}?etapa=reflection` });
+    const router = await renderRouter(appDir, {
+      initialUrl: `/devocional/${today}?etapa=reflection`,
+    });
     expect(await stepHeader('Reflexão')).toBeTruthy();
     expect(screen.getByText(dev.reflection)).toBeTruthy();
 
@@ -101,7 +113,10 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     await fireEvent.changeText(reflection, 'Descansar nele, hoje.');
     await fireEvent.press(screen.getByRole('button', { name: 'Atualizar no Diário' }));
     await until(
-      () => query<{ body: string }>("SELECT body FROM journal_entries WHERE source = 'devotional' AND kind = 'reflection'"),
+      () =>
+        query<{ body: string }>(
+          "SELECT body FROM journal_entries WHERE source = 'devotional' AND kind = 'reflection'",
+        ),
       (r) => r?.body === 'Descansar nele, hoje.',
     );
 
@@ -109,12 +124,17 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     expect(await stepHeader('Oração')).toBeTruthy();
     // Sem oração revisada (D-020): só o convite à oração pessoal.
     expect(screen.getByRole('header', { name: 'Um momento de oração pessoal' })).toBeTruthy();
-    await fireEvent.changeText(screen.getByLabelText('Registrar uma oração no Diário (opcional)'), 'Obrigado, Senhor.');
+    await fireEvent.changeText(
+      screen.getByLabelText('Registrar uma oração no Diário (opcional)'),
+      'Obrigado, Senhor.',
+    );
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar oração no Diário' }));
     expect(await screen.findByText('Salvo no Diário')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Concluir meu momento' }));
-    expect(await screen.findByRole('header', { name: 'Seu momento de hoje está guardado' })).toBeTruthy();
+    expect(
+      await screen.findByRole('header', { name: 'Seu momento de hoje está guardado' }),
+    ).toBeTruthy();
 
     const counts = await until(
       () =>
@@ -132,8 +152,9 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     expect(await screen.findByRole('button', { name: 'Rever devocional' })).toBeTruthy();
     expect(screen.getByLabelText('Devocional de hoje, concluído')).toBeTruthy();
 
-    // O Diário mostra a origem de cada registro.
-    await fireEvent.press(screen.getByRole('tab', { name: 'Diário' }));
+    // O Diário (aberto pelo Perfil) mostra a origem de cada registro.
+    await fireEvent.press(screen.getByRole('tab', { name: 'Perfil' }));
+    await fireEvent.press(await screen.findByRole('button', { name: /^Diário,/ }));
     expect(await screen.findAllByText(/Devocional “/)).toHaveLength(2);
   });
 
@@ -150,7 +171,9 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     }
     expect(screen.getByRole('button', { name: 'Salvar oração no Diário' })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Encerrar' }));
-    expect(await screen.findByRole('header', { name: 'Seu momento de hoje está guardado' })).toBeTruthy();
+    expect(
+      await screen.findByRole('header', { name: 'Seu momento de hoje está guardado' }),
+    ).toBeTruthy();
     const after = await query<{ n: number; completed_at: string; id: string }>(
       'SELECT count(*) AS n, id, completed_at FROM devotional_sessions WHERE editorial_date = ?',
       [today],
@@ -158,9 +181,14 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     expect(after).toEqual({ n: 1, id: before!.id, completed_at: before!.completed_at });
   });
 
-  it.each([addDays(today, 1), '2026-02-30', 'amanha'])('data indisponível (%s) não abre nem grava', async (date) => {
-    await renderRouter(appDir, { initialUrl: `/devocional/${date}` });
-    expect(await screen.findByRole('header', { name: 'Devocional indisponível' })).toBeTruthy();
-    expect(await query('SELECT 1 FROM devotional_sessions WHERE editorial_date = ?', [date])).toBeNull();
-  });
+  it.each([addDays(today, 1), '2026-02-30', 'amanha'])(
+    'data indisponível (%s) não abre nem grava',
+    async (date) => {
+      await renderRouter(appDir, { initialUrl: `/devocional/${date}` });
+      expect(await screen.findByRole('header', { name: 'Devocional indisponível' })).toBeTruthy();
+      expect(
+        await query('SELECT 1 FROM devotional_sessions WHERE editorial_date = ?', [date]),
+      ).toBeNull();
+    },
+  );
 });

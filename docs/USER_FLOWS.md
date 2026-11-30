@@ -2,6 +2,17 @@
 
 Fluxos marcados **(protótipo)** já existem no protótipo web e devem ser preservados. Os demais são propostas a validar.
 
+
+## F0. Navegação principal (D-058)
+
+```
+Abas: Início · Bíblia · Perfil
+Perfil ──► Diário · Caminhada · Explorar (telas próprias, com voltar)
+       ──► Guardados: Favoritos · Grifos · Anotações (também na aba Bíblia)
+       ──► Conta (entrar / sair) · Configurações
+Início ──► "Sua jornada" ──► Explorar
+```
+
 ## F1. Primeira abertura (protótipo + proposta)
 
 ```
@@ -141,7 +152,7 @@ Perfil ──► Excluir conta ──► explicação + confirmação digitada �
 
 ## F9. Perfil e configurações
 
-Perfil (avatar no topo de qualquer aba) → Nome · Conta · Leitura (fonte, tamanho) · Aparência (sistema/claro/escuro) · Notificações (lembrete diário local) · Sincronização · Privacidade · Termos · Sobre · Fontes, licenças e créditos · Sair / Excluir conta.
+Perfil (aba, D-058) → Diário · Caminhada · Explorar · Guardados · Nome · Conta · Leitura (fonte, tamanho) · Aparência (sistema/claro/escuro) · Notificações (lembrete diário local) · Sincronização · Privacidade · Termos · Sobre · Fontes, licenças e créditos · Sair / Excluir conta.
 
 ## Estados obrigatórios em todos os fluxos
 

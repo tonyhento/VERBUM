@@ -47,7 +47,7 @@ export default function ExploreScreen() {
   };
 
   return (
-    <Screen>
+    <Screen withHeader={false} withTabBar={false}>
       <ScreenIntro
         eyebrow="Explore a Palavra"
         title="Explorar"

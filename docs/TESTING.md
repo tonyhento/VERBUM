@@ -85,11 +85,11 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 322 testes em 42 suítes (Etapas 1 a 6.2)
+## 7. Suítes existentes — 323 testes em 42 suítes (Etapas 1 a 6.2 e navegação D-058)
 
 | Arquivo | Cobre |
 | --- | --- |
-| `tests/integration/app.test.tsx` | App inteiro com rotas reais e bancos SQLite reais: inicialização, versículo lido do banco, 5 abas com rótulo, ícone e seleção, navegação entre as abas, Perfil → Configurações, rota de entrada, erro de inicialização com nova tentativa |
+| `tests/integration/app.test.tsx` | App inteiro com rotas reais e bancos SQLite reais: inicialização, versículo lido do banco, 3 abas (D-058) com rótulo, ícone e seleção, atalhos do Perfil para Diário/Caminhada/Explorar com voltar, navegação entre as abas, Perfil → Configurações, rota de entrada, erro de inicialização com nova tentativa |
 | `tests/data/bibleDatabase.test.ts` | T-CON-01/04: contagens, SHA-256 = manifesto, ordem dos livros, sequência de versículos, versículos de controle, FTS5, errata |
 | `tests/data/bibleRepository.test.ts` | Repositório real: metadados, livros, aliases (Jó × João, Jn = Jonas), capítulos, versículo, busca com e sem acento, entradas inválidas |
 | `tests/data/openDatabases.test.ts` | Abertura no app: cópia do banco empacotado, somente leitura, recópia ao mudar de versão, banco do usuário separado e migrado |
@@ -356,7 +356,7 @@ Regra: a segurança só é considerada validada no Supabase depois de rodar no p
 Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx expo start --go --clear`. O `app/.env` precisa estar preenchido para a tela mostrar Google e e-mail.
 
 1. O app abre normalmente no modo avião e com internet; o Início não espera a rede.
-2. Perfil (avatar): "Visitante · Usando sem conta" e "Entrar ou criar conta · Opcional".
+2. Aba Perfil: "Visitante · Usando sem conta", botão "Entrar" e "Entrar ou criar conta · Opcional".
 3. Entrar:
    - marca em contorno e "VERBUM";
    - "Um momento com Deus" em serifa;
@@ -368,3 +368,20 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
 5. Fonte do sistema no máximo e tela de 360 dp: a tela de entrada rola, sem cortes.
 6. TalkBack: os botões anunciam "Continuar com Google, em breve" e o estado desativado.
 7. Regressão: o bloco A do T-JRN (§12) e o bloco A do T-EXP (§11).
+
+## 15. Roteiro T-NAV — navegação em 3 abas (D-058)
+
+**Resultado em aparelho real:** ⏳ pendente.
+
+1. A barra mostra Início, Bíblia e Perfil; a aba ativa fica com fundo verde claro; não há avatar no topo.
+2. Perfil:
+   - cartão com o seu nome e "Entrar";
+   - os atalhos Diário, Caminhada e Explorar;
+   - Guardados (Favoritos, Grifos, Anotações);
+   - Conta e preferências.
+3. Tocar em Diário: abre sem a barra de abas, com seta de voltar. O botão + fica no canto inferior, sem sobrepor nada, e o gesto ou botão de voltar do Android retorna ao Perfil.
+4. O mesmo com Caminhada e Explorar. Dentro do Explorar, abrir uma jornada e voltar duas vezes até o Perfil.
+5. Início → "Sua jornada" ou "Conhecer as jornadas" abre o Explorar. Ao concluir o devocional, "Voltar ao início" volta ao Início.
+6. Salvar uma reflexão no devocional e conferir no Diário (Perfil → Diário).
+7. Fonte do sistema no máximo e tela de 360 dp: os atalhos do Perfil quebram linha sem cortar.
+8. TalkBack: as abas anunciam "Início", "Bíblia" e "Perfil" e o estado selecionado. Os atalhos anunciam o nome e a descrição.

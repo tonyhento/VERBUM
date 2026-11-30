@@ -118,7 +118,7 @@ export default function WalkScreen() {
     .filter((g) => g.items.length > 0);
 
   return (
-    <Screen>
+    <Screen withHeader={false} withTabBar={false}>
       <ScreenIntro title="Caminhada" description="Sua trajetória com a Palavra, no seu ritmo." />
       {data.status === 'loading' && !data.data ? (
         <LoadingState />

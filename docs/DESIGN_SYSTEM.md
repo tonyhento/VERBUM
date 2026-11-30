@@ -128,7 +128,7 @@ Sem outras sombras. Cartões são separados do fundo por cor, não por sombra.
 | `SegmentedFilter` | Trilho cinza `#E7E8EB`, segmento ativo branco |
 | `ProgressBar` | 9 de altura, verde |
 | `Chip` | Pílula tint, texto 13 |
-| `TabBar` | Flutuante, pílula, 5 itens, item ativo com fundo tint e traço 2,35 |
+| `TabBar` | Flutuante, pílula, 3 itens (Início, Bíblia, Perfil — D-058), item ativo com fundo tint e traço 2,35 |
 | `Toast` | Pílula verde escura acima da tab bar, some em 2,5 s |
 | `Sheet` / `Dialog` | Ações do versículo e confirmação de exclusão; no nativo usar bottom sheet |
 | `VerseText` | Número sobrescrito + texto serifado; estado grifado e selecionado |
@@ -206,7 +206,7 @@ BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, apare
 | IconButton | `IconButton` | Círculo de 44 pt; rótulo de acessibilidade obrigatório |
 | Card | `Card` | default / verse |
 | Screen | `Screen` | Área segura, cabeçalho opcional, rolagem, espaço para a barra de abas |
-| Header | `Header` | Marca V + avatar (abre o Perfil) |
+| Header | `Header` | Marca V (o avatar saiu na D-058: o Perfil é uma aba) |
 | SectionHeader | `SectionHeader` | Título de seção como cabeçalho acessível + ação opcional |
 | Divider | `Divider` | Linha fina com recuo; oculta de leitores de tela |
 | TabBar | `TabBar` | Pílula flutuante do protótipo (D-023); ícones decorativos, rótulos acessíveis |
@@ -302,3 +302,16 @@ Referência: tela `diario` do protótipo (título grande, intro, filtros em píl
 Identidade das categorias (só tokens existentes, sempre com o nome escrito ao lado): reflexão `brandTint`/`tileIcon` (pena); oração `highlights.lavender`/`brandDeep` (mãos); versículo `highlights.yellow`/`brandDeep` (livro); gratidão `warmTint`/`warmIcon` (coração); registro livre `segmentedTrack`/`textSecondary` (caneta).
 
 Capturas: `docs/visual/etapa-5-diario-390.png`, `etapa-5-caminhada-390.png`, `etapa-5-360.png`.
+
+## 14. Navegação em 3 abas e aba Perfil (D-058)
+
+Proposta em imagem aprovada antes do código; captura em `docs/visual/navegacao-3-abas.png`.
+
+| Elemento | Componentes e tokens |
+| --- | --- |
+| Barra de abas | `TabBar` com 3 itens: Início (`House`), Bíblia (`BookOpen`), Perfil (`UserRound`) |
+| Cabeçalho | `Header` só com a marca |
+| Perfil | `ScreenIntro` "Perfil"; `Card` da conta com `Avatar` e botão `soft` "Entrar" (só visitante) |
+| Atalhos do Perfil | `SpaceLink` (local em `(tabs)/perfil.tsx`): cartão `surface`, raio `card`, ícone em quadrado `layout.spaceTileSize` (48) com raio `control`, título `editorialSubtitle`, descrição `textSecondary`. Diário `highlights.lavender`/`brandDeep`; Caminhada `brandTint`/`tileIcon`; Explorar `warmTint`/`warmIcon` (as cores de Explorar já usadas em jornadas) |
+| Guardados e conta | `SectionHeader` + `ListGroup`/`ListItem` |
+| Diário, Caminhada, Explorar | `Screen withHeader={false} withTabBar={false}` sob o cabeçalho nativo com voltar; `FloatingActionButton aboveTabBar={false}` no Diário |

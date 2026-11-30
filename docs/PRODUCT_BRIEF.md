@@ -44,7 +44,7 @@ Direção criativa **Native Editorial / Sacred Editorial**: qualidade de app nat
 
 ## Navegação principal
 
-Início · Bíblia · Explorar · Diário · Caminhada. Perfil e configurações são acessados de forma contextual (avatar no topo).
+Início · Bíblia · Perfil (D-058, 30/11/2026). Diário, Caminhada e Explorar são abertos pelo Perfil, o espaço pessoal do usuário. *Até 30/11/2026: Início · Bíblia · Explorar · Diário · Caminhada, com perfil pelo avatar (D-006).*
 
 ## Métricas de sucesso (propostas, sem rastreamento invasivo)
 

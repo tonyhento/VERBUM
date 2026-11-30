@@ -11,7 +11,7 @@ Origem: contexto oficial do projeto (28/11/2026) e briefing do protótipo.
 | A-01 | App mobile em React Native + Expo + TypeScript. **v1.0 somente Android, distribuída por APK** (D-053, 30/11/2026); iOS adiado | 28/11/2026 |
 | A-02 | Gratuito, sem anúncios, Bíblia gratuita para sempre, cadastro opcional, modo visitante completo | 28/11/2026 |
 | A-03 | Abordagem protestante interdenominacional; cânon de 66 livros | 28/11/2026 |
-| A-04 | Navegação principal: Início, Bíblia, Explorar, Diário, Caminhada; perfil contextual | 28/11/2026 |
+| A-04 | Navegação principal: ~~Início, Bíblia, Explorar, Diário, Caminhada; perfil contextual~~ → **Início, Bíblia, Perfil** (D-058, 30/11/2026) | 28/11/2026 |
 | A-05 | Identidade Native Editorial / Sacred Editorial; tema claro prioritário; escuro opcional; verde floresta; logo V; ovelha discreta | 28/11/2026 |
 | A-06 | Devocional em 4 etapas: Palavra, Leitura, Reflexão, Oração | 28/11/2026 |
 | A-07 | Local primeiro; sincronização apenas para usuários autenticados | 28/11/2026 |
@@ -41,7 +41,7 @@ Criar conta e entrar por e-mail com código temporário de 6 dígitos (OTP), sem
 ### D-005 · Opções de acesso · **Aprovada; atualizada em 30/11/2026** · 28/11/2026
 Opções de acesso da v1.0: **Google, e-mail com código e modo visitante**. O login com Apple saiu do escopo da v1.0 junto com o iOS (D-053): nenhuma biblioteca, certificado, credencial ou serviço da Apple é configurado. *Texto original (28/11/2026): Apple (somente iOS), Google, e-mail com código e modo visitante, atendendo à diretriz 4.8 da App Store.* Se o iOS voltar ao escopo, o login com Apple volta a ser obrigatório ao lado do Google (diretriz 4.8).
 
-### D-006 · Navegação principal · **Aprovada** · 28/11/2026
+### D-006 · Navegação principal · **Substituída por D-058** (30/11/2026) · 28/11/2026
 Abas: Início, Bíblia, Explorar, Diário e Caminhada. A aba Devocional do protótipo deixa de existir; o devocional é acessado pela tela Início.
 
 ### D-007 · Sincronização granular por entidade · **Aprovada** · 28/11/2026
@@ -229,6 +229,20 @@ A sessão do Supabase Auth controla qual identidade local (`owners`) fica ativa;
 - **Tamanho:** como a sessão pode passar do tamanho aceito com folga, o valor é dividido em pedaços de até 480 caracteres, todos no próprio armazenamento seguro (`cloud/secureStorage.ts`). Um pedaço perdido descarta a sessão em vez de usá-la incompleta.
 - **Backup:** o plugin `expo-secure-store` com `configureAndroidBackup: true` exclui esses valores do backup automático do Android. Uma chave do Keystore restaurada em outro aparelho não decifraria os valores; o usuário simplesmente entra de novo.
 - **Alternativa recusada:** cifrar com AES e guardar no AsyncStorage, como faz o exemplo do Supabase. Exigiria mais duas dependências (`aes-js`, `react-native-get-random-values`) sem ganho para o Android.
+
+### D-058 · Navegação em 3 abas: Início, Bíblia e Perfil · **Aprovada (responsável pelo produto)** · 30/11/2026
+Substitui a D-006 (5 abas), a pedido do responsável, para simplificar a navegação no modelo do app DIEM.
+
+- **Abas:** Início, Bíblia e Perfil.
+- **Perfil** virou aba e é o espaço pessoal:
+  - cartão da conta (visitante com "Entrar", conta conectada ou sessão encerrada, D-056);
+  - atalhos grandes para **Diário**, **Caminhada** e **Explorar**;
+  - **Guardados** (Favoritos, Grifos, Anotações), que continuam também na aba Bíblia;
+  - **Conta e preferências**.
+- **Diário, Caminhada e Explorar:** saíram das abas e são telas próprias da pilha, com voltar e sem barra de abas, nos mesmos endereços (`/diario`, `/caminhada`, `/explorar`). Os atalhos que já existiam continuam funcionando: cartão "Sua jornada" no Início, devocionais, registros.
+- **Cabeçalho:** o avatar que abria o perfil saiu; o acesso agora é a aba.
+- **Botão +:** o do Diário fica no canto, já que a tela não tem barra de abas.
+- **Proposta:** foi mostrada em imagem antes do código e aprovada.
 
 ## Rejeitadas / substituídas
 

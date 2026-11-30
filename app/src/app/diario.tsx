@@ -26,7 +26,7 @@ import { useRepositories } from '@/hooks/useRepositories';
 import { useTheme } from '@/theme';
 import type { JournalCategory } from '@/types/userData';
 
-const sheep = require('../../../assets/images/ovelha.webp');
+const sheep = require('../../assets/images/ovelha.webp');
 
 type Filter = 'all' | JournalCategory;
 
@@ -70,9 +70,13 @@ export default function JournalScreen() {
   }, [query]);
   const search = useMemo(() => buildJournalSearch(debounced), [debounced]);
 
-  const meta = useAsyncData(async () => ({ total: await journal.count(), draft: await journal.getDraft(draftKey()) }), [journal]);
+  const meta = useAsyncData(
+    async () => ({ total: await journal.count(), draft: await journal.getDraft(draftKey()) }),
+    [journal],
+  );
   const list = usePagedList(
-    (limit, offset) => journal.list(limit, offset, { category: filter === 'all' ? undefined : filter, search }),
+    (limit, offset) =>
+      journal.list(limit, offset, { category: filter === 'all' ? undefined : filter, search }),
     [journal, filter, search],
     30,
   );
@@ -83,16 +87,25 @@ export default function JournalScreen() {
 
   const fab = (
     <FloatingActionButton
+      aboveTabBar={false}
       icon={hasDraft ? PenLine : Plus}
       accessibilityLabel={hasDraft ? 'Retomar rascunho' : 'Escrever novo registro'}
-      onPress={() => router.push(journalRoutes.create({ category: filter === 'all' ? undefined : filter }))}
+      onPress={() =>
+        router.push(journalRoutes.create({ category: filter === 'all' ? undefined : filter }))
+      }
     />
   );
 
   const body = () => {
     if (meta.status === 'loading' && !meta.data) return <LoadingState />;
     if (meta.status === 'error' && !meta.data) {
-      return <ErrorState title="Não foi possível carregar o Diário" message="Seus registros continuam guardados. Tente novamente." onRetry={meta.reload} />;
+      return (
+        <ErrorState
+          title="Não foi possível carregar o Diário"
+          message="Seus registros continuam guardados. Tente novamente."
+          onRetry={meta.reload}
+        />
+      );
     }
     if (total === 0) {
       return (
@@ -100,7 +113,11 @@ export default function JournalScreen() {
           illustration={sheep}
           title="Seu diário está em branco"
           description="Um lugar para guardar suas orações e o que ficou com você depois da leitura."
-          hint={hasDraft ? 'Toque no lápis para retomar seu rascunho.' : 'Toque em + para escrever seu primeiro registro.'}
+          hint={
+            hasDraft
+              ? 'Toque no lápis para retomar seu rascunho.'
+              : 'Toque em + para escrever seu primeiro registro.'
+          }
         />
       );
     }
@@ -118,12 +135,19 @@ export default function JournalScreen() {
             accessibilityLabel="Filtrar por categoria"
             value={filter}
             onChange={setFilter}
-            options={[{ value: 'all', label: 'Todos' }, ...JOURNAL_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c].many }))]}
+            options={[
+              { value: 'all', label: 'Todos' },
+              ...JOURNAL_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c].many })),
+            ]}
           />
         </View>
 
         {list.status === 'error' ? (
-          <ErrorState title="Não foi possível carregar os registros" message="Tente novamente." onRetry={list.reload} />
+          <ErrorState
+            title="Não foi possível carregar os registros"
+            message="Tente novamente."
+            onRetry={list.reload}
+          />
         ) : list.status === 'loading' && list.items.length === 0 ? (
           <LoadingState />
         ) : list.items.length === 0 ? (
@@ -143,11 +167,18 @@ export default function JournalScreen() {
                   {s.title}
                 </AppText>
                 {s.entries.map((e) => (
-                  <JournalEntryCard key={e.id} entry={e} today={today} onPress={() => router.push(journalRoutes.entry(e.id))} />
+                  <JournalEntryCard
+                    key={e.id}
+                    entry={e}
+                    today={today}
+                    onPress={() => router.push(journalRoutes.entry(e.id))}
+                  />
                 ))}
               </View>
             ))}
-            {list.hasMore ? <TextButton label="Mostrar registros anteriores" onPress={list.loadMore} /> : null}
+            {list.hasMore ? (
+              <TextButton label="Mostrar registros anteriores" onPress={list.loadMore} />
+            ) : null}
           </View>
         )}
       </View>
@@ -156,8 +187,11 @@ export default function JournalScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Screen>
-        <ScreenIntro title="Diário" description="Suas reflexões, orações e versículos, guardados só para você." />
+      <Screen withHeader={false} withTabBar={false}>
+        <ScreenIntro
+          title="Diário"
+          description="Suas reflexões, orações e versículos, guardados só para você."
+        />
         {body()}
         <View style={{ height: 64 }} />
       </Screen>

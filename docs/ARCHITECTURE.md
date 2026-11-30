@@ -59,9 +59,9 @@ VERBUM/
    ├─ src/
    │  ├─ app/                     ROTAS E NAVEGAÇÃO (Expo Router)
    │  │  ├─ _layout.tsx           provedores (área segura, tema, bancos, fontes), pilha raiz, erro de inicialização
-   │  │  ├─ (tabs)/               5 áreas: index (Início), biblia, explorar, diario, caminhada
+   │  │  ├─ (tabs)/               3 abas (D-058): index (Início), biblia, perfil (espaço pessoal: conta, atalhos, guardados)
+   │  │  ├─ diario.tsx · caminhada.tsx · explorar.tsx  telas próprias abertas pelo Perfil (fora das abas)
    │  │  ├─ (auth)/entrar.tsx     entrada da autenticação (estrutura; modal)
-   │  │  ├─ perfil.tsx            perfil contextual (avatar)
    │  │  ├─ configuracoes.tsx     configurações (estrutura)
    │  │  ├─ livro/[book].tsx      grade de capítulos de um livro
    │  │  ├─ leitura/[book]/[chapter].tsx  leitor em tela cheia (D-034), ações do versículo

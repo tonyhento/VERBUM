@@ -118,6 +118,7 @@ export const layout = {
   welcomeMarkSize: 54, // .welcome-mark (contorno, boas-vindas)
   avatarSize: 44, // .avatar
   tileSize: 40, // .tile
+  spaceTileSize: 48, // atalhos grandes do Perfil (Diário, Caminhada, Explorar)
   listItemMinHeight: 70, // .list-item
   tabBarMaxWidth: 470, // nav
   tabBarSideInset: 10, // calc(100% - 20px)
