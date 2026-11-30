@@ -116,7 +116,20 @@ Caminhada
 
 Sem sequência de dias, tempo dedicado, pontuação, vermelho ou mensagens de culpa (D-051).
 
-## F8. Conta e sincronização (protótipo + proposta)
+## F8. Conta e sincronização (6.2 implementada; 6.3–6.7 a seguir)
+
+Implementado na 6.2:
+
+```
+Perfil (visitante) ──► Entrar ou criar conta (opcional)
+   └─ Entrar: "Um momento com Deus" · benefícios · Google (6.3) · E-mail (6.4) · Continuar sem conta
+Perfil (conta) ──► e-mail e tipo de conta ──► Sair da conta ──► confirmação ──► visitante
+   (os registros da conta ficam no aparelho, isolados; voltam ao entrar de novo)
+Perfil (sessão encerrada pelo servidor) ──► explicação sem alarme ──► Entrar novamente | Usar como visitante
+Sem internet: a conta continua ativa no aparelho; nada é apagado.
+```
+
+Proposta para as próximas partes:
 
 ```
 Perfil ──► Conectar conta ──► login ──► "Você tem dados neste aparelho. Deseja levá-los para sua conta?"

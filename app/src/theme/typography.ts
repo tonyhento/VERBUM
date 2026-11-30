@@ -79,6 +79,8 @@ export const textVariants = {
     lineHeight: 17,
     letterSpacing: em(14, 0.42),
   },
+  /** V do símbolo em contorno na boas-vindas — 400 2.125rem serif (.welcome-mark) */
+  welcomeMark: { fontFamily: fontFamilies.serifRegular, fontSize: 34, lineHeight: 40 },
   /** Letra V do símbolo — serif */
   brandMark: { fontFamily: fontFamilies.serifRegular, fontSize: 27, lineHeight: 32 },
 } satisfies Record<string, Variant>;

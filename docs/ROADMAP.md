@@ -67,7 +67,7 @@ Escopo original:
 
 - **Escopo de plataforma (D-053):** v1.0 só Android, distribuída por APK; iOS, App Store, Google Play e login com Apple adiados.
 - ✅ 6.1 Cloud Foundation (validada no projeto `verbum-dev` em 30/11/2026): migrações Postgres versionadas, RLS, cliente Supabase por variáveis de ambiente, tipos do banco remoto.
-- 6.2 Experiência de autenticação (Google, e-mail, continuar sem conta), sessão e modo visitante.
+- ✅ 6.2 Experiência de autenticação (Google, e-mail, continuar sem conta), sessão e modo visitante — implementada; login real nas 6.3/6.4.
 - 6.3 Google no Android (development build) · 6.4 E-mail com código de 6 dígitos e SMTP.
 - 6.5 Migração do visitante para a conta, só com confirmação · 6.6 Sincronização por entidade com fila persistente.
 - 6.7 Conta: perfil, sincronização manual, sair, exclusão de conta via Edge Function.

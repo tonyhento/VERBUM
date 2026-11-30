@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { startAccountSession } from '@/cloud/bootstrap';
 import { BrandMark, ErrorState, Toast } from '@/components';
 import { DatabaseProvider, type Databases } from '@/database/DatabaseProvider';
 import { createOwnerRepository } from '@/repositories/ownerRepository';
@@ -41,13 +42,17 @@ export default function RootLayout() {
   );
 }
 
-/** Carrega as preferências do aparelho e da identidade ativa (visitante por padrão). */
+/**
+ * Carrega as preferências do aparelho e da identidade ativa (visitante por padrão) e
+ * inicia a sessão da conta em segundo plano: a abertura nunca espera a rede.
+ */
 async function loadPreferences({ user }: Databases) {
   const owner = await createOwnerRepository(user).getActiveOwner();
   await usePreferencesStore.getState().hydrate({
     device: createSettingsRepository(user),
     owner: createOwnerSettingsRepository(user, owner.id),
   });
+  void startAccountSession(user);
 }
 
 function RootStack() {

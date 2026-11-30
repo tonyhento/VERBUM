@@ -22,7 +22,7 @@ export const spacing = {
 export const radii = {
   verse: 8, // .reader-verse
   tile: 11, // .tile, .mark
-  control: 12, // .chapter-grid, campos do perfil
+  control: 12, // .chapter-grid, campos do perfil, .welcome-mark
   input: 14, // #passage-query
   field: 16, // .welcome-field
   card: 20, // .card, .group
@@ -115,6 +115,7 @@ export const layout = {
   touchTarget: 44, // botões e ícones
   headerMinHeight: 57, // header (69px − 12px de respiro)
   brandMarkSize: 37, // .mark
+  welcomeMarkSize: 54, // .welcome-mark (contorno, boas-vindas)
   avatarSize: 44, // .avatar
   tileSize: 40, // .tile
   listItemMinHeight: 70, // .list-item

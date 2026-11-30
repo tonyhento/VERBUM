@@ -85,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 305 testes em 39 suítes (Etapas 1 a 6.1)
+## 7. Suítes existentes — 322 testes em 42 suítes (Etapas 1 a 6.2)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -123,6 +123,9 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/unit/cloudConfig.test.ts` | Configuração do Supabase (não configurado, pronto, incompleto, URL insegura), recusa de secret e service_role, cliente só com armazenamento definido, classificação de falhas (offline, tempo, 401, 403, 409, 429, 5xx) sem expor mensagens do servidor |
 | `tests/unit/remoteSchema.test.ts` | Toda tabela local classificada (sincroniza ou fica no aparelho); colunas tipadas = migrações SQL; tabelas remotas na lista protegida por RLS; sem texto bíblico no servidor; sem DELETE nem acesso anon |
 | `tests/unit/noSecrets.test.ts` | Nenhum JWT, secret key, publishable key fixa, URL de projeto, chave privada ou segredo OAuth no código do app; só variáveis `EXPO_PUBLIC_*` |
+| `tests/unit/secureStorage.test.ts` | Sessão no armazenamento seguro em pedaços aceitos (≤ 2048 bytes, chaves válidas), limpeza ao encolher e ao remover, pedaço perdido descarta a sessão |
+| `tests/data/session.test.ts` | Sessão × identidade com SQLite real e cliente simulado: sem nuvem = visitante; restaurar; renovação só em primeiro plano; sem internet mantém a conta; sessão recusada → "encerrada" sem apagar dados; sair (com e sem internet) → visitante, dados isolados; outra conta não vê nada; renovação de outra identidade ignorada |
+| `tests/integration/account.test.tsx` | Perfil visitante; entrar com Google e e-mail "em breve" (desabilitados), benefícios, sem Apple; conta conectada com saída confirmada; sessão encerrada com "Entrar novamente" |
 | `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
@@ -345,3 +348,23 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 Conexão do app com o projeto: `npm run check:cloud` (pasta `app/`). Faz só leituras públicas: confere o serviço, a chave e se as 13 tabelas existem e estão fechadas para visitantes. Não grava nada.
 
 Regra: a segurança só é considerada validada no Supabase depois de rodar no projeto (cumprida em 30/11/2026). Repetir a cada migração nova.
+
+## 14. Roteiro T-AUTH — conta e sessão no aparelho (Etapa 6.2)
+
+**Resultado em aparelho real:** ⏳ pendente. Nesta parte não há login real (Google na 6.3, e-mail na 6.4).
+
+Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx expo start --go --clear`. O `app/.env` precisa estar preenchido para a tela mostrar Google e e-mail.
+
+1. O app abre normalmente no modo avião e com internet; o Início não espera a rede.
+2. Perfil (avatar): "Visitante · Usando sem conta" e "Entrar ou criar conta · Opcional".
+3. Entrar:
+   - marca em contorno e "VERBUM";
+   - "Um momento com Deus" em serifa;
+   - os três benefícios;
+   - "Continuar com Google" e "Continuar com e-mail" esmaecidos, com "Em breve", sem fazer nada ao tocar;
+   - "Continuar sem conta" volta ao Perfil;
+   - nenhuma menção a Apple.
+4. Sem `app/.env` (renomeie o arquivo e reinicie com `--clear`): Google e e-mail somem, aparece "Entrar com uma conta ainda não está disponível nesta versão" e o app funciona igual. Depois, restaure o `.env`.
+5. Fonte do sistema no máximo e tela de 360 dp: a tela de entrada rola, sem cortes.
+6. TalkBack: os botões anunciam "Continuar com Google, em breve" e o estado desativado.
+7. Regressão: o bloco A do T-JRN (§12) e o bloco A do T-EXP (§11).

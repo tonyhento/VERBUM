@@ -100,7 +100,12 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     await waitFor(() => expect(router.getPathname()).toBe('/configuracoes'));
 
     await renderRouter(appDir, { initialUrl: '/entrar' });
-    expect(await screen.findByText('Sua conta no VERBUM')).toBeTruthy();
+    expect(await screen.findByText(/Um momento/)).toBeTruthy();
+    // sem Supabase configurado (ambiente de teste): só o modo visitante, sem simular login
+    expect(screen.queryByRole('button', { name: /Continuar com Google/ })).toBeNull();
+    expect(
+      screen.getByText(/Entrar com uma conta ainda não está disponível nesta versão/),
+    ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Continuar sem conta' })).toBeTruthy();
   });
 

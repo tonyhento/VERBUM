@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — **6.1 Cloud Foundation concluída e validada no projeto real**; projeto Supabase `verbum-dev` criado pelo responsável e app ligado a ele (`app/.env`); migrações aplicadas, Security Advisor sem problemas, 175 verificações de RLS aprovadas no projeto real e conexão do app confirmada (`npm run check:cloud`). Próxima: 6.2. v1.0 somente Android por APK (D-053). Etapa 5 concluída (confirmada pelo responsável). Etapa 4 implementada, T-EXP não executado. Etapa 3 aprovada. Etapa 1 validada em aparelho físico.
+**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — 6.1 concluída e validada no projeto `verbum-dev`; **6.2 (experiência de autenticação, sessão e visitante) implementada e testada automaticamente**; aguarda conferência visual no aparelho (roteiro T-AUTH, TESTING.md §14). Login real: Google na 6.3, e-mail na 6.4. v1.0 somente Android por APK (D-053). Etapa 5 concluída. Etapa 4: T-EXP não executado. Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -297,6 +297,22 @@ Situação: **concluída** — testada localmente e validada no projeto real `ve
 
 Dependência adicionada: `@supabase/supabase-js` 2.120.0 (JavaScript puro, sem código nativo). Polyfill de URL não é necessário no Expo atual. Ainda não é importada por nenhuma tela: o cliente só passa a ser usado na 6.2.
 
+#### 6.2 — Authentication Experience (30/11/2026)
+
+Situação: **implementada**; testes automatizados aprovados; **nenhum login real ainda**, porque Google (6.3) e e-mail (6.4) dependem de configuração externa. A troca de identidade foi testada com um cliente de autenticação simulado e SQLite real.
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| Sessão: restaurar, renovar só em primeiro plano, offline ≠ sessão recusada, sessão encerrada pelo servidor preserva dados, sair (com e sem internet) volta ao visitante, troca de conta sem misturar dados | `tests/data/session.test.ts` (8 testes, SQLite real + cliente simulado) | ✅ |
+| Sessão no armazenamento seguro em pedaços ≤ 2048 bytes; pedaço perdido descarta a sessão | `tests/unit/secureStorage.test.ts` (5) | ✅ |
+| Telas: visitante, entrar com Google/e-mail "em breve" (nunca simulados), sem Apple, conta conectada com saída confirmada, sessão encerrada | `tests/integration/account.test.tsx` (4) + `app.test.tsx` | ✅ — 322 testes em 42 suítes |
+| Pacote Android com Supabase e armazenamento seguro | `expo export -p android` (Hermes, 6,6 MB); só a URL e a publishable key embutidas; nenhuma `service_role` | ✅ |
+| Capturas da entrada (360 e 390 dp) e do Perfil comparadas à boas-vindas do protótipo (fundo linho, marca em contorno, título serifado, pílulas) | Chrome (cópia com react-native-web) — `docs/visual/etapa-6-2-entrar.png` | ✅ revisão visual — ⚠️ aprovação pendente |
+| Tela de entrada e Perfil no aparelho (Expo Go) | **Aparelho físico** | ⏳ Pendente (T-AUTH) |
+| Login real, restauração após reabrir com conta real, expiração real | Depende de 6.3/6.4 | ⏳ Pendente |
+
+Dependência adicionada: `expo-secure-store` ~58.0.3 (D-057), com o plugin `configureAndroidBackup` no `app.json`.
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -308,7 +324,7 @@ Dependência adicionada: `@supabase/supabase-js` 2.120.0 (JavaScript puro, sem c
 | Explorar / Jornadas / Planos | Implementado | Etapa 4; aguarda T-EXP |
 | Caminhada | Implementado | Etapa 5; aguarda T-JRN |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
-| Login (Google, e-mail com código) | Pendente | Etapas 6.2–6.4; Apple fora da v1.0 (D-053) |
+| Login (Google, e-mail com código) | Parcial | 6.2: tela, sessão e visitante prontos; login real na 6.3 (Google) e 6.4 (e-mail); Apple fora da v1.0 (D-053) |
 | Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos e testados localmente; motor na 6.6; projeto Supabase não criado |
 | Exclusão de conta | Bloqueado | Depende do Supabase |
 | Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
@@ -383,3 +399,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 29/11/2026 | 4 — Explore & Journeys (4.1–4.8) | Catálogo versionado, Explorar, jornadas, estudos, plano anual, catálogo de devocionais, busca, salvos, Home e Diário integrados, banco v5 | `npm run verify`: 247 testes em 32 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-EXP no aparelho |
 | 29/11/2026 | 5 — Journal & Progress (5.1–5.8) | Diário completo (categorias, editor, rascunhos, busca, filtros, origem), Caminhada (jornada principal, semana, calendário, Bíblia por livro, conteúdos, histórico), banco v6, auditoria de privacidade e contratos de sincronização | `npm run verify`: 278 testes em 36 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-JRN no aparelho |
 | 30/11/2026 | 6.1 — Cloud Foundation | Escopo Android/APK (D-053, D-005); auditoria das entidades; migrações Postgres com RLS, versão do servidor e tombstones (D-054, D-055); cliente Supabase por variáveis de ambiente; tipos remotos; guia de configuração | `npm run verify`: 305 testes em 39 suítes; 175 verificações de RLS em Postgres 16; ⏳ projeto Supabase real |
+| 30/11/2026 | 6.2 — Authentication Experience | Tela de entrada (Google/e-mail em breve, sem Apple), sessão no armazenamento seguro, restauração e renovação, visitante × conta sem misturar dados, sessão encerrada × sem internet, sair com confirmação (D-056, D-057) | `npm run verify`: 322 testes em 42 suítes; `expo export` Android; ⏳ T-AUTH no aparelho |

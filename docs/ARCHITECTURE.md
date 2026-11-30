@@ -152,9 +152,20 @@ Por entidade, com:
 6. **Isolamento entre contas:** `owner_id` local (`guest` ou o UUID do usuário) e RLS no servidor. Trocar de conta nunca mistura dados.
 7. **Visitante → conta:** importação apenas com confirmação explícita.
 
-## 7. Autenticação (D-004, D-005 aprovadas) 🔜
+## 7. Autenticação (D-004, D-005 aprovadas) 🔄 sessão pronta na Etapa 6.2
 
 Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP) e Google (D-005 atualizada; Apple fora da v1.0 — D-053). Login nativo com Google exige development build Android; o Expo Go continua servindo para o restante. Exclusão de conta por Edge Function com a service role apenas no servidor.
+
+**Etapa 6.2 (D-056, D-057):**
+
+- **`cloud/session.ts`:** `createSessionManager({ auth, owners, onOwnerChanged, appState })`. Liga os eventos do Supabase Auth à identidade ativa do SQLite. Testável com um cliente simulado.
+- **`cloud/secureStorage.ts`:** sessão no expo-secure-store, dividida em pedaços.
+- **`cloud/bootstrap.ts`:** `startAccountSession(user)`, chamado depois de abrir os bancos, sem bloquear. Configura o armazenamento e o cliente só se houver configuração válida.
+- **`state/authStore.ts`:** espelho para a interface (`starting | guest | signedIn | expired`, `cloudAvailable`, `account`, `lastIssue`, `signOut`). Não guarda tokens.
+- **Telas:**
+  - `(auth)/entrar`: boas-vindas do protótipo — marca em contorno, "Um momento com Deus", benefícios, Google, e-mail, "Continuar sem conta";
+  - Perfil: visitante, conta conectada (e-mail, tipo, "Sair da conta" com confirmação) e sessão encerrada.
+- **`features/account/methods.ts`:** liga cada forma de entrar quando estiver pronta (6.3 Google, 6.4 e-mail).
 
 ## 8. Tema ✅
 

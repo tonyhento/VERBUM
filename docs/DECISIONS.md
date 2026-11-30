@@ -209,6 +209,27 @@ Cada gravação no servidor recebe um `server_version` de uma sequência global 
 - **Datas:** as datas do aparelho (`created_at`, `updated_at`) são só informativas.
 - **Limitação conhecida:** a ordem de confirmação de transações concorrentes pode deixar uma versão menor visível depois de uma maior. O pull da Etapa 6.6 relê uma pequena janela anterior ao checkpoint, o que não causa problema porque aplicar a mesma linha duas vezes não altera o resultado.
 
+### D-056 · Sessão da conta e identidade local · **Registrada (técnica/produto)** · 30/11/2026
+A sessão do Supabase Auth controla qual identidade local (`owners`) fica ativa; nunca mistura dados.
+
+- **Visitante:** é o padrão e funciona sem internet e sem Supabase. A sessão é iniciada depois que os bancos abrem e não bloqueia a abertura do app.
+- **Ao entrar:** a conta vira a identidade ativa (`owner_id` = id da conta). Os dados do visitante ficam onde estão: a incorporação à conta será uma escolha explícita (6.5).
+- **Outra conta no mesmo aparelho:** troca para a identidade dela, sem enxergar os dados das outras.
+- **Renovação:** a sessão é restaurada ao abrir o app. A renovação automática roda só com o app em primeiro plano (AppState).
+- **Sem internet ≠ sessão encerrada:**
+  - Uma falha de rede ao renovar mantém a conta ativa (`lastIssue = offline`).
+  - Só a recusa do servidor (evento `SIGNED_OUT` que o usuário não pediu) leva ao estado `expired`. Nesse estado, os dados da conta continuam visíveis no aparelho, e o Perfil explica e oferece "Entrar novamente" ou "Usar como visitante".
+- **Sair:** é `signOut({ scope: 'local' })`, que apaga a sessão do aparelho antes de chamar o servidor, então funciona sem internet. Depois a identidade volta ao visitante. Os dados da conta ficam guardados no aparelho, isolados: o visitante não os vê.
+- **Pendente:** a escolha de apagar a cópia local ao sair e o aviso de alterações não sincronizadas (6.6/6.7).
+- **Formas de entrar:** Google e e-mail só são ligados quando configurados e testados (`features/account/methods.ts`). Até lá aparecem como "em breve", sem simular login.
+
+### D-057 · Armazenamento seguro da sessão (expo-secure-store) · **Registrada (técnica)** · 30/11/2026
+- **Dependência:** `expo-secure-store` ~58.0.3, a versão do SDK 58, que funciona no Expo Go.
+- **Onde a sessão fica:** no Android, os valores são cifrados com chave do Android Keystore. Os tokens nunca vão para o SQLite, para arquivos comuns ou para logs.
+- **Tamanho:** como a sessão pode passar do tamanho aceito com folga, o valor é dividido em pedaços de até 480 caracteres, todos no próprio armazenamento seguro (`cloud/secureStorage.ts`). Um pedaço perdido descarta a sessão em vez de usá-la incompleta.
+- **Backup:** o plugin `expo-secure-store` com `configureAndroidBackup: true` exclui esses valores do backup automático do Android. Uma chave do Keystore restaurada em outro aparelho não decifraria os valores; o usuário simplesmente entra de novo.
+- **Alternativa recusada:** cifrar com AES e guardar no AsyncStorage, como faz o exemplo do Supabase. Exigiria mais duas dependências (`aes-js`, `react-native-get-random-values`) sem ganho para o Android.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

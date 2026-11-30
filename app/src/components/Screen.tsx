@@ -15,15 +15,27 @@ export interface ScreenProps {
   withHeader?: boolean;
   /** Reserva espaço para a barra de abas flutuante. */
   withTabBar?: boolean;
+  /** Fundo da tela: padrão do app ou o linho das telas de boas-vindas (.onboarding). */
+  tone?: 'default' | 'onboarding';
 }
 
 /** Estrutura padrão de tela: área segura, cabeçalho opcional e rolagem. */
-export function Screen({ children, withHeader = true, withTabBar = true }: ScreenProps) {
+export function Screen({
+  children,
+  withHeader = true,
+  withTabBar = true,
+  tone = 'default',
+}: ScreenProps) {
   const { colors, layout } = useTheme();
   return (
     <SafeAreaView
       edges={withHeader ? ['top', 'left', 'right'] : ['left', 'right']}
-      style={[styles.root, { backgroundColor: colors.background }]}
+      style={[
+        styles.root,
+        {
+          backgroundColor: tone === 'onboarding' ? colors.onboardingBackground : colors.background,
+        },
+      ]}
     >
       {withHeader && <Header />}
       <ScrollView
