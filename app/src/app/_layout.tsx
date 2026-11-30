@@ -84,7 +84,6 @@ function RootStack() {
         <Stack.Screen name="conteudo/[id]/etapa/[step]" options={{ title: 'Etapa' }} />
         <Stack.Screen name="plano/[id]" options={{ title: 'Plano' }} />
         <Stack.Screen name="plano/[id]/dia/[day]" options={{ title: 'Plano' }} />
-        <Stack.Screen name="explorar-busca" options={{ title: 'Buscar em Explorar' }} />
         <Stack.Screen name="salvos" options={{ title: 'Salvos' }} />
         <Stack.Screen name="busca" options={{ title: 'Buscar' }} />
         <Stack.Screen name="favoritos" options={{ title: 'Favoritos' }} />

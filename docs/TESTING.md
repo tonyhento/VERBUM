@@ -85,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 323 testes em 42 suítes (Etapas 1 a 6.2 e navegação D-058)
+## 7. Suítes existentes — 322 testes em 42 suítes (Etapas 1 a 6.2 e navegação D-058)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -272,7 +272,7 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 
 **E. Devocionais, busca e salvos**
 15. Devocionais: buscar "graça" e abrir "Crescer na graça"; ir até "Concluir meu momento" → "Leitura guardada". No Início, o devocional de hoje **não** aparece como concluído (salvo se for o mesmo e já estivesse concluído).
-16. Busca de Explorar: "Marcos" encontra "Conhecendo Jesus"; "xyzwq" mostra "Nada encontrado".
+16. ~~Busca de Explorar~~ (removida na D-059). Explorar mostra só "Seus salvos", os 4 quadrados e "Comece por aqui"; o botão "Conhecer a jornada" aparece inteiro.
 17. Salvar um estudo (marcador no topo) e um devocional; "Seus salvos" lista os dois; remover um. Salvar não inicia o conteúdo.
 18. Diário: a reflexão da jornada aparece como "Reflexão · Jornada “Conhecendo Jesus”, etapa 1".
 

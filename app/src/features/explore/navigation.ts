@@ -6,7 +6,6 @@ const h = (s: string) => s as Href;
 
 export const exploreRoutes = {
   explore: h('/explorar'),
-  search: h('/explorar-busca'),
   saved: h('/salvos'),
   category: (slug: string) => h(`/categoria/${slug}`),
   content: (id: string) => h(`/conteudo/${id}`),

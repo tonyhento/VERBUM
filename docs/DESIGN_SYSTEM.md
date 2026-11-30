@@ -315,3 +315,5 @@ Proposta em imagem aprovada antes do código; captura em `docs/visual/navegacao-
 | Atalhos do Perfil | `SpaceLink` (local em `(tabs)/perfil.tsx`): cartão `surface`, raio `card`, ícone em quadrado `layout.spaceTileSize` (48) com raio `control`, título `editorialSubtitle`, descrição `textSecondary`. Diário `highlights.lavender`/`brandDeep`; Caminhada `brandTint`/`tileIcon`; Explorar `warmTint`/`warmIcon` (as cores de Explorar já usadas em jornadas) |
 | Guardados e conta | `SectionHeader` + `ListGroup`/`ListItem` |
 | Diário, Caminhada, Explorar | `Screen withHeader={false} withTabBar={false}` sob o cabeçalho nativo com voltar; `FloatingActionButton aboveTabBar={false}` no Diário |
+
+**Atualização (D-059):** a tela Explorar usa só a barra de salvos, a `CategoryGrid` e o `FeaturedCard`. O `SearchField` e as seções de `ContentCard` saíram desta tela; os `ContentCard` continuam nas listas de cada categoria. Captura: `docs/visual/explorar-simplificado.png`.

@@ -55,7 +55,9 @@ export function Button({
         style,
       ]}
     >
-      <AppText variant="button" color={text} style={styles.label}>
+      {/* textBreakStrategy "simple": no Android, a estratégia padrão às vezes mede o
+          texto em negrito mais estreito do que é e corta a última palavra. */}
+      <AppText variant="button" color={text} style={styles.label} textBreakStrategy="simple">
         {label}
       </AppText>
     </Pressable>
@@ -65,5 +67,5 @@ export function Button({
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
   fullWidth: { alignSelf: 'stretch' },
-  label: { textAlign: 'center' },
+  label: { textAlign: 'center', flexShrink: 1 },
 });

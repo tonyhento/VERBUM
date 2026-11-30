@@ -198,7 +198,7 @@ Commits: `2756174` 4.1 · `7af3c60` fila de transações · `68e022f` 4.2 · `2d
 | Critério | Status | Evidência |
 | --- | --- | --- |
 | Carregamento de Explorar; quatro categorias | Implementado | `explore.test.tsx` |
-| Busca local | Implementado | `exploreCatalog.test.ts`, `explore.test.tsx` (Marcos, graca, sem resultado) |
+| Busca local | Removida da tela Explorar (D-059) | Continua a busca dentro da categoria Devocionais; `searchCatalog` coberto por `exploreCatalog.test.ts` |
 | Abertura dos conteúdos; início e retomada de jornadas | Implementado | `explore.test.tsx`, `contentData.test.ts` |
 | Conclusão de etapas; progresso persistente; sem duplicações | Implementado | `contentData.test.ts` (reabrir arquivo, idempotência) |
 | Pausa e retomada; encerramento com confirmação | Implementado | `explore.test.tsx`, `contentData.test.ts` |
@@ -413,3 +413,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 30/11/2026 | 6.1 — Cloud Foundation | Escopo Android/APK (D-053, D-005); auditoria das entidades; migrações Postgres com RLS, versão do servidor e tombstones (D-054, D-055); cliente Supabase por variáveis de ambiente; tipos remotos; guia de configuração | `npm run verify`: 305 testes em 39 suítes; 175 verificações de RLS em Postgres 16; ⏳ projeto Supabase real |
 | 30/11/2026 | 6.2 — Authentication Experience | Tela de entrada (Google/e-mail em breve, sem Apple), sessão no armazenamento seguro, restauração e renovação, visitante × conta sem misturar dados, sessão encerrada × sem internet, sair com confirmação (D-056, D-057) | `npm run verify`: 322 testes em 42 suítes; `expo export` Android; ⏳ T-AUTH no aparelho |
 | 30/11/2026 | Navegação em 3 abas (D-058) | Início, Bíblia e Perfil; Diário, Caminhada e Explorar como telas próprias abertas pelo Perfil; guardados e conta no Perfil; avatar removido do cabeçalho | `npm run verify`: 323 testes em 42 suítes; captura no Chrome; ⏳ T-NAV no aparelho |
+| 30/11/2026 | Explorar simplificado (D-059) | Só salvos, 4 categorias e destaque; busca e seções de lista removidas; botão sem corte de texto no Android | `npm run verify`: 322 testes em 42 suítes; captura no Chrome; ⏳ conferir o botão no aparelho |

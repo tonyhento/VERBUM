@@ -24,9 +24,10 @@ jest.mock('expo-sqlite', () => {
   };
 });
 
-// eslint-disable-next-line import/first
+/* eslint-disable import/first */
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { router as appRouter } from 'expo-router';
+/* eslint-enable import/first */
 
 const appDir = resolve(__dirname, '../../src/app');
 

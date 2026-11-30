@@ -99,7 +99,8 @@ Diário ──► busca local · filtros [Todos | Reflexões | Orações | Vers�
 ## F6. Explorar, jornadas, estudos e planos — ✅ implementado (Etapa 4)
 
 ```
-Explorar ──► Buscar (local) · Seus salvos · Jornadas | Estudos | Planos | Devocionais · destaque · seções
+Explorar ──► Seus salvos · Jornadas | Estudos | Planos | Devocionais · destaque "Comece por aqui" (D-059)
+  Cada categoria ──► lista completa (Devocionais com busca)
   Jornada/estudo ──► detalhe (capa, passagens, etapas, progresso) ──► Começar / Continuar / Retomar / Rever
         ├─ Pausar (mantém tudo) · Encerrar (confirmação; mantém etapas e Diário) · Destacar no Início
         └─ Etapa ──► passagem do SQLite (ações do leitor) · Abrir na Bíblia · Explicação · Para refletir

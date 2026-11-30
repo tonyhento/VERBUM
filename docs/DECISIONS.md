@@ -244,6 +244,20 @@ Substitui a D-006 (5 abas), a pedido do responsável, para simplificar a navega�
 - **Botão +:** o do Diário fica no canto, já que a tela não tem barra de abas.
 - **Proposta:** foi mostrada em imagem antes do código e aprovada.
 
+### D-059 · Explorar simplificado · **Aprovada (responsável pelo produto)** · 30/11/2026
+A tela Explorar mostra só três blocos:
+
+- a barra "Seus salvos";
+- os 4 quadrados das categorias (Jornadas, Estudos, Planos, Devocionais);
+- o destaque "Comece por aqui", que vira "Sua jornada" quando há uma jornada ativa.
+
+O que saiu:
+
+- **Busca de Explorar:** o campo e a tela `explorar-busca` foram removidos. A busca de devocionais dentro da categoria Devocionais continua.
+- **Seções com a lista de conteúdos** (Jornadas, Estudos bíblicos, Planos de leitura, Devocionais), que repetiam o que cada quadrado já abre.
+
+Junto, o `Button` passou a usar `textBreakStrategy="simple"` e `flexShrink`. A estratégia padrão do Android às vezes corta a última palavra de textos em negrito; o responsável viu "Conhecer a jornada" cortado no aparelho. A correção não pode ser reproduzida no navegador: confirmar no aparelho.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

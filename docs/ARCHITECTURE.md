@@ -71,7 +71,7 @@ VERBUM/
    │  │  ├─ categoria/[slug].tsx  jornadas · estudos · planos · devocionais
    │  │  ├─ conteudo/[id].tsx · conteudo/[id]/etapa/[step].tsx  jornada/estudo e etapa
    │  │  ├─ plano/[id].tsx · plano/[id]/dia/[day].tsx  plano de leitura e dia
-   │  │  ├─ explorar-busca.tsx · salvos.tsx  busca local e conteúdos salvos
+   │  │  ├─ salvos.tsx            conteúdos salvos (a busca de Explorar saiu na D-059)
    │  │  ├─ favoritos.tsx · grifos.tsx · anotacoes.tsx  listas pessoais paginadas
    │  │  ├─ registro/[id].tsx     consulta de um registro do Diário
    │  │  └─ +not-found.tsx
