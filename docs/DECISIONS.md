@@ -193,6 +193,22 @@ Todas as entidades pessoais já têm id UUID v7, `owner_id`, datas de criação/
 ### D-053 · v1.0 somente Android, distribuída por APK · **Aprovada (responsável pelo produto)** · 30/11/2026
 O VERBUM v1.0 é oficialmente suportado só no Android e distribuído inicialmente como **APK instalável**. A publicação na Google Play e na App Store fica adiada, e o desenvolvimento e a validação para iOS também. Login com Apple sai da v1.0 (D-005 atualizada); Google, e-mail com código, modo visitante e acesso gratuito continuam. Nada específico do iOS é instalado ou configurado. O código continua multiplataforma (React Native/Expo), sem recursos dedicados ao iOS, para permitir a expansão futura. Consequências: o identificador do pacote Android e a chave de assinatura precisam ser preservados em todas as atualizações do APK (senão a atualização falha ou exige desinstalar, perdendo os dados locais); os testes em aparelho passam a ser só em Android.
 
+### D-054 · Banco remoto: espelho das entidades pessoais com RLS · **Registrada (técnica)** · 30/11/2026
+O Supabase guarda só os dados pessoais autorizados: 13 tabelas em `public` que espelham as entidades locais sincronizáveis (auditoria em docs/reports/etapa-6-auditoria-entidades.md). **Ficam só no aparelho:** configurações do aparelho, identidades locais, rascunhos, posição de leitura e capítulos abertos. O banco bíblico e qualquer agregado nunca vão para o servidor.
+
+- **Identificação:** os ids gerados no aparelho (UUID v7) são preservados. O dono é `auth.uid()`, imutável, e a conta excluída apaga tudo em cascata.
+- **Proteção:** RLS ligada em todas as tabelas, com políticas de leitura, inclusão e alteração por `owner_id = auth.uid()`. Visitantes sem conta (`anon`) não têm nenhuma permissão. Não há DELETE pela API: a exclusão é lógica (tombstone), para que um item excluído não volte por outro aparelho.
+- **Remoção definitiva:** acontece só na exclusão da conta ou na limpeza de tombstones com mais de 180 dias (`private.purge_tombstones`, a agendar no servidor).
+- **Passagens do Diário:** a chave estrangeira composta (`entry_id`, `owner_id`) impede ligar uma passagem ao registro de outra conta.
+- **Validação:** 175 verificações com duas contas, anon e sessão sem identidade, num Postgres 16 real com imitação do esquema `auth` do Supabase (supabase/rls-tests). **Falta repetir na pilha do Supabase ou no projeto de teste.**
+
+### D-055 · Ordem da sincronização sem depender do relógio do aparelho · **Registrada (técnica)** · 30/11/2026
+Cada gravação no servidor recebe um `server_version` de uma sequência global e o `server_updated_at` do servidor, carimbados por gatilho e impossíveis de forjar pelo app. O checkpoint de cada aparelho é o maior `server_version` recebido por tabela: o pull pede "o que mudou depois de N", sem trazer o histórico inteiro.
+
+- **Revisões:** toda linha tem `revision`, que precisa aumentar a cada alteração. Uma escrita baseada numa revisão antiga é recusada com o código `PT409` (HTTP 409), e o app decide pela estratégia da entidade. No Diário e nas anotações, o texto não é sobrescrito em silêncio: a versão local vira uma "cópia em conflito" (D-008).
+- **Datas:** as datas do aparelho (`created_at`, `updated_at`) são só informativas.
+- **Limitação conhecida:** a ordem de confirmação de transações concorrentes pode deixar uma versão menor visível depois de uma maior. O pull da Etapa 6.6 relê uma pequena janela anterior ao checkpoint, o que não causa problema porque aplicar a mesma linha duas vezes não altera o resultado.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

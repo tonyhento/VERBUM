@@ -31,6 +31,7 @@ GoogleService-Info.plist
 credentials.json
 service-account*.json
 supabase/.temp/
+supabase/.branches/
 app/supabase/.temp/
 
 # Testes e cobertura

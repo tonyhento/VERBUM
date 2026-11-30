@@ -140,14 +140,14 @@ Leitura dos dados pessoais: as telas consultam o SQLite pelos repositórios (`us
 - **Identidade ativa:** `ownerRepository.getActiveOwner()`; `activate()` registra e ativa uma identidade numa transação.
 - **Zustand não persiste nada:** `preferencesStore` carrega do SQLite na abertura e grava no SQLite a cada alteração.
 
-## 6. Sincronização (D-007 aprovada) 🔜
+## 6. Sincronização (D-007 aprovada) 🔄 fundação na Etapa 6.1 (§15)
 
 Por entidade, com:
 
-1. Tabelas espelhadas no Postgres, `user_id` + RLS `auth.uid() = user_id`.
+1. Tabelas espelhadas no Postgres, `owner_id` + RLS `owner_id = auth.uid()` (D-054).
 2. **Idempotência:** IDs UUID v7 gerados no aparelho; envio por `upsert`, de modo que reenviar o mesmo registro não duplica nada.
-3. **Push** de registros `dirty` em lote; **pull** por cursor `server_updated_at`.
-4. **Conflitos:** último a escrever vence por registro; no diário, regra da cópia em conflito (D-008, proposta).
+3. **Push** de registros `dirty` em lote; **pull** por cursor `server_version` (sequência do servidor, D-055), não por relógio.
+4. **Conflitos:** estratégia por entidade (§15); `revision` precisa aumentar, e escrita velha volta como 409; no Diário e nas anotações, cópia em conflito (D-008).
 5. **Exclusões** por `deleted_at` (tombstones), purgadas no servidor depois de um prazo.
 6. **Isolamento entre contas:** `owner_id` local (`guest` ou o UUID do usuário) e RLS no servidor. Trocar de conta nunca mistura dados.
 7. **Visitante → conta:** importação apenas com confirmação explícita.
@@ -290,3 +290,40 @@ Medidas necessárias antes da publicação (pendentes, não implementadas):
 | `chapter_visits`, `reading_position` | chave composta | `owner_id` | aberturas | — | — | — | A decidir (podem ficar locais) |
 
 Política proposta (D-052): por registro, vence a edição mais recente (`updated_at`, desempate por `revision`); exclusão mais recente que a edição vence; o texto citado nunca é alterado pelo servidor; ao entrar numa conta, os dados do visitante são associados à conta só com confirmação (D-005).
+
+## 15. Nuvem: fundação (Etapa 6.1)
+
+Plataforma da v1.0: só Android, distribuída por APK (D-053).
+
+```
+supabase/
+├─ config.jsonc               ← configuração do CLI 3.x (Auth: OTP de 6 dígitos, 10 min; só Google; realtime e storage desligados)
+├─ migrations/                ← SQL versionado (D-054, D-055)
+└─ rls-tests/                 ← testes de segurança com duas contas
+   ├─ rls_policies.sql
+   ├─ run-local-postgres.sh   ← Postgres descartável + imitação do auth
+   └─ support/supabase_auth_shim.sql   (só para Postgres puro; nunca aplicar no Supabase)
+app/src/cloud/
+├─ config.ts         ← lê EXPO_PUBLIC_SUPABASE_URL / _PUBLISHABLE_KEY; recusa secret e service_role
+├─ client.ts         ← cliente sob demanda; null sem configuração ou sem armazenamento seguro
+├─ errors.ts         ← offline × timeout × sessão recusada × acesso negado × conflito × limite × indisponível
+├─ database.types.ts ← tipos do Postgres (formato supabase gen types)
+└─ entities.ts       ← classificação das tabelas locais e colunas remotas
+```
+
+**Indisponibilidade:**
+
+- Sem variáveis de ambiente, `getCloudClient()` devolve `null` e o app segue só no aparelho, sem chamadas de rede.
+- Falhas de rede, tempo esgotado e 5xx são passageiras (`isRetryable`). 401 é sessão recusada, e só ela pode encerrar a sessão (6.2).
+- Nenhuma falha apaga dados locais ou bloqueia a Bíblia.
+- Mensagens do servidor nunca vão para logs (podem conter valores das linhas); só tipo, código e status.
+
+**Estratégias de conflito previstas** (`entities.ts`; a matriz completa e a implementação ficam na 6.6):
+
+| Estratégia | Entidades | Regra |
+| --- | --- | --- |
+| `text-copy` | Diário, passagens, anotações | Nunca sobrescreve em silêncio. Conflito de revisão vira "cópia em conflito" (D-008) |
+| `natural-key` | grifos, favoritos, salvos | Mesmo versículo ou conteúdo = mesmo item. Adota o id já existente no servidor. Exclusão e recriação respeitam a revisão |
+| `merge-progress` | capítulos lidos, devocional, participações, etapas | Une conclusões. Não duplica. Exclusões e recomeços explícitos valem |
+| `last-confirmed` | preferências | Última alteração confirmada pelo servidor |
+| `append-only` | histórico de atividades | Só inclusão, id idempotente |

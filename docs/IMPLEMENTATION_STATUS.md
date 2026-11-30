@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 30/11/2026 · **Etapa atual:** 5 (Journal & Progress) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-JRN em TESTING.md §12). Etapa 4 implementada, T-EXP ainda não executado. Etapa 3 e refinamento visual aprovados pelo responsável. Etapa 2 informada como concluída (T-BIB não executado). Etapa 1 validada em aparelho físico.
+**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — **6.1 Cloud Foundation implementada**; aguardando o responsável criar o projeto Supabase (docs/SUPABASE_SETUP.md, Parte 1) antes da 6.2. v1.0 somente Android por APK (D-053). Etapa 5 concluída (confirmada pelo responsável). Etapa 4 implementada, T-EXP não executado. Etapa 3 aprovada. Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -268,6 +268,26 @@ Commits: `c4cbabd` 5.1 · `466acd6` 5.2–5.3 · `bb3f9b1` 5.4–5.5 · `484625a
 | Criptografia do banco local | Não implementada | Ver ARCHITECTURE.md §14 (medidas antes da publicação) |
 | Sincronização | Contratos documentados | ARCHITECTURE.md §14; implementação na Etapa 6 |
 
+### Etapa 6 — Authentication & Cloud
+
+Escopo de plataforma alterado pelo responsável (D-053): v1.0 só Android, por APK; login com Apple removido (D-005 atualizada).
+
+#### 6.1 — Cloud Foundation (30/11/2026)
+
+Situação: **implementada e testada localmente.** O projeto Supabase real **ainda não existe**: nada foi aplicado nem testado no Supabase hospedado.
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| Auditoria das 17 tabelas locais (12 sincronizam, 5 ficam no aparelho) | docs/reports/etapa-6-auditoria-entidades.md; `remoteSchema.test.ts` | ✅ |
+| Migrações SQL aplicadas em PostgreSQL 16.15 real | `supabase/rls-tests/run-local-postgres.sh` | ✅ |
+| RLS com duas contas, anon e sessão sem identidade: 175 verificações de SELECT, INSERT, UPDATE e DELETE, incluindo acesso indevido, troca de dono, upsert com id alheio, revisão velha, cascata da exclusão | Postgres real + **imitação** do esquema `auth` do Supabase | ✅ — ⚠️ repetir na pilha do Supabase (SUPABASE_SETUP 1.5) |
+| Teste de sabotagem (política aberta inserida de propósito é detectada) | Postgres real | ✅ |
+| Migrações reconhecidas pelo Supabase CLI 3.4.0 (`migration list`) | CLI contra Postgres local | ✅ (aplicação pelo CLI não executada: pede confirmação para escrever) |
+| Configuração do cliente, recusa de secret/service_role, classificação de falhas, tipos = migrações, nenhuma credencial no app | 27 testes novos (`cloudConfig`, `remoteSchema`, `noSecrets`) | ✅ — 305 testes em 39 suítes |
+| Projeto Supabase hospedado, Security Advisor | **Responsável pelo produto** | ⏳ Pendente (SUPABASE_SETUP Parte 1) |
+
+Dependência adicionada: `@supabase/supabase-js` 2.120.0 (JavaScript puro, sem código nativo). Polyfill de URL não é necessário no Expo atual. Ainda não é importada por nenhuma tela: o cliente só passa a ser usado na 6.2.
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -279,11 +299,11 @@ Commits: `c4cbabd` 5.1 · `466acd6` 5.2–5.3 · `bb3f9b1` 5.4–5.5 · `484625a
 | Explorar / Jornadas / Planos | Implementado | Etapa 4; aguarda T-EXP |
 | Caminhada | Implementado | Etapa 5; aguarda T-JRN |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
-| Login (Apple, Google, e-mail com código) | Bloqueado | Supabase e credenciais não configurados (fora do escopo da Etapa 1) |
-| Sincronização | Bloqueado | Supabase não configurado |
+| Login (Google, e-mail com código) | Pendente | Etapas 6.2–6.4; Apple fora da v1.0 (D-053) |
+| Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos e testados localmente; motor na 6.6; projeto Supabase não criado |
 | Exclusão de conta | Bloqueado | Depende do Supabase |
 | Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
-| Publicação nas lojas | Bloqueado | Contas de desenvolvedor, identificadores, logotipo oficial e documentos legais |
+| Publicação nas lojas | Adiada (D-053) | v1.0 distribuída por APK; Google Play e App Store fora da v1.0 |
 
 ## 2. Protótipo web (`dist/`) — referência
 
@@ -353,3 +373,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 29/11/2026 | 3 — Aprovação | Etapa 3 e refinamento visual da Home aprovados pelo responsável pelo produto | Aprovação do responsável (aparelho); roteiro T-DEV não registrado passo a passo |
 | 29/11/2026 | 4 — Explore & Journeys (4.1–4.8) | Catálogo versionado, Explorar, jornadas, estudos, plano anual, catálogo de devocionais, busca, salvos, Home e Diário integrados, banco v5 | `npm run verify`: 247 testes em 32 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-EXP no aparelho |
 | 29/11/2026 | 5 — Journal & Progress (5.1–5.8) | Diário completo (categorias, editor, rascunhos, busca, filtros, origem), Caminhada (jornada principal, semana, calendário, Bíblia por livro, conteúdos, histórico), banco v6, auditoria de privacidade e contratos de sincronização | `npm run verify`: 278 testes em 36 suítes (2 execuções); `expo export` Android/iOS; capturas; ⏳ T-JRN no aparelho |
+| 30/11/2026 | 6.1 — Cloud Foundation | Escopo Android/APK (D-053, D-005); auditoria das entidades; migrações Postgres com RLS, versão do servidor e tombstones (D-054, D-055); cliente Supabase por variáveis de ambiente; tipos remotos; guia de configuração | `npm run verify`: 305 testes em 39 suítes; 175 verificações de RLS em Postgres 16; ⏳ projeto Supabase real |

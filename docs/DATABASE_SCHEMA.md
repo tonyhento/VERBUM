@@ -211,29 +211,64 @@ CREATE TABLE sync_cursor (owner_id TEXT PRIMARY KEY, table_name TEXT, cursor TEX
 
 Busca no diário: tabela FTS5 `journal_fts` mantida por triggers (somente local).
 
-## 4. PostgreSQL (Supabase) — espelho por entidade
+## 4. PostgreSQL (Supabase) — implementado nas migrações (Etapa 6.1, D-054, D-055)
 
-Para cada tabela sincronizável: mesmas colunas, com `user_id uuid not null references auth.users(id) on delete cascade` no lugar de `owner_id`, mais `server_updated_at timestamptz not null default now()` mantido por trigger.
+As migrações versionadas ficam em `supabase/migrations/`:
 
-Modelo de segurança (igual em todas):
+- `20261130160000_sync_foundation.sql`: esquema `private`, sequência de versões e gatilho de carimbo.
+- `20261130160100_personal_tables.sql`: 13 tabelas, RLS, permissões e limpeza de tombstones.
+
+Classificação de cada tabela local: docs/reports/etapa-6-auditoria-entidades.md. **Situação: testadas em Postgres 16 com imitação do `auth`; ainda não aplicadas a um projeto Supabase real.**
+
+**Tabelas (`public`):**
+
+- **Perfil e preferências:** `profiles` (PK `owner_id`) e `user_preferences` (PK `owner_id, key`).
+- **Bíblia:** `highlights`, `favorites`, `verse_notes`, `chapter_completions`.
+- **Diário:** `journal_entries`, `journal_entry_refs`.
+- **Devocional e Explorar:** `devotional_sessions`, `content_enrollments`, `content_step_completions`, `saved_content`, `activity_log` (só inclusão).
+
+Colunas, limites e unicidades espelham o SQLite (v6), com estas diferenças:
+
+- datas como `timestamptz`/`date`;
+- `is_primary` como `boolean`, sem índice único;
+- sem `sync_state` nem `search_text`.
+
+Toda linha tem:
 
 ```sql
-alter table public.journal_entries enable row level security;
-revoke all on public.journal_entries from anon, public;
-grant select, insert, update on public.journal_entries to authenticated;
-
-create policy own_select on public.journal_entries for select to authenticated
-  using ((select auth.uid()) = user_id);
-create policy own_insert on public.journal_entries for insert to authenticated
-  with check ((select auth.uid()) = user_id);
-create policy own_update on public.journal_entries for update to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
--- sem DELETE para o cliente: exclusão é lógica; purga física por job no servidor
+id                uuid primary key            -- gerado no aparelho (UUID v7), preservado
+owner_id          uuid not null default auth.uid() references auth.users(id) on delete cascade
+created_at, updated_at timestamptz            -- do aparelho (informativas)
+deleted_at        timestamptz                 -- exclusão lógica (tombstone)
+revision          integer                     -- precisa aumentar a cada alteração
+server_version    bigint                      -- sequência global do servidor (checkpoint)
+server_updated_at timestamptz                 -- hora do servidor
 ```
 
-Limites de tamanho por `check` (mesmos do SQLite). Índices em `(user_id, server_updated_at)`.
+(`profiles` e `user_preferences` não têm `id` nem `deleted_at`; `activity_log` não tem datas de edição nem `deleted_at`.)
 
-Exclusão de conta: Edge Function apaga `auth.users` (cascade remove todas as linhas).
+Gatilho `private.stamp_sync_row` (antes de inclusão e alteração), em toda tabela:
+
+- carimba `server_version` e `server_updated_at`;
+- recusa troca de `id` ou `owner_id` (42501);
+- recusa revisão que não aumenta (`PT409` → HTTP 409).
+
+**Segurança:**
+
+- RLS ligada em todas as tabelas, com políticas de SELECT, INSERT e UPDATE para `authenticated` por `owner_id = (select auth.uid())`. `activity_log` não aceita UPDATE.
+- `anon` sem nenhuma permissão; sem DELETE/TRUNCATE pela API.
+- `journal_entry_refs` tem chave estrangeira composta `(entry_id, owner_id)`.
+- Índice `(owner_id, server_version)` em cada tabela.
+- Esquema `private` inacessível pela API.
+
+**Exclusões:**
+
+- **Lógicas:** o tombstone volta aos outros aparelhos pelo pull.
+- **Definitivas:**
+  - `private.purge_tombstones(retention default 180 days, mínimo 30)` apaga tombstones antigos. Ela só roda no servidor e o agendamento por pg_cron está pendente.
+  - Excluir a conta remove tudo em cascata a partir de `auth.users`.
+
+Testes: `supabase/rls-tests/rls_policies.sql` (175 verificações) e `tests/unit/remoteSchema.test.ts` (colunas tipadas = migrações; toda tabela local classificada).
 
 ## 5. Esquema existente do protótipo (referência)
 

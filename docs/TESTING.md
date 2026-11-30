@@ -85,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 278 testes em 36 suítes (Etapas 1 a 5)
+## 7. Suítes existentes — 305 testes em 39 suítes (Etapas 1 a 6.1)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -120,6 +120,9 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/data/progressData.test.ts` | Resumo da semana (só ações explícitas, sem duplicar, edição não conta), progresso bíblico por capítulos únicos (1.189 / 929 / 260, limite de 100%), dia de plano, histórico paginado sem texto pessoal, isolamento, grade do mês começando na segunda, deduplicação |
 | `tests/integration/journal.test.tsx` | Diário vazio com a ovelha, criação com categoria/título/passagem, passagem inexistente, rascunho (salvamento automático, saída, recuperação), lista agrupada, filtros, busca, registro da Bíblia (citação, edição, leitor, exclusão com confirmação), origem de jornada e devocional |
 | `tests/integration/walk.test.tsx` | Caminhada no primeiro acesso (sem dados fictícios, nada negativo) e com atividade real (semana, calendário, Bíblia, jornada igual ao Início, histórico sem texto pessoal) |
+| `tests/unit/cloudConfig.test.ts` | Configuração do Supabase (não configurado, pronto, incompleto, URL insegura), recusa de secret e service_role, cliente só com armazenamento definido, classificação de falhas (offline, tempo, 401, 403, 409, 429, 5xx) sem expor mensagens do servidor |
+| `tests/unit/remoteSchema.test.ts` | Toda tabela local classificada (sincroniza ou fica no aparelho); colunas tipadas = migrações SQL; tabelas remotas na lista protegida por RLS; sem texto bíblico no servidor; sem DELETE nem acesso anon |
+| `tests/unit/noSecrets.test.ts` | Nenhum JWT, secret key, publishable key fixa, URL de projeto, chave privada ou segredo OAuth no código do app; só variáveis `EXPO_PUBLIC_*` |
 | `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
@@ -316,3 +319,27 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 22. Fonte do sistema no máximo: Diário, editor, registro e Caminhada sem cortes nem sobreposição; telas de 360 dp e maiores.
 23. TalkBack/VoiceOver: filtros anunciam o estado selecionado; cartões anunciam categoria, data e título; dias do calendário anunciam se há atividade.
 24. Repetir o bloco A do T-EXP (§11), o bloco A do T-DEV (§10) e o bloco A do T-BIB (§9): sem regressões.
+
+## 13. Segurança do banco remoto (RLS) — Etapa 6.1
+
+`supabase/rls-tests/rls_policies.sql` roda tudo numa transação desfeita no fim:
+
+- **Contas:** duas contas (A e B), sem conta (`anon`) e uma sessão sem identidade.
+- **Operações:** SELECT, INSERT, UPDATE e DELETE nas 13 tabelas, incluindo as tentativas indevidas:
+  - ler ou alterar linhas de outra conta;
+  - incluir em nome de outra conta;
+  - trocar dono ou id;
+  - upsert com o id de outra conta;
+  - ligar uma passagem ao registro de outra conta;
+  - escrita com revisão velha;
+  - apagar pela API;
+  - usar funções privadas.
+- **Também verifica:** estrutura (RLS ligada, permissões), limpeza de tombstones e exclusão em cascata da conta.
+
+| Onde | Como | Resultado |
+| --- | --- | --- |
+| Postgres 16 + imitação do `auth` | `supabase/rls-tests/run-local-postgres.sh` | ✅ 175 verificações (30/11/2026) |
+| Pilha local do Supabase (Docker) | `npx supabase start && npx supabase db reset` e `psql … -f supabase/rls-tests/rls_policies.sql` | ⏳ pendente |
+| Projeto de teste hospedado | idem, com a string de conexão do projeto de teste | ⏳ pendente |
+
+Regra: a segurança só é considerada validada no Supabase depois de uma das duas últimas linhas.
