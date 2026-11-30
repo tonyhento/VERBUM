@@ -282,3 +282,23 @@ Referência: telas `explorar`, `plano/n`, `plano/n/m` e `biblia-em-um-ano` do pr
 | Etapa/lição | Passagem em cartão verde claro (`.card.verse`), explicação em cartão branco com rótulo "Explicação", "Para refletir" como no protótipo |
 
 Identidade das categorias (só tokens existentes): jornadas `warmTint`/`warmIcon`; estudos `brandTint`/`tileIcon`; planos `highlights.blue`/`brandDeep`; devocionais `highlights.lavender`/`brandDeep`. Capas: as 4 imagens aprovadas, reutilizadas (sem imagens novas).
+
+## 13. Diário e Caminhada (Etapa 5)
+
+Referência: tela `diario` do protótipo (título grande, intro, filtros em pílula, cartões de registro, ovelha no estado vazio, botão + flutuante). A Caminhada não existe no protótipo: reutiliza os componentes da Home e de Explorar (títulos de seção serifados, cartão de jornada, `ContentCard`, barras de progresso), sem novos tokens.
+
+| Componente | Uso |
+| --- | --- |
+| `CategoryTile` | Ícone Lucide da categoria em quadrado de raio `tile` |
+| `JournalEntryCard` | "Categoria · data", título (quando há), prévia de 3 linhas, passagem e origem em nota |
+| `JournalEditor` | Categoria em pílulas que quebram linha, título serifado, área de texto ampla, passagens com validação, aviso "Fica guardado só neste aparelho." |
+| `FilterChips` | Ganhou `wrap` (quebra de linha em vez de rolagem) |
+| `FloatingActionButton` | Botão + do Diário, acima da barra de abas |
+| `WeekSummaryCard` | Período da semana e só as linhas com valor |
+| `ActivityCalendar` | Mês com navegação; hoje em anel verde; ponto discreto nos dias com atividade; nunca vermelho |
+| `BibleProgressCard` | Total em título serifado, barras AT/NT, capítulos abertos separados dos lidos |
+| `ActivityRow` / `ContentRow` | Linha de histórico (ponto, tipo, detalhe, hora) e conteúdo com progresso |
+
+Identidade das categorias (só tokens existentes, sempre com o nome escrito ao lado): reflexão `brandTint`/`tileIcon` (pena); oração `highlights.lavender`/`brandDeep` (mãos); versículo `highlights.yellow`/`brandDeep` (livro); gratidão `warmTint`/`warmIcon` (coração); registro livre `segmentedTrack`/`textSecondary` (caneta).
+
+Capturas: `docs/visual/etapa-5-diario-390.png`, `etapa-5-caminhada-390.png`, `etapa-5-360.png`.

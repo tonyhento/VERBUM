@@ -91,7 +91,7 @@ O app recopia o banco quando o `buildId` do manifesto muda.
 
 Migrações em `app/src/database/migrations.ts`, controladas por `PRAGMA user_version`, cada uma numa transação exclusiva.
 
-**Implementado (versão 5):**
+**Implementado (versão 6):**
 
 ```sql
 -- v1
@@ -149,6 +149,19 @@ Histórico de conclusões = sessões com `completed_at` (base da Caminhada). Tes
 
 Diário: registros de Explorar usam `source = 'plan'` e `source_ref = "<tipo>:<conteúdo>/<etapa>"` (D-047). Testes: `tests/data/contentData.test.ts` (inclui migração v4 → v5).
 
+**v6 — Diário e Caminhada (D-048 a D-052, Etapa 5), só aditiva.**
+
+| Tabela / coluna | Chave e restrições | Observação |
+| --- | --- | --- |
+| `journal_entries.category` | `IN ('reflection','prayer','verse','gratitude','free')` | Registros antigos preenchidos na migração: `bible` → `verse`, `kind = 'prayer'` → `prayer`, demais → `reflection` (o campo `kind` continua, por compatibilidade) |
+| `journal_entries.title` | `length ≤ 120`, opcional | |
+| `journal_entries.entry_date` | AAAA-MM-DD | Data local do registro; antigos recebem `date(created_at, 'localtime')` (D-049) |
+| `journal_entries.revision` | inteiro, começa em 1 | +1 a cada edição; base para conflitos na sincronização (D-052) |
+| `journal_entries.search_text` | texto normalizado (sem acentos, minúsculas) | Título, texto, referências e nome da origem; a busca usa `LIKE ? ESCAPE` com parâmetros |
+| `journal_drafts` | PK `(owner_id, draft_key)`, `WITHOUT ROWID`; `payload ≤ 20000` | Rascunho local (novo registro ou edição de um registro); não sincroniza e não aparece na lista (D-050) |
+
+Índices novos: `(owner_id, entry_date, created_at)` e `(owner_id, category, created_at)` no Diário; datas de conclusão em `chapter_completions`, `content_step_completions` e `devotional_sessions` (consultas da Caminhada por intervalo). Nenhuma tabela de agregados: os indicadores são calculados (ARCHITECTURE.md §14). Testes: `tests/data/journalData.test.ts` (inclui migração v5 → v6) e `tests/data/progressData.test.ts`.
+
 O restante desta seção é a proposta para as próximas etapas; todas as tabelas de dados pessoais terão `owner_id`.
 
 Toda tabela sincronizável tem:
@@ -171,7 +184,7 @@ sync_state  TEXT NOT NULL DEFAULT 'dirty'  -- 'clean' | 'dirty'
 -- highlights, favorites, verse_notes, journal_entries, journal_entry_refs e
 -- reading_position: implementados na v3 (tabela acima). reading_history foi
 -- substituído por chapter_visits + chapter_completions.
--- Previsto na Etapa 4: title e entry_date em journal_entries.
+-- title, entry_date, category, revision e search_text: implementados na v6.
 
 CREATE TABLE drafts (              -- rascunhos não sincronizados
   key         TEXT PRIMARY KEY,   -- 'journal:new' | 'journal:ref:GEN.41.5'

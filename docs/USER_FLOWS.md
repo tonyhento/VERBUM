@@ -69,14 +69,21 @@ Exemplo: em Gênesis 41:5 o usuário grifa o versículo e depois, independenteme
 
 Rascunho por versículo (protótipo) e o Diário completo ficam para a Etapa 4.
 
-## F5. Diário (protótipo + ampliação)
+## F5. Diário — ✅ implementado (Etapa 5)
 
 ```
-Diário (vazio) ──► ovelha + "Seu diário está em branco" + FAB +
-Diário ──► filtro [Tudo | Reflexões | Orações | Favoritos] · busca
-   ├─ FAB + ──► escolher "Reflexão" ou "Oração" ──► editor (rascunho automático) ──► Salvar
-   └─ registro ──► leitura ──► Editar | Excluir (confirmação, exclusão permanente após sincronizar)
+Diário ──► busca local · filtros [Todos | Reflexões | Orações | Versículos | Gratidão | Registros livres]
+   │        lista por período (Hoje, Ontem, datas), mais recente primeiro; vazio = ovelha + convite sem cobrança
+   ├─ + ──► editor: categoria · título (opcional) · texto · passagens (opcional) ──► Salvar registro
+   │        rascunho gravado sozinho; ao sair com texto não salvo: manter rascunho ou descartar (confirmação)
+   └─ registro ──► texto, passagens citadas (edição bíblica), data, origem
+          ├─ Abrir … na Bíblia ──► leitor no versículo
+          ├─ Voltar ao devocional / à etapa (quando a origem existe)
+          ├─ Editar (texto, título, categoria; a citação bíblica não muda)
+          └─ Excluir (confirmação; grifos, favoritos e anotações continuam)
 ```
+
+- Registros nascem só por ação explícita (Bíblia, devocional, Explorar ou o próprio Diário); salvar de novo pelo mesmo devocional ou etapa atualiza o mesmo registro.
 
 ## F6. Explorar, jornadas, estudos e planos — ✅ implementado (Etapa 4)
 
@@ -94,18 +101,20 @@ Início ──► "Sua jornada": jornada principal (etapa atual, progresso, Cont
 - Várias participações ativas; uma jornada principal (D-044). Sem prazos, atrasos nem espera de 24 horas.
 - Abrir uma etapa ou um capítulo nunca conclui nada.
 
-## F7. Caminhada (proposta, nova aba)
+## F7. Caminhada — ✅ implementado (Etapa 5)
 
 ```
 Caminhada
- ├─ Jornada atual (continuar)
- ├─ Planos em andamento (progresso)
- ├─ Calendário do mês (dias com devocional, leitura, registro)
- ├─ Resumo do período: devocionais concluídos · capítulos lidos · reflexões · orações · tempo
- └─ Histórico (lista cronológica)
+ ├─ Sua jornada (mesma jornada principal do Início) ou convite para Explorar
+ ├─ Esta semana (segunda a domingo): só os indicadores com valor; sem atividade = frase neutra
+ ├─ Calendário do mês: hoje destacado, ponto nos dias com atividade ──► dia ──► atividades do dia
+ ├─ Leitura da Bíblia: capítulos únicos marcados (total, AT, NT) ──► progresso por livro
+ ├─ Seus conteúdos: em andamento · pausados · concluídos ──► abre no ponto certo
+ ├─ Jornadas · Estudos bíblicos · Planos de leitura (atalhos para Explorar)
+ └─ Histórico (tipo + nome do conteúdo, sem texto pessoal) ──► histórico completo, paginado
 ```
 
-Linguagem de incentivo sem culpa: "Você esteve com a Palavra em 4 dias deste mês" — nunca "Você perdeu sua sequência".
+Sem sequência de dias, tempo dedicado, pontuação, vermelho ou mensagens de culpa (D-051).
 
 ## F8. Conta e sincronização (protótipo + proposta)
 
