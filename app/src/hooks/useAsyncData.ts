@@ -15,8 +15,11 @@ export type AsyncState<T> =
 export function useAsyncData<T>(
   load: () => Promise<T>,
   deps: unknown[],
+  options: { reloadOnFocus?: boolean; reloadOnDataChange?: boolean } = {},
 ): AsyncState<T> & { reload: () => void } {
-  const revision = useUserDataStore((s) => s.revision);
+  const { reloadOnFocus = true, reloadOnDataChange = true } = options;
+  const storeRevision = useUserDataStore((s) => s.revision);
+  const revision = reloadOnDataChange ? storeRevision : 0;
   const [state, setState] = useState<AsyncState<T>>({ status: 'loading', data: null, error: null });
   const [nonce, setNonce] = useState(0);
   const loadRef = useRef(load);
@@ -46,7 +49,10 @@ export function useAsyncData<T>(
   }, [...deps, revision, nonce]);
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
-  useFocusEffect(reload);
+  const onFocus = useCallback(() => {
+    if (reloadOnFocus) setNonce((n) => n + 1);
+  }, [reloadOnFocus]);
+  useFocusEffect(onFocus);
 
   return { ...state, reload };
 }

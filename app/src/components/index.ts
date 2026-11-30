@@ -23,3 +23,5 @@ export { UpcomingCard } from './UpcomingCard';
 export { SearchField } from './SearchField';
 export { SegmentedControl } from './SegmentedControl';
 export { BottomSheet } from './BottomSheet';
+export { FilterChips, type FilterChipOption } from './FilterChips';
+export { FloatingActionButton } from './FloatingActionButton';

@@ -84,6 +84,8 @@ function RootStack() {
         <Stack.Screen name="grifos" options={{ title: 'Grifos' }} />
         <Stack.Screen name="anotacoes" options={{ title: 'Anotações' }} />
         <Stack.Screen name="registro/[id]" options={{ title: 'Registro' }} />
+        <Stack.Screen name="registro/novo" options={{ title: 'Novo registro' }} />
+        <Stack.Screen name="registro/[id]/editar" options={{ title: 'Editar registro' }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false, presentation: 'modal' }} />
       </Stack>
       <Toast />

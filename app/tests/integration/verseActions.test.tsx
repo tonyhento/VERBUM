@@ -161,12 +161,13 @@ describe('ações do versículo (2.3)', () => {
     await db.closeAsync();
 
     await act(() => appRouter.push('/diario'));
-    await fireEvent.press(await screen.findByRole('button', { name: /^João 3:16\. Amor que se doa\./ }));
+    // Etapa 5: o cartão mostra a categoria (Versículo), a data, a passagem e o texto.
+    await fireEvent.press(await screen.findByRole('button', { name: /^Versículo, .*João 3:16\. Amor que se doa\./ }));
     await waitFor(() => expect(router.getPathname()).toMatch(/^\/registro\//));
-    expect(await screen.findByRole('header', { name: 'Reflexão' })).toBeTruthy();
+    expect(await screen.findByText('Amor que se doa.')).toBeTruthy();
     expect(screen.getByText('“Porque Deus amou ao mundo', { exact: false })).toBeTruthy();
     expect(screen.getAllByText('Bíblia Livre (BLIVRE), 2018').length).toBeGreaterThan(0);
-    await fireEvent.press(screen.getByRole('button', { name: 'Abrir na Bíblia' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Abrir João 3:16 na Bíblia' }));
     await waitFor(() => expect(router.getPathname()).toBe('/leitura/JHN/3'));
   });
 });
