@@ -14,7 +14,7 @@ export interface SearchFieldProps extends Omit<TextInputProps, 'style'> {
 
 /** Campo de busca (#passage-query do protótipo): 48 pt, raio 14, borda fina. */
 export const SearchField = forwardRef<ComponentRef<typeof TextInput>, SearchFieldProps>(
-  function SearchField({ onPressPlaceholder, onClear, placeholder, value, ...props }, ref) {
+  function SearchField({ onPressPlaceholder, onClear, placeholder, value, accessibilityHint, ...props }, ref) {
     const { colors, radii, spacing, icons, text } = useTheme();
     const frame = {
       minHeight: 48,
@@ -34,7 +34,7 @@ export const SearchField = forwardRef<ComponentRef<typeof TextInput>, SearchFiel
         <Pressable
           accessibilityRole="search"
           accessibilityLabel={placeholder ?? 'Buscar'}
-          accessibilityHint="Abre a busca na Bíblia"
+          accessibilityHint={accessibilityHint ?? 'Abre a busca na Bíblia'}
           onPress={onPressPlaceholder}
           style={[styles.row, frame]}
         >

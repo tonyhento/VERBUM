@@ -57,15 +57,21 @@ const COVER_ASPECT: Record<CoverId, number> = {
   paginas: 1224 / 401,
 };
 
-/** Capa estável do devocional (definida nos dados, não pela data). */
-export function coverFor(devotional: Devotional): {
+export interface CoverInfo {
   source: ImageSourcePropType | undefined;
   alt: string;
   aspect: number;
-} {
-  const meta = (data.covers as Record<string, { alt: string }>)[devotional.cover];
-  return { source: COVER_SOURCES[devotional.cover], alt: meta?.alt ?? '', aspect: COVER_ASPECT[devotional.cover] ?? 1.5 };
 }
+
+/** Uma das 4 imagens aprovadas, pelo identificador (ou nada, se não houver capa). */
+export function coverById(cover: CoverId | null | undefined): CoverInfo {
+  if (!cover) return { source: undefined, alt: '', aspect: 2 };
+  const meta = (data.covers as Record<string, { alt: string }>)[cover];
+  return { source: COVER_SOURCES[cover], alt: meta?.alt ?? '', aspect: COVER_ASPECT[cover] ?? 1.5 };
+}
+
+/** Capa estável do devocional (definida nos dados, não pela data). */
+export const coverFor = (devotional: Devotional): CoverInfo => coverById(devotional.cover);
 
 /**
  * Devocional de uma data editorial (AAAA-MM-DD, data local do aparelho — D-012).

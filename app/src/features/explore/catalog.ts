@@ -1,4 +1,5 @@
 import { getBook } from '@/features/bible/books';
+import { formatChapter, formatRange } from '@/features/bible/reference';
 import { DEVOTIONALS, type CoverId, type Devotional } from '@/features/devotional/content';
 import type { BookCode } from '@/types/bible';
 import { normalizeForSearch } from '@/utils/text';
@@ -81,6 +82,9 @@ export const CATEGORY_SLUGS: Record<string, ContentKind> = {
   devocionais: 'devotional',
 };
 
+/** "João 1" para capítulo inteiro; "Marcos 1:14–20" para trecho. */
+export const passageLabel = (p: Passage) => (p.wholeChapter ? formatChapter(p.book, p.chapter) : formatRange(p));
+
 export const getGuided = (id: string) => GUIDED.find((c) => c.id === id);
 export const getPlan = (id: string) => PLANS.find((p) => p.id === id);
 
@@ -145,4 +149,28 @@ export function searchCatalog(query: string): SearchResults {
     if (matches(hay)) empty.devotional.push(d);
   }
   return empty;
+}
+
+/** Resumo dos capítulos de um dia: "Gênesis 1–3", "Gênesis 50 · Êxodo 1–2". */
+export function chaptersLabel(chapters: string[]): string {
+  const groups: { book: string; from: number; to: number }[] = [];
+  for (const c of chapters) {
+    const [book, n] = c.split('.') as [string, string];
+    const chapter = Number(n);
+    const last = groups.at(-1);
+    if (last && last.book === book && last.to === chapter - 1) last.to = chapter;
+    else groups.push({ book, from: chapter, to: chapter });
+  }
+  return groups
+    .map((g) => {
+      const name = getBook(g.book)?.name ?? g.book;
+      return g.from === g.to ? `${name} ${g.from}` : `${name} ${g.from}–${g.to}`;
+    })
+    .join(' · ');
+}
+
+/** Primeiro dia com capítulos pendentes (1-based) ou null se o plano está completo. */
+export function currentPlanDay(plan: ReadingPlan, done: { has: (id: string) => boolean }): number | null {
+  const day = plan.days.find((d) => d.chapters.some((c) => !done.has(c)));
+  return day ? day.day : null;
 }

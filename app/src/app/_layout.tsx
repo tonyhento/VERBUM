@@ -71,6 +71,14 @@ function RootStack() {
         <Stack.Screen name="livro/[book]" options={{ title: '' }} />
         <Stack.Screen name="leitura/[book]/[chapter]" options={{ headerShown: false }} />
         <Stack.Screen name="devocional/[date]" options={{ headerShown: false }} />
+        <Stack.Screen name="catalogo/[id]" options={{ headerShown: false }} />
+        <Stack.Screen name="categoria/[slug]" options={{ title: 'Explorar' }} />
+        <Stack.Screen name="conteudo/[id]" options={{ title: 'Explorar' }} />
+        <Stack.Screen name="conteudo/[id]/etapa/[step]" options={{ title: 'Etapa' }} />
+        <Stack.Screen name="plano/[id]" options={{ title: 'Plano' }} />
+        <Stack.Screen name="plano/[id]/dia/[day]" options={{ title: 'Plano' }} />
+        <Stack.Screen name="explorar-busca" options={{ title: 'Buscar em Explorar' }} />
+        <Stack.Screen name="salvos" options={{ title: 'Salvos' }} />
         <Stack.Screen name="busca" options={{ title: 'Buscar' }} />
         <Stack.Screen name="favoritos" options={{ title: 'Favoritos' }} />
         <Stack.Screen name="grifos" options={{ title: 'Grifos' }} />
