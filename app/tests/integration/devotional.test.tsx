@@ -130,7 +130,7 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Voltar ao início' }));
     await waitFor(() => expect(router.getPathname()).toBe('/'));
     expect(await screen.findByRole('button', { name: 'Rever devocional' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /, hoje, devocional concluído$/ })).toBeTruthy();
+    expect(screen.getByLabelText('Devocional de hoje, concluído')).toBeTruthy();
 
     // O Diário mostra a origem de cada registro.
     await fireEvent.press(screen.getByRole('tab', { name: 'Diário' }));

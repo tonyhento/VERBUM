@@ -131,8 +131,8 @@ Commits: `1b42d78` 3.1 · `7b5293a` refatoração das ações do versículo · `
 | --- | --- | --- |
 | Carregamento da Home | Implementado | `home.test.tsx`, `app.test.tsx` |
 | Saudação pelo horário local | Implementado | `week.test.ts` (5h, 11h, 12h, 17h, 18h, 0h, 4h; nome) |
-| Calendário semanal, troca de mês e ano | Implementado | `week.test.ts` (seg–dom, nov→dez, dez→jan, 29/02); `home.test.tsx` |
-| Seleção de dias anteriores | Implementado | `home.test.tsx` (dia anterior concluído → "Rever devocional"); futuros bloqueados |
+| Calendário semanal, troca de mês e ano | Removido da Home (D-042) | Regras e componente mantidos e testados (`week.test.ts`: seg–dom, nov→dez, dez→jan, 29/02) |
+| Seleção de dias anteriores | Removido da Home (D-042) | A rota `/devocional/[data]` continua aceitando dias anteriores e bloqueando futuros (`devotional.test.tsx`) |
 | Troca do devocional diário e associação estável data → conteúdo | Implementado | `devotionalContent.test.ts` (ciclo, mês, ano, antes do início, 120 dias sem repetição) |
 | Alternância de imagens | Implementado | Capa fixa por devocional, nunca igual em dias seguidos (teste) |
 | Navegação pelas quatro etapas | Implementado | `devotional.test.tsx` |
@@ -256,4 +256,5 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 28/11/2026 | 2 — Bible Experience (2.1–2.5) | Biblioteca, leitor, ações do versículo, Favoritos/Grifos/Anotações, registro no Diário, busca por referência e texto, banco do usuário v3 | `npm run verify`: 181 testes em 23 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-BIB no aparelho |
 | 29/11/2026 | 2 — Correção após o 1º teste no aparelho | No Android, as linhas dos versículos se sobrepunham no leitor: o número do versículo (Text aninhado) tinha entrelinha 12, e o Android aplica a entrelinha do trecho aninhado ao parágrafo inteiro | Aparelho físico (responsável); corrigido; teste de regressão `tests/components/verseItem.test.tsx` |
 | 29/11/2026 | 3 — Home & Devotional (3.1–3.6) | Conteúdo versionado dos 30 devocionais, Home com calendário e saudação, fluxo em 4 etapas, integração com Bíblia e Diário, retomada e conclusão, banco do usuário v4 | `npm run verify`: 223 testes em 29 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-DEV no aparelho |
+| 29/11/2026 | 3.7 — Ajuste pedido pelo responsável | Home sem data e sem calendário semanal (D-042) | 222 testes; ⏳ aprovação visual no aparelho |
 | 29/11/2026 | 3.7 — Refinamento visual | Capa fora do texto, cartão mais baixo, calendário compacto, etapas em régua, títulos serifados, seções independentes, barra de abas mais leve | Capturas comparativas no Chrome; 223 testes; ⏳ aprovação visual no aparelho |

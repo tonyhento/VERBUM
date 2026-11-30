@@ -157,6 +157,9 @@ Banco do usuário v4 (só aditiva): `devotional_sessions`, uma linha por identid
 ### D-041 · Datas, fuso horário e capas dos devocionais · **Registrada (técnica)** · 29/11/2026
 A data editorial é a data local do aparelho (D-012), lida no momento do uso. O devocional de uma data é `ciclo[(dias desde 26/11/2026) mod 30]`, sem estado salvo, então reiniciar o app nunca muda o conteúdo de um dia. Mudar o fuso ou a data do aparelho muda o "hoje" na hora; sessões já gravadas continuam presas à data em que foram abertas e mantêm o devocional e a versão do conteúdo registrados nelas. Dias futuros não podem ser abertos nem concluídos. Capas: cada devocional tem uma capa fixa nos dados (escolhida pelo tema do título), entre as 4 imagens aprovadas; nenhuma capa se repete em dias seguidos, inclusive na volta do 30 para o 1. O protótipo trocava a capa pela data, o que mudava a imagem do mesmo devocional a cada ciclo.
 
+### D-042 · Home sem data e sem calendário semanal · **Aprovada (responsável)** · 29/11/2026
+A pedido do responsável pelo produto (revisão visual da Etapa 3.7), a Home deixa de mostrar a data por extenso e o calendário semanal. Ficam a saudação, a linha complementar, o devocional de hoje, "Continue lendo" e "Sua jornada". Consequência: rever devocionais de dias anteriores deixa de ter acesso pela Home (o fluxo `/devocional/[data]` e o histórico continuam funcionando). O componente `WeekCalendar` e as regras de semana foram mantidos para uso futuro (ex.: Caminhada), sem uso na Home.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

@@ -19,8 +19,8 @@ Boas-vindas ("Um momento com Deus")
 ## F2. Momento diário — ✅ implementado (Etapa 3)
 
 ```
-Home ──► calendário semanal (seg–dom; dias anteriores revisitáveis, futuros bloqueados)
-     ──► cartão do devocional: Começar / Continuar meu momento / Rever devocional
+Home ──► saudação e linha do estado do dia (sem data nem calendário, D-042)
+     ──► cartão do devocional de hoje: Começar / Continuar meu momento / Rever devocional
      ──► /devocional/[data] (sem barra de abas; X para sair; progresso "Etapa · n de 4")
           [1 Palavra]     capa · título · versículo central do SQLite · introdução (quando houver)
           [2 Leitura]     trecho do SQLite (provisório, D-039) · mesmas ações do leitor · Abrir capítulo completo

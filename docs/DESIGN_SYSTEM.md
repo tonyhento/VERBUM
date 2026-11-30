@@ -256,6 +256,7 @@ Auditoria feita contra o protótipo renderizado no Chrome (360, 390 e 414 dp) e 
 | Pouca personalidade editorial | Título do devocional na mesma família pesada da saudação | Título do devocional e referência de "Continue lendo" em Source Serif 4 SemiBold (`editorialTitle` 27/31, `editorialSubtitle` 22/27); saudação mantém o display sem serifa do protótipo |
 | Leitura e jornada como lista de configurações | `ListGroup` genérico | Seções independentes: "Continue lendo" (cartão branco com a referência serifada e "Retomar") e "Sua jornada" (cartão no tom quente `warmTint` do protótipo) |
 | Barra de abas pesada, sombra excessiva | `elevation: 6` no Android desenha sombra cinza bem mais forte que a do CSS; fundo ativo ocupando a célula inteira | `elevation` 3 e sombra iOS 0,08; borda fina; itens de 46 pt; fundo ativo só em volta do ícone e do rótulo |
+| Data e calendário (revisão do responsável, D-042) | Pedido de remoção após ver o refinamento | Home sem data por extenso e sem calendário semanal; `WeekCalendar` fica sem uso, para a Caminhada |
 | Saudação e data ausentes | No código já existiam; não foi possível ver a captura citada (não chegou nesta conversa) | Mantidas, com uma linha complementar baseada no estado real do dia ("Reserve alguns minutos com Deus hoje." / "…em andamento." / "…está guardado.") |
 | Engrenagem sobre o logotipo | Botão flutuante de ferramentas do Expo Go (modo de desenvolvimento) | Nada alterado no app |
 

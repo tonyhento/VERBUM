@@ -198,8 +198,8 @@ Desempenho (T-PERF), anotar se perceber lentidão: troca de capítulo ≤ 150 ms
 Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx expo start --go --clear`. Fazer em Android e, se possível, em iPhone. Ligar o modo avião antes de abrir o app.
 
 **A. Home**
-1. Abrir o app: o Início mostra a data por extenso, "Bom dia!", "Boa tarde!" ou "Boa noite!" conforme o horário do aparelho (com o primeiro nome, se houver nome no Perfil).
-2. Calendário: segunda a domingo, hoje com anel verde, dias futuros esmaecidos e sem resposta ao toque; o mês aparece em cima. "Semana anterior" volta uma semana; "Próxima semana" só funciona depois de voltar.
+1. Abrir o app: o Início mostra "Bom dia!", "Boa tarde!" ou "Boa noite!" conforme o horário do aparelho (com o primeiro nome, se houver nome no Perfil) e a linha "Reserve alguns minutos com Deus hoje.". Não há data por extenso nem calendário (D-042).
+2. (Removido — calendário semanal fora da Home, D-042.)
 3. Cartão do devocional: capa, "Devocional de hoje", título, referência, as quatro etapas e "Começar meu momento". A capa ocupa o topo sem distorção.
 4. "Sua caminhada": sem leitura anterior, "Comece a ler a Bíblia" abre a aba Bíblia. Depois de ler um capítulo, volta ao Início: "Continuar leitura · Livro N · versículo X" abre no mesmo ponto.
 5. "Conheça as jornadas" leva a Explorar (as jornadas chegam na Etapa 4).
@@ -210,20 +210,20 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
 8. "Continuar": a troca de etapa é suave (sem animação com "Reduzir movimento" ligado).
 9. Leitura: alguns versículos e o aviso de trecho sugerido. Tocar num versículo → favoritar e grifar; "Abrir capítulo completo" mostra o capítulo com o mesmo grifo e favorito; voltar retorna à Leitura.
 10. Reflexão: o texto do devocional; escrever algo e "Salvar no Diário" → "Salvo no Diário". Alterar o texto → "Atualizar no Diário". Também dá para continuar sem escrever.
-11. Sair pelo X na Reflexão: a Home mostra "Continuar meu momento" e "Próxima etapa: Reflexão"; o calendário mostra o ponto de "em andamento". Fechar o app à força e reabrir: retoma na Reflexão.
+11. Sair pelo X na Reflexão: a Home mostra "Continuar meu momento" e "Próxima etapa: Reflexão"; a linha sob a saudação diz "Seu momento de hoje está em andamento.". Fechar o app à força e reabrir: retoma na Reflexão.
 12. Oração: "Um momento de oração pessoal", sem oração pronta. Escrever uma oração e salvar; "Concluir meu momento".
-13. Encerramento: "Seu momento de hoje está guardado", sem confetes; "Voltar ao início": o cartão mostra "Rever devocional" e o dia fica com ✓ no calendário.
+13. Encerramento: "Seu momento de hoje está guardado", sem confetes; "Voltar ao início": o cartão mostra "Rever devocional" e a linha sob a saudação diz "Seu momento de hoje está guardado.".
 14. Diário: aparecem a reflexão e a oração, com "Devocional “Título”" e a data; abrir um registro mostra a citação e "Abrir na Bíblia". Não há registros repetidos.
 15. "Rever devocional": abre na Palavra; ir até o fim e "Encerrar": continua um único dia concluído.
-16. Tocar num dia anterior da semana: o cartão mostra o devocional daquele dia (outro título e outra capa) e permite começar.
+16. (Removido — sem calendário, dias anteriores não são escolhidos pela Home, D-042.)
 
 **C. Datas**
-17. Deixar o app aberto e mudar a data do aparelho para o dia seguinte (ou esperar a meia-noite) e voltar ao app: o calendário e o cartão passam para o novo dia; o dia anterior mantém seu estado.
+17. Deixar o app aberto e mudar a data do aparelho para o dia seguinte (ou esperar a meia-noite) e voltar ao app: o cartão passa para o devocional do novo dia.
 18. Mudar o fuso horário do aparelho: o "hoje" segue a data local; dias já registrados não mudam de devocional.
 
 **D. Acessibilidade e telas**
 19. Fonte do sistema no máximo: Home, cartão, calendário e as quatro etapas sem textos cortados ou sobrepostos.
-20. TalkBack/VoiceOver: cada dia é anunciado com data, "hoje" e estado; as etapas com "concluída/atual/a fazer"; o X como "Sair do devocional".
+20. TalkBack/VoiceOver: as etapas com "concluída/atual/a fazer"; o X como "Sair do devocional".
 21. Tela pequena (≈ 5,4") e grande (≈ 6,7"): nada atrás do notch ou da barra de gestos.
 
 **E. Regressão**
