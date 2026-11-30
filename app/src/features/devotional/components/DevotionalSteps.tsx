@@ -151,7 +151,7 @@ export function PrayerStep(props: {
 }
 
 /** Encerramento: breve, sem pontos, rankings ou confetes. */
-export function CompletionView(props: { isToday: boolean; onHome: () => void; onReview: () => void }) {
+export function CompletionView(props: { title: string; homeLabel: string; onHome: () => void; onReview: () => void }) {
   const { colors, spacing } = useTheme();
   return (
     <View style={{ gap: spacing.lg, alignItems: 'center', paddingTop: spacing.xxl }}>
@@ -159,13 +159,13 @@ export function CompletionView(props: { isToday: boolean; onHome: () => void; on
         <Check size={30} color={colors.brand} strokeWidth={2.5} />
       </View>
       <AppText variant="hero" accessibilityRole="header" style={styles.center}>
-        {props.isToday ? 'Seu momento de hoje está guardado' : 'Seu momento está guardado'}
+        {props.title}
       </AppText>
       <AppText color="textSecondary" style={styles.center}>
         Obrigado por reservar este tempo. Você pode voltar a este devocional quando quiser.
       </AppText>
       <View style={{ alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.md }}>
-        <Button label="Voltar ao início" fullWidth onPress={props.onHome} />
+        <Button label={props.homeLabel} fullWidth onPress={props.onHome} />
         <Button label="Rever devocional" variant="soft" fullWidth onPress={props.onReview} />
       </View>
     </View>
