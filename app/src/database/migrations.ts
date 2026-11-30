@@ -213,6 +213,76 @@ export const migrations: readonly Migration[] = [
         ON journal_entries (owner_id, source, source_ref, kind)
         WHERE source_ref IS NOT NULL AND deleted_at IS NULL;
     `,
+  },  {
+    version: 5,
+    description:
+      'Explorar: participação em jornadas, estudos, planos e leituras do catálogo; etapas concluídas; conteúdos salvos; histórico de atividades',
+    sql: `
+      CREATE TABLE IF NOT EXISTS content_enrollments (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        content_kind TEXT NOT NULL CHECK (content_kind IN ('journey', 'study', 'plan', 'devotional')),
+        content_id TEXT NOT NULL,
+        content_version TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('active', 'paused', 'completed', 'ended')),
+        is_primary INTEGER NOT NULL DEFAULT 0 CHECK (is_primary IN (0, 1)),
+        current_step_id TEXT,
+        started_at TEXT NOT NULL,
+        last_activity_at TEXT NOT NULL,
+        paused_at TEXT,
+        completed_at TEXT,
+        ended_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, content_kind, content_id)
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_content_enrollments_primary
+        ON content_enrollments (owner_id) WHERE is_primary = 1 AND deleted_at IS NULL;
+      CREATE INDEX IF NOT EXISTS idx_content_enrollments_status
+        ON content_enrollments (owner_id, status, last_activity_at);
+
+      CREATE TABLE IF NOT EXISTS content_step_completions (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        content_kind TEXT NOT NULL CHECK (content_kind IN ('journey', 'study', 'plan', 'devotional')),
+        content_id TEXT NOT NULL,
+        step_id TEXT NOT NULL,
+        completed_at TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, content_kind, content_id, step_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_content_step_completions_content
+        ON content_step_completions (owner_id, content_kind, content_id);
+
+      CREATE TABLE IF NOT EXISTS saved_content (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        content_kind TEXT NOT NULL CHECK (content_kind IN ('journey', 'study', 'plan', 'devotional')),
+        content_id TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty')),
+        UNIQUE (owner_id, content_kind, content_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS activity_log (
+        id TEXT PRIMARY KEY NOT NULL,
+        owner_id TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
+        occurred_at TEXT NOT NULL,
+        action TEXT NOT NULL CHECK (action IN ('started', 'paused', 'resumed', 'step_completed', 'step_uncompleted', 'completed', 'ended', 'restarted')),
+        content_kind TEXT NOT NULL CHECK (content_kind IN ('journey', 'study', 'plan', 'devotional')),
+        content_id TEXT NOT NULL,
+        step_id TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'dirty' CHECK (sync_state IN ('clean', 'dirty'))
+      );
+      CREATE INDEX IF NOT EXISTS idx_activity_log_owner ON activity_log (owner_id, occurred_at);
+    `,
   },
 ];
 

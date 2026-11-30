@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.11.1",
+  "source": {
+    "file": "prototype/dist/app.js",
+    "sha256": "61c72391c36e9a0e7087b72cf48eac06f2d5f2ec75409348e05f4551ab61912f"
+  },
+  "items": [
+    {
+      "id": "jornada-primeiros-passos-na-fe",
+      "kind": "journey",
+      "title": "Primeiros passos na fé",
+      "description": "Três leituras para começar a conhecer Jesus e construir um ritmo de leitura.",
+      "goal": null,
+      "theme": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "goal",
+          "theme",
+          "intro",
+          "prayer",
+          "durationMinutes",
+          "explanation"
+        ]
+      },
+      "steps": [
+        {
+          "id": "jornada-primeiros-passos-na-fe/01",
+          "order": 1,
+          "title": "A luz que chegou ao mundo",
+          "passage": {
+            "book": "JHN",
+            "chapter": 1,
+            "verseStart": 1,
+            "verseEnd": 51,
+            "wholeChapter": true
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Onde você percebe necessidade de direção hoje?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-primeiros-passos-na-fe/02",
+          "order": 2,
+          "title": "Aprender a confiar",
+          "passage": {
+            "book": "PSA",
+            "chapter": 23,
+            "verseStart": 1,
+            "verseEnd": 6,
+            "wholeChapter": true
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Que passo você consegue dar hoje com mais confiança?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-primeiros-passos-na-fe/03",
+          "order": 3,
+          "title": "Um dia de cada vez",
+          "passage": {
+            "book": "MAT",
+            "chapter": 6,
+            "verseStart": 1,
+            "verseEnd": 34,
+            "wholeChapter": true
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Qual preocupação você pode entregar a Deus em oração agora?",
+          "prayer": null
+        }
+      ]
+    },
+    {
+      "id": "jornada-descanso-para-a-alma",
+      "kind": "journey",
+      "title": "Descanso para a alma",
+      "description": "Dois momentos para entregar a ansiedade e voltar ao presente.",
+      "goal": null,
+      "theme": null,
+      "cover": "vale",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "goal",
+          "theme",
+          "intro",
+          "prayer",
+          "durationMinutes",
+          "explanation"
+        ]
+      },
+      "steps": [
+        {
+          "id": "jornada-descanso-para-a-alma/01",
+          "order": 1,
+          "title": "Caminhar acompanhado",
+          "passage": {
+            "book": "PSA",
+            "chapter": 23,
+            "verseStart": 1,
+            "verseEnd": 6,
+            "wholeChapter": true
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Em que situação você precisa lembrar que Deus caminha com você?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-descanso-para-a-alma/02",
+          "order": 2,
+          "title": "Cuidar do dia de hoje",
+          "passage": {
+            "book": "MAT",
+            "chapter": 6,
+            "verseStart": 1,
+            "verseEnd": 34,
+            "wholeChapter": true
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Qual parte do amanhã tem tomado espaço demais no seu dia de hoje?",
+          "prayer": null
+        }
+      ]
+    },
+    {
+      "id": "estudo-a-luz-em-joao",
+      "kind": "study",
+      "title": "A luz em João",
+      "description": "Uma leitura guiada sobre a imagem da luz na abertura do Evangelho de João.",
+      "goal": null,
+      "theme": null,
+      "cover": "paginas",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "goal",
+          "theme",
+          "intro",
+          "prayer",
+          "durationMinutes",
+          "explanation"
+        ]
+      },
+      "steps": [
+        {
+          "id": "estudo-a-luz-em-joao/01",
+          "order": 1,
+          "title": "A Palavra e a luz",
+          "passage": {
+            "book": "JHN",
+            "chapter": 1,
+            "verseStart": 1,
+            "verseEnd": 51,
+            "wholeChapter": true
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "O que muda na leitura quando você percebe que João apresenta a luz como algo que a escuridão não consegue apagar?",
+          "prayer": null
+        }
+      ]
+    },
+    {
+      "id": "jornada-conhecendo-jesus",
+      "kind": "journey",
+      "title": "Conhecendo Jesus",
+      "description": "Sete leituras no Evangelho de Marcos para acompanhar Jesus, da Galileia à ressurreição.",
+      "goal": null,
+      "theme": null,
+      "cover": "arco",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "goal",
+          "theme",
+          "intro",
+          "prayer",
+          "durationMinutes",
+          "explanation"
+        ]
+      },
+      "steps": [
+        {
+          "id": "jornada-conhecendo-jesus/01",
+          "order": 1,
+          "title": "O chamado dos discípulos",
+          "passage": {
+            "book": "MRK",
+            "chapter": 1,
+            "verseStart": 14,
+            "verseEnd": 20,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Que resposta os primeiros discípulos deram ao chamado de Jesus?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-conhecendo-jesus/02",
+          "order": 2,
+          "title": "Jesus acolhe quem precisa",
+          "passage": {
+            "book": "MRK",
+            "chapter": 2,
+            "verseStart": 13,
+            "verseEnd": 17,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "O que a mesa com Levi mostra sobre quem Jesus convida a segui-lo?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-conhecendo-jesus/03",
+          "order": 3,
+          "title": "Paz em meio à tempestade",
+          "passage": {
+            "book": "MRK",
+            "chapter": 4,
+            "verseStart": 35,
+            "verseEnd": 41,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "O que a reação dos discípulos revela sobre a confiança deles em Jesus?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-conhecendo-jesus/04",
+          "order": 4,
+          "title": "Quem é Jesus?",
+          "passage": {
+            "book": "MRK",
+            "chapter": 8,
+            "verseStart": 27,
+            "verseEnd": 38,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Que diferença existe entre a confissão de Pedro e o que Jesus ensina sobre segui-lo?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-conhecendo-jesus/05",
+          "order": 5,
+          "title": "O sentido de servir",
+          "passage": {
+            "book": "MRK",
+            "chapter": 10,
+            "verseStart": 35,
+            "verseEnd": 45,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "Em que situação concreta você pode servir alguém nesta semana?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-conhecendo-jesus/06",
+          "order": 6,
+          "title": "Jesus diante da cruz",
+          "passage": {
+            "book": "MRK",
+            "chapter": 15,
+            "verseStart": 33,
+            "verseEnd": 39,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "O que o centurião reconhece ao presenciar a morte de Jesus?",
+          "prayer": null
+        },
+        {
+          "id": "jornada-conhecendo-jesus/07",
+          "order": 7,
+          "title": "A notícia da ressurreição",
+          "passage": {
+            "book": "MRK",
+            "chapter": 16,
+            "verseStart": 1,
+            "verseEnd": 8,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": null,
+          "question": "O que o anúncio no túmulo muda para as mulheres que foram até lá?",
+          "prayer": null
+        }
+      ]
+    },
+    {
+      "id": "estudo-como-ler-a-biblia",
+      "kind": "study",
+      "title": "Como ler a Bíblia",
+      "description": "Três estudos sobre como entender o contexto, interpretar uma passagem e colocá-la em prática.",
+      "goal": null,
+      "theme": null,
+      "cover": "livro",
+      "durationMinutes": null,
+      "editorialVersion": 1,
+      "review": {
+        "status": "prototype",
+        "note": "Texto do protótipo, sem revisão editorial registrada.",
+        "pendingFields": [
+          "goal",
+          "theme",
+          "intro",
+          "prayer",
+          "durationMinutes"
+        ]
+      },
+      "steps": [
+        {
+          "id": "estudo-como-ler-a-biblia/01",
+          "order": 1,
+          "title": "Entender o contexto",
+          "passage": {
+            "book": "LUK",
+            "chapter": 10,
+            "verseStart": 25,
+            "verseEnd": 37,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": "Repare na pergunta que dá início à conversa e em como o tema muda na resposta de Jesus. Ler o que vem antes e depois ajuda a entender por que a parábola foi contada.",
+          "question": "Como a pergunta do intérprete da Lei ajuda a entender a parábola do bom samaritano?",
+          "prayer": null
+        },
+        {
+          "id": "estudo-como-ler-a-biblia/02",
+          "order": 2,
+          "title": "Interpretar o que se lê",
+          "passage": {
+            "book": "NEH",
+            "chapter": 8,
+            "verseStart": 1,
+            "verseEnd": 8,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": "O povo ouve a leitura e recebe ajuda para compreendê-la. Ao estudar uma passagem, comece identificando quem fala, a quem se dirige e qual é a ideia central. Volte ao texto para conferir se sua interpretação combina com o que está escrito.",
+          "question": "Que diferença faz entender o sentido do que lemos antes de tirar uma conclusão?",
+          "prayer": null
+        },
+        {
+          "id": "estudo-como-ler-a-biblia/03",
+          "order": 3,
+          "title": "Transformar leitura em prática",
+          "passage": {
+            "book": "JAS",
+            "chapter": 1,
+            "verseStart": 19,
+            "verseEnd": 25,
+            "wholeChapter": false
+          },
+          "intro": null,
+          "explanation": "Tiago compara o ouvinte a alguém diante de um espelho. Depois de entender a passagem, pense numa ação concreta que expresse o que você leu.",
+          "question": "Que atitude você pode tomar hoje a partir deste trecho?",
+          "prayer": null
+        }
+      ]
+    }
+  ]
+}

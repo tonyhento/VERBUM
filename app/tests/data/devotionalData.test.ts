@@ -133,7 +133,7 @@ describe('Diário a partir do devocional (3.1)', () => {
     }
     const journal = createJournalRepository(db, 'guest');
     await journal.createFromBible({ range, quotedText: 'Texto', reflection: 'Antes da v4' });
-    expect(await migrateUserDatabase(db)).toBe(4);
+    expect(await migrateUserDatabase(db)).toBe(5);
     const list = await createJournalRepository(db, 'guest').list();
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({ body: 'Antes da v4', source: 'bible' });

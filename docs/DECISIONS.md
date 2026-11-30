@@ -160,6 +160,21 @@ A data editorial é a data local do aparelho (D-012), lida no momento do uso. O 
 ### D-042 · Home sem data e sem calendário semanal · **Aprovada (responsável)** · 29/11/2026
 A pedido do responsável pelo produto (revisão visual da Etapa 3.7), a Home deixa de mostrar a data por extenso e o calendário semanal. Ficam a saudação, a linha complementar, o devocional de hoje, "Continue lendo" e "Sua jornada". Consequência: rever devocionais de dias anteriores deixa de ter acesso pela Home (o fluxo `/devocional/[data]` e o histórico continuam funcionando). O componente `WeekCalendar` e as regras de semana foram mantidos para uso futuro (ex.: Caminhada), sem uso na Home.
 
+### D-043 · Catálogo de Explorar versionado · **Registrada (técnica)** · 29/11/2026
+`scripts/build-explore.mjs` gera `src/content/explore.json` (3 jornadas e 2 estudos) e `src/content/plan-biblia-em-um-ano.json` a partir de `prototype/dist/app.js`, sem alterar títulos, descrições, lições, perguntas nem orientações, com SHA-256 da origem, `contentVersion`, `editorialVersion` e `review` (status e campos pendentes). Texto bíblico não é copiado: cada etapa guarda só a referência, conferida no banco. Objetivo, tema, introdução, oração e duração não existem no protótipo e ficam `null` (nada é inventado). As capas reutilizam as 4 imagens já aprovadas; o protótipo não tinha imagens para jornadas e estudos. Relatório: `scripts/reports/explore-content-report.md`.
+
+### D-044 · Participação em conteúdos e jornada principal · **Registrada (técnica)** · 29/11/2026
+Banco do usuário v5 (só aditiva): `content_enrollments` (uma linha por identidade e conteúdo: ativa, pausada, concluída ou encerrada; etapa atual; datas), `content_step_completions` (conclusão explícita por etapa; desfazer marca `deleted_at`), `saved_content` (salvos, diferentes dos favoritos de versículos) e `activity_log` (histórico de início, pausa, retomada, etapas, conclusão e encerramento). Várias jornadas, estudos e planos podem estar ativos ao mesmo tempo; **uma jornada é a principal** (índice único parcial): a primeira jornada iniciada vira principal; ao concluir ou encerrar a principal, a jornada ativa mais recente assume; o usuário pode escolher outra. Abrir uma etapa só muda a etapa atual; concluir é sempre explícito; o conteúdo fica concluído quando todas as etapas estão concluídas. Pausar não perde nada; encerrar sai da participação, mas mantém etapas concluídas e registros do Diário; iniciar de novo reativa a mesma linha. Não há prazos, atrasos nem espera de 24 horas.
+
+### D-045 · Plano Bíblia em um ano · **Registrada (técnica)** · 29/11/2026
+365 dias com a regra do protótipo (1.189 capítulos em ordem canônica, 3 ou 4 por dia), validada por script e teste. Cada capítulo é uma etapa (`GEN.1`), marcada explicitamente na tela do dia; abrir o capítulo no leitor não conta como leitura do plano, e "Marcar capítulo como lido" do leitor (Etapa 2) continua separado. O dia atual é o primeiro dia com capítulos pendentes; o usuário marca leituras do dia atual e dos anteriores e pode consultar os seguintes. O plano não tem datas: ausência não gera atraso nem perda de progresso.
+
+### D-046 · Catálogo de devocionais · **Registrada (técnica)** · 29/11/2026
+A leitura de um devocional pelo catálogo usa o mesmo fluxo de quatro etapas (sem segundo motor), mas registra o progresso como participação de tipo `devotional` em `content_enrollments`, nunca em `devotional_sessions`. Assim, concluir um devocional pelo catálogo não marca o devocional diário de nenhuma data. Sessão diária = `devotional_sessions` por data; leitura pelo catálogo = participação; revisitar = abrir de novo, sem novos registros.
+
+### D-047 · Diário a partir de Explorar · **Registrada (técnica)** · 29/11/2026
+Reflexões e orações de jornadas, estudos e devocionais do catálogo usam o mesmo `journal_entries` com `source = 'plan'` (valor já previsto na restrição da tabela, para evitar recriá-la) e `source_ref = "<tipo>:<conteúdo>/<etapa>"`, por exemplo `journey:jornada-conhecendo-jesus/jornada-conhecendo-jesus/01`. O índice único de `source_ref` garante um registro por etapa e tipo; salvar de novo atualiza o texto. A referência bíblica e o texto citado ficam em `journal_entry_refs`, como nos demais registros.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

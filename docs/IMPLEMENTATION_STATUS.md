@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 29/11/2026 · **Etapa atual:** 3 (Home & Devotional) — implementada e testada automaticamente; **aguarda validação no aparelho físico** (roteiro T-DEV em TESTING.md §10). Etapa 2 informada como concluída pelo responsável (roteiro T-BIB não executado). Etapa 1 validada em aparelho físico.
+**Atualizado em:** 29/11/2026 · **Etapa atual:** 4 (Explore & Journeys) — em andamento. **Etapa 3 e refinamento visual da Home aprovados pelo responsável pelo produto (29/11/2026)**; ajustes visuais futuros ficam para a revisão geral. Etapa 2 informada como concluída (T-BIB não executado). Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -258,3 +258,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 29/11/2026 | 3 — Home & Devotional (3.1–3.6) | Conteúdo versionado dos 30 devocionais, Home com calendário e saudação, fluxo em 4 etapas, integração com Bíblia e Diário, retomada e conclusão, banco do usuário v4 | `npm run verify`: 223 testes em 29 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-DEV no aparelho |
 | 29/11/2026 | 3.7 — Ajuste pedido pelo responsável | Home sem data e sem calendário semanal (D-042) | 222 testes; ⏳ aprovação visual no aparelho |
 | 29/11/2026 | 3.7 — Refinamento visual | Capa fora do texto, cartão mais baixo, calendário compacto, etapas em régua, títulos serifados, seções independentes, barra de abas mais leve | Capturas comparativas no Chrome; 223 testes; ⏳ aprovação visual no aparelho |
+| 29/11/2026 | 3 — Aprovação | Etapa 3 e refinamento visual da Home aprovados pelo responsável pelo produto | Aprovação do responsável (aparelho); roteiro T-DEV não registrado passo a passo |

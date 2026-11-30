@@ -25,19 +25,19 @@ describe('banco do usuário', () => {
     const versions = migrations.map((m) => m.version);
     expect(versions).toEqual([...versions].sort((a, b) => a - b));
     expect(new Set(versions).size).toBe(versions.length);
-    expect(LATEST_USER_DB_VERSION).toBe(4);
+    expect(LATEST_USER_DB_VERSION).toBe(5);
   });
 
   it('cria o banco do zero na versão mais recente, com o visitante ativo', async () => {
     const db = openNodeDatabase(join(dir, 'user.db'));
     expect(await migrateUserDatabase(db)).toBe(LATEST_USER_DB_VERSION);
-    expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 4 });
+    expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 5 });
     expect(await createOwnerRepository(db).getActiveOwner()).toEqual({
       id: 'guest',
       kind: 'guest',
     });
     // Rodar de novo não faz nada.
-    expect(await migrateUserDatabase(db)).toBe(4);
+    expect(await migrateUserDatabase(db)).toBe(5);
     await db.closeAsync();
   });
 

@@ -35,7 +35,7 @@ Dividida em 2.1 Bible Library · 2.2 Scripture Reader · 2.3 Verse Actions · 2.
 - Histórico de leitura.
 - **Critério de saída:** roteiros T-BIB de TESTING.md aprovados, offline em modo avião.
 
-## Etapa 3 — Home & Devotional (M) — ✅ implementada (29/11/2026); aguarda validação no aparelho (roteiro T-DEV)
+## Etapa 3 — Home & Devotional (M) — ✅ aprovada pelo responsável (29/11/2026)
 
 Partes: 3.1 Daily Content Engine · 3.2 Home Experience · 3.3 Devotional Flow · 3.4 Bible & Journal Integration · 3.5 Progress & Completion · 3.6 Quality Assurance.
 
@@ -46,7 +46,7 @@ Partes: 3.1 Daily Content Engine · 3.2 Home Experience · 3.3 Devotional Flow �
 
 > **Ordem das próximas etapas:** o briefing da Etapa 3 chama a etapa seguinte de "Etapa 4 — Explore & Journeys". Por isso, Explorar passou a ser a Etapa 4 e o Diário completo a Etapa 5 (antes era o contrário).
 
-## Etapa 4 — Explore & Journeys (M)
+## Etapa 4 — Explore & Journeys (M) — em andamento
 
 - Jornadas, estudos e "Bíblia em um ano" com as regras do protótipo.
 - Conteúdo introdutório "Por onde começar".
