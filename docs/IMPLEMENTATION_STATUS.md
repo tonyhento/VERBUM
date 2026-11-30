@@ -157,6 +157,14 @@ Commits: `1b42d78` 3.1 · `7b5293a` refatoração das ações do versículo · `
 | Onboarding (boas-vindas, nome) e "Palavra do dia" | Pendente | Previstos no roadmap antigo, não pedidos no briefing da Etapa 3 |
 | Indicadores da Caminhada | Parcial | Dados prontos (`completedHistory`, `completedCount`); tela na Etapa 4 |
 
+#### Etapa 3.7 — Refinamento visual da Home (29/11/2026)
+
+| Item | Status | Evidência |
+| --- | --- | --- |
+| Fidelidade ao protótipo (Home, cartão, calendário, seções, barra de abas, capa da Palavra) | Implementado — **aprovação visual pendente** | Capturas no Chrome a 360/390/414 dp (DESIGN_SYSTEM.md §11); 223 testes, TypeScript e lint aprovados |
+| Validação visual em aparelho Android real | ⏳ Pendente | Só o responsável pelo produto pode aprovar |
+| Regras de negócio, persistência, Bíblia, Diário | Sem alteração | Testes de dados e de integração inalterados e aprovados |
+
 #### Pendências que continuam bloqueando a publicação (29/11/2026)
 
 | Pendência | Referência | Bloqueia |
@@ -248,3 +256,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 28/11/2026 | 2 — Bible Experience (2.1–2.5) | Biblioteca, leitor, ações do versículo, Favoritos/Grifos/Anotações, registro no Diário, busca por referência e texto, banco do usuário v3 | `npm run verify`: 181 testes em 23 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-BIB no aparelho |
 | 29/11/2026 | 2 — Correção após o 1º teste no aparelho | No Android, as linhas dos versículos se sobrepunham no leitor: o número do versículo (Text aninhado) tinha entrelinha 12, e o Android aplica a entrelinha do trecho aninhado ao parágrafo inteiro | Aparelho físico (responsável); corrigido; teste de regressão `tests/components/verseItem.test.tsx` |
 | 29/11/2026 | 3 — Home & Devotional (3.1–3.6) | Conteúdo versionado dos 30 devocionais, Home com calendário e saudação, fluxo em 4 etapas, integração com Bíblia e Diário, retomada e conclusão, banco do usuário v4 | `npm run verify`: 223 testes em 29 suítes (2 execuções); `expo export` Android/iOS; ⏳ T-DEV no aparelho |
+| 29/11/2026 | 3.7 — Refinamento visual | Capa fora do texto, cartão mais baixo, calendário compacto, etapas em régua, títulos serifados, seções independentes, barra de abas mais leve | Capturas comparativas no Chrome; 223 testes; ⏳ aprovação visual no aparelho |

@@ -46,7 +46,7 @@ export function TabBar({
             maxWidth: layout.tabBarMaxWidth,
             padding: layout.tabBarPadding,
             borderRadius: radii.tabBar,
-            borderWidth: StyleSheet.hairlineWidth * 2,
+            borderWidth: StyleSheet.hairlineWidth,
             borderColor: colors.tabBarBorder,
             backgroundColor: colors.tabBarBackground,
             shadowColor: colors.shadow,
@@ -74,32 +74,36 @@ export function TabBar({
               accessibilityLabel={tab.label}
               onPress={onPress}
               onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
-              style={[
-                styles.item,
-                {
-                  minHeight: layout.tabBarItemHeight,
-                  borderRadius: layout.tabBarItemHeight / 2,
-                  backgroundColor: focused ? colors.brandTint : 'transparent',
-                  gap: spacing.xxs,
-                },
-              ]}
+              style={[styles.item, { minHeight: layout.tabBarItemHeight }]}
             >
-              <Icon
-                testID={`tab-icon-${route.name}`}
-                size={icons.size}
-                color={focused ? colors.brand : colors.textSecondary}
-                strokeWidth={focused ? icons.strokeWidthActive : icons.strokeWidth}
-              />
-              <AppText
-                variant="tabLabel"
-                numberOfLines={1}
-                style={{
-                  color: focused ? colors.brand : colors.textSecondary,
-                  fontWeight: focused ? '800' : '500',
-                }}
+              {/* Fundo do item ativo só em volta do conteúdo, não da célula inteira. */}
+              <View
+                style={[
+                  styles.pill,
+                  {
+                    borderRadius: (layout.tabBarItemHeight - 4) / 2,
+                    backgroundColor: focused ? colors.brandTint : 'transparent',
+                    gap: spacing.xxs,
+                  },
+                ]}
               >
-                {tab.label}
-              </AppText>
+                <Icon
+                  testID={`tab-icon-${route.name}`}
+                  size={icons.size}
+                  color={focused ? colors.brand : colors.textSecondary}
+                  strokeWidth={focused ? icons.strokeWidthActive : icons.strokeWidth}
+                />
+                <AppText
+                  variant="tabLabel"
+                  numberOfLines={1}
+                  style={{
+                    color: focused ? colors.brand : colors.textSecondary,
+                    fontWeight: focused ? '700' : '500',
+                  }}
+                >
+                  {tab.label}
+                </AppText>
+              </View>
             </Pressable>
           );
         })}
@@ -111,11 +115,12 @@ export function TabBar({
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   bar: { width: '100%', flexDirection: 'row' },
-  item: {
-    flex: 1,
+  item: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  pill: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 1,
-    paddingVertical: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    minWidth: 58,
   },
 });

@@ -47,12 +47,15 @@ type Elevation = Pick<
 /** Elevações — o protótipo usa sombra apenas na barra de abas, no FAB e no filtro. */
 export const elevation = {
   none: {} as Elevation,
-  /** nav: 0 5px 24px #16271d1c */
+  /**
+   * nav: 0 5px 24px #16271d1c. No Android, `elevation` desenha uma sombra
+   * cinza bem mais pesada que a do CSS; 3 aproxima o protótipo (Etapa 3.7).
+   */
   tabBar: {
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.11,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
     shadowRadius: 12,
-    elevation: 6,
+    elevation: 3,
   },
   /** .journal-add: 0 6px 18px #183f322d */
   fab: {
@@ -118,8 +121,8 @@ export const layout = {
   tabBarMaxWidth: 470, // nav
   tabBarSideInset: 10, // calc(100% - 20px)
   tabBarBottomGap: 12, // bottom: 12px + safe area
-  tabBarItemHeight: 50, // nav button
-  tabBarPadding: 5,
+  tabBarItemHeight: 46, // nav button (50 no protótipo; 46 no app, Etapa 3.7)
+  tabBarPadding: 4,
   /** Espaço reservado no fim do conteúdo para não ficar sob a barra de abas. */
   tabBarClearance: 112, // main padding-bottom
   progressHeight: 9,

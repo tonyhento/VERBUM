@@ -49,10 +49,22 @@ const COVER_SOURCES: Record<CoverId, ImageSourcePropType> = {
   paginas: require('../../../assets/images/devocional-paginas.webp'),
 };
 
+/** Proporção (largura ÷ altura) de cada capa, conforme ASSET_INVENTORY.md. */
+const COVER_ASPECT: Record<CoverId, number> = {
+  livro: 1224 / 426,
+  vale: 1500 / 1000,
+  arco: 1224 / 361,
+  paginas: 1224 / 401,
+};
+
 /** Capa estável do devocional (definida nos dados, não pela data). */
-export function coverFor(devotional: Devotional): { source: ImageSourcePropType | undefined; alt: string } {
+export function coverFor(devotional: Devotional): {
+  source: ImageSourcePropType | undefined;
+  alt: string;
+  aspect: number;
+} {
   const meta = (data.covers as Record<string, { alt: string }>)[devotional.cover];
-  return { source: COVER_SOURCES[devotional.cover], alt: meta?.alt ?? '' };
+  return { source: COVER_SOURCES[devotional.cover], alt: meta?.alt ?? '', aspect: COVER_ASPECT[devotional.cover] ?? 1.5 };
 }
 
 /**

@@ -31,6 +31,15 @@ export const textVariants = {
   display: { fontSize: 35, lineHeight: 37, fontWeight: '800', letterSpacing: em(35, -0.049) },
   /** Título do devocional na Home — clamp(1.875rem,4vw,3rem), 760, −0.046em */
   hero: { fontSize: 30, lineHeight: 32, fontWeight: '800', letterSpacing: em(30, -0.046) },
+  /** Título editorial do devocional (Etapa 3.7) — Source Serif 4 SemiBold */
+  editorialTitle: {
+    fontFamily: fontFamilies.serifSemiBold,
+    fontSize: 27,
+    lineHeight: 31,
+    letterSpacing: em(27, -0.012),
+  },
+  /** Referência em destaque (Continue lendo) — Source Serif 4 SemiBold */
+  editorialSubtitle: { fontFamily: fontFamilies.serifSemiBold, fontSize: 22, lineHeight: 27 },
   /** Títulos de seção — 1.3125rem, −0.029em */
   section: { fontSize: 21, lineHeight: 25, fontWeight: '700', letterSpacing: em(21, -0.029) },
   /** Títulos de cartão — 1.3125rem, 710, line-height 1.17, −0.025em */

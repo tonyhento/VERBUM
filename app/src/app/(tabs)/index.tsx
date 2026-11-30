@@ -1,13 +1,12 @@
 import { useRouter } from 'expo-router';
-import { BookOpen, Compass } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { AppState, View } from 'react-native';
 
-import { ErrorState, ListGroup, ListItem, LoadingState, Screen, ScreenIntro, SectionHeader } from '@/components';
+import { ErrorState, LoadingState, Screen, ScreenIntro, SectionHeader } from '@/components';
 import { bibleRoutes, readerHref } from '@/features/bible/navigation';
-import { formatChapter } from '@/features/bible/reference';
 import { devotionalForDate } from '@/features/devotional/content';
 import { DevotionalCard } from '@/features/devotional/components/DevotionalCard';
+import { ContinueReadingCard, JourneyCard } from '@/features/devotional/components/HomeSections';
 import { WeekCalendar } from '@/features/devotional/components/WeekCalendar';
 import { editorialDate } from '@/features/devotional/editorialDate';
 import { devotionalHref } from '@/features/devotional/navigation';
@@ -18,6 +17,8 @@ import { statusOf, type DayStatus } from '@/repositories/devotionalRepository';
 import { usePreferencesStore } from '@/state/preferencesStore';
 import { useTheme } from '@/theme';
 import { formatLongDate } from '@/utils/dates';
+
+const capitalize = (v: string) => v.charAt(0).toLocaleUpperCase('pt-BR') + v.slice(1);
 
 /**
  * Home (Etapa 3): saudação pelo horário local, calendário semanal, devocional
@@ -66,11 +67,18 @@ export default function HomeScreen() {
   const daily = devotionalForDate(selected);
   const position = data.data?.position ?? null;
   const currentWeek = startOfWeek(today);
+  const todayStatus = statuses[today] ?? 'not-started';
+  const welcome =
+    todayStatus === 'completed'
+      ? 'Seu momento de hoje está guardado.'
+      : todayStatus === 'in-progress'
+        ? 'Seu momento de hoje está em andamento.'
+        : 'Reserve alguns minutos com Deus hoje.';
 
   return (
     <Screen>
-      <ScreenIntro eyebrow={formatLongDate(now)} title={greeting(now, displayName)} />
-      <View style={{ gap: spacing.xl }}>
+      <ScreenIntro eyebrow={formatLongDate(now)} title={greeting(now, displayName)} description={welcome} />
+      <View style={{ gap: spacing.xl + 4 }}>
         <WeekCalendar
           days={days}
           today={today}
@@ -93,7 +101,7 @@ export default function HomeScreen() {
           <DevotionalCard
             devotional={daily}
             eyebrow={
-              selected === today ? 'Devocional de hoje' : `Devocional de ${formatLongDate(fromIsoDate(selected))}`
+              selected === today ? 'Devocional de hoje' : capitalize(formatLongDate(fromIsoDate(selected)))
             }
             status={statusOf(session)}
             session={session}
@@ -101,32 +109,18 @@ export default function HomeScreen() {
           />
         )}
 
-        <View style={{ gap: spacing.sm }}>
-          <SectionHeader title="Sua caminhada" />
-          <ListGroup>
-            {position ? (
-              <ListItem
-                icon={BookOpen}
-                title="Continuar leitura"
-                subtitle={`${formatChapter(position.book, position.chapter)} · versículo ${position.verse}`}
-                onPress={() => router.push(readerHref(position.book, position.chapter, position.verse))}
-              />
-            ) : (
-              <ListItem
-                icon={BookOpen}
-                title="Comece a ler a Bíblia"
-                subtitle="Escolha um livro; o VERBUM guarda onde você parou."
-                onPress={() => router.push(bibleRoutes.library)}
-              />
-            )}
-            <ListItem
-              icon={Compass}
-              tone="warm"
-              title="Conheça as jornadas"
-              subtitle="Leituras guiadas para os próximos dias. Em breve, em Explorar."
-              onPress={() => router.push('/explorar')}
-            />
-          </ListGroup>
+        <View style={{ gap: spacing.md - 1 }}>
+          <SectionHeader title="Continue lendo" />
+          <ContinueReadingCard
+            position={position}
+            onResume={() => position && router.push(readerHref(position.book, position.chapter, position.verse))}
+            onStart={() => router.push(bibleRoutes.library)}
+          />
+        </View>
+
+        <View style={{ gap: spacing.md - 1 }}>
+          <SectionHeader title="Sua jornada" />
+          <JourneyCard onExplore={() => router.push('/explorar')} />
         </View>
       </View>
     </Screen>

@@ -241,3 +241,28 @@ Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `Progres
 | `JournalNoteBox` | Campo opcional que salva/atualiza um único registro no Diário |
 
 Regra: nenhum componente usa cor ou tamanho literal; tudo vem de `useTheme()`.
+
+## 11. Etapa 3.7 — Refinamento visual da Home (29/11/2026)
+
+Auditoria feita contra o protótipo renderizado no Chrome (360, 390 e 414 dp) e contra o app renderizado no Chrome a partir de uma cópia temporária com `react-native-web` e banco simulado (fora do repositório; só para capturas). Comparação: [`docs/visual/etapa-3.7-home-comparacao.png`](visual/etapa-3.7-home-comparacao.png). **Não substitui a validação no aparelho.**
+
+### Diferenças encontradas
+
+| Problema relatado | Causa | Correção |
+| --- | --- | --- |
+| Cartão alto, imagem com área vazia, texto sobre a foto com pouco contraste, botão "sobre a imagem" | A capa usava `StyleSheet.absoluteFill` dentro do cartão e passou a ocupar o cartão inteiro | `CoverImage`: a capa fica só no topo, com altura pela proporção da própria imagem (118–176 pt no cartão, 150–220 na Palavra); texto e botão sempre sobre o branco. Cartão ~25–30% mais baixo |
+| Calendário desproporcional | Cabeçalho centralizado com mês, círculos de 38 pt com borda em todos os dias, fundo verde na coluna selecionada, ✓ no lugar do número | Faixa compacta: mês à esquerda (com maiúscula só na primeira letra — antes "Novembro De 2026"), setas à direita, inicial do dia, número sempre visível; selecionado = círculo verde; hoje = contorno; concluído = ponto cheio; em andamento = ponto vazado |
+| Etapas comprimidas | Pontos com rótulo que quebravam linha | Régua de 4 segmentos de mesma largura com o nome embaixo, sem quebra |
+| Pouca personalidade editorial | Título do devocional na mesma família pesada da saudação | Título do devocional e referência de "Continue lendo" em Source Serif 4 SemiBold (`editorialTitle` 27/31, `editorialSubtitle` 22/27); saudação mantém o display sem serifa do protótipo |
+| Leitura e jornada como lista de configurações | `ListGroup` genérico | Seções independentes: "Continue lendo" (cartão branco com a referência serifada e "Retomar") e "Sua jornada" (cartão no tom quente `warmTint` do protótipo) |
+| Barra de abas pesada, sombra excessiva | `elevation: 6` no Android desenha sombra cinza bem mais forte que a do CSS; fundo ativo ocupando a célula inteira | `elevation` 3 e sombra iOS 0,08; borda fina; itens de 46 pt; fundo ativo só em volta do ícone e do rótulo |
+| Saudação e data ausentes | No código já existiam; não foi possível ver a captura citada (não chegou nesta conversa) | Mantidas, com uma linha complementar baseada no estado real do dia ("Reserve alguns minutos com Deus hoje." / "…em andamento." / "…está guardado.") |
+| Engrenagem sobre o logotipo | Botão flutuante de ferramentas do Expo Go (modo de desenvolvimento) | Nada alterado no app |
+
+### Tokens e componentes alterados
+
+- `typography.ts`: + `editorialTitle`, + `editorialSubtitle` (nenhuma variante existente mudou).
+- `metrics.ts`: `elevation.tabBar` (Android 6 → 3; iOS opacidade 0,11 → 0,08, deslocamento 5 → 4), `layout.tabBarItemHeight` 50 → 46, `layout.tabBarPadding` 5 → 4.
+- Cores, raios e espaçamentos: sem mudança (conferidos com o CSS do protótipo; já eram fiéis).
+- Componentes: `TabBar`, `WeekCalendar`, `StepIndicator`, `DevotionalCard`, novo `CoverImage`, novos `ContinueReadingCard` e `JourneyCard` (`HomeSections.tsx`), `WordStep` (capa e título).
+- Impacto nas telas da Bíblia: só a barra de abas (mais leve); leitor, busca e listas sem mudança — testes da Etapa 2 aprovados.

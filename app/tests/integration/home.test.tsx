@@ -33,9 +33,10 @@ describe('Home (3.2)', () => {
     expect(days).toHaveLength(7);
     expect(screen.getByRole('button', { name: /, hoje, devocional não iniciado$/ })).toBeTruthy();
     // Sem histórico bíblico: orientação para começar, nunca uma referência fictícia.
-    expect(screen.getByRole('button', { name: /^Comece a ler a Bíblia,/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Abrir a Bíblia' })).toBeTruthy();
+    expect(screen.getByText('Reserve alguns minutos com Deus hoje.')).toBeTruthy();
     expect(screen.queryByText(/João 4/)).toBeNull();
-    expect(screen.getByRole('button', { name: /^Conheça as jornadas,/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Conhecer as jornadas/ })).toBeTruthy();
   });
 
   it('mostra estados reais: em andamento, concluído e a última leitura', async () => {
@@ -55,10 +56,11 @@ describe('Home (3.2)', () => {
 
     const router = await renderRouter(appDir, { initialUrl: '/' });
     expect(await screen.findByRole('button', { name: 'Continuar meu momento' })).toBeTruthy();
-    expect(screen.getByText('Próxima etapa: Reflexão')).toBeTruthy();
+    expect(screen.getByLabelText(/Reflexão, atual/)).toBeTruthy();
+    expect(screen.getByText('Seu momento de hoje está em andamento.')).toBeTruthy();
     expect(screen.getByRole('button', { name: /, hoje, devocional em andamento$/ })).toBeTruthy();
 
-    const continueReading = screen.getByRole('button', { name: /^Continuar leitura, Romanos 8 · versículo 28/ });
+    const continueReading = screen.getByRole('button', { name: /^Continuar leitura: Romanos 8, versículo 28/ });
     await fireEvent.press(continueReading);
     await waitFor(() => expect(router.getPathname()).toBe('/leitura/ROM/8'));
 
@@ -70,7 +72,7 @@ describe('Home (3.2)', () => {
     }
     await fireEvent.press(await screen.findByRole('button', { name: /devocional concluído$/ }));
     expect(await screen.findByRole('button', { name: 'Rever devocional' })).toBeTruthy();
-    expect(screen.getByText(/Você reservou este momento com Deus/)).toBeTruthy();
+    expect(screen.getByLabelText(/, concluído$/)).toBeTruthy();
     expect(screen.getByRole('header', { name: devotionalForDate(yesterday).title })).toBeTruthy();
     expect(home.getPathname()).toBe('/');
   });

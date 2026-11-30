@@ -58,7 +58,7 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Sair do devocional' }));
     await waitFor(() => expect(router.getPathname()).toBe('/'));
     expect(await screen.findByRole('button', { name: 'Continuar meu momento' })).toBeTruthy();
-    expect(screen.getByText('Próxima etapa: Reflexão')).toBeTruthy();
+    expect(screen.getByLabelText(/Reflexão, atual/)).toBeTruthy();
 
     // Retomada após reiniciar o app.
     await renderRouter(appDir, { initialUrl: `/devocional/${today}` });

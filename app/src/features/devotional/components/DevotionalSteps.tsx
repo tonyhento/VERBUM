@@ -1,6 +1,6 @@
 import { Check, HeartHandshake } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText, Button, TextButton } from '@/components';
 import { VerseItem, type ReaderAppearance } from '@/features/bible/components/VerseItem';
@@ -10,7 +10,8 @@ import { useTheme } from '@/theme';
 import type { Verse } from '@/types/bible';
 import type { ChapterAnnotations } from '@/types/userData';
 
-import { coverFor, type Devotional } from '../content';
+import { type Devotional } from '../content';
+import { CoverImage } from './CoverImage';
 import { JournalNoteBox } from './JournalNoteBox';
 
 const Eyebrow = ({ children }: { children: ReactNode }) => (
@@ -21,23 +22,11 @@ const Eyebrow = ({ children }: { children: ReactNode }) => (
 
 /** Etapa 1 — Palavra: capa, título, versículo central (do SQLite) e introdução, se houver. */
 export function WordStep({ devotional, verseText }: { devotional: Devotional; verseText: string | null }) {
-  const { colors, radii, spacing } = useTheme();
-  const cover = coverFor(devotional);
+  const { radii, spacing } = useTheme();
   return (
     <View style={{ gap: spacing.lg }}>
-      <View style={[styles.cover, { borderRadius: radii.sheet, backgroundColor: colors.imagePlaceholder }]}>
-        {cover.source ? (
-          <Image
-            source={cover.source}
-            accessible
-            accessibilityRole="image"
-            accessibilityLabel={cover.alt}
-            resizeMode="cover"
-            style={StyleSheet.absoluteFill}
-          />
-        ) : null}
-      </View>
-      <AppText variant="hero" accessibilityRole="header">
+      <CoverImage devotional={devotional} min={150} max={220} radius={radii.sheet} />
+      <AppText variant="editorialTitle" accessibilityRole="header">
         {devotional.title}
       </AppText>
       <View style={{ gap: spacing.sm }}>
@@ -184,7 +173,6 @@ export function CompletionView(props: { isToday: boolean; onHome: () => void; on
 }
 
 const styles = StyleSheet.create({
-  cover: { height: 220, overflow: 'hidden' },
   icon: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   done: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },

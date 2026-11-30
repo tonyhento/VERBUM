@@ -1,4 +1,3 @@
-import { Check } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components';
@@ -7,51 +6,48 @@ import { useTheme } from '@/theme';
 import { DEVOTIONAL_STEPS, STEP_LABELS, stepIndex, type DevotionalStep } from '../content';
 
 export interface StepIndicatorProps {
-  /** Etapa atual (destacada). Sem valor: nenhuma etapa em andamento. */
+  /** Etapa atual (destacada). */
   current?: DevotionalStep | null;
-  /** Etapas até esta (exclusive) aparecem como concluídas; `all` marca as quatro. */
+  /** Etapas antes desta aparecem como concluídas; `all` marca as quatro. */
   doneUntil?: DevotionalStep | 'all' | null;
-  compact?: boolean;
 }
 
-/** As quatro etapas do momento (Palavra, Leitura, Reflexão, Oração) com seu estado real. */
-export function StepIndicator({ current, doneUntil, compact }: StepIndicatorProps) {
+/**
+ * As quatro etapas como uma régua discreta: quatro segmentos de mesma
+ * largura (concluída = verde, atual = verde claro com contorno, a fazer =
+ * linha) com o nome embaixo. Não quebra linha em telas estreitas.
+ */
+export function StepIndicator({ current, doneUntil }: StepIndicatorProps) {
   const { colors, spacing } = useTheme();
-  const doneCount =
-    doneUntil === 'all' ? DEVOTIONAL_STEPS.length : doneUntil ? stepIndex(doneUntil) : 0;
+  const doneCount = doneUntil === 'all' ? DEVOTIONAL_STEPS.length : doneUntil ? stepIndex(doneUntil) : 0;
   const summary = DEVOTIONAL_STEPS.map((step, i) => {
     const state = i < doneCount ? 'concluída' : step === current ? 'atual' : 'a fazer';
     return `${STEP_LABELS[step]}, ${state}`;
   }).join('; ');
 
   return (
-    <View
-      accessible
-      accessibilityRole="summary"
-      accessibilityLabel={`Etapas: ${summary}`}
-      style={[styles.row, { gap: compact ? spacing.sm : spacing.md }]}
-    >
+    <View accessible accessibilityRole="summary" accessibilityLabel={`Etapas: ${summary}`} style={[styles.row, { gap: spacing.xs + 2 }]}>
       {DEVOTIONAL_STEPS.map((step, i) => {
         const done = i < doneCount;
         const active = step === current && !done;
         return (
-          <View key={step} style={[styles.item, { gap: spacing.xs }]}>
+          <View key={step} style={styles.item}>
             <View
               style={[
-                styles.dot,
+                styles.bar,
                 {
-                  backgroundColor: done ? colors.brand : active ? colors.brandTint : colors.surfaceMuted,
-                  borderColor: done || active ? colors.brand : colors.separator,
+                  backgroundColor: done ? colors.brand : active ? colors.brandTintStrong : colors.separator,
                 },
               ]}
-            >
-              {done ? <Check size={12} color={colors.textOnBrand} strokeWidth={3} /> : null}
-            </View>
+            />
             <AppText
               variant="caption"
-              color={done || active ? 'brand' : 'textSecondary'}
-              style={{ fontWeight: active ? '800' : '600' }}
               numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.85}
+              maxFontSizeMultiplier={1.3}
+              color={done || active ? 'brand' : 'textSecondary'}
+              style={{ marginTop: spacing.xs + 1, fontSize: 12, fontWeight: active ? '800' : '600' }}
             >
               {STEP_LABELS[step]}
             </AppText>
@@ -63,7 +59,7 @@ export function StepIndicator({ current, doneUntil, compact }: StepIndicatorProp
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap' },
-  item: { flexDirection: 'row', alignItems: 'center' },
-  dot: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row' },
+  item: { flex: 1, minWidth: 0 },
+  bar: { height: 4, borderRadius: 2 },
 });
