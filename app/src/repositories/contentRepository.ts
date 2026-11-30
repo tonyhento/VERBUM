@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { ContentKind } from '@/features/explore/catalog';
+import { exclusive } from '@/database/exclusive';
 import { uuidv7 } from '@/utils/ids';
 
 export type EnrollmentStatus = 'active' | 'paused' | 'completed' | 'ended';
@@ -137,7 +138,7 @@ export function createContentRepository(db: SQLiteDatabase, ownerId: string) {
   }
 
   async function setStatus(kind: ContentKind, id: string, status: EnrollmentStatus, action: ActivityAction) {
-    await db.withExclusiveTransactionAsync(async (tx) => {
+    await exclusive(db, async (tx) => {
       const e = await get(kind, id, tx);
       if (!e || e.status === status) return;
       const t = now();
@@ -162,7 +163,7 @@ export function createContentRepository(db: SQLiteDatabase, ownerId: string) {
 
     /** Inicia (ou recomeça uma participação encerrada). Nunca duplica e nunca apaga etapas concluídas. */
     async start(kind: ContentKind, id: string, version: string, firstStepId: string | null): Promise<Enrollment> {
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         const existing = await get(kind, id, tx);
         const t = now();
         if (!existing) {
@@ -203,7 +204,7 @@ export function createContentRepository(db: SQLiteDatabase, ownerId: string) {
 
     /** Define a jornada principal (destaque na Home). */
     async setPrimary(kind: ContentKind, id: string) {
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         const e = await get(kind, id, tx);
         if (!e || kind !== 'journey' || (e.status !== 'active' && e.status !== 'paused')) return;
         await tx.runAsync('UPDATE content_enrollments SET is_primary = 0 WHERE owner_id = ? AND is_primary = 1', [ownerId]);
@@ -226,7 +227,7 @@ export function createContentRepository(db: SQLiteDatabase, ownerId: string) {
      * (`allSteps`) estão concluídas, a participação passa a "concluída".
      */
     async completeStep(kind: ContentKind, id: string, stepId: string, allSteps: string[]): Promise<Enrollment | null> {
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         const e = await get(kind, id, tx);
         if (!e) return;
         const t = now();
@@ -265,7 +266,7 @@ export function createContentRepository(db: SQLiteDatabase, ownerId: string) {
 
     /** Desfaz a conclusão de uma etapa (usado nos capítulos do plano). */
     async uncompleteStep(kind: ContentKind, id: string, stepId: string) {
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         const t = now();
         const res = await tx.runAsync(
           `UPDATE content_step_completions SET deleted_at = ?, updated_at = ?, sync_state = 'dirty'

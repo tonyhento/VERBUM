@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { exclusive } from '@/database/exclusive';
+
 import type { HighlightColor } from '@/theme';
 import type { BookCode } from '@/types/bible';
 import {
@@ -81,7 +83,7 @@ export function createAnnotationsRepository(
     /** Grifa (ou troca a cor de) cada versículo do intervalo. Idempotente. */
     async setHighlight(range: VerseRange, color: HighlightColor): Promise<void> {
       const t = now();
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         for (const verse of versesOf(range)) {
           await tx.runAsync(
             `INSERT INTO highlights (id, owner_id, translation_id, book, chapter, verse, color, created_at, updated_at)
@@ -106,7 +108,7 @@ export function createAnnotationsRepository(
 
     async addFavorite(range: VerseRange): Promise<void> {
       const t = now();
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         for (const verse of versesOf(range)) {
           await tx.runAsync(
             `INSERT INTO favorites (id, owner_id, translation_id, book, chapter, verse, created_at, updated_at)

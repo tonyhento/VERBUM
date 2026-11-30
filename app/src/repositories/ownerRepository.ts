@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { exclusive } from '@/database/exclusive';
+
 export const GUEST_OWNER_ID = 'guest';
 
 export type OwnerKind = 'guest' | 'account';
@@ -27,7 +29,7 @@ export function createOwnerRepository(db: SQLiteDatabase) {
 
     /** Garante que a identidade existe e a torna ativa. */
     async activate(owner: Owner): Promise<void> {
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         const now = new Date().toISOString();
         await tx.runAsync('INSERT OR IGNORE INTO owners (id, kind, created_at) VALUES (?, ?, ?)', [
           owner.id,

@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { TRANSLATION_ID, type JournalEntry, type VerseRange } from '@/types/userData';
+import { exclusive } from '@/database/exclusive';
 import { uuidv7 } from '@/utils/ids';
 
 type EntryRow = {
@@ -57,11 +58,15 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
     }));
   }
 
-  async function findBySourceRef(sourceRef: string, kind: JournalEntry['kind']): Promise<JournalEntry | null> {
+  async function findBySourceRef(
+    sourceRef: string,
+    kind: JournalEntry['kind'],
+    source: JournalEntry['source'] = 'devotional',
+  ): Promise<JournalEntry | null> {
     const rows = await db.getAllAsync<EntryRow>(
       `SELECT id, kind, body, source, source_ref, created_at, updated_at FROM journal_entries
-       WHERE owner_id = ? AND source = 'devotional' AND source_ref = ? AND kind = ? AND deleted_at IS NULL`,
-      [ownerId, sourceRef, kind],
+       WHERE owner_id = ? AND source = ? AND source_ref = ? AND kind = ? AND deleted_at IS NULL`,
+      [ownerId, source, sourceRef, kind],
     );
     return (await attachRefs(rows))[0] ?? null;
   }
@@ -71,11 +76,14 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
     findBySourceRef,
 
     /**
-     * Registro do Diário vindo do devocional (reflexão ou oração).
+     * Registro do Diário vindo do devocional, de jornadas, estudos ou do
+     * catálogo (reflexão ou oração). `source` = 'devotional' (devocional
+     * diário) ou 'plan' (Explorar, D-047).
      * Idempotente: há no máximo um registro por devocional, data e tipo
      * (`source_ref` = "<devocional>@<data>"); salvar de novo atualiza o texto.
      */
     async upsertFromDevotional(input: {
+      source?: 'devotional' | 'plan';
       sourceRef: string;
       kind: JournalEntry['kind'];
       body: string;
@@ -85,11 +93,11 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
       const t = new Date().toISOString();
       const body = input.body.trim();
       let id = '';
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         const existing = await tx.getFirstAsync<{ id: string }>(
           `SELECT id FROM journal_entries
-           WHERE owner_id = ? AND source = 'devotional' AND source_ref = ? AND kind = ? AND deleted_at IS NULL`,
-          [ownerId, input.sourceRef, input.kind],
+           WHERE owner_id = ? AND source = ? AND source_ref = ? AND kind = ? AND deleted_at IS NULL`,
+          [ownerId, input.source ?? 'devotional', input.sourceRef, input.kind],
         );
         if (existing) {
           id = existing.id;
@@ -102,8 +110,8 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
         id = uuidv7();
         await tx.runAsync(
           `INSERT INTO journal_entries (id, owner_id, kind, body, source, source_ref, created_at, updated_at)
-           VALUES (?, ?, ?, ?, 'devotional', ?, ?, ?)`,
-          [id, ownerId, input.kind, body, input.sourceRef, t, t],
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [id, ownerId, input.kind, body, input.source ?? 'devotional', input.sourceRef, t, t],
         );
         await tx.runAsync(
           `INSERT INTO journal_entry_refs (id, entry_id, owner_id, translation_id, book, chapter, verse_start, verse_end, quoted_text, created_at, updated_at)
@@ -134,7 +142,7 @@ export function createJournalRepository(db: SQLiteDatabase, ownerId: string) {
     }): Promise<string> {
       const id = uuidv7();
       const t = new Date().toISOString();
-      await db.withExclusiveTransactionAsync(async (tx) => {
+      await exclusive(db, async (tx) => {
         await tx.runAsync(
           `INSERT INTO journal_entries (id, owner_id, kind, body, source, created_at, updated_at)
            VALUES (?, ?, 'reflection', ?, 'bible', ?, ?)`,
