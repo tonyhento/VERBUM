@@ -10,7 +10,7 @@ import { ContinueReadingCard, JourneyCard } from '@/features/devotional/componen
 import { editorialDate } from '@/features/devotional/editorialDate';
 import { devotionalHref } from '@/features/devotional/navigation';
 import { greeting } from '@/features/devotional/week';
-import { getGuided } from '@/features/explore/catalog';
+import { activeJourneyView } from '@/features/explore/primary';
 import { exploreRoutes } from '@/features/explore/navigation';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRepositories } from '@/hooks/useRepositories';
@@ -53,10 +53,7 @@ export default function HomeScreen() {
   const status = statusOf(session);
   const position = data.data?.position ?? null;
   const primary = data.data?.primary ?? null;
-  const journey = primary ? getGuided(primary.contentId) : undefined;
-  const journeyStep = journey
-    ? (journey.steps.find((s) => s.id === primary?.currentStepId) ?? journey.steps[Math.min(primary?.completedSteps ?? 0, journey.steps.length - 1)])
-    : undefined;
+  const journey = activeJourneyView(primary);
   const welcome =
     status === 'completed'
       ? 'Seu momento de hoje está guardado.'
@@ -98,18 +95,7 @@ export default function HomeScreen() {
         <View style={{ gap: spacing.md - 1 }}>
           <SectionHeader title="Sua jornada" />
           <JourneyCard
-            journey={
-              journey && journeyStep && primary
-                ? {
-                    title: journey.title,
-                    cover: journey.cover,
-                    stepLabel: `Etapa ${journeyStep.order} de ${journey.steps.length} · ${journeyStep.title}`,
-                    done: primary.completedSteps,
-                    total: journey.steps.length,
-                    paused: primary.status === 'paused',
-                  }
-                : null
-            }
+            journey={journey}
             onExplore={() => router.push('/explorar')}
             onContinue={() => journey && router.push(exploreRoutes.content(journey.id))}
           />

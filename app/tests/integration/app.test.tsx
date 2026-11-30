@@ -79,7 +79,7 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
       ['Bíblia', '/biblia', /Suas marcações/],
       ['Explorar', '/explorar', /Encontre uma leitura guiada/],
       ['Diário', '/diario', /Seu diário está em branco/],
-      ['Caminhada', '/caminhada', /Acompanhe sua constância/],
+      ['Caminhada', '/caminhada', /Sua trajetória com a Palavra/],
       ['Início', '/', /Devocional de hoje/],
     ];
     for (const [label, path, content] of expected) {
