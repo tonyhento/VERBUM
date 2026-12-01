@@ -315,7 +315,7 @@ Dependência adicionada: `expo-secure-store` ~58.0.3 (D-057), com o plugin `conf
 
 #### 6.3 — Google Authentication (01/12/2026)
 
-Situação: **Parcial**. O código está pronto e testado automaticamente (D-062), e os builds estão preparados (D-064). **O login com Google não está concluído**: falta a configuração externa (`docs/SUPABASE_SETUP.md`, Parte 3) e o teste com uma conta real num build Android (T-GOOGLE). O identificador do pacote está proposto, aguardando confirmação (D-063).
+Situação: **Parcial**. O código está pronto e testado automaticamente (D-062), e os builds estão preparados (D-064). **O login com Google não está concluído**: falta a configuração externa (`docs/SUPABASE_SETUP.md`, Parte 3) e o teste com uma conta real num build Android (T-GOOGLE). O identificador `io.github.tonyhento.verbum` foi aprovado pelo responsável (D-063).
 
 | Evidência | Origem | Resultado |
 | --- | --- | --- |
@@ -473,4 +473,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 30/11/2026 | Ovelha animada (D-060) | Componente `Mascot` (7 poses vetoriais, ciclo leve, pulinho ao toque, respeita "Reduzir movimento"); em uso no Diário vazio, na busca sem resultado e nos guardados vazios; `npm run build:mascot` | `npm run verify`: 335 testes em 43 suítes; `expo export` Android; captura no Chrome; ⏳ T-MASC no aparelho |
 | 30/11/2026 | Diário sem categorias e sem busca (D-061) | Editor sem escolha de categoria; lista sem filtros nem busca; cartão, registro e histórico da Caminhada sem nome de categoria; coluna `category` preservada | `npm run verify`: 335 testes em 43 suítes; captura no Chrome; ⏳ T-JRN no aparelho |
 | 01/12/2026 | Registro no Git | Ovelha (D-060) e Diário sem categorias (D-061) estavam fora do Git: registrados em commit próprio; linhas desatualizadas da 6.1 corrigidas | `git status` limpo, exceto `proposta-navegacao-3-abas.png` na raiz (sobra solta, não versionada) |
-| 01/12/2026 | 6.3 — Google Authentication (preparação) | Seleção nativa + `signInWithIdToken`, reaproveitando a sessão da 6.2 (D-062); pacote proposto (D-063); EAS development/preview APK (D-064); guia Google Cloud + Supabase; roteiro T-GOOGLE | `npm run verify`: 368 testes em 44 suítes; `expo export` Android; ⏳ configuração externa e T-GOOGLE |
+| 01/12/2026 | 6.3 — Google Authentication (preparação) | Seleção nativa + `signInWithIdToken`, reaproveitando a sessão da 6.2 (D-062); pacote `io.github.tonyhento.verbum` aprovado (D-063); EAS development/preview APK (D-064); guia Google Cloud + Supabase; roteiro T-GOOGLE | `npm run verify`: 368 testes em 44 suítes; `expo export` Android; ⏳ configuração externa e T-GOOGLE |

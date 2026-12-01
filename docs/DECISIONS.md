@@ -306,12 +306,12 @@ Como o login com Google funciona na v1.0 (só Android, D-053).
 - **Visitante:** ao entrar, a conta vira a identidade ativa; os registros do visitante ficam intactos sob `owner_id = 'guest'` e **não** são enviados. O ponto de integração da importação (Etapa 6.5) está documentado em `session.ts` (`adopt`).
 - **Risco conhecido:** a versão gratuita usa o SDK de login legado do Google para Android, que o Google marcou como obsoleto em favor do Credential Manager. A versão com Credential Manager da mesma biblioteca é paga, e a alternativa citada pela Expo, `react-native-nitro-google-signin`, traz outra dependência nativa. Se o legado parar de funcionar, a troca fica restrita a `src/cloud/googleSignIn.ts` (interface `GoogleNativeLike`).
 
-### D-063 · Identificador do pacote Android · **Proposta (aguarda confirmação do responsável)** · 01/12/2026
-Proposto `io.github.tonyhento.verbum`, já gravado em `app/app.json` (`android.package`) para os builds de teste.
+### D-063 · Identificador do pacote Android: `io.github.tonyhento.verbum` · **Aprovada (responsável pelo produto)** · 01/12/2026
+Proposto em 01/12/2026 e aprovado definitivamente pelo responsável no mesmo dia. Está em `app/app.json` (`android.package`).
 
 - **Por quê:** o formato de domínio invertido baseado no usuário do GitHub (`tonyhento`) é único e pertence ao responsável, sem exigir domínio próprio.
-- **Definitivo na prática:** o pacote entra no cliente OAuth Android do Google Cloud e identifica o app instalado. Trocar depois exige novo cliente OAuth e reinstalação, e os dados locais do app antigo não passam para o novo. Confirmar **antes** de criar as credenciais do Google.
-- **Alternativa:** se houver domínio próprio (ex.: `verbum.app`), usar `app.verbum` ou equivalente.
+- **Regra:** este identificador é preservado em todos os builds (development, preview e release). Não alterar sem nova decisão.
+- **Onde é usado:** no cliente OAuth Android do Google Cloud (com o SHA-1 da chave do EAS) e na identificação do app instalado. Trocar exigiria novo cliente OAuth e reinstalação, e os dados locais do app antigo não passariam para o novo.
 
 ### D-064 · Builds Android pelo EAS: development e preview (APK) · **Aprovada (técnica, Etapa 6.3)** · 01/12/2026
 O login nativo não roda no Expo Go; precisa de um app instalado com o módulo nativo.

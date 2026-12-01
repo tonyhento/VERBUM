@@ -124,9 +124,9 @@ O login com Google do VERBUM usa a seleção de conta do próprio Android (D-062
 
 **Não mande ao Claude:** o segredo do cliente (`GOCSPX-…`), a senha da conta Expo, o arquivo do keystore e as senhas dele. Os **Client IDs** e o **SHA-1** são públicos e podem ser enviados.
 
-### 3.0 Confirmar o identificador do app
+### 3.0 Identificador do app ✅
 
-O pacote Android proposto é **`io.github.tonyhento.verbum`** (D-063), já em `app/app.json`. Confirme antes de seguir. Depois do passo 3.4, trocar exige criar outro cliente Android no Google e reinstalar o app.
+Pacote Android **`io.github.tonyhento.verbum`**, aprovado em 01/12/2026 (D-063) e gravado em `app/app.json`. Não alterar: é o mesmo em todos os builds e no cliente OAuth Android.
 
 ### 3.1 Conta Expo e ligação do projeto
 
@@ -275,7 +275,6 @@ npx eas-cli@latest build -p android --profile preview
 
 Pode mandar (não são segredos):
 
-- a confirmação do pacote (3.0);
 - a saída do `npm run check:cloud`;
 - o resultado do roteiro T-GOOGLE;
 - se der erro, a mensagem que apareceu no app.
