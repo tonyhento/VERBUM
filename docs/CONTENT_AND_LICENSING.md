@@ -112,6 +112,8 @@ Inventário completo (nome, localização, finalidade, origem, licença e status
 
 As cinco imagens aprovadas do protótipo foram reaproveitadas sem alteração e continuam **pendentes de verificação** de origem e licença. Elas bloqueiam a publicação até essa verificação.
 
+A ovelha animada (D-060) é um desenho vetorial próprio do projeto. Como reproduz a personagem da `ovelha.webp`, a liberação dela depende da verificação da imagem original.
+
 ## 5. Software de terceiros
 
 | Componente | Licença | Observação |

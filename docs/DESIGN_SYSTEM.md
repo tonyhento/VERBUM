@@ -170,7 +170,12 @@ BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, apare
 ## 8. Imagens e ilustração
 
 - **Capas aprovadas do protótipo** (preservar): `vale.webp` (vale ao amanhecer, 1500×1000), `devocional-livro.webp` (livro de linho verde sobre pedra, 1224×426), `devocional-arco.webp` (arco de pedra iluminado, 1224×361), `devocional-paginas.webp` (páginas abertas, 1224×401).
-- **Ovelha** (`ovelha.webp`, 420×420): ovelha creme com lenço verde, estilo flat suave. Usar só em estados vazios e onboarding, dentro do círculo `mascot.background`. Nunca como personagem falante ou elemento recorrente da interface.
+- **Ovelha** (D-060): ovelha creme com lenço verde, estilo flat suave. Usar só em estados vazios e onboarding, dentro do círculo `mascot.background`. Nunca como personagem falante ou elemento recorrente da interface.
+  - **No app:** use `<EmptyState mascot="…">`, que mostra o componente `Mascot` (vetorial e animado) num quadro de 148 pt dentro do círculo de 160. A `ovelha.webp` original continua como referência de estilo.
+  - **Poses:** `diario`, `busca`, `salvos`, `boas-vindas`, `caminhada`, `offline` e `concluido`. Uso de cada uma na D-060.
+  - **Movimento:** ciclo leve e contínuo de 0,8 a 4 s, mais um pulinho de 0,7 s ao toque. Com "Reduzir movimento", tudo fica parado. Nada de som nem vibração.
+  - **Arquivos:** camadas em `app/assets/mascot/`. Depois de editar uma camada, rode `npm run build:mascot`. As animações ficam em `src/components/mascot/poses.ts`.
+  - **Pose nova:** desenhar no mesmo estilo e no viewBox 420, conferir dentro do círculo (os cantos do quadro são cortados) e registrar a pose na D-060.
 - Novas capas devem variar com o conteúdo do devocional (objetos, arquitetura, luz, texturas, pessoas sem rosto identificável), mantendo paleta terrosa/verde e luz natural lateral.
 - A procedência e a licença de todas as imagens devem constar em CONTENT_AND_LICENSING.md antes da publicação.
 - Gerar versões @2x/@3x adequadas; capas atuais têm 1224 px de largura, suficiente para telefones, mas a proporção panorâmica precisa ser reavaliada para o recorte vertical do hero no celular.
@@ -210,12 +215,12 @@ BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, apare
 | SectionHeader | `SectionHeader` | Título de seção como cabeçalho acessível + ação opcional |
 | Divider | `Divider` | Linha fina com recuo; oculta de leitores de tela |
 | TabBar | `TabBar` | Pílula flutuante do protótipo (D-023); ícones decorativos, rótulos acessíveis |
-| EmptyState | `EmptyState` | Com ilustração opcional (ovelha) |
+| EmptyState | `EmptyState` | Com a ovelha animada opcional (`mascot`, D-060) ou uma ilustração estática |
 | LoadingState | `LoadingState` | Indicador + rótulo, anunciado como ocupado |
 | ErrorState | `ErrorState` | Mensagem calma, nova tentativa, detalhe técnico só em desenvolvimento |
 | BottomSheet | `BottomSheet` | Etapa 2 (D-029): modal (fundo escurecido, fecha ao tocar fora) ou ancorado sem fundo (o texto continua tocável); alça "Fechar", arrastar para baixo fecha, respeita teclado, área segura e "reduzir movimento" |
 
-Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `ProgressBar`, `BrandMark` + `BrandLockup`, `Avatar`, `ScreenIntro`, `Toast`, `UpcomingCard` (aviso temporário de etapa, sem simular funcionalidade), `SearchField` (campo ou botão que leva à busca), `SegmentedControl` (grupo de opções acessível como radiogroup).
+Complementares: `TextButton`, `Tile`, `ListGroup` + `ListItem`, `Chip`, `ProgressBar`, `BrandMark` + `BrandLockup`, `Avatar`, `ScreenIntro`, `Toast`, `UpcomingCard` (aviso temporário de etapa, sem simular funcionalidade), `SearchField` (campo ou botão que leva à busca), `SegmentedControl` (grupo de opções acessível como radiogroup), `Mascot` (ovelha vetorial animada, decorativa e oculta dos leitores de tela, D-060).
 
 **Componentes da Bíblia** (`app/src/features/bible/components/`, Etapa 2):
 
@@ -289,9 +294,9 @@ Referência: tela `diario` do protótipo (título grande, intro, filtros em píl
 
 | Componente | Uso |
 | --- | --- |
-| `CategoryTile` | Ícone Lucide da categoria em quadrado de raio `tile` |
-| `JournalEntryCard` | "Categoria · data", título (quando há), prévia de 3 linhas, passagem e origem em nota |
-| `JournalEditor` | Categoria em pílulas que quebram linha, título serifado, área de texto ampla, passagens com validação, aviso "Fica guardado só neste aparelho." |
+| `CategoryTile` | Ícone Lucide da categoria em quadrado de raio `tile`. Sem uso desde a D-061 |
+| `JournalEntryCard` | Data, título (quando há), prévia de 2 linhas, passagem e origem em nota. Sem categoria (D-061) |
+| `JournalEditor` | Título serifado, área de texto ampla, passagens com validação, aviso "Fica guardado só neste aparelho." Sem escolha de categoria (D-061) |
 | `FilterChips` | Ganhou `wrap` (quebra de linha em vez de rolagem) |
 | `FloatingActionButton` | Botão + do Diário, acima da barra de abas |
 | `WeekSummaryCard` | Período da semana e só as linhas com valor |
@@ -299,7 +304,7 @@ Referência: tela `diario` do protótipo (título grande, intro, filtros em píl
 | `BibleProgressCard` | Total em título serifado, barras AT/NT, capítulos abertos separados dos lidos |
 | `ActivityRow` / `ContentRow` | Linha de histórico (ponto, tipo, detalhe, hora) e conteúdo com progresso |
 
-Identidade das categorias (só tokens existentes, sempre com o nome escrito ao lado): reflexão `brandTint`/`tileIcon` (pena); oração `highlights.lavender`/`brandDeep` (mãos); versículo `highlights.yellow`/`brandDeep` (livro); gratidão `warmTint`/`warmIcon` (coração); registro livre `segmentedTrack`/`textSecondary` (caneta).
+Identidade das categorias do Diário (sem uso na interface desde a D-061; mantida para referência): reflexão `brandTint`/`tileIcon` (pena); oração `highlights.lavender`/`brandDeep` (mãos); versículo `highlights.yellow`/`brandDeep` (livro); gratidão `warmTint`/`warmIcon` (coração); registro livre `segmentedTrack`/`textSecondary` (caneta).
 
 Capturas: `docs/visual/etapa-5-diario-390.png`, `etapa-5-caminhada-390.png`, `etapa-5-360.png`.
 

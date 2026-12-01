@@ -70,18 +70,20 @@ function captureAlert() {
 }
 
 describe('Diário (Etapa 5)', () => {
-  it('vazio: ovelha e convite; criar um registro livre com categoria, título e passagem', async () => {
+  it('vazio: ovelha e convite; criar um registro livre com título e passagem, sem categoria', async () => {
     const router = await renderRouter(appDir, { initialUrl: '/diario' });
     expect(await screen.findByRole('header', { name: 'Diário' })).toBeTruthy();
     expect(await screen.findByText('Seu diário está em branco')).toBeTruthy();
     expect(screen.getByText('Toque em + para escrever seu primeiro registro.')).toBeTruthy();
+    expect(screen.getByTestId('mascot-diario', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByRole('search')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Escrever novo registro' }));
     await waitFor(() => expect(router.getPathname()).toBe('/registro/novo'));
-    await fireEvent.press(await screen.findByRole('button', { name: 'Oração' }));
-    expect(screen.getByRole('button', { name: 'Oração' }).props.accessibilityState).toMatchObject({ selected: true });
-    await fireEvent.changeText(screen.getByLabelText('Título (opcional)'), 'Pela família');
+    // D-061: o editor não oferece mais categorias.
+    await fireEvent.changeText(await screen.findByLabelText('Título (opcional)'), 'Pela família');
+    expect(screen.queryByLabelText('Categoria do registro')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Oração' })).toBeNull();
     await fireEvent.changeText(screen.getByLabelText('Seu registro'), 'Senhor, cuida de nós.');
     await fireEvent.changeText(screen.getByLabelText('Adicionar passagem bíblica'), 'Jo 3:16');
     await fireEvent.press(screen.getByRole('button', { name: 'Adicionar' }));
@@ -96,7 +98,7 @@ describe('Diário (Etapa 5)', () => {
     const row = await query<{ category: string; source: string; n: number }>(
       `SELECT e.category, e.source, (SELECT count(*) FROM journal_entry_refs r WHERE r.entry_id = e.id) AS n FROM journal_entries e`,
     );
-    expect(row).toEqual({ category: 'prayer', source: 'free', n: 1 });
+    expect(row).toEqual({ category: 'free', source: 'free', n: 1 });
     // Salvar remove o rascunho.
     expect(await query('SELECT count(*) AS n FROM journal_drafts')).toEqual({ n: 0 });
   });
@@ -145,31 +147,21 @@ describe('Diário (Etapa 5)', () => {
     alert.spy.mockRestore();
   });
 
-  it('lista agrupada, filtros por categoria, estados vazios e busca', async () => {
+  it('lista agrupada por período, sem categorias, filtros nem busca (D-061)', async () => {
     await seed(async (j) => {
       await j.createFromBible({ range: { book: 'PSA', chapter: 23, verseStart: 1, verseEnd: 1 }, quotedText: 'O Senhor é o meu pastor', reflection: '' });
       await j.create({ category: 'gratitude', body: 'Pelo café da manhã.', entryDate: '2026-10-05' });
     });
     await renderRouter(appDir, { initialUrl: '/diario' });
-    expect(await screen.findByLabelText('Buscar no Diário')).toBeTruthy();
     expect(await screen.findByText('Hoje')).toBeTruthy();
     expect(screen.getByText('Outubro de 2026')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Versículo, .*Salmo 23:1/ })).toBeTruthy();
-
-    await fireEvent.press(screen.getByRole('button', { name: 'Registros livres' }));
-    expect(await screen.findByText('Nenhum registro livre')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Gratidão' }));
-    expect(await screen.findByRole('button', { name: /^Gratidão, 5 de outubro/ })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^Versículo,/ })).toBeNull();
-
-    await fireEvent.press(screen.getByRole('button', { name: 'Todos' }));
-    await fireEvent.changeText(screen.getByLabelText('Buscar no Diário'), 'Salmos 23');
-    await tick(300);
-    await waitFor(() => expect(screen.queryByRole('button', { name: /^Gratidão,/ })).toBeNull());
-    expect(screen.getByRole('button', { name: /^Versículo,/ })).toBeTruthy();
-    await fireEvent.changeText(screen.getByLabelText('Buscar no Diário'), 'xyzwq');
-    await tick(300);
-    expect(await screen.findByText('Nada encontrado')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Salmo 23:1/ })).toBeTruthy();
+    // Registro antigo com categoria continua listado, mas sem o nome dela.
+    expect(screen.getByRole('button', { name: /^5 de outubro\. Pelo café da manhã\.$/ })).toBeTruthy();
+    expect(screen.queryByText(/Gratidão|Versículo ·/)).toBeNull();
+    expect(screen.queryByLabelText('Buscar no Diário')).toBeNull();
+    expect(screen.queryByLabelText('Filtrar por categoria')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Todos' })).toBeNull();
   });
 
   it('registro da Bíblia: citação, edição, abrir no leitor; editar não muda a passagem; excluir confirma', async () => {
@@ -189,13 +181,13 @@ describe('Diário (Etapa 5)', () => {
     await waitFor(() => expect(router.getPathname()).toBe(`/registro/${id}/editar`));
     expect(await screen.findByText('Passagem de origem')).toBeTruthy();
     expect(screen.queryByLabelText('Adicionar passagem bíblica')).toBeNull();
-    await fireEvent.press(screen.getByRole('button', { name: 'Reflexão' }));
+    expect(screen.queryByRole('button', { name: 'Reflexão' })).toBeNull();
     await fireEvent.changeText(screen.getByLabelText('Seu registro'), 'Confio, mesmo sem entender.');
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar alterações' }));
     await waitFor(() => expect(router.getPathname()).toBe(`/registro/${id}`));
     expect(await screen.findByText('Confio, mesmo sem entender.')).toBeTruthy();
     expect(screen.getByText('“Texto citado congelado”')).toBeTruthy();
-    expect(await query('SELECT category, revision FROM journal_entries WHERE id = ?', [id])).toEqual({ category: 'reflection', revision: 2 });
+    expect(await query('SELECT category, revision FROM journal_entries WHERE id = ?', [id])).toEqual({ category: 'verse', revision: 2 });
 
     await fireEvent.press(screen.getByRole('button', { name: 'Excluir' }));
     expect(alert.box.title).toBe('Excluir registro?');

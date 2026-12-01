@@ -87,7 +87,7 @@ describe('Caminhada (Etapa 5)', () => {
     expect(screen.getAllByRole('button', { name: /^Capítulo lido, João 3/ }).length).toBeGreaterThan(0);
     // Nenhum texto do Diário no histórico.
     expect(screen.queryByText(/Particular|Texto só meu/)).toBeNull();
-    await fireEvent.press(screen.getAllByRole('button', { name: /^Oração registrada/ })[0]!);
+    await fireEvent.press(screen.getAllByRole('button', { name: /^Registro no Diário/ })[0]!);
     await waitFor(() => expect(router.getPathname()).toBe(`/registro/${entryId}`));
     expect(await screen.findByText('Texto só meu')).toBeTruthy();
 

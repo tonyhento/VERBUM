@@ -223,9 +223,7 @@ describe('Explorar (Etapa 4)', () => {
 
   it('Diário mostra a origem dos registros vindos de Explorar', async () => {
     await renderRouter(appDir, { initialUrl: '/diario' });
-    // Etapa 5: cartão com a categoria e o conteúdo de origem.
-    expect(
-      await screen.findByRole('button', { name: /^Reflexão, .*Jornada “Conhecendo Jesus”/ }),
-    ).toBeTruthy();
+    // Etapa 5: cartão com o conteúdo de origem (sem categoria desde a D-061).
+    expect(await screen.findByRole('button', { name: /Jornada “Conhecendo Jesus”/ })).toBeTruthy();
   });
 });

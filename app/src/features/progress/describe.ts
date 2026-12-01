@@ -18,13 +18,9 @@ export interface ActivityDescription {
   href: Href | null;
 }
 
-const JOURNAL_TITLE: Record<JournalCategory, string> = {
-  reflection: 'Reflexão registrada',
-  prayer: 'Oração registrada',
-  verse: 'Versículo guardado no Diário',
-  gratitude: 'Gratidão registrada',
-  free: 'Registro livre no Diário',
-};
+/** Sem categorias no Diário (D-061): só o versículo guardado da Bíblia tem título próprio. */
+const journalTitle = (category: JournalCategory) =>
+  category === 'verse' ? 'Versículo guardado no Diário' : 'Registro no Diário';
 
 /** Texto e destino de uma atividade do histórico (5.5). */
 export function describeActivity(e: ActivityEvent): ActivityDescription {
@@ -69,6 +65,6 @@ export function describeActivity(e: ActivityEvent): ActivityDescription {
       };
     }
     case 'journal':
-      return { title: JOURNAL_TITLE[e.category] ?? 'Registro no Diário', detail: null, href: journalRoutes.entry(e.entryId) };
+      return { title: journalTitle(e.category), detail: null, href: journalRoutes.entry(e.entryId) };
   }
 }

@@ -161,8 +161,8 @@ describe('ações do versículo (2.3)', () => {
     await db.closeAsync();
 
     await act(() => appRouter.push('/diario'));
-    // Etapa 5: o cartão mostra a categoria (Versículo), a data, a passagem e o texto.
-    await fireEvent.press(await screen.findByRole('button', { name: /^Versículo, .*João 3:16\. Amor que se doa\./ }));
+    // O cartão mostra a data, a passagem e o texto (sem categoria desde a D-061).
+    await fireEvent.press(await screen.findByRole('button', { name: /João 3:16\. Amor que se doa\./ }));
     await waitFor(() => expect(router.getPathname()).toMatch(/^\/registro\//));
     expect(await screen.findByText('Amor que se doa.')).toBeTruthy();
     expect(screen.getByText('“Porque Deus amou ao mundo', { exact: false })).toBeTruthy();

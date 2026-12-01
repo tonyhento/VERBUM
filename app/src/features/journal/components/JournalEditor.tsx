@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, Card, FilterChips, TextButton } from '@/components';
+import { AppText, Button, Card, TextButton } from '@/components';
 import { passageText } from '@/features/bible/quote';
 import { formatRange } from '@/features/bible/reference';
 import { parseReference } from '@/features/bible/referenceQuery';
@@ -17,7 +17,6 @@ import { useTheme } from '@/theme';
 import { TRANSLATION_ID, type JournalCategory, type JournalEntry, type JournalRef } from '@/types/userData';
 import { formatActivityDate } from '@/utils/dates';
 
-import { CATEGORY_LABEL, JOURNAL_CATEGORIES } from '../categories';
 import { draftKey, journalRoutes } from '../navigation';
 
 export const EDITIONS: Record<string, string> = { 'BLIVRE-2018': 'Bíblia Livre (BLIVRE), 2018' };
@@ -72,7 +71,8 @@ const PLACEHOLDER: Record<JournalCategory, string> = {
 };
 
 /**
- * Escrita no Diário (5.3): categoria, título opcional, texto e passagens.
+ * Escrita no Diário (5.3): título opcional, texto e passagens. A categoria não é
+ * mais escolhida (D-061): o registro novo é livre ou, vindo de uma passagem, versículo.
  * Grava rascunho automaticamente (D-050), avisa antes de sair com
  * alterações e só cria o registro ao tocar em Salvar.
  */
@@ -99,7 +99,7 @@ export function JournalEditor({
 
   const base: Values = entry
     ? { category: entry.category, title: entry.title ?? '', body: entry.body, refs: entry.refs }
-    : { category: initialCategory ?? 'reflection', title: '', body: '', refs: [] };
+    : { category: initialCategory ?? 'free', title: '', body: '', refs: [] };
   const [initial, setInitial] = useState<Values>(base);
   const [values, setValues] = useState<Values>(base);
   const [ready, setReady] = useState(false);
@@ -281,19 +281,6 @@ export function JournalEditor({
             <TextButton label="Descartar rascunho" onPress={discardDraft} />
           </Card>
         ) : null}
-
-        <View style={{ gap: spacing.sm }}>
-          <AppText variant="footnote" color="textSecondary" style={{ fontWeight: '600' }}>
-            Categoria
-          </AppText>
-          <FilterChips<JournalCategory>
-            accessibilityLabel="Categoria do registro"
-            wrap
-            value={values.category}
-            onChange={(category) => setValues((v) => ({ ...v, category }))}
-            options={JOURNAL_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c].one }))}
-          />
-        </View>
 
         <TextInput
           value={values.title}

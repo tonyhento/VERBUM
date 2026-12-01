@@ -175,7 +175,7 @@ A leitura de um devocional pelo catálogo usa o mesmo fluxo de quatro etapas (se
 ### D-047 · Diário a partir de Explorar · **Registrada (técnica)** · 29/11/2026
 Reflexões e orações de jornadas, estudos e devocionais do catálogo usam o mesmo `journal_entries` com `source = 'plan'` (valor já previsto na restrição da tabela, para evitar recriá-la) e `source_ref = "<tipo>:<conteúdo>/<etapa>"`, por exemplo `journey:jornada-conhecendo-jesus/jornada-conhecendo-jesus/01`. O índice único de `source_ref` garante um registro por etapa e tipo; salvar de novo atualiza o texto. A referência bíblica e o texto citado ficam em `journal_entry_refs`, como nos demais registros.
 
-### D-048 · Categorias do Diário (inclui Gratidão) · **Registrada (produto/técnica)** · 29/11/2026
+### D-048 · Categorias do Diário (inclui Gratidão) · **Registrada (produto/técnica)** · 29/11/2026 · *Interface substituída pela D-061*
 O Diário tem cinco categorias: **Reflexões, Orações, Versículos, Gratidão e Registros livres**. Gratidão é só mais uma categoria de registro, sem fluxo, lembrete ou sistema próprio. Na migração v6 entra a coluna `category` (editável pelo usuário); a coluna antiga `kind` continua como "vaga de origem" (reflexão ou oração de um devocional ou etapa) e não muda ao editar, para manter a idempotência de D-040/D-047. Registros antigos recebem `verse` (vindos da Bíblia), `prayer` ou `reflection`. Cada categoria tem ícone e tom discretos dos tokens existentes, sempre acompanhados do nome (cor nunca é a única identificação).
 
 ### D-049 · Edição e exclusão no Diário · **Registrada (técnica)** · 29/11/2026
@@ -257,6 +257,40 @@ O que saiu:
 - **Seções com a lista de conteúdos** (Jornadas, Estudos bíblicos, Planos de leitura, Devocionais), que repetiam o que cada quadrado já abre.
 
 Junto, o `Button` passou a usar `textBreakStrategy="simple"` e `flexShrink`. A estratégia padrão do Android às vezes corta a última palavra de textos em negrito; o responsável viu "Conhecer a jornada" cortado no aparelho. A correção não pode ser reproduzida no navegador: confirmar no aparelho.
+
+### D-060 · Ovelha animada nos estados vazios · **Aprovada (responsável pelo produto)** · 30/11/2026
+O responsável decidiu manter como mascote a ovelha que já estava no app (`ovelha.webp`) e criar variações dela com animação leve e reação ao toque. As 7 poses foram aprovadas no canvas de design "VERBUM — Aparições da ovelha", depois de ajustes no rosto, nas orelhas e na pose dos Salvos.
+
+- **Desenho:** vetorial próprio do projeto, refeito à mão a partir do estilo da `ovelha.webp`, com as mesmas cores (lã `#F7E5CE`, lenço `#4A5C27`, cascos `#543C2C`). Nenhuma imagem foi gerada por IA.
+- **Camadas:** cada pose é um conjunto de camadas SVG em `app/assets/mascot/` (`<pose>--<camada>.svg`, viewBox 420). `npm run build:mascot` gera `src/components/mascot/layers.ts`.
+- **Componente:** `Mascot` (`src/components/mascot/`) empilha as camadas com `SvgXml` e as anima com o `Animated` do React Native (`useNativeDriver`). As animações ficam em `poses.ts`.
+- **Uso:** pela prop `mascot` do `EmptyState`, dentro do círculo `mascot.background`.
+- **Sem dependência nova:** `react-native-svg` já estava no projeto. Reanimated e Lottie foram descartados para não exigir build de desenvolvimento nem arquivos de outra ferramenta. Tudo roda no Expo Go.
+- **Movimento:** cada pose tem um ciclo leve contínuo; o toque dá um pulinho de 0,7 s. Com "Reduzir movimento" ligado no sistema, a ovelha fica parada e não pula.
+- **Acessibilidade:** a ovelha é decorativa e fica escondida dos leitores de tela; o título do estado vazio já comunica a situação.
+- **Regra mantida (§8 do DESIGN_SYSTEM):** só em estados vazios e no onboarding, nunca falando nem como elemento recorrente.
+
+| Pose | Onde está em uso | Movimento |
+| --- | --- | --- |
+| `diario` | Diário vazio (substitui a imagem estática) | Escreve no caderno e balança a cabeça |
+| `busca` | Busca bíblica sem resultado (a busca do Diário saiu na D-061) | Some atrás da Bíblia e espia de novo |
+| `salvos` | Salvos, Favoritos, Grifos e Anotações vazios | Cochila respirando, com "zzz" |
+| `boas-vindas` | Ainda não usada: reservada ao onboarding | Acena com a pata |
+| `caminhada` | Ainda não usada: Caminhada sem atividade | Caminha no lugar |
+| `offline` | Ainda não usada: sem conexão ou erro de sincronização (Etapa 6) | Nuvem que pinga |
+| `concluido` | Ainda não usada: jornada ou devocional concluído | Pula de alegria |
+
+As quatro poses ainda não usadas só entram numa tela com aprovação, quando o estado correspondente existir: onboarding, mensagem de offline ou tela de conclusão. A tela de entrada (`/entrar`) não foi alterada.
+
+### D-061 · Diário sem categorias e sem busca · **Aprovada (responsável pelo produto)** · 30/11/2026
+A pedido do responsável, o Diário ficou mais simples. Substitui a parte visível da D-048 e a busca do Diário da Etapa 5.
+
+- **Editor:** não pede mais categoria. Um registro novo é "livre" ou, se começar de uma passagem, "versículo".
+- **Lista:** sem filtros e sem campo de busca. Os registros continuam agrupados por período, do mais recente ao mais antigo.
+- **Cartão e registro:** mostram data, título, texto, passagem e origem, sem ícone nem nome de categoria.
+- **Caminhada:** o histórico diz "Registro no Diário"; só o versículo guardado da Bíblia mantém "Versículo guardado no Diário".
+- **Dados preservados:** a coluna `category` continua no SQLite e no Supabase (D-054), com os valores dos registros antigos. Nada foi migrado nem apagado, e a mudança pode ser desfeita só na interface. Devocionais, jornadas e a Bíblia continuam gravando a categoria de origem.
+- **Código sem uso na interface:** ficam por ora `CategoryTile`, `categoryIdentity` e a busca (`buildJournalSearch` e o filtro do `journalRepository.list`), ainda cobertos pelos testes de dados. Remover numa limpeza futura, se a decisão se mantiver.
 
 ## Rejeitadas / substituídas
 

@@ -161,7 +161,7 @@ describe('motor de progresso (5.5)', () => {
     expect(page2.map((e) => e.type)).toEqual(['chapter']);
     const described = page1.map(describeActivity);
     expect(described[0]).toMatchObject({ title: 'Devocional concluído', detail: 'Crescer na graça' });
-    expect(described[1]).toMatchObject({ title: 'Oração registrada', detail: null });
+    expect(described[1]).toMatchObject({ title: 'Registro no Diário', detail: null });
     expect(JSON.stringify(described)).not.toMatch(/Segredo|íntimo/);
     expect(String(described[1]?.href)).toBe(`/registro/${id}`);
     expect(describeActivity(page2[0]!)).toMatchObject({ title: 'Capítulo lido', detail: 'Salmo 23' });

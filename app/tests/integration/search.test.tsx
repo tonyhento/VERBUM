@@ -94,5 +94,6 @@ describe('busca bíblica (2.4)', () => {
   it('estado vazio honesto quando nada é encontrado', async () => {
     await search('xyzwq');
     expect(await screen.findByRole('header', { name: 'Nada encontrado' })).toBeTruthy();
+    expect(screen.getByTestId('mascot-busca', { includeHiddenElements: true })).toBeTruthy();
   });
 });

@@ -3,28 +3,35 @@ import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native'
 import { useTheme } from '@/theme';
 
 import { AppText } from './AppText';
+import { Mascot, type MascotPose } from './mascot';
 
 export interface EmptyStateProps {
   title: string;
   description: string;
   hint?: string;
-  /** Ilustração opcional (ex.: a ovelha). Use com parcimônia. */
+  /** Ilustração estática opcional. Use com parcimônia. */
   illustration?: ImageSourcePropType;
+  /** Ovelha animada (D-060). Tem prioridade sobre `illustration`. */
+  mascot?: MascotPose;
 }
 
 /** Estado vazio centralizado (.journal-empty). */
-export function EmptyState({ title, description, hint, illustration }: EmptyStateProps) {
+export function EmptyState({ title, description, hint, illustration, mascot }: EmptyStateProps) {
   const { colors, spacing } = useTheme();
   return (
     <View style={[styles.root, { paddingVertical: spacing.xxxl }]}>
-      {illustration && (
+      {(mascot || illustration) && (
         <View
           style={[
             styles.mascot,
             { backgroundColor: colors.mascotBackground, marginBottom: spacing.xl },
           ]}
         >
-          <Image source={illustration} style={styles.image} accessibilityIgnoresInvertColors />
+          {mascot ? (
+            <Mascot pose={mascot} size={MASCOT_SIZE} />
+          ) : (
+            <Image source={illustration} style={styles.image} accessibilityIgnoresInvertColors />
+          )}
         </View>
       )}
       <AppText variant="section" style={styles.center} accessibilityRole="header">
@@ -45,6 +52,9 @@ export function EmptyState({ title, description, hint, illustration }: EmptyStat
   );
 }
 
+/** 92% do círculo de 160, a mesma margem da ilustração estática. */
+const MASCOT_SIZE = 148;
+
 const styles = StyleSheet.create({
   root: { alignItems: 'center', justifyContent: 'center' },
   mascot: {
@@ -53,6 +63,7 @@ const styles = StyleSheet.create({
     borderRadius: 80,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
   image: { width: '92%', height: '92%' },
   center: { textAlign: 'center' },

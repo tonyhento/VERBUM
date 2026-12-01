@@ -325,6 +325,33 @@ A pedido do responsável, a navegação passou de 5 para 3 abas: Início, Bíbli
 | Captura do Perfil e do Diário (botão + sem barra de abas) | Chrome (react-native-web) — `docs/visual/navegacao-3-abas.png` | ✅ revisão visual |
 | No aparelho | **Aparelho físico** | ⏳ Pendente (T-NAV, TESTING.md §15) |
 
+#### Ovelha animada (D-060, 30/11/2026)
+
+A pedido do responsável, a ovelha dos estados vazios virou um componente vetorial animado (`Mascot`) com 7 poses aprovadas no canvas de design. Três poses estão em uso: Diário, busca e guardados. As outras quatro ficam prontas para quando os estados correspondentes existirem. Nenhuma dependência nova.
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| 7 poses com camadas existentes e quadros-chave coerentes; cada pose renderiza e inicia uma animação por camada com movimento; pulinho ao toque; "Reduzir movimento" deixa a ovelha parada e sem pulo; ovelha fora da árvore de acessibilidade; `EmptyState` com `mascot` | `tests/components/mascot.test.tsx` (13 testes) | ✅ |
+| Diário vazio mostra a pose `diario`; busca sem resultado mostra a pose `busca` | `journal.test.tsx`, `search.test.tsx` | ✅ |
+| Typecheck, lint e suíte completa | `npm run verify` | ✅ 335 testes em 43 suítes |
+| Pacote Android compila com o componente | `expo export -p android` (Hermes, 6,6 MB) | ✅ |
+| As 7 poses dentro do círculo de 160 pt, animando quadro a quadro, e o pulinho ao toque | Chrome (cópia com react-native-web, animação em JS) | ✅ revisão visual. A pose `offline` foi reenquadrada porque os cantos do círculo cortavam a nuvem |
+| Animação nativa no aparelho, desempenho na rolagem, "Remover animações" do Android, TalkBack | **Aparelho físico** | ⏳ Pendente (T-MASC, TESTING.md §16) |
+
+#### Diário sem categorias e sem busca (D-061, 30/11/2026)
+
+A pedido do responsável, o Diário deixou de pedir e de mostrar categoria, e perdeu os filtros e a busca. A coluna `category` foi preservada no banco local e no remoto, sem migração.
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| Editor sem categoria; registro novo salvo como `free`; editar um registro da Bíblia mantém `verse` | `journal.test.tsx` | ✅ |
+| Lista agrupada por período, sem busca, filtros nem nome de categoria; registro antigo com categoria continua listado | `journal.test.tsx` | ✅ |
+| Caminhada: "Registro no Diário" no histórico | `walk.test.tsx`, `progressData.test.ts` | ✅ |
+| Cartões vindos da Bíblia e do Explorar continuam abrindo o registro | `verseActions.test.tsx`, `explore.test.tsx` | ✅ |
+| Typecheck, lint e suíte completa | `npm run verify` | ✅ 335 testes em 43 suítes |
+| Cartões do Diário | Chrome (react-native-web, cartões com registros de exemplo) | ✅ revisão visual |
+| No aparelho | **Aparelho físico** | ⏳ Pendente (T-JRN, blocos B a D, atualizados) |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -414,3 +441,5 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 30/11/2026 | 6.2 — Authentication Experience | Tela de entrada (Google/e-mail em breve, sem Apple), sessão no armazenamento seguro, restauração e renovação, visitante × conta sem misturar dados, sessão encerrada × sem internet, sair com confirmação (D-056, D-057) | `npm run verify`: 322 testes em 42 suítes; `expo export` Android; ⏳ T-AUTH no aparelho |
 | 30/11/2026 | Navegação em 3 abas (D-058) | Início, Bíblia e Perfil; Diário, Caminhada e Explorar como telas próprias abertas pelo Perfil; guardados e conta no Perfil; avatar removido do cabeçalho | `npm run verify`: 323 testes em 42 suítes; captura no Chrome; ⏳ T-NAV no aparelho |
 | 30/11/2026 | Explorar simplificado (D-059) | Só salvos, 4 categorias e destaque; busca e seções de lista removidas; botão sem corte de texto no Android | `npm run verify`: 322 testes em 42 suítes; captura no Chrome; ⏳ conferir o botão no aparelho |
+| 30/11/2026 | Ovelha animada (D-060) | Componente `Mascot` (7 poses vetoriais, ciclo leve, pulinho ao toque, respeita "Reduzir movimento"); em uso no Diário vazio, na busca sem resultado e nos guardados vazios; `npm run build:mascot` | `npm run verify`: 335 testes em 43 suítes; `expo export` Android; captura no Chrome; ⏳ T-MASC no aparelho |
+| 30/11/2026 | Diário sem categorias e sem busca (D-061) | Editor sem escolha de categoria; lista sem filtros nem busca; cartão, registro e histórico da Caminhada sem nome de categoria; coluna `category` preservada | `npm run verify`: 335 testes em 43 suítes; captura no Chrome; ⏳ T-JRN no aparelho |

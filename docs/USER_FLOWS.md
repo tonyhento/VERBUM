@@ -83,14 +83,14 @@ Rascunho por versículo (protótipo) e o Diário completo ficam para a Etapa 4.
 ## F5. Diário — ✅ implementado (Etapa 5)
 
 ```
-Diário ──► busca local · filtros [Todos | Reflexões | Orações | Versículos | Gratidão | Registros livres]
+Diário ──► registros agrupados por período (sem categorias, filtros nem busca — D-061)
    │        lista por período (Hoje, Ontem, datas), mais recente primeiro; vazio = ovelha + convite sem cobrança
-   ├─ + ──► editor: categoria · título (opcional) · texto · passagens (opcional) ──► Salvar registro
+   ├─ + ──► editor: título (opcional) · texto · passagens (opcional) ──► Salvar registro
    │        rascunho gravado sozinho; ao sair com texto não salvo: manter rascunho ou descartar (confirmação)
    └─ registro ──► texto, passagens citadas (edição bíblica), data, origem
           ├─ Abrir … na Bíblia ──► leitor no versículo
           ├─ Voltar ao devocional / à etapa (quando a origem existe)
-          ├─ Editar (texto, título, categoria; a citação bíblica não muda)
+          ├─ Editar (texto e título; a citação bíblica não muda)
           └─ Excluir (confirmação; grifos, favoritos e anotações continuam)
 ```
 

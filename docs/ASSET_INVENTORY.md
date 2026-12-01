@@ -1,6 +1,6 @@
 # VERBUM — Inventário de recursos visuais e de conteúdo
 
-**Atualizado em:** 29/11/2026 · Regra: nenhum recurso vai para uma versão publicada com status diferente de **Verificado**.
+**Atualizado em:** 30/11/2026 · Regra: nenhum recurso vai para uma versão publicada com status diferente de **Verificado**.
 
 Status possíveis: `Verificado` (origem e licença confirmadas) · `Pendente de verificação` (em uso no desenvolvimento, bloqueia publicação) · `Provisório` (substituição prevista).
 
@@ -14,13 +14,19 @@ As cinco imagens foram copiadas **sem alteração** de `prototype/dist/` para `a
 | `devocional-livro.webp` | `app/assets/images/` | `prototype/dist/` | 1224×426 · 86 KB | `4c68ef386655aa4c` | Capa fixa de 5 devocionais (crescimento, fé, trabalho) | Não documentada | Não documentada | **Pendente de verificação** |
 | `devocional-arco.webp` | `app/assets/images/` | `prototype/dist/` | 1224×361 · 20 KB | `1bbe38d33a5189fb` | Capa fixa de 9 devocionais (Cristo, graça, salvação) | Não documentada | Não documentada | **Pendente de verificação** |
 | `devocional-paginas.webp` | `app/assets/images/` | `prototype/dist/` | 1224×401 · 34 KB | `7b66ab12ae0e1a73` | Capa fixa de 6 devocionais (oração, Palavra, lembrança) | Não documentada | Não documentada | **Pendente de verificação** |
-| `ovelha.webp` | `app/assets/images/` | `prototype/dist/` | 420×420 · 19 KB | `1d2376af2f92ee04` | Ilustração afetiva em estados vazios e no onboarding (em uso: Diário vazio; não usada na Home) | Não documentada | Não documentada | **Pendente de verificação** |
+| `ovelha.webp` | `app/assets/images/` | `prototype/dist/` | 420×420 · 19 KB | `1d2376af2f92ee04` | Referência de estilo da ovelha animada (D-060). Desde 30/11/2026 não aparece em nenhuma tela: o Diário vazio usa a pose vetorial `diario` | Não documentada | Não documentada | **Pendente de verificação** |
 
 Distribuição das capas (Etapa 3, D-041): definida por devocional em `app/src/content/devotionals.json` (campo `cover`) e conferida por teste — nenhuma capa se repete em dias seguidos, inclusive do 30 para o 1. Nenhuma imagem nova foi baixada ou criada.
 
 Explorar (Etapa 4): as mesmas imagens servem de capa para jornadas, estudos e o plano anual (definidas em `explore.json` e `plan-biblia-em-um-ano.json`); nenhuma imagem nova.
 
 Ação necessária: informar como cada imagem foi obtida (criação própria, gerada por ferramenta, banco de imagens, contratação) e os termos que permitem distribuí-la num app público. Até lá, as imagens podem ser usadas no desenvolvimento, mas bloqueiam a publicação.
+
+### Ovelha vetorial animada (D-060)
+
+| Nome | Localização | Finalidade | Origem | Licença / autorização | Status |
+| --- | --- | --- | --- | --- | --- |
+| 27 camadas SVG das 7 poses (`<pose>--<camada>.svg`) | `app/assets/mascot/` → `src/components/mascot/layers.ts` (`npm run build:mascot`) | Ovelha dos estados vazios: Diário, busca, Salvos, Favoritos, Grifos, Anotações; poses de reserva para onboarding, Caminhada, offline e conclusão | Desenho vetorial próprio, feito em 30/11/2026 a partir do estilo e das cores da `ovelha.webp`. Não é gerado por IA nem cópia de terceiros | Criação do projeto | **Pendente de verificação.** O desenho é próprio, mas reproduz a personagem da `ovelha.webp`, cuja origem ainda não foi informada. Fica verificado junto com ela |
 
 ## 2. Identidade
 

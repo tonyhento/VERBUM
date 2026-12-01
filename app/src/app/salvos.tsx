@@ -63,6 +63,7 @@ export default function SavedScreen() {
             ListEmptyComponent={
               <View style={{ gap: spacing.lg }}>
                 <EmptyState
+                  mascot="salvos"
                   title="Nada salvo ainda"
                   description="Toque no marcador de uma jornada, estudo, plano ou devocional para guardá-lo aqui."
                 />

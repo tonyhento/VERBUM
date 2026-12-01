@@ -45,7 +45,9 @@ export function PersonalList<T>({ list, keyOf, renderItem, emptyTitle, emptyDesc
             alignSelf: 'center',
             flexGrow: 1,
           }}
-          ListEmptyComponent={<EmptyState title={emptyTitle} description={emptyDescription} />}
+          ListEmptyComponent={
+            <EmptyState mascot="salvos" title={emptyTitle} description={emptyDescription} />
+          }
           ListFooterComponent={footer ?? undefined}
         />
       )}

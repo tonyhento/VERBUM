@@ -293,6 +293,7 @@ export default function SearchScreen() {
           ListEmptyComponent={
             nothingFound ? (
               <EmptyState
+                mascot="busca"
                 title="Nada encontrado"
                 description={`Nenhum versículo com “${query}”. Confira a grafia ou tente outra palavra. Para passagens, use o formato Jo 3:16.`}
               />

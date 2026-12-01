@@ -98,7 +98,7 @@ Catálogo editorial final: pendente (ver CONTENT_AND_LICENSING.md).
 | DIA-02 | Adicionar versículos direto da Bíblia | P0 | Real |
 | DIA-03 | Tipos de registro: reflexão e oração | P0 | Parcial — só reflexão |
 | DIA-04 | Consultar registros anteriores | P0 | Real |
-| DIA-05 | Organizar e localizar (busca, filtro por tipo, por livro) | P1 | Ausente |
+| DIA-05 | Organizar e localizar (busca, filtro por tipo, por livro) | P1 | Retirado da v1.0 pelo responsável (D-061): o Diário é uma lista por período |
 | DIA-06 | Rascunho preservado automaticamente | P0 | Real |
 | DIA-07 | Estado vazio com a ovelha | P0 | Real |
 | DIA-08 | Nenhum compartilhamento público | P0 | Real |

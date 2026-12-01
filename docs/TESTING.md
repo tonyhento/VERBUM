@@ -288,24 +288,24 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --go --clear`. Para os blocos A a F, ligar o modo avião antes de abrir.
 
 **A. Registros antigos (migração v6)**
-1. Abrir o Diário: todos os registros feitos antes (versículos da Bíblia, reflexões e orações de devocionais, reflexões de jornadas) aparecem, cada um com categoria e data.
+1. Abrir o Diário: todos os registros feitos antes (versículos da Bíblia, reflexões e orações de devocionais, reflexões de jornadas) aparecem, cada um com a data, sem categoria (D-061).
 
 **B. Diário**
-2. Título "Diário", texto de introdução, busca, filtros Todos / Reflexões / Orações / Versículos / Gratidão / Registros livres e o botão +.
+2. Título "Diário", texto de introdução e o botão +. Sem busca nem filtros (D-061).
 3. Registros agrupados por dia (Hoje, Ontem, datas), do mais recente ao mais antigo.
-4. Tocar em cada filtro: só a categoria escolhida; uma categoria sem registros mostra um convite próprio (ovelha), sem cobrança.
-5. Buscar por uma palavra do texto, por um título, por "Romanos" e pelo nome de uma jornada: os resultados batem. "xyzwq" mostra "Nada encontrado".
+4. Os cartões mostram data, título, texto, passagem e origem, sem ícone nem nome de categoria.
+5. (Retirado: a busca do Diário saiu na D-061.)
 
 **C. Escrever**
 6. Tocar em +: o editor abre com o teclado sem cobrir o campo de texto nem o botão "Salvar registro" (testar com o texto longo e rolando).
-7. Escolher Oração, escrever título e texto, adicionar "João 3:16"; "Salvar registro": o registro aparece no topo do Diário.
+7. O editor não mostra categorias. Escrever título e texto, adicionar "João 3:16"; "Salvar registro": o registro aparece no topo do Diário.
 8. Adicionar "João 30:1": aparece um aviso e a passagem não entra.
 9. Começar um registro novo, escrever algumas linhas e tocar em voltar: aparece a pergunta (manter rascunho / descartar). Escolher manter. Fechar o app à força, reabrir e tocar em +: o rascunho é oferecido e recuperado.
 10. Descartar um rascunho pede confirmação.
 
 **D. Registro**
 11. Abrir um registro de versículo: citação, edição bíblica, texto pessoal e data. "Abrir … na Bíblia" leva ao versículo no leitor.
-12. Editar o texto pessoal e a categoria: a citação bíblica não muda. Salvar e voltar: a lista mostra a alteração.
+12. Editar o texto pessoal (não há categoria para mudar): a citação bíblica não muda. Salvar e voltar: a lista mostra a alteração.
 13. Excluir: aparece a confirmação. Depois, no leitor, o grifo, o favorito e a anotação desse versículo continuam lá.
 14. Abrir um registro de jornada e um de devocional: a origem aparece e o atalho volta à etapa ou ao devocional.
 
@@ -320,7 +320,7 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npx expo start --g
 **F. Persistência e acessibilidade**
 21. Fechar o app à força e reabrir: registros, rascunhos e indicadores continuam iguais.
 22. Fonte do sistema no máximo: Diário, editor, registro e Caminhada sem cortes nem sobreposição; telas de 360 dp e maiores.
-23. TalkBack/VoiceOver: filtros anunciam o estado selecionado; cartões anunciam categoria, data e título; dias do calendário anunciam se há atividade.
+23. TalkBack/VoiceOver: cartões anunciam data, título e origem; dias do calendário anunciam se há atividade.
 24. Repetir o bloco A do T-EXP (§11), o bloco A do T-DEV (§10) e o bloco A do T-BIB (§9): sem regressões.
 
 ## 13. Segurança do banco remoto (RLS) — Etapa 6.1
@@ -385,3 +385,16 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
 6. Salvar uma reflexão no devocional e conferir no Diário (Perfil → Diário).
 7. Fonte do sistema no máximo e tela de 360 dp: os atalhos do Perfil quebram linha sem cortar.
 8. TalkBack: as abas anunciam "Início", "Bíblia" e "Perfil" e o estado selecionado. Os atalhos anunciam o nome e a descrição.
+
+## 16. Roteiro T-MASC — ovelha animada (D-060)
+
+**Resultado em aparelho real:** ⏳ pendente.
+
+1. **Diário vazio** (Perfil → Diário, sem registros): a ovelha escreve no caderno e balança a cabeça, dentro do círculo verde-claro, sem cortes nas orelhas nem no caderno.
+2. Tocar na ovelha: ela dá um pulinho e volta à pose. Tocar várias vezes seguidas não trava nem acelera a animação.
+3. **Busca sem resultado** (Bíblia → busca, digitar "xyzw"): a ovelha some atrás da Bíblia e volta a espiar.
+4. **Salvos vazios** (Explorar → Seus salvos) e **Favoritos, Grifos e Anotações** vazios: a ovelha cochila sobre a Bíblia, respirando, com "zzz" subindo.
+5. **Rolagem:** rolar a tela com a ovelha visível continua suave, sem engasgos.
+6. **Reduzir movimento:** ligar "Remover animações" (Configurações do Android → Acessibilidade) e voltar ao Diário vazio. A ovelha fica parada, sem pulo ao toque. Desligar e conferir que ela volta a se mexer.
+7. **TalkBack:** a ovelha não é anunciada; o foco vai direto ao título do estado vazio.
+8. **Tema do sistema escuro** (se exposto, D-010): o círculo usa o fundo escuro da ovelha e o desenho continua legível.

@@ -6,10 +6,8 @@ import { formatRange } from '@/features/bible/reference';
 import { useTheme } from '@/theme';
 import type { JournalEntry } from '@/types/userData';
 
-import { CATEGORY_LABEL } from '../categories';
 import { journalOriginLink } from '../origin';
 import { entryDayLabel } from '../search';
-import { CategoryTile } from './CategoryTile';
 
 /** Prévia do registro: o texto pessoal ou, sem ele, a citação. */
 export function entryPreview(entry: JournalEntry): string {
@@ -19,12 +17,11 @@ export function entryPreview(entry: JournalEntry): string {
 }
 
 /**
- * Registro na lista do Diário (.journal-note): categoria com ícone e nome,
- * data, título opcional e duas linhas do texto. Sem sombra.
+ * Registro na lista do Diário (.journal-note): data, título opcional, duas linhas
+ * do texto e a origem. Sem categoria (D-061) e sem sombra.
  */
 export function JournalEntryCard({ entry, today, onPress }: { entry: JournalEntry; today: string; onPress: () => void }) {
   const { colors, radii, spacing } = useTheme();
-  const label = CATEGORY_LABEL[entry.category].one;
   const day = entryDayLabel(entry.entryDate, today);
   const ref = entry.refs[0];
   const origin = journalOriginLink(entry)?.label ?? (ref ? formatRange(ref) : null);
@@ -32,17 +29,16 @@ export function JournalEntryCard({ entry, today, onPress }: { entry: JournalEntr
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[`${label}, ${day}`, entry.title, origin, preview.slice(0, 120)].filter(Boolean).join('. ')}
+      accessibilityLabel={[day, entry.title, origin, preview.slice(0, 120)].filter(Boolean).join('. ')}
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
         { backgroundColor: pressed ? colors.pressed : colors.surface, borderRadius: radii.card, padding: spacing.lg, gap: spacing.md },
       ]}
     >
-      <CategoryTile category={entry.category} />
       <View style={[styles.flex, { gap: 3 }]}>
         <AppText variant="footnote" color="textSecondary" numberOfLines={1} style={{ fontWeight: '600' }}>
-          {label} · {day}
+          {day}
         </AppText>
         {entry.title ? (
           <AppText variant="bodyStrong" numberOfLines={1}>

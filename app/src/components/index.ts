@@ -10,6 +10,7 @@ export { ErrorState } from './ErrorState';
 export { Header } from './Header';
 export { IconButton } from './IconButton';
 export { ListGroup, ListItem } from './ListGroup';
+export { Mascot, type MascotPose } from './mascot';
 export { LoadingState } from './LoadingState';
 export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';

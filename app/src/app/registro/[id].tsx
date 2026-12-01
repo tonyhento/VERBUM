@@ -5,8 +5,6 @@ import { AppText, Button, Card, EmptyState, ErrorState, LoadingState, Screen, Te
 import { readerHref } from '@/features/bible/navigation';
 import { formatRange, toCanonicalRef } from '@/features/bible/reference';
 import { editorialDate } from '@/features/devotional/editorialDate';
-import { CATEGORY_LABEL } from '@/features/journal/categories';
-import { CategoryTile } from '@/features/journal/components/CategoryTile';
 import { EDITIONS } from '@/features/journal/components/JournalEditor';
 import { journalRoutes } from '@/features/journal/navigation';
 import { journalOriginLink } from '@/features/journal/origin';
@@ -68,24 +66,17 @@ export default function JournalEntryScreen() {
     );
   }
 
-  const label = CATEGORY_LABEL[entry.category].one;
   const origin = journalOriginLink(entry);
   const edited = entry.revision > 1 && entry.updatedAt !== entry.createdAt;
   const firstRef = entry.refs[0];
 
   return (
     <Screen withHeader={false} withTabBar={false}>
-      <Stack.Screen options={{ title: label }} />
+      <Stack.Screen options={{ title: 'Registro' }} />
       <View style={{ gap: spacing.xl }}>
-        <View style={[styles.row, { gap: spacing.md }]}>
-          <CategoryTile category={entry.category} size={40} />
-          <View style={styles.flex}>
-            <AppText variant="bodyStrong">{label}</AppText>
-            <AppText variant="footnote" color="textSecondary">
-              {entryDayLabel(entry.entryDate, today)}
-            </AppText>
-          </View>
-        </View>
+        <AppText variant="footnote" color="textSecondary" style={{ fontWeight: '600' }}>
+          {entryDayLabel(entry.entryDate, today)}
+        </AppText>
 
         {entry.title ? (
           <AppText variant="editorialSubtitle" accessibilityRole="header">
@@ -169,5 +160,4 @@ export default function JournalEntryScreen() {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  flex: { flex: 1 },
 });
