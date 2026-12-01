@@ -364,8 +364,8 @@ A pedido do responsável, o Diário deixou de pedir e de mostrar categoria, e pe
 | Caminhada | Implementado | Etapa 5; aguarda T-JRN |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
 | Login (Google, e-mail com código) | Parcial | 6.2: tela, sessão e visitante prontos; login real na 6.3 (Google) e 6.4 (e-mail); Apple fora da v1.0 (D-053) |
-| Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos e testados localmente; motor na 6.6; projeto Supabase não criado |
-| Exclusão de conta | Bloqueado | Depende do Supabase |
+| Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos; migrações aplicadas e RLS validada no projeto `verbum-dev` (30/11/2026); motor na 6.6 |
+| Exclusão de conta | Pendente | Etapa 6.7 (Edge Function no `verbum-dev`) |
 | Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
 | Publicação nas lojas | Adiada (D-053) | v1.0 distribuída por APK; Google Play e App Store fora da v1.0 |
 
