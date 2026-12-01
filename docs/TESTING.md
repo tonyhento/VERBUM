@@ -85,7 +85,7 @@ npm run doctor      # expo-doctor, precisa de internet
 
 E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos da Etapa 2 estão cobertos por testes de integração com as rotas reais e pelo roteiro T-BIB no aparelho.
 
-## 7. Suítes existentes — 322 testes em 42 suítes (Etapas 1 a 6.2 e navegação D-058)
+## 7. Suítes existentes — 368 testes em 44 suítes (Etapas 1 a 6.3)
 
 | Arquivo | Cobre |
 | --- | --- |
@@ -122,10 +122,11 @@ E2E (Maestro) ainda não configurado: não há Maestro neste ambiente. Os fluxos
 | `tests/integration/walk.test.tsx` | Caminhada no primeiro acesso (sem dados fictícios, nada negativo) e com atividade real (semana, calendário, Bíblia, jornada igual ao Início, histórico sem texto pessoal) |
 | `tests/unit/cloudConfig.test.ts` | Configuração do Supabase (não configurado, pronto, incompleto, URL insegura), recusa de secret e service_role, cliente só com armazenamento definido, classificação de falhas (offline, tempo, 401, 403, 409, 429, 5xx) sem expor mensagens do servidor |
 | `tests/unit/remoteSchema.test.ts` | Toda tabela local classificada (sincroniza ou fica no aparelho); colunas tipadas = migrações SQL; tabelas remotas na lista protegida por RLS; sem texto bíblico no servidor; sem DELETE nem acesso anon |
-| `tests/unit/noSecrets.test.ts` | Nenhum JWT, secret key, publishable key fixa, URL de projeto, chave privada ou segredo OAuth no código do app; só variáveis `EXPO_PUBLIC_*` |
+| `tests/unit/noSecrets.test.ts` | Nenhum JWT, secret key, publishable key fixa, URL de projeto, chave privada, segredo OAuth, Client ID do Google fixo ou arquivo de credencial do Google no código do app; só variáveis `EXPO_PUBLIC_*` (inclui `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`); Google só com escopos básicos, sem acesso offline e sem `console.*` |
+| `tests/unit/googleSignIn.test.ts` | Entrar com Google (6.3) com seleção nativa e Supabase simulados: Client ID validado; disponibilidade (sem Supabase, sem Client ID, Expo Go, pronto); sucesso com token entregue ao Supabase e identidade ativada; configuração única com escopos básicos; cancelar; toques repetidos = uma tentativa; IN_PROGRESS; sem Play Services; sem internet no Google (7) e no Supabase; DEVELOPER_ERROR (10) e token ausente = configuração errada; token recusado; serviço fora do ar ou limite; conta do Google esquecida após falha; token nunca em log |
 | `tests/unit/secureStorage.test.ts` | Sessão no armazenamento seguro em pedaços aceitos (≤ 2048 bytes, chaves válidas), limpeza ao encolher e ao remover, pedaço perdido descarta a sessão |
-| `tests/data/session.test.ts` | Sessão × identidade com SQLite real e cliente simulado: sem nuvem = visitante; restaurar; renovação só em primeiro plano; sem internet mantém a conta; sessão recusada → "encerrada" sem apagar dados; sair (com e sem internet) → visitante, dados isolados; outra conta não vê nada; renovação de outra identidade ignorada |
-| `tests/integration/account.test.tsx` | Perfil visitante; entrar com Google e e-mail "em breve" (desabilitados), benefícios, sem Apple; conta conectada com saída confirmada; sessão encerrada com "Entrar novamente" |
+| `tests/data/session.test.ts` | Sessão × identidade com SQLite real e cliente simulado: sem nuvem = visitante; restaurar; renovação só em primeiro plano; sem internet mantém a conta; sessão recusada → "encerrada" sem apagar dados; sair (com e sem internet) → visitante, dados isolados; outra conta não vê nada; renovação de outra identidade ignorada. 6.3: entrar com Google a partir do visitante ativa a conta na hora, sem tocar nos registros do visitante; SIGNED_IN posterior só confirma; reabrir restaura a conta Google com o nome; sair esquece a conta do Google mesmo se isso falhar |
+| `tests/integration/account.test.tsx` | Perfil visitante; entrar com Google e e-mail "em breve" (desabilitados), benefícios, sem Apple; conta conectada com saída confirmada; sessão encerrada com "Entrar novamente". 6.3: no Expo Go o Google fica desativado com "Na versão instalada"; configurado, entra e volta ao Perfil com nome, e-mail e "Conta Google"; cancelar fica na tela sem erro; cinco falhas com mensagem clara e visitante intacto; botão desativado enquanto entra, dois toques = uma tentativa |
 | `tests/components/verseItem.test.tsx` | Regressão do Android: número e texto do versículo com a mesma entrelinha (nunca menor que a fonte) |
 | `tests/components/components.test.tsx` | Button, SectionHeader, EmptyState, LoadingState, ErrorState, Divider, UpcomingCard |
 
@@ -361,7 +362,8 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
    - marca em contorno e "VERBUM";
    - "Um momento com Deus" em serifa;
    - os três benefícios;
-   - "Continuar com Google" e "Continuar com e-mail" esmaecidos, com "Em breve", sem fazer nada ao tocar;
+   - "Continuar com e-mail" esmaecido, com "Em breve", sem fazer nada ao tocar;
+   - no Expo Go, "Continuar com Google" também esmaecido: "Em breve" sem `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, ou "Na versão instalada" com ele (o login real é o roteiro T-GOOGLE, §17);
    - "Continuar sem conta" volta ao Perfil;
    - nenhuma menção a Apple.
 4. Sem `app/.env` (renomeie o arquivo e reinicie com `--clear`): Google e e-mail somem, aparece "Entrar com uma conta ainda não está disponível nesta versão" e o app funciona igual. Depois, restaure o `.env`.
@@ -398,3 +400,61 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
 6. **Reduzir movimento:** ligar "Remover animações" (Configurações do Android → Acessibilidade) e voltar ao Diário vazio. A ovelha fica parada, sem pulo ao toque. Desligar e conferir que ela volta a se mexer.
 7. **TalkBack:** a ovelha não é anunciada; o foco vai direto ao título do estado vazio.
 8. **Tema do sistema escuro** (se exposto, D-010): o círculo usa o fundo escuro da ovelha e o desenho continua legível.
+
+## 17. Roteiro T-GOOGLE — entrar com Google no Android (Etapa 6.3)
+
+**Resultado em aparelho real:** ⏳ pendente. O login com Google **não** é considerado concluído antes deste roteiro com uma conta real, num build Android (development ou preview).
+
+Preparação (`docs/SUPABASE_SETUP.md`, Parte 3):
+
+- build `development` instalado;
+- `app/.env` com o Client ID Web;
+- provider Google ligado no Supabase;
+- conta de teste cadastrada na tela de consentimento;
+- `npm run start:dev`.
+
+Use duas contas Google, A e B, ambas usuárias de teste.
+
+**A. Antes de entrar (visitante)**
+
+1. Como visitante, crie um registro no Diário ("teste visitante") e grife um versículo.
+2. Perfil → Entrar: "Continuar com Google" ativo, sem "Em breve"; e-mail continua "Em breve".
+
+**B. Entrar**
+
+3. Tocar em "Continuar com Google": abre a seleção de conta do Android. Tocar duas vezes rápido não abre duas seleções.
+4. **Cancelar:** fechar a seleção (voltar). A tela de entrada continua, sem mensagem de erro, ainda como visitante.
+5. **Entrar com A:** volta ao Perfil com o nome da conta Google, o e-mail e "Conta Google".
+6. **Isolamento:** o Diário e os grifos da conta A estão vazios. O "teste visitante" **não** aparece, nem foi enviado ao servidor.
+   - Conferir no painel: *Table Editor* → `journal_entries` sem linhas da conta A.
+   - A conta aparece em *Authentication* → *Users* com provider `google`.
+7. Criar um registro como A ("teste conta A").
+
+**C. Sessão**
+
+8. **Restaurar:** fechar o app (remover dos recentes) e abrir de novo. Continua conectado como A, com "teste conta A".
+9. **Sem internet:** ligar o modo avião e reabrir o app. Continua como A, tudo funciona no aparelho e não aparece erro alarmante. Desligar o modo avião.
+10. **Sair:** Perfil → Sair da conta → confirmar.
+    - Volta a visitante, com "teste visitante" e o grifo de volta.
+    - "teste conta A" não aparece para o visitante.
+11. **Entrar de novo:** Continuar com Google mostra de novo a seleção de conta. Escolher B: a conta B não vê nada de A nem do visitante.
+12. **Sair e entrar com A:** "teste conta A" continua no aparelho.
+
+**D. Falhas**
+
+13. **Sem internet:** com o modo avião ligado, tocar em "Continuar com Google". Aparece "Sem conexão com a internet…" e o app continua como visitante.
+14. **Conta fora da lista de teste** (se houver uma terceira): a seleção não conclui ou aparece mensagem de falha; nada muda no aparelho.
+15. **Configuração errada** (opcional): no Supabase, tirar temporariamente o Client ID Web da lista e tentar entrar. Aparece "Não foi possível confirmar sua conta Google". Restaurar a lista.
+
+**E. Privacidade e acessibilidade**
+
+16. **Permissões:** Configurações do Android → Apps → VERBUM → Permissões. Nenhuma permissão nova de contatos, contas ou armazenamento por causa do Google.
+17. **TalkBack:**
+    - o botão anuncia "Continuar com Google";
+    - enquanto entra, "Continuar com Google, entrando…" e o estado desativado;
+    - mensagens de erro são lidas automaticamente.
+18. **Regressão:** abrir a Bíblia, um devocional e o Diário como visitante e como conta A, sem internet.
+
+**F. APK preview (depois de A–E)**
+
+19. Instalar o APK do perfil `preview` (Parte 3.9) e repetir os passos 3, 5, 8 e 10 sem o PC ligado.

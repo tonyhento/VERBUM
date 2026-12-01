@@ -81,7 +81,11 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-async function setup(auth: AuthClientLike | null, activeOwner?: Owner) {
+async function setup(
+  auth: AuthClientLike | null,
+  activeOwner?: Owner,
+  afterSignOut?: () => Promise<void>,
+) {
   const db = openNodeDatabase(join(dir, 'user.db'));
   await migrateUserDatabase(db);
   const owners = createOwnerRepository(db);
@@ -93,6 +97,7 @@ async function setup(auth: AuthClientLike | null, activeOwner?: Owner) {
     owners,
     onOwnerChanged: async (o) => void changed.push(o.id),
     appState: app.appState,
+    afterSignOut,
   });
   const journal = (ownerId: string) => createJournalRepository(db, ownerId);
   return { db, owners, manager, changed, app, journal };
@@ -214,6 +219,76 @@ describe('sessão e identidade (6.2)', () => {
     f.emit('TOKEN_REFRESHED', sessionFor(B));
     await flush();
     expect(useAuthStore.getState().account?.userId).toBe(A);
+    manager.stop();
+  });
+});
+
+describe('entrada por provedor (6.3)', () => {
+  const googleSession = (id: string) =>
+    ({
+      user: {
+        id,
+        email: 'maria@example.test',
+        app_metadata: { provider: 'google' },
+        user_metadata: { full_name: '  Maria Souza  ', avatar_url: 'https://x' },
+      },
+      access_token: 'x',
+      refresh_token: 'y',
+    }) as unknown as Session;
+
+  it('entrar com Google a partir do visitante: conta ativa já, visitante intacto e não enviado', async () => {
+    const f = fakeAuth();
+    const { manager, owners, journal, changed } = await setup(f.auth);
+    await write(journal('guest'), 'oração do visitante');
+    await manager.start();
+    expect(useAuthStore.getState().status).toBe('guest');
+
+    await manager.completeSignIn(googleSession(A));
+    expect(await owners.getActiveOwner()).toEqual({ id: A, kind: 'account' });
+    expect(changed).toEqual([A]);
+    expect(useAuthStore.getState()).toMatchObject({
+      status: 'signedIn',
+      account: { userId: A, provider: 'google', email: 'maria@example.test', name: 'Maria Souza' },
+    });
+    // os dados do visitante continuam no aparelho, sob o visitante (importação só na 6.5)
+    expect((await journal('guest').list()).map((e) => e.body)).toEqual(['oração do visitante']);
+    expect(await journal(A).list()).toHaveLength(0);
+
+    // o evento SIGNED_IN que chega depois só confirma (não troca de novo)
+    f.emit('SIGNED_IN', googleSession(A));
+    await flush();
+    expect(changed).toEqual([A]);
+    manager.stop();
+  });
+
+  it('reabrir o app com a sessão do Google guardada restaura a conta', async () => {
+    const f = fakeAuth({ session: googleSession(A) });
+    const { manager, owners } = await setup(f.auth, { id: A, kind: 'account' });
+    await manager.start();
+    expect(useAuthStore.getState()).toMatchObject({
+      status: 'signedIn',
+      account: { userId: A, provider: 'google', name: 'Maria Souza' },
+    });
+    expect((await owners.getActiveOwner()).id).toBe(A);
+    manager.stop();
+  });
+
+  it('sair chama o passo extra do provedor (esquecer a conta do Google), mesmo se ele falhar', async () => {
+    const f = fakeAuth({ session: googleSession(A) });
+    const after = jest.fn(async () => Promise.reject(new Error('sem conta em cache')));
+    const { manager, owners } = await setup(f.auth, undefined, after);
+    await manager.start();
+    expect(await useAuthStore.getState().signOut?.()).toEqual({ revokedOnServer: true });
+    expect(after).toHaveBeenCalledTimes(1);
+    expect((await owners.getActiveOwner()).id).toBe('guest');
+    manager.stop();
+  });
+
+  it('nome do provedor é opcional', async () => {
+    const f = fakeAuth({ session: sessionFor(A, 'email') });
+    const { manager } = await setup(f.auth);
+    await manager.start();
+    expect(useAuthStore.getState().account?.name).toBeNull();
     manager.stop();
   });
 });

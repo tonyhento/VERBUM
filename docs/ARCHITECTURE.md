@@ -152,7 +152,7 @@ Por entidade, com:
 6. **Isolamento entre contas:** `owner_id` local (`guest` ou o UUID do usuário) e RLS no servidor. Trocar de conta nunca mistura dados.
 7. **Visitante → conta:** importação apenas com confirmação explícita.
 
-## 7. Autenticação (D-004, D-005 aprovadas) 🔄 sessão pronta na Etapa 6.2
+## 7. Autenticação (D-004, D-005 aprovadas) 🔄 sessão pronta na Etapa 6.2; Google preparado na 6.3
 
 Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP) e Google (D-005 atualizada; Apple fora da v1.0 — D-053). Login nativo com Google exige development build Android; o Expo Go continua servindo para o restante. Exclusão de conta por Edge Function com a service role apenas no servidor.
 
@@ -165,7 +165,29 @@ Modo visitante, e-mail com código de 6 dígitos (Supabase Auth OTP) e Google (D
 - **Telas:**
   - `(auth)/entrar`: boas-vindas do protótipo — marca em contorno, "Um momento com Deus", benefícios, Google, e-mail, "Continuar sem conta";
   - Perfil: visitante, conta conectada (e-mail, tipo, "Sair da conta" com confirmação) e sessão encerrada.
-- **`features/account/methods.ts`:** liga cada forma de entrar quando estiver pronta (6.3 Google, 6.4 e-mail).
+- **`features/account/methods.ts`:** liga cada forma de entrar quando estiver pronta (6.4 e-mail). O Google segue a disponibilidade calculada na inicialização (abaixo).
+
+**Etapa 6.3 — Google no Android (D-062, D-064):**
+
+```
+Continuar com Google ─► seleção de conta do Android (@react-native-google-signin, módulo nativo)
+                     ─► ID token (público = cliente OAuth Web)
+                     ─► supabase.auth.signInWithIdToken({ provider: 'google', token })
+                     ─► SessionManager.completeSignIn(session) → identidade ativa = conta
+```
+
+- **`cloud/googleSignIn.ts`:**
+  - `readGoogleWebClientId()` lê `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, que é público;
+  - `loadGoogleNative()` só carrega a biblioteca se o módulo nativo existir, porque o Expo Go não o tem;
+  - `createGoogleSignIn({ native, auth, webClientId, onSession })` faz o fluxo, junta toques repetidos numa tentativa só, traduz as falhas em `GoogleSignInResult` e esquece a conta do Google após falha ou saída.
+  - Testável com fakes (`GoogleNativeLike`, `IdTokenAuthLike`).
+- **`cloud/session.ts`:**
+  - `completeSignIn` ativa a conta sem esperar o evento `SIGNED_IN`;
+  - `afterSignOut` é o passo extra do provedor ao sair;
+  - `accountFromUser` traz o nome enviado pelo Google, só para exibição;
+  - `adopt` é o ponto de integração da importação do visitante (6.5).
+- **`state/authStore.ts`:** `google` (`ready | needs_build | not_configured`) e `signInWithGoogle`.
+- **Builds:** `app/eas.json` com `development` (development client) e `preview` (APK autônomo); assinatura gerenciada pelo EAS. Sem config plugin do Google e sem Firebase: no Android basta o cliente OAuth Android (pacote + SHA-1) no Google Cloud.
 
 ## 8. Tema ✅
 

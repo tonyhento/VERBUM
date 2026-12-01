@@ -134,7 +134,7 @@ Implementado na 6.2:
 
 ```
 Perfil (visitante) ──► Entrar ou criar conta (opcional)
-   └─ Entrar: "Um momento com Deus" · benefícios · Google (6.3) · E-mail (6.4) · Continuar sem conta
+   └─ Entrar: "Um momento com Deus" · benefícios · Google (6.3: seleção de conta do Android; no Expo Go "Na versão instalada") · E-mail (6.4) · Continuar sem conta
 Perfil (conta) ──► e-mail e tipo de conta ──► Sair da conta ──► confirmação ──► visitante
    (os registros da conta ficam no aparelho, isolados; voltam ao entrar de novo)
 Perfil (sessão encerrada pelo servidor) ──► explicação sem alarme ──► Entrar novamente | Usar como visitante

@@ -144,10 +144,15 @@ export default function ProfileTab() {
       <View style={{ gap: spacing.xl }}>
         <Card>
           <View style={[styles.identity, { gap: spacing.md + 2 }]}>
-            <Avatar name={displayName} size={52} />
+            <Avatar
+              name={displayName || (status === 'signedIn' ? (account?.name ?? '') : '')}
+              size={52}
+            />
             <View style={styles.flex}>
               <AppText variant="title">
-                {displayName || (isAccount ? 'Sua conta' : 'Visitante')}
+                {displayName ||
+                  (status === 'signedIn' ? account?.name : null) ||
+                  (isAccount ? 'Sua conta' : 'Visitante')}
               </AppText>
               <AppText color="textSecondary">{subtitle}</AppText>
               {status === 'signedIn' && account?.email ? (

@@ -20,6 +20,13 @@ import { useUserDataStore } from '@/state/userDataStore';
 
 import { configureCloudStorage, getCloudClient } from './client';
 import { readCloudConfig } from './config';
+import {
+  createGoogleSignIn,
+  googleAvailability,
+  loadGoogleNative,
+  readGoogleWebClientId,
+  type GoogleSignIn,
+} from './googleSignIn';
 import { createChunkedSecureStorage } from './secureStorage';
 import { createSessionManager, type SessionManager } from './session';
 
@@ -43,11 +50,32 @@ export async function startAccountSession(user: SQLiteDatabase): Promise<void> {
     configureCloudStorage(createChunkedSecureStorage(SecureStore));
     auth = getCloudClient()?.auth ?? null;
   }
+
+  // Google (Etapa 6.3): só com Supabase, Client ID Web e o módulo nativo no build.
+  const webClientId = readGoogleWebClientId();
+  const native = auth && webClientId ? loadGoogleNative() : null;
+  let google: GoogleSignIn | null = null;
+
   const manager = createSessionManager({
     auth,
     owners,
     onOwnerChanged: (owner) => reloadForOwner(user, owner),
     appState: AppState,
+    afterSignOut: async () => {
+      await google?.forgetGoogleAccount();
+    },
+  });
+  if (auth && webClientId && native) {
+    google = createGoogleSignIn({
+      native,
+      auth,
+      webClientId,
+      onSession: manager.completeSignIn,
+    });
+  }
+  useAuthStore.getState().set({
+    google: googleAvailability(auth !== null, webClientId, native),
+    signInWithGoogle: google ? google.signIn : null,
   });
   current = manager;
   try {

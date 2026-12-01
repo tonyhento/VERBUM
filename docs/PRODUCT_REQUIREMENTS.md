@@ -16,7 +16,7 @@ Prioridade: **P0** obrigatório para publicar · **P1** desejado na 1.0 · **P2*
 | --- | --- | --- | --- |
 | AUTH-01 | Entrar como visitante sem qualquer cadastro | P0 | Real |
 | AUTH-02 | Informar o nome (até 30 caracteres), editável depois | P0 | Real |
-| AUTH-03 | Continuar com Google (Supabase Auth) | P0 | Parcial — código web pronto, serviço não configurado |
+| AUTH-03 | Continuar com Google (Supabase Auth) | P0 | Parcial — login nativo Android implementado e testado automaticamente (6.3, D-062); aguarda configuração externa e teste com conta real |
 | AUTH-04 | Criar conta própria e entrar em conta existente | P0 | Ausente — método a definir (D-004) |
 | AUTH-05 | Login equivalente exigido pela App Store quando houver login social (Guideline 4.8) | **Adiado** (iOS fora da v1.0 — D-053, D-005) | Ausente |
 | AUTH-06 | Etapas opcionais de configuração inicial (ex.: lembrete diário, tamanho da fonte), todas puláveis | P1 | Ausente |

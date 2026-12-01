@@ -46,6 +46,11 @@ const key = (
   fileEnv.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
   ''
 ).trim();
+const googleWebClientId = (
+  process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ||
+  fileEnv.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ||
+  ''
+).trim();
 
 let problems = 0;
 const ok = (msg) => console.log(`  ✔ ${msg}`);
@@ -121,6 +126,26 @@ if (settings.status === 200 && settings.body) {
       'entrada anônima LIGADA: desligue em Authentication → Sign In / Providers (o VERBUM não usa).',
     );
   if (ext.apple) info('Apple aparece ligado: a v1.0 não usa Apple (D-053); pode desligar.');
+
+  console.log('\nGoogle (Etapa 6.3)');
+  if (!googleWebClientId) {
+    info('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ausente: o botão do Google fica "Em breve".');
+  } else if (googleWebClientId.startsWith('GOCSPX-')) {
+    fail(
+      'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID contém o SEGREDO do cliente (GOCSPX-…). Use o Client ID e gere um novo segredo no Google Cloud.',
+    );
+  } else if (!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(googleWebClientId)) {
+    fail(
+      'EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID não parece um Client ID do Google (….apps.googleusercontent.com).',
+    );
+  } else {
+    ok(`Client ID Web: ${googleWebClientId.split('-')[0]}-…apps.googleusercontent.com`);
+    if (ext.google) ok('provider Google ligado no Supabase');
+    else
+      fail(
+        'provider Google DESLIGADO no Supabase: ligue em Authentication → Sign In / Providers → Google.',
+      );
+  }
 } else if (settings.status === 401) {
   fail('a chave publishable foi recusada (401). Copie de novo em Project Settings → API Keys.');
 } else {

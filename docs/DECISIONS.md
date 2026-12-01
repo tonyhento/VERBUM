@@ -292,6 +292,39 @@ A pedido do responsável, o Diário ficou mais simples. Substitui a parte visív
 - **Dados preservados:** a coluna `category` continua no SQLite e no Supabase (D-054), com os valores dos registros antigos. Nada foi migrado nem apagado, e a mudança pode ser desfeita só na interface. Devocionais, jornadas e a Bíblia continuam gravando a categoria de origem.
 - **Código sem uso na interface:** ficam por ora `CategoryTile`, `categoryIdentity` e a busca (`buildJournalSearch` e o filtro do `journalRepository.list`), ainda cobertos pelos testes de dados. Remover numa limpeza futura, se a decisão se mantiver.
 
+### D-062 · Entrar com Google no Android: seleção nativa + `signInWithIdToken` · **Aprovada (técnica, Etapa 6.3)** · 01/12/2026
+Como o login com Google funciona na v1.0 (só Android, D-053).
+
+- **Biblioteca:** `@react-native-google-signin/google-signin` 17.0.0, a versão gratuita publicada no npm. Declara compatibilidade com Expo ≥ 52.0.40 e foi instalada com `npx expo install`. Abre a seleção de conta do próprio Android, sem navegador.
+- **Fluxo:** a seleção devolve um ID token emitido para o cliente OAuth **Web** do VERBUM. O app entrega o token ao Supabase com `auth.signInWithIdToken({ provider: 'google', token })`. O Supabase confere assinatura, emissor, validade e público contra os Client IDs cadastrados no painel. A sessão resultante segue pelo gerenciador da 6.2 (`createSessionManager.completeSignIn`): armazenamento seguro, identidade local isolada, renovação e saída. Não há segundo sistema de autenticação.
+- **Sem Firebase e sem config plugin:** o plugin da biblioteca, sem opções, liga o Google Services (exige `google-services.json`); com opções, só exige o esquema de URL do iOS. No Android sem Firebase nada no projeto nativo precisa mudar, então o plugin **não** entra no `app.json`. O Android reconhece o app pelo pacote + SHA-1 cadastrados no cliente OAuth Android do Google Cloud.
+- **Nonce:** o SDK de login do Android usado pela versão gratuita não coloca nonce no ID token, e o Supabase só exige nonce quando o token tem um. A opção "Skip nonce check" do Supabase **fica desligada**. Nenhuma verificação de token é desligada para contornar configuração errada.
+- **Escopos:** só os básicos (openid, e-mail, perfil). Sem `offlineAccess`, sem código de servidor, sem escopos extras, o que evita a verificação de app do Google.
+- **Configuração pública:** `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (o Client ID Web, público). O segredo do cliente (`GOCSPX-…`) vai **só** no painel do Supabase. `tests/unit/noSecrets.test.ts` barra segredo, Client ID fixo no código e arquivos de credencial do Google.
+- **Disponibilidade sem simulação:** o botão funciona quando o build tem Supabase, o Client ID Web e o módulo nativo. No Expo Go mostra "Na versão instalada"; sem Client ID, "Em breve". Nos dois casos fica desativado. O módulo só é carregado depois de confirmar que existe (`TurboModuleRegistry.get`), para o Expo Go não fechar.
+- **Saídas tratadas:** cancelar (sem mensagem), toque duplo (uma tentativa só), sem internet, Google Play Services ausente, configuração errada (`DEVELOPER_ERROR`, SHA-1 ou pacote), token recusado pelo Supabase, serviço indisponível. Em toda falha depois da escolha da conta, a conta do Google é esquecida no aparelho, para a próxima tentativa perguntar de novo. Sair do VERBUM também a esquece.
+- **Visitante:** ao entrar, a conta vira a identidade ativa; os registros do visitante ficam intactos sob `owner_id = 'guest'` e **não** são enviados. O ponto de integração da importação (Etapa 6.5) está documentado em `session.ts` (`adopt`).
+- **Risco conhecido:** a versão gratuita usa o SDK de login legado do Google para Android, que o Google marcou como obsoleto em favor do Credential Manager. A versão com Credential Manager da mesma biblioteca é paga, e a alternativa citada pela Expo, `react-native-nitro-google-signin`, traz outra dependência nativa. Se o legado parar de funcionar, a troca fica restrita a `src/cloud/googleSignIn.ts` (interface `GoogleNativeLike`).
+
+### D-063 · Identificador do pacote Android · **Proposta (aguarda confirmação do responsável)** · 01/12/2026
+Proposto `io.github.tonyhento.verbum`, já gravado em `app/app.json` (`android.package`) para os builds de teste.
+
+- **Por quê:** o formato de domínio invertido baseado no usuário do GitHub (`tonyhento`) é único e pertence ao responsável, sem exigir domínio próprio.
+- **Definitivo na prática:** o pacote entra no cliente OAuth Android do Google Cloud e identifica o app instalado. Trocar depois exige novo cliente OAuth e reinstalação, e os dados locais do app antigo não passam para o novo. Confirmar **antes** de criar as credenciais do Google.
+- **Alternativa:** se houver domínio próprio (ex.: `verbum.app`), usar `app.verbum` ou equivalente.
+
+### D-064 · Builds Android pelo EAS: development e preview (APK) · **Aprovada (técnica, Etapa 6.3)** · 01/12/2026
+O login nativo não roda no Expo Go; precisa de um app instalado com o módulo nativo.
+
+- **Onde compilar:** EAS Build (nuvem da Expo, plano gratuito com fila e limite mensal). No Windows dispensa Android Studio, JDK e SDK. `eas build --local` não funciona no Windows (só macOS/Linux/WSL). `npx expo run:android` funciona, mas exige Android Studio e assina com a chave de debug, que tem outro SHA-1.
+- **Perfis (`app/eas.json`):**
+  - `development`: development client, APK, distribuição interna. O JavaScript vem do PC (Metro), com recarga rápida.
+  - `preview`: APK autônomo para testar como o usuário final, distribuição interna. **Não** é versão pública.
+  - O `release` assinado fica para a 6.8.
+- **Assinatura:** keystore Android gerado e guardado pelo EAS no primeiro build. É o mesmo para os dois perfis (um só SHA-1 a cadastrar). Não fica no Git. Para guardar uma cópia: `eas credentials -p android` → baixar keystore.
+- **Variáveis:** o `.env` fica fora do Git e, por isso, fora do upload do EAS. As variáveis públicas (`EXPO_PUBLIC_*`) são cadastradas nos ambientes `development` e `preview` do EAS (`eas env:set`, visibilidade `plaintext` ou `sensitive`). Nunca `secret`: valores embutidos no app são públicos por natureza.
+- **Dependência adicionada:** `expo-dev-client` ~58.0.22 (`npx expo install`), necessária para o perfil `development`. O Expo Go continua funcionando com `npm run start:go`.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

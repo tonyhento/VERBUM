@@ -48,12 +48,27 @@ export interface SessionManagerOptions {
   /** Chamado depois que a identidade ativa mudou (recarregar preferências e telas). */
   onOwnerChanged: (owner: Owner) => Promise<void>;
   appState?: AppStateLike;
+  /**
+   * Chamado depois de sair da conta (ex.: esquecer a conta escolhida no Google, para a
+   * próxima entrada perguntar de novo). Falhas aqui não impedem a saída.
+   */
+  afterSignOut?: () => Promise<void>;
+}
+
+/** Nome informado pelo provedor (o Google envia `full_name`/`name`). Só para exibição. */
+function displayNameFrom(user: User): string | null {
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  for (const key of ['full_name', 'name']) {
+    const value = meta[key];
+    if (typeof value === 'string' && value.trim()) return value.trim().slice(0, 80);
+  }
+  return null;
 }
 
 export function accountFromUser(user: User): AccountInfo {
   const raw = user.app_metadata?.provider;
   const provider: AuthProvider = raw === 'google' || raw === 'email' ? raw : 'other';
-  return { userId: user.id, email: user.email ?? null, provider };
+  return { userId: user.id, email: user.email ?? null, provider, name: displayNameFrom(user) };
 }
 
 export function createSessionManager({
@@ -61,6 +76,7 @@ export function createSessionManager({
   owners,
   onOwnerChanged,
   appState,
+  afterSignOut,
 }: SessionManagerOptions) {
   const store = useAuthStore.getState;
   let subscription: { unsubscribe: () => void } | null = null;
@@ -75,7 +91,14 @@ export function createSessionManager({
     await onOwnerChanged(owner);
   }
 
-  /** A conta da sessão passa a ser a identidade ativa (troca isolada; nada é misturado). */
+  /**
+   * A conta da sessão passa a ser a identidade ativa (troca isolada; nada é misturado).
+   *
+   * Ponto de integração da Etapa 6.5: quando a identidade anterior for o visitante e ele
+   * tiver registros, é aqui que a importação será OFERECIDA (nunca automática). Até lá os
+   * dados do visitante ficam intactos no aparelho, sob `owner_id = 'guest'`, e não são
+   * enviados ao Supabase.
+   */
   async function adopt(session: Session): Promise<void> {
     await activate({ id: session.user.id, kind: 'account' });
     store().set({ status: 'signedIn', account: accountFromUser(session.user), lastIssue: null });
@@ -128,6 +151,7 @@ export function createSessionManager({
     } finally {
       signingOut = false;
     }
+    if (afterSignOut) await afterSignOut().catch(() => undefined);
     return { revokedOnServer };
   }
 
@@ -158,7 +182,7 @@ export function createSessionManager({
           status: active.kind === 'account' ? 'signedIn' : 'guest',
           account:
             active.kind === 'account'
-              ? { userId: active.id, email: null, provider: 'other' }
+              ? { userId: active.id, email: null, provider: 'other', name: null }
               : null,
           lastIssue: classifyCloudError(error).kind,
         });
@@ -169,6 +193,12 @@ export function createSessionManager({
     },
 
     signOut,
+
+    /**
+     * Entrada concluída por um provedor (Google na 6.3, e-mail na 6.4): a conta vira a
+     * identidade ativa já, sem esperar o evento SIGNED_IN (que depois só confirma).
+     */
+    completeSignIn: adopt,
 
     stop(): void {
       stopped = true;

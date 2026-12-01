@@ -1,12 +1,33 @@
 import { useRouter } from 'expo-router';
 import { Mail, RefreshCw, ShieldCheck, Smartphone, type LucideIcon } from 'lucide-react-native';
+import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+
+import type { GoogleAvailability, GoogleSignInResult } from '@/cloud/googleSignIn';
 
 import { AppText, Screen } from '@/components';
 import { WelcomeButton } from '@/features/account/components/WelcomeButton';
 import { SIGN_IN_METHODS } from '@/features/account/methods';
 import { useAuthStore } from '@/state/authStore';
 import { useTheme } from '@/theme';
+
+/** Mensagem curta para cada falha (cancelar não mostra nada). */
+const GOOGLE_MESSAGES: Partial<Record<GoogleSignInResult['status'], string>> = {
+  offline: 'Sem conexão com a internet. Confira a rede e tente de novo.',
+  play_services:
+    'O Google Play Services precisa estar instalado e atualizado neste aparelho para entrar com Google.',
+  misconfigured:
+    'O login com Google ainda não está configurado corretamente nesta versão do app. Seus registros continuam aqui.',
+  rejected: 'Não foi possível confirmar sua conta Google. Tente de novo.',
+  unavailable: 'O serviço de contas está indisponível agora. Tente de novo em alguns minutos.',
+  unknown: 'Não foi possível entrar com Google agora. Tente de novo.',
+};
+
+const GOOGLE_NOTE: Record<GoogleAvailability, string | undefined> = {
+  ready: undefined,
+  needs_build: 'Na versão instalada',
+  not_configured: 'Em breve',
+};
 
 const BENEFITS: { icon: LucideIcon; text: string }[] = [
   { icon: ShieldCheck, text: 'Preservar seus registros pessoais' },
@@ -25,9 +46,38 @@ export default function SignInScreen() {
   const status = useAuthStore((s) => s.status);
   const cloudAvailable = useAuthStore((s) => s.cloudAvailable);
   const account = useAuthStore((s) => s.account);
+  const google = useAuthStore((s) => s.google);
+  const signInWithGoogle = useAuthStore((s) => s.signInWithGoogle);
+  const [busy, setBusy] = useState(false);
+  // trava síncrona: dois toques seguidos chegam antes de a tela redesenhar
+  const pending = useRef(false);
+  const [message, setMessage] = useState<string | null>(null);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const iconColor = colors.onboardingText;
+  const googleReady = google === 'ready' && signInWithGoogle !== null;
+  const googleNote =
+    GOOGLE_NOTE[googleReady ? 'ready' : google === 'ready' ? 'not_configured' : google];
+
+  const continueWithGoogle = async () => {
+    if (!signInWithGoogle || pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const result = await signInWithGoogle();
+      if (result.status === 'success') {
+        close();
+        return;
+      }
+      setMessage(GOOGLE_MESSAGES[result.status] ?? null);
+    } catch {
+      setMessage(GOOGLE_MESSAGES.unknown ?? null);
+    } finally {
+      pending.current = false;
+      setBusy(false);
+    }
+  };
 
   return (
     <Screen withHeader={false} withTabBar={false} tone="onboarding">
@@ -117,8 +167,9 @@ export default function SignInScreen() {
                         G
                       </AppText>
                     }
-                    disabled={!SIGN_IN_METHODS.google}
-                    note={SIGN_IN_METHODS.google ? undefined : 'Em breve'}
+                    disabled={!googleReady || busy}
+                    note={busy ? 'Entrando…' : googleNote}
+                    onPress={googleReady ? continueWithGoogle : undefined}
                   />
                   <WelcomeButton
                     variant="outline"
@@ -128,6 +179,16 @@ export default function SignInScreen() {
                     note={SIGN_IN_METHODS.email ? undefined : 'Em breve'}
                   />
                 </>
+              ) : null}
+              {message ? (
+                <AppText
+                  color="onboardingText"
+                  style={styles.center}
+                  accessibilityRole="alert"
+                  accessibilityLiveRegion="polite"
+                >
+                  {message}
+                </AppText>
               ) : null}
               <WelcomeButton
                 variant="guest"

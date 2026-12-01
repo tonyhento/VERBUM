@@ -12,6 +12,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "io.github.tonyhento.verbum",
       "adaptiveIcon": {
         "backgroundColor": "#133F31",
         "foregroundImage": "./assets/android-icon-foreground.png",

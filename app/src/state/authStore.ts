@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import type { CloudErrorKind } from '@/cloud/errors';
+import type { GoogleAvailability, GoogleSignInResult } from '@/cloud/googleSignIn';
 
 /**
  * Estado da conta para a interface (Etapa 6.2). É só um espelho: a sessão fica no
@@ -20,6 +21,8 @@ export interface AccountInfo {
   userId: string;
   email: string | null;
   provider: AuthProvider;
+  /** Nome enviado pelo provedor (ex.: Google), só para exibição. */
+  name: string | null;
 }
 
 export interface SignOutResult {
@@ -35,6 +38,9 @@ interface AuthState {
   /** Última falha de comunicação relevante (sem conexão etc.). Nunca contém dados. */
   lastIssue: CloudErrorKind | null;
   signOut: (() => Promise<SignOutResult>) | null;
+  /** Entrar com Google (Etapa 6.3): disponibilidade e ação, definidas na inicialização. */
+  google: GoogleAvailability;
+  signInWithGoogle: (() => Promise<GoogleSignInResult>) | null;
   set: (patch: Partial<Omit<AuthState, 'set'>>) => void;
 }
 
@@ -44,6 +50,8 @@ export const useAuthStore = create<AuthState>((set) => ({
   account: null,
   lastIssue: null,
   signOut: null,
+  google: 'not_configured',
+  signInWithGoogle: null,
   set: (patch) => set(patch),
 }));
 
@@ -55,5 +63,7 @@ export function resetAuthStore(): void {
     account: null,
     lastIssue: null,
     signOut: null,
+    google: 'not_configured',
+    signInWithGoogle: null,
   });
 }

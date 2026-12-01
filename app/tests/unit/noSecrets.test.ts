@@ -27,6 +27,8 @@ const PATTERNS: [string, RegExp][] = [
   ['variável administrativa', /SERVICE_ROLE_KEY|SUPABASE_SECRET_KEY|EXPO_PUBLIC_[A-Z_]*SECRET/],
   ['chave privada', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ['segredo de cliente OAuth do Google', /GOCSPX-[A-Za-z0-9_-]{10,}/],
+  ['Client ID do Google fixo no código', /[0-9]{6,}-[a-z0-9]{10,}\.apps\.googleusercontent\.com/],
+  ['arquivo de configuração do Firebase/Google', /"client_secret"|"private_key_id"/],
 ];
 
 describe('sem credenciais no app', () => {
@@ -50,5 +52,13 @@ describe('sem credenciais no app', () => {
     }
     expect(envReads.has('EXPO_PUBLIC_SUPABASE_URL')).toBe(true);
     expect(envReads.has('EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY')).toBe(true);
+    expect(envReads.has('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID')).toBe(true);
+  });
+
+  it('Google: só escopos básicos e sem acesso offline (sem código de servidor)', () => {
+    const source = readFileSync(join(APP, 'src', 'cloud', 'googleSignIn.ts'), 'utf8');
+    expect(source).toMatch(/offlineAccess: false, scopes: \[\]/);
+    expect(source).not.toMatch(/googleapis\.com\/auth\//);
+    expect(source).not.toMatch(/console\.(log|info|warn|error|debug)/);
   });
 });

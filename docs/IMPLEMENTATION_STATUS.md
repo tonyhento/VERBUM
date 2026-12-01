@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 30/11/2026 · **Etapa atual:** 6 (Authentication & Cloud) — 6.1 concluída e validada no projeto `verbum-dev`; **6.2 (experiência de autenticação, sessão e visitante) implementada e testada automaticamente**; aguarda conferência visual no aparelho (roteiro T-AUTH, TESTING.md §14). Login real: Google na 6.3, e-mail na 6.4. v1.0 somente Android por APK (D-053). Etapa 5 concluída. Etapa 4: T-EXP não executado. Etapa 1 validada em aparelho físico.
+**Atualizado em:** 01/12/2026 · **Etapa atual:** 6 (Authentication & Cloud) — 6.1 concluída e validada no projeto `verbum-dev`; 6.2 implementada e testada automaticamente, aguardando o roteiro T-AUTH no aparelho (TESTING.md §14); **6.3 (Google no Android) implementada e testada automaticamente, aguardando a configuração externa (Google Cloud, EAS, provider no Supabase) e o roteiro T-GOOGLE com conta real (§17)**. E-mail na 6.4. v1.0 somente Android por APK (D-053). Etapa 5 concluída. Etapa 4: T-EXP não executado. Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -313,6 +313,35 @@ Situação: **implementada**; testes automatizados aprovados; **nenhum login rea
 
 Dependência adicionada: `expo-secure-store` ~58.0.3 (D-057), com o plugin `configureAndroidBackup` no `app.json`.
 
+#### 6.3 — Google Authentication (01/12/2026)
+
+Situação: **Parcial**. O código está pronto e testado automaticamente (D-062), e os builds estão preparados (D-064). **O login com Google não está concluído**: falta a configuração externa (`docs/SUPABASE_SETUP.md`, Parte 3) e o teste com uma conta real num build Android (T-GOOGLE). O identificador do pacote está proposto, aguardando confirmação (D-063).
+
+| Evidência | Origem | Resultado |
+| --- | --- | --- |
+| Fluxo Google → ID token → `signInWithIdToken` → identidade ativa; cancelar; toque duplo; sem Play Services; sem internet (Google e Supabase); DEVELOPER_ERROR; token ausente ou recusado; serviço fora do ar; conta do Google esquecida após falha; token nunca em log | `tests/unit/googleSignIn.test.ts` (17, seleção nativa e Supabase simulados) | ✅ |
+| Visitante → conta Google sem tocar nem enviar os dados do visitante; restaurar ao reabrir; sair esquece a conta do Google | `tests/data/session.test.ts` (+4, SQLite real) | ✅ |
+| Tela: Expo Go "Na versão instalada"; configurado entra e volta ao Perfil com nome, e-mail e "Conta Google"; cancelar sem erro; 5 mensagens de falha com visitante intacto; botão travado enquanto entra | `tests/integration/account.test.tsx` (+9) | ✅ |
+| Sem segredo nem Client ID fixo no app; só escopos básicos, sem acesso offline | `tests/unit/noSecrets.test.ts` (+3) | ✅ |
+| TypeScript, lint e testes | `npm run verify` | ✅ 368 testes em 44 suítes |
+| Pacote Android com o Client ID embutido pelo ambiente, sem segredos | `expo export -p android` com valores fictícios (Hermes, 6,7 MB) | ✅ |
+| Projeto nativo gerado com o pacote `io.github.tonyhento.verbum`, sem Google Services/Firebase e sem permissão nova | `expo prebuild -p android` numa cópia (não versionada) | ✅ |
+| `eas.json` (development e preview, APK) válido | `@expo/eas-json` do eas-cli 27.11.0 | ✅ |
+| Compilação do APK (Gradle) | EAS Build, no PC do responsável | ⏳ Pendente |
+| Google Cloud (consentimento, clientes Web e Android com SHA-1) e provider Google no Supabase | Responsável pelo produto | ⏳ Pendente |
+| Login real com conta Google, restauração, saída e isolamento no aparelho | **Aparelho físico** (T-GOOGLE) | ⏳ Pendente |
+
+Dependências adicionadas (via `npx expo install`, justificadas em D-062 e D-064):
+
+- `@react-native-google-signin/google-signin` 17.0.0;
+- `expo-dev-client` ~58.0.22.
+
+Novos arquivos e ajustes:
+
+- `app/eas.json` e o script `npm run start:dev`;
+- `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` no `.env.example`;
+- o `npm run check:cloud` agora confere o Client ID e se o provider Google está ligado.
+
 #### Navegação em 3 abas (D-058, 30/11/2026)
 
 A pedido do responsável, a navegação passou de 5 para 3 abas: Início, Bíblia e Perfil. Diário, Caminhada e Explorar são abertos pelo Perfil. A proposta foi mostrada em imagem e aprovada antes do código.
@@ -363,7 +392,7 @@ A pedido do responsável, o Diário deixou de pedir e de mostrar categoria, e pe
 | Explorar / Jornadas / Planos | Implementado | Etapa 4; aguarda T-EXP |
 | Caminhada | Implementado | Etapa 5; aguarda T-JRN |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
-| Login (Google, e-mail com código) | Parcial | 6.2: tela, sessão e visitante prontos; login real na 6.3 (Google) e 6.4 (e-mail); Apple fora da v1.0 (D-053) |
+| Login (Google, e-mail com código) | Parcial | 6.2: tela, sessão e visitante prontos. 6.3: Google implementado e testado automaticamente, aguardando configuração externa e teste com conta real (T-GOOGLE). E-mail na 6.4. Apple fora da v1.0 (D-053) |
 | Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos; migrações aplicadas e RLS validada no projeto `verbum-dev` (30/11/2026); motor na 6.6 |
 | Exclusão de conta | Pendente | Etapa 6.7 (Edge Function no `verbum-dev`) |
 | Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
@@ -443,3 +472,5 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 30/11/2026 | Explorar simplificado (D-059) | Só salvos, 4 categorias e destaque; busca e seções de lista removidas; botão sem corte de texto no Android | `npm run verify`: 322 testes em 42 suítes; captura no Chrome; ⏳ conferir o botão no aparelho |
 | 30/11/2026 | Ovelha animada (D-060) | Componente `Mascot` (7 poses vetoriais, ciclo leve, pulinho ao toque, respeita "Reduzir movimento"); em uso no Diário vazio, na busca sem resultado e nos guardados vazios; `npm run build:mascot` | `npm run verify`: 335 testes em 43 suítes; `expo export` Android; captura no Chrome; ⏳ T-MASC no aparelho |
 | 30/11/2026 | Diário sem categorias e sem busca (D-061) | Editor sem escolha de categoria; lista sem filtros nem busca; cartão, registro e histórico da Caminhada sem nome de categoria; coluna `category` preservada | `npm run verify`: 335 testes em 43 suítes; captura no Chrome; ⏳ T-JRN no aparelho |
+| 01/12/2026 | Registro no Git | Ovelha (D-060) e Diário sem categorias (D-061) estavam fora do Git: registrados em commit próprio; linhas desatualizadas da 6.1 corrigidas | `git status` limpo, exceto `proposta-navegacao-3-abas.png` na raiz (sobra solta, não versionada) |
+| 01/12/2026 | 6.3 — Google Authentication (preparação) | Seleção nativa + `signInWithIdToken`, reaproveitando a sessão da 6.2 (D-062); pacote proposto (D-063); EAS development/preview APK (D-064); guia Google Cloud + Supabase; roteiro T-GOOGLE | `npm run verify`: 368 testes em 44 suítes; `expo export` Android; ⏳ configuração externa e T-GOOGLE |

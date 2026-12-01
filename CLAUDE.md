@@ -23,7 +23,7 @@ Visão completa: [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md).
 
 ## Stack (aprovada — D-001, D-009, D-013, D-021)
 
-Expo SDK 58 (React Native 0.88, React 19.3) · TypeScript estrito · Expo Router (rotas em `app/src/app/`) · expo-sqlite (Bíblia somente leitura + banco do usuário) · Zustand · Lucide React Native · expo-font com Source Serif 4. Supabase entra só na etapa de autenticação/sincronização.
+Expo SDK 58 (React Native 0.88, React 19.3) · TypeScript estrito · Expo Router (rotas em `app/src/app/`) · expo-sqlite (Bíblia somente leitura + banco do usuário) · Zustand · Lucide React Native · expo-font com Source Serif 4. Etapa 6: Supabase (`@supabase/supabase-js`), expo-secure-store, `@react-native-google-signin/google-signin` e expo-dev-client (builds EAS, D-064).
 
 Detalhes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) e [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md).
 
@@ -62,7 +62,7 @@ Estrutura completa e regras de camadas: [docs/ARCHITECTURE.md §3](docs/ARCHITEC
 - **Testes de integração:** use `until()` (tests/helpers) para esperar o banco; nunca `waitFor(async …)`.
 - **Transações:** use `exclusive(db, …)` (`app/src/database/exclusive.ts`), nunca `db.withExclusiveTransactionAsync` direto nos repositórios.
 - **Explorar:** catálogo em `src/content/explore.json` e `plan-biblia-em-um-ano.json` (`npm run build:explore`); progresso só em `content_*` via `createContentRepository`. Não invente jornadas, estudos, objetivos ou orações.
-- **Nuvem (Etapa 6):** o app só conhece `EXPO_PUBLIC_SUPABASE_URL` e a publishable key (via `.env.local`, nunca versionado). Jamais coloque secret key, service_role, senha do banco ou segredo OAuth no app ou em arquivos versionados. Toda tabela local nova precisa ser classificada em `app/src/cloud/entities.ts`; toda tabela remota nova entra em `supabase/migrations/` (nunca editar migração já aplicada), na lista `personal_tables` (RLS + permissões) e em `database.types.ts`, e os testes `supabase/rls-tests/run-local-postgres.sh` e `npm test` precisam passar. Mensagens de erro do servidor nunca vão para logs (`describeCloudError`). Nada específico do iOS ou da Apple (D-053). Sessão: só pelo `createSessionManager` (`cloud/session.ts`) e pelo `useAuthStore`; tokens só no armazenamento seguro, nunca em log, SQLite ou Zustand. Uma forma de entrar só é ligada em `features/account/methods.ts` quando estiver configurada e testada de verdade.
+- **Nuvem (Etapa 6):** o app só conhece `EXPO_PUBLIC_SUPABASE_URL` e a publishable key (via `.env.local`, nunca versionado). Jamais coloque secret key, service_role, senha do banco ou segredo OAuth no app ou em arquivos versionados. Toda tabela local nova precisa ser classificada em `app/src/cloud/entities.ts`; toda tabela remota nova entra em `supabase/migrations/` (nunca editar migração já aplicada), na lista `personal_tables` (RLS + permissões) e em `database.types.ts`, e os testes `supabase/rls-tests/run-local-postgres.sh` e `npm test` precisam passar. Mensagens de erro do servidor nunca vão para logs (`describeCloudError`). Nada específico do iOS ou da Apple (D-053). Sessão: só pelo `createSessionManager` (`cloud/session.ts`) e pelo `useAuthStore`; tokens só no armazenamento seguro, nunca em log, SQLite ou Zustand. Uma forma de entrar só é ligada em `features/account/methods.ts` quando estiver configurada e testada de verdade. **Google (D-062):** só pelo `createGoogleSignIn` (`cloud/googleSignIn.ts`), com ID token entregue ao `signInWithIdToken` e sessão passada ao `completeSignIn`; o app só conhece `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (o segredo `GOCSPX-…` fica só no painel do Supabase); só escopos básicos, sem `offlineAccess`; nunca ligar "Skip nonce check" nem desativar verificação de token; não adicionar o config plugin do Google nem Firebase ao `app.json`. **Builds (D-064):** EAS, perfis `development` e `preview` em `app/eas.json`; variáveis `EXPO_PUBLIC_*` cadastradas no EAS (nunca `secret`); o login nativo não roda no Expo Go.
 - **Ovelha (D-060):** só em estados vazios e onboarding, via `<EmptyState mascot="…">`. Camadas em `app/assets/mascot/`; depois de editar, rode `npm run build:mascot` (nunca edite `layers.ts` à mão). Animações em `src/components/mascot/poses.ts`; o componente respeita "Reduzir movimento". Pose nova ou uso novo só com aprovação.
 - **Navegação (D-058):** 3 abas — Início, Bíblia, Perfil. Diário, Caminhada e Explorar são telas da pilha (`src/app/diario.tsx`, `caminhada.tsx`, `explorar.tsx`) abertas pelo Perfil; não volte a criar abas para elas sem decisão nova.
 - **Acessibilidade:** alvos de toque ≥ 44 pt, rótulos de acessibilidade em todo controle, suporte a tamanho de fonte do sistema, contraste AA.
@@ -85,6 +85,7 @@ Estrutura completa e regras de camadas: [docs/ARCHITECTURE.md §3](docs/ARCHITEC
 
 ```
 npm run start:go     # servidor para o Expo Go
+npm run start:dev    # servidor para o build de desenvolvimento (login Google)
 npm run verify       # typecheck + lint + testes — obrigatório antes de concluir qualquer tarefa
 npm run typecheck
 npm run lint
