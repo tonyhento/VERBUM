@@ -99,37 +99,21 @@ describe('fluxo do devocional (3.3–3.5)', () => {
     expect(await stepHeader('Leitura')).toBeTruthy();
   });
 
-  it('Reflexão e Oração opcionais no Diário, sem duplicar; conclusão atualiza a Home', async () => {
+  it('Reflexão e Oração só para ler, sem campo de escrita; conclusão atualiza a Home', async () => {
     const router = await renderRouter(appDir, {
       initialUrl: `/devocional/${today}?etapa=reflection`,
     });
     expect(await stepHeader('Reflexão')).toBeTruthy();
     expect(screen.getByText(dev.reflection)).toBeTruthy();
-
-    const reflection = screen.getByLabelText('O que ficou com você? (opcional)');
-    await fireEvent.changeText(reflection, 'Descansar nele.');
-    await fireEvent.press(screen.getByRole('button', { name: 'Salvar no Diário' }));
-    expect(await screen.findByText('Salvo no Diário')).toBeTruthy();
-    await fireEvent.changeText(reflection, 'Descansar nele, hoje.');
-    await fireEvent.press(screen.getByRole('button', { name: 'Atualizar no Diário' }));
-    await until(
-      () =>
-        query<{ body: string }>(
-          "SELECT body FROM journal_entries WHERE source = 'devotional' AND kind = 'reflection'",
-        ),
-      (r) => r?.body === 'Descansar nele, hoje.',
-    );
+    expect(screen.queryByLabelText('O que ficou com você? (opcional)')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Salvar no Diário' })).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Continuar para Oração' }));
     expect(await stepHeader('Oração')).toBeTruthy();
     // Sem oração revisada (D-020): só o convite à oração pessoal.
     expect(screen.getByRole('header', { name: 'Um momento de oração pessoal' })).toBeTruthy();
-    await fireEvent.changeText(
-      screen.getByLabelText('Registrar uma oração no Diário (opcional)'),
-      'Obrigado, Senhor.',
-    );
-    await fireEvent.press(screen.getByRole('button', { name: 'Salvar oração no Diário' }));
-    expect(await screen.findByText('Salvo no Diário')).toBeTruthy();
+    expect(screen.queryByLabelText('Registrar uma oração no Diário (opcional)')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Salvar oração no Diário' })).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Concluir meu momento' }));
     expect(
@@ -138,24 +122,18 @@ describe('fluxo do devocional (3.3–3.5)', () => {
 
     const counts = await until(
       () =>
-        query<{ entries: number; refs: number; done: number }>(
+        query<{ entries: number; done: number }>(
           `SELECT (SELECT count(*) FROM journal_entries WHERE source = 'devotional') AS entries,
-                  (SELECT count(*) FROM journal_entry_refs r JOIN journal_entries e ON e.id = r.entry_id WHERE e.source = 'devotional') AS refs,
                   (SELECT count(*) FROM devotional_sessions WHERE completed_at IS NOT NULL) AS done`,
         ),
       (r) => r?.done === 1,
     );
-    expect(counts).toEqual({ entries: 2, refs: 2, done: 1 });
+    expect(counts).toEqual({ entries: 0, done: 1 });
 
     await fireEvent.press(screen.getByRole('button', { name: 'Voltar ao início' }));
     await waitFor(() => expect(router.getPathname()).toBe('/'));
     expect(await screen.findByRole('button', { name: 'Rever devocional' })).toBeTruthy();
     expect(screen.getByLabelText('Devocional de hoje, concluído')).toBeTruthy();
-
-    // O Diário (aberto pelo Perfil) mostra a origem de cada registro.
-    await fireEvent.press(screen.getByRole('tab', { name: 'Perfil' }));
-    await fireEvent.press(await screen.findByRole('button', { name: /^Diário,/ }));
-    expect(await screen.findAllByText(/Devocional “/)).toHaveLength(2);
   });
 
   it('rever um dia concluído não duplica nem desfaz a conclusão', async () => {
@@ -169,7 +147,7 @@ describe('fluxo do devocional (3.3–3.5)', () => {
       await fireEvent.press(screen.getByRole('button', { name: `Continuar para ${next}` }));
       expect(await stepHeader(next)).toBeTruthy();
     }
-    expect(screen.getByRole('button', { name: 'Salvar oração no Diário' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Salvar oração no Diário' })).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Encerrar' }));
     expect(
       await screen.findByRole('header', { name: 'Seu momento de hoje está guardado' }),

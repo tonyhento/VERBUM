@@ -12,7 +12,6 @@ import type { ChapterAnnotations } from '@/types/userData';
 
 import { type Devotional } from '../content';
 import { CoverImage } from './CoverImage';
-import { JournalNoteBox } from './JournalNoteBox';
 
 const Eyebrow = ({ children }: { children: ReactNode }) => (
   <AppText variant="eyebrow" color="textSecondary">
@@ -21,7 +20,13 @@ const Eyebrow = ({ children }: { children: ReactNode }) => (
 );
 
 /** Etapa 1 — Palavra: capa, título, versículo central (do SQLite) e introdução, se houver. */
-export function WordStep({ devotional, verseText }: { devotional: Devotional; verseText: string | null }) {
+export function WordStep({
+  devotional,
+  verseText,
+}: {
+  devotional: Devotional;
+  verseText: string | null;
+}) {
   const { radii, spacing } = useTheme();
   return (
     <View style={{ gap: spacing.lg }}>
@@ -85,12 +90,8 @@ export function ReadingStep(props: {
   );
 }
 
-/** Etapa 3 — Reflexão: texto existente, pergunta (se houver) e registro opcional no Diário. */
-export function ReflectionStep(props: {
-  devotional: Devotional;
-  saved: string | null;
-  onSave: (body: string) => Promise<void>;
-}) {
+/** Etapa 3 — Reflexão: texto existente e pergunta (se houver), só para ler e meditar. */
+export function ReflectionStep(props: { devotional: Devotional }) {
   const { spacing } = useTheme();
   return (
     <View style={{ gap: spacing.lg }}>
@@ -99,13 +100,6 @@ export function ReflectionStep(props: {
       {props.devotional.reflectionQuestion ? (
         <AppText variant="bodyStrong">{props.devotional.reflectionQuestion}</AppText>
       ) : null}
-      <JournalNoteBox
-        label="O que ficou com você? (opcional)"
-        placeholder="Escreva, se quiser. Você pode continuar sem escrever."
-        saveLabel="Salvar no Diário"
-        saved={props.saved}
-        onSave={props.onSave}
-      />
     </View>
   );
 }
@@ -115,11 +109,7 @@ export function ReflectionStep(props: {
  * um convite à oração pessoal; quando `prayer` existir nos dados, ela aparece
  * aqui sem mudar o fluxo.
  */
-export function PrayerStep(props: {
-  devotional: Devotional;
-  saved: string | null;
-  onSave: (body: string) => Promise<void>;
-}) {
+export function PrayerStep(props: { devotional: Devotional }) {
   const { colors, spacing } = useTheme();
   return (
     <View style={{ gap: spacing.lg }}>
@@ -135,23 +125,22 @@ export function PrayerStep(props: {
             Um momento de oração pessoal
           </AppText>
           <AppText>
-            Fale com Deus com suas próprias palavras, sobre o que leu e o que está vivendo. Fique o tempo que precisar.
+            Fale com Deus com suas próprias palavras, sobre o que leu e o que está vivendo. Fique o
+            tempo que precisar.
           </AppText>
         </View>
       )}
-      <JournalNoteBox
-        label="Registrar uma oração no Diário (opcional)"
-        placeholder="Escreva sua oração, se quiser guardá-la."
-        saveLabel="Salvar oração no Diário"
-        saved={props.saved}
-        onSave={props.onSave}
-      />
     </View>
   );
 }
 
 /** Encerramento: breve, sem pontos, rankings ou confetes. */
-export function CompletionView(props: { title: string; homeLabel: string; onHome: () => void; onReview: () => void }) {
+export function CompletionView(props: {
+  title: string;
+  homeLabel: string;
+  onHome: () => void;
+  onReview: () => void;
+}) {
   const { colors, spacing } = useTheme();
   return (
     <View style={{ gap: spacing.lg, alignItems: 'center', paddingTop: spacing.xxl }}>

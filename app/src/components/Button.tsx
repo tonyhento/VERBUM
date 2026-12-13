@@ -55,9 +55,15 @@ export function Button({
         style,
       ]}
     >
-      {/* textBreakStrategy "simple": no Android, a estratégia padrão às vezes mede o
-          texto em negrito mais estreito do que é e corta a última palavra. */}
-      <AppText variant="button" color={text} style={styles.label} textBreakStrategy="simple">
+      {/* No Android, o texto em negrito às vezes é medido mais estreito do que é
+          desenhado e a última palavra pula de linha ("Começar / jornada"). Com
+          largura total, o rótulo ocupa toda a largura do botão em vez da medida. */}
+      <AppText
+        variant="button"
+        color={text}
+        style={[styles.label, fullWidth && styles.labelFull]}
+        textBreakStrategy="simple"
+      >
         {label}
       </AppText>
     </Pressable>
@@ -65,7 +71,10 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
-  base: { alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
+  // Coluna (não linha): no Android, texto com flexShrink dentro de uma linha às vezes
+  // era medido na largura mínima e quebrava uma palavra por linha.
+  base: { alignItems: 'center', justifyContent: 'center' },
   fullWidth: { alignSelf: 'stretch' },
-  label: { textAlign: 'center', flexShrink: 1 },
+  label: { textAlign: 'center', maxWidth: '100%' },
+  labelFull: { alignSelf: 'stretch' },
 });

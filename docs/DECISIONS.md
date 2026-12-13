@@ -367,6 +367,9 @@ O responsável encontrou "por interesse por interesse" em Judas 1:11 e pediu a r
 - **Como:** `app/scripts/data/errata-verbum-2026-12.json`. O protótipo continua sem edição; `npm run build:bible` aplica cada correção (o trecho "antes" precisa existir uma única vez no versículo, senão a geração falha — verificação V13) e grava em `text_changes`. O app troca o banco no aparelho sozinho, porque o identificador do build mudou. Grifos, favoritos e anotações guardam só a referência e continuam valendo.
 - **Proteção:** `tests/data/bibleDatabase.test.ts` falha se voltar a existir palavra repetida por engano (com uma lista das repetições legítimas do português).
 
+### D-069 · Devocional sem campo de escrita em Reflexão e Oração · **Aprovada (responsável pelo produto)** · 13/12/2026
+As etapas Reflexão e Oração do devocional (do dia e da biblioteca) ficam só para ler e meditar: saem os campos "O que ficou com você?" e "Registrar uma oração no Diário". Registros já salvos no Diário continuam lá. As etapas das jornadas e estudos mantêm o campo de resposta. No mesmo ajuste, o `Button` passou a empilhar o rótulo em coluna: no Android, "Começar jornada" quebrava uma palavra por linha.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

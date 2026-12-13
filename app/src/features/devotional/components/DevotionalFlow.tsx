@@ -12,7 +12,15 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AppText, Button, EmptyState, ErrorState, IconButton, LoadingState, ProgressBar } from '@/components';
+import {
+  AppText,
+  Button,
+  EmptyState,
+  ErrorState,
+  IconButton,
+  LoadingState,
+  ProgressBar,
+} from '@/components';
 import { readerHref } from '@/features/bible/navigation';
 import { useReaderAppearance } from '@/features/bible/useReaderAppearance';
 import { useVerseActions } from '@/features/bible/useVerseActions';
@@ -44,7 +52,8 @@ import { useUserDataStore } from '@/state/userDataStore';
 import { useTheme } from '@/theme';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const isRealDate = (d: string) => DATE.test(d) && new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) === d;
+const isRealDate = (d: string) =>
+  DATE.test(d) && new Date(`${d}T12:00:00Z`).toISOString().slice(0, 10) === d;
 
 /**
  * Experiência imersiva do devocional (sem a barra de abas): Palavra, Leitura,
@@ -63,7 +72,6 @@ export function DevotionalFlow({ mode }: { mode: DevotionalFlowMode }) {
   const today = editorialDate();
   const valid =
     mode.kind === 'daily' ? isRealDate(date) && !isFuture(date, today) : !!getDevotional(libraryId);
-  const journalSource = mode.kind === 'daily' ? ('devotional' as const) : ('plan' as const);
   const router = useRouter();
   const repos = useRepositories();
   const bump = useUserDataStore((s) => s.bump);
@@ -91,15 +99,19 @@ export function DevotionalFlow({ mode }: { mode: DevotionalFlowMode }) {
       sourceRef = `devotional:${libraryId}/catalogo`;
     }
     const { reading, reference } = devotional;
-    const [central, verses, annotations, reflection, prayer] = await Promise.all([
+    const [central, verses, annotations] = await Promise.all([
       repos.bible.getVerse(reference),
-      repos.bible.getVerseRange(reading.book, reading.chapter, reading.verseStart, reading.verseEnd),
+      repos.bible.getVerseRange(
+        reading.book,
+        reading.chapter,
+        reading.verseStart,
+        reading.verseEnd,
+      ),
       repos.annotations.getChapter(reading.book, reading.chapter),
-      repos.journal.findBySourceRef(sourceRef, 'reflection', journalSource),
-      repos.journal.findBySourceRef(sourceRef, 'prayer', journalSource),
     ]);
-    const saved = mode.kind === 'library' ? await repos.content.isSaved('devotional', libraryId) : false;
-    return { session, devotional, sourceRef, central, verses, annotations, reflection, prayer, saved };
+    const saved =
+      mode.kind === 'library' ? await repos.content.isSaved('devotional', libraryId) : false;
+    return { session, devotional, sourceRef, central, verses, annotations, saved };
   }, [repos, date, libraryId, valid]);
 
   // Etapa inicial: a etapa salva (retomada) ou Palavra ao revisitar um dia concluído.
@@ -151,24 +163,8 @@ export function DevotionalFlow({ mode }: { mode: DevotionalFlowMode }) {
     reload: data.reload,
   });
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace(mode.kind === 'daily' ? '/' : '/explorar'));
-
-  const saveJournal = (kind: 'reflection' | 'prayer') => async (body: string) => {
-    if (!data.data || !devotional) return;
-    const { reference } = devotional;
-    await repos.journal.upsertFromDevotional({
-      source: journalSource,
-      sourceRef: data.data.sourceRef,
-      kind,
-      body,
-      range: { book: reference.book, chapter: reference.chapter, verseStart: reference.verse, verseEnd: reference.verse },
-      quotedText: data.data.central?.text ?? '',
-    });
-    feedback.success();
-    showToast(kind === 'prayer' ? 'Oração salva no Diário' : 'Reflexão salva no Diário');
-    data.reload();
-    bump();
-  };
+  const leave = () =>
+    router.canGoBack() ? router.back() : router.replace(mode.kind === 'daily' ? '/' : '/explorar');
 
   const complete = async () => {
     if (mode.kind === 'daily') await repos.devotional.complete(date);
@@ -206,12 +202,22 @@ export function DevotionalFlow({ mode }: { mode: DevotionalFlowMode }) {
   const completed = !!data.data?.session.completedAt;
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right', 'bottom']} style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { paddingHorizontal: spacing.sm, minHeight: layout.headerMinHeight }]}>
+    <SafeAreaView
+      edges={['top', 'left', 'right', 'bottom']}
+      style={[styles.root, { backgroundColor: colors.background }]}
+    >
+      <View
+        style={[
+          styles.header,
+          { paddingHorizontal: spacing.sm, minHeight: layout.headerMinHeight },
+        ]}
+      >
         <IconButton icon={X} transparent accessibilityLabel="Sair do devocional" onPress={leave} />
         <View style={[styles.headerCenter, { gap: spacing.xs }]}>
           <AppText variant="caption" color="textSecondary" accessibilityLiveRegion="polite">
-            {finished ? 'Concluído' : `${STEP_LABELS[step]} · ${index + 1} de ${DEVOTIONAL_STEPS.length}`}
+            {finished
+              ? 'Concluído'
+              : `${STEP_LABELS[step]} · ${index + 1} de ${DEVOTIONAL_STEPS.length}`}
           </AppText>
           <View style={styles.progress}>
             <ProgressBar
@@ -248,7 +254,10 @@ export function DevotionalFlow({ mode }: { mode: DevotionalFlowMode }) {
       ) : !data.data || !devotional ? (
         <LoadingState />
       ) : (
-        <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <KeyboardAvoidingView
+          style={styles.root}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
           <ScrollView
             ref={scrollRef}
             keyboardShouldPersistTaps="handled"
@@ -286,17 +295,19 @@ export function DevotionalFlow({ mode }: { mode: DevotionalFlowMode }) {
                   isSelected={verseActions.isSelected}
                   onVersePress={verseActions.onVersePress}
                   onOpenChapter={() =>
-                    router.push(readerHref(devotional.reading.book, devotional.reading.chapter, devotional.reference.verse))
+                    router.push(
+                      readerHref(
+                        devotional.reading.book,
+                        devotional.reading.chapter,
+                        devotional.reference.verse,
+                      ),
+                    )
                   }
                 />
               ) : step === 'reflection' ? (
-                <ReflectionStep
-                  devotional={devotional}
-                  saved={data.data.reflection?.body ?? null}
-                  onSave={saveJournal('reflection')}
-                />
+                <ReflectionStep devotional={devotional} />
               ) : (
-                <PrayerStep devotional={devotional} saved={data.data.prayer?.body ?? null} onSave={saveJournal('prayer')} />
+                <PrayerStep devotional={devotional} />
               )}
             </Animated.View>
 
