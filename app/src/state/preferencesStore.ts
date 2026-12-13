@@ -1,5 +1,13 @@
 import { create } from 'zustand';
 
+import {
+  parseReminder,
+  REMINDER_DEFAULTS,
+  REMINDER_SETTING_KEY,
+  serializeReminder,
+  type ReminderKind,
+  type ReminderSetting,
+} from '@/features/reminders/reminders';
 import { GUEST_OWNER_ID } from '@/repositories/ownerRepository';
 import type {
   OwnerSettingsRepository,
@@ -14,19 +22,20 @@ import {
 } from '@/theme';
 import type { Preferences } from '@/types/settings';
 
-/** Tema claro por padrão: interface prioritariamente clara; o escuro é proposta (D-010). */
+/** Tema claro por padrão para novos usuários; escuro e automático em Configurações (D-010). */
 export const DEFAULT_PREFERENCES: Preferences = {
   displayName: '',
   themePreference: 'light',
   readerFontSize: readerFontSize.default,
   readerLineHeight: 'regular',
   readerFontFamily: 'serif',
+  reminders: REMINDER_DEFAULTS,
 };
 
 const DISPLAY_NAME_LIMIT = 30;
 
 interface PreferencesRepositories {
-  /** Configurações do aparelho: tema. */
+  /** Configurações do aparelho: tema e lembretes. */
   device: SettingsRepository;
   /** Preferências da identidade ativa: nome e tamanho da fonte. */
   owner: OwnerSettingsRepository;
@@ -42,6 +51,8 @@ interface PreferencesState extends Preferences {
   setReaderFontSize: (size: number) => Promise<void>;
   setReaderLineHeight: (value: ReaderLineHeight) => Promise<void>;
   setReaderFontFamily: (value: ReaderFontFamily) => Promise<void>;
+  /** Só grava a escolha; o agendamento é feito por `services/reminders`. */
+  setReminder: (kind: ReminderKind, setting: ReminderSetting) => Promise<void>;
 }
 
 function parseTheme(value: string | undefined): ThemePreference {
@@ -86,6 +97,10 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
         : readerFontSize.default,
       readerLineHeight: parseLineHeight(owner.readerLineHeight),
       readerFontFamily: parseFontFamily(owner.readerFontFamily),
+      reminders: {
+        reading: parseReminder(device[REMINDER_SETTING_KEY.reading], 'reading'),
+        devotional: parseReminder(device[REMINDER_SETTING_KEY.devotional], 'devotional'),
+      },
     });
   },
 
@@ -114,5 +129,10 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
   async setReaderFontFamily(readerFontFamily) {
     set({ readerFontFamily });
     await get().repositories?.owner.set('readerFontFamily', readerFontFamily);
+  },
+
+  async setReminder(kind, setting) {
+    set({ reminders: { ...get().reminders, [kind]: setting } });
+    await get().repositories?.device.set(REMINDER_SETTING_KEY[kind], serializeReminder(setting));
   },
 }));

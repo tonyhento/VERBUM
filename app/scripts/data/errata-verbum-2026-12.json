@@ -1,0 +1,566 @@
+{
+  "translation": "BLIVRE-2018",
+  "decision": "D-068",
+  "description": "Correções do VERBUM aplicadas na geração do banco (npm run build:bible) sobre o texto do protótipo, que não é editado. Cada 'antes' precisa aparecer exatamente uma vez no versículo; senão a geração falha. Encontradas em 12/12/2026 por varredura de palavras repetidas, ortografia e pontuação em todos os 31.102 versículos, e conferidas uma a uma.",
+  "review": "Os itens da categoria 'Reconstrução (revisar)' completam ou corrigem trechos com erro evidente e precisam de revisão humana antes da publicação, como os da errata de 2026 (D-018).",
+  "changes": [
+    {
+      "ref": "JUD.1.11",
+      "before": "por interesse por [interesse de] lucro",
+      "after": "por [interesse de] lucro",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "JDG.6.34",
+      "before": "tocou a a trombeta",
+      "after": "tocou a trombeta",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "JOB.2.1",
+      "before": "e e Satanás",
+      "after": "e Satanás",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "ISA.8.5",
+      "before": "continuou a a falar",
+      "after": "continuou a falar",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "ISA.53.12",
+      "before": "e e com os poderosos",
+      "after": "e com os poderosos",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "EZK.8.4",
+      "before": "que a a glória",
+      "after": "que a glória",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "EPH.5.13",
+      "before": "o que se se torna",
+      "after": "o que se torna",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "REV.21.1",
+      "before": "e e [já] não havia",
+      "after": "e [já] não havia",
+      "category": "Palavra repetida"
+    },
+    {
+      "ref": "GEN.3.20",
+      "before": "viventess",
+      "after": "viventes",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "MAT.7.17",
+      "before": "a arvore má",
+      "after": "a árvore má",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JER.47.3",
+      "before": "caruagens",
+      "after": "carruagens",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "REV.6.5",
+      "before": "terceiro celo",
+      "after": "terceiro selo",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "REV.2.24",
+      "before": "dourina",
+      "after": "doutrina",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JOB.15.30",
+      "before": "desparecerá",
+      "after": "desaparecerá",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "EZK.35.13",
+      "before": "engradecestes",
+      "after": "engrandecestes",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "1CH.5.20",
+      "before": "enregues",
+      "after": "entregues",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "GEN.49.8",
+      "before": "esterá",
+      "after": "estará",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "NEH.11.20",
+      "before": "estevem",
+      "after": "estavam",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JOB.17.1",
+      "before": "etá",
+      "after": "está",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "DAN.11.38",
+      "before": "horará",
+      "after": "honrará",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "ACT.7.50",
+      "before": "minhão mão",
+      "after": "minha mão",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "HOS.1.2",
+      "before": "munto",
+      "after": "muito",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "2CH.6.20",
+      "before": "oigas",
+      "after": "ouças",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "1CH.24.15",
+      "before": "décima outiva",
+      "after": "décima oitava",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JER.23.33",
+      "before": "peguntar",
+      "after": "perguntar",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "2SA.11.3",
+      "before": "preguntar",
+      "after": "perguntar",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "DEU.13.14",
+      "before": "preguntarás",
+      "after": "perguntarás",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "HEB.13.3",
+      "before": "prisoneiros",
+      "after": "prisioneiros",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "ISA.66.3",
+      "before": "proco",
+      "after": "porco",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JER.36.10",
+      "before": "pático",
+      "after": "pátio",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "PRO.16.22",
+      "before": "para queles",
+      "after": "para aqueles",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "HEB.12.5",
+      "before": "reprendido",
+      "after": "repreendido",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "MRK.9.3",
+      "before": "resplandescentes",
+      "after": "resplandecentes",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "EXO.34.30",
+      "before": "resplandescente",
+      "after": "resplandecente",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "REV.6.15",
+      "before": "rigos",
+      "after": "ricos",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "1SA.23.13",
+      "before": "sairam",
+      "after": "saíram",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "PSA.34.18",
+      "before": "sava",
+      "after": "salva",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "MAT.18.33",
+      "before": "sevo",
+      "after": "servo",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JOB.20.16",
+      "before": "subará",
+      "after": "sugará",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "ACT.16.29",
+      "before": "termendo",
+      "after": "tremendo",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "ACT.10.31",
+      "before": "tura oração",
+      "after": "tua oração",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "EZK.17.23",
+      "before": "se tronará",
+      "after": "se tornará",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "LEV.22.22",
+      "before": "impingens",
+      "after": "impigens",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JOB.34.25",
+      "before": "trastorna",
+      "after": "transtorna",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "EXO.23.2",
+      "before": "litigio",
+      "after": "litígio",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "LEV.13.38",
+      "before": "tiver machas, machas brancas",
+      "after": "tiver manchas, manchas brancas",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "LEV.13.39",
+      "before": "parecerem machas",
+      "after": "parecerem manchas",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "HEB.12.17",
+      "before": "benção",
+      "after": "bênção",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "1KI.22.11",
+      "before": "aos siros",
+      "after": "aos sírios",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "GEN.26.29",
+      "before": "tocamos, y como",
+      "after": "tocamos, e como",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "PSA.119.71",
+      "before": "bom pra mim",
+      "after": "bom para mim",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "JER.6.11",
+      "before": "cheio dá fúria",
+      "after": "cheio da fúria",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "EXO.21.12",
+      "before": "ferir á alguém",
+      "after": "ferir a alguém",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "RUT.2.8",
+      "before": "disse á Rute",
+      "after": "disse a Rute",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "REV.10.4",
+      "before": "a pondo de",
+      "after": "a ponto de",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "AMO.9.3",
+      "before": "mandia",
+      "after": "mandaria",
+      "category": "Ortografia"
+    },
+    {
+      "ref": "EZK.46.3",
+      "before": "luas novas,.",
+      "after": "luas novas.",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "MRK.11.8",
+      "before": "caminho..",
+      "after": "caminho.",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "GEN.22.7",
+      "before": "Meu pai. e ele",
+      "after": "Meu pai. E ele",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "NUM.19.18",
+      "before": "hissopo. e o molhará",
+      "after": "hissopo, e o molhará",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "2CH.20.15",
+      "before": "rei Josafá. o SENHOR",
+      "after": "rei Josafá. O SENHOR",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JHN.8.57",
+      "before": "pois. os Judeus",
+      "after": "pois, os Judeus",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JOB.38.4",
+      "before": "Declara- [me]",
+      "after": "Declara-[me]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JHN.13.4",
+      "before": "envolveu- [a]",
+      "after": "envolveu-[a]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JHN.14.27",
+      "before": "dá- [la]",
+      "after": "dá-[la]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.5.10",
+      "before": "levando- [a]",
+      "after": "levando-[a]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ECC.8.17",
+      "before": "compreendê [-la]",
+      "after": "compreendê[-la]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ISA.42.21",
+      "before": "fazê [-la]",
+      "after": "fazê[-la]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JER.6.11",
+      "before": "retê [-la]",
+      "after": "retê[-la]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "MAT.21.7",
+      "before": "fizeram [-no]",
+      "after": "fizeram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "MRK.15.1",
+      "before": "levaram [-no]",
+      "after": "levaram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "LUK.19.27",
+      "before": "trazei [- os]",
+      "after": "trazei[-os]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "LUK.20.10",
+      "before": "mandaram [-no]",
+      "after": "mandaram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JHN.4.24",
+      "before": "adorá [-lo]",
+      "after": "adorá[-lo]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JHN.19.16",
+      "before": "levaram [-no]",
+      "after": "levaram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.7.9",
+      "before": "venderam [-no]",
+      "after": "venderam[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.13.27",
+      "before": "condenarem [-no]",
+      "after": "condenarem[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.13.29",
+      "before": "puseram [-no]",
+      "after": "puseram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.14.19",
+      "before": "arrastaram [-no]",
+      "after": "arrastaram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.17.19",
+      "before": "trouxeram [-no]",
+      "after": "trouxeram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.18.17",
+      "before": "feriram [-no]",
+      "after": "feriram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.23.24",
+      "before": "levem [-no]",
+      "after": "levem[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.24.2",
+      "before": "acusá [-lo]",
+      "after": "acusá[-lo]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "ACT.27.40",
+      "before": "deixaram [-no]",
+      "after": "deixaram[-no]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "REV.10.4",
+      "before": "escrevê [-las]",
+      "after": "escrevê[-las]",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "JOB.10.3",
+      "before": "[Parece] -te",
+      "after": "[Parece]-te",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "PSA.139.6",
+      "before": "[alcançá] -lo",
+      "after": "[alcançá]-lo",
+      "category": "Pontuação e espaçamento"
+    },
+    {
+      "ref": "NUM.16.33",
+      "before": "ao Xeol, a a terra",
+      "after": "ao Xeol, e a terra",
+      "category": "Reconstrução (revisar)"
+    },
+    {
+      "ref": "PSA.17.7",
+      "before": "daqueles se se levantam",
+      "after": "daqueles que se levantam",
+      "category": "Reconstrução (revisar)"
+    },
+    {
+      "ref": "JOS.6.13",
+      "before": "andando e tocando l",
+      "after": "andando e tocando trombetas.",
+      "category": "Reconstrução (revisar)"
+    },
+    {
+      "ref": "2SA.16.2",
+      "before": "em que s;",
+      "after": "em que montem;",
+      "category": "Reconstrução (revisar)"
+    },
+    {
+      "ref": "JER.49.5",
+      "before": "o Senhor o SENHOR dos exércitos",
+      "after": "o Senhor DEUS dos exércitos",
+      "category": "Reconstrução (revisar)"
+    },
+    {
+      "ref": "EZK.29.8",
+      "before": "o Senhor o SENHOR:",
+      "after": "o Senhor DEUS:",
+      "category": "Reconstrução (revisar)"
+    }
+  ]
+}

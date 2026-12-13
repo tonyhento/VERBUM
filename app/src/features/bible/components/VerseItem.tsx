@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { highlightLabels, useTheme, type HighlightColor } from '@/theme';
 
-import { stripEditorialBrackets } from '../verseText';
+import { displayVerseText } from '../verseText';
 
 export interface ReaderAppearance {
   fontSize: number;
@@ -41,7 +41,7 @@ export const VerseItem = memo(function VerseItem({
   onPress,
 }: VerseItemProps) {
   const { colors, highlights, radii, spacing, text: type } = useTheme();
-  const clean = stripEditorialBrackets(text);
+  const clean = displayVerseText(text);
   const background = highlight
     ? highlights[highlight]
     : selected || flash

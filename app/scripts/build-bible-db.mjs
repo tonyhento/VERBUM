@@ -8,8 +8,10 @@
 // Requer Node.js 22.13+ (módulo node:sqlite).
 //
 // Regras:
-// - O texto bíblico é copiado byte a byte da fonte. Nenhuma correção é feita
-//   aqui; a busca usa uma cópia normalizada apenas no índice FTS.
+// - O texto bíblico é copiado byte a byte da fonte; as únicas mudanças são as
+//   correções registradas em data/errata-verbum-2026-12.json (D-068), aplicadas
+//   uma a uma e gravadas em text_changes. A busca usa uma cópia normalizada
+//   apenas no índice FTS.
 // - Qualquer falha de validação interrompe a geração (código de saída 1).
 //
 // Fonte atual: prototype/dist/bible.js (Bíblia Livre, fev/2018, já com a errata
@@ -28,6 +30,7 @@ const repo = resolve(root, '..');
 const paths = {
   source: resolve(repo, 'prototype/dist/bible.js'),
   errata: resolve(here, 'data/errata-blivre-2018.json'),
+  buildErrata: resolve(here, 'data/errata-verbum-2026-12.json'),
   books: resolve(root, 'src/features/bible/books.json'),
   target: resolve(root, 'assets/db/bible-blivre-2018.db'),
   manifest: resolve(root, 'src/database/bible-db-manifest.json'),
@@ -102,6 +105,8 @@ const raw = readFileSync(paths.source, 'utf8');
 const books = JSON.parse(readFileSync(paths.books, 'utf8'));
 const errataRaw = readFileSync(paths.errata);
 const errata = JSON.parse(errataRaw.toString('utf8'));
+const buildErrataRaw = readFileSync(paths.buildErrata);
+const buildErrata = JSON.parse(buildErrataRaw.toString('utf8'));
 
 const context = {};
 vm.createContext(context);
@@ -238,9 +243,29 @@ check(
     .join('; '),
 );
 
+// Correções do VERBUM aplicadas aqui (D-068): o "antes" tem de aparecer uma única
+// vez no versículo; qualquer outra situação interrompe a geração.
+const verseByRef = new Map(verses.map((v) => [`${v.book}.${v.chapter}.${v.verse}`, v]));
+const buildErrataProblems = [];
+for (const c of buildErrata.changes) {
+  const v = verseByRef.get(c.ref);
+  const count = v ? v.text.split(c.before).length - 1 : 0;
+  if (count !== 1) {
+    buildErrataProblems.push(`${c.ref} (${count}× "${c.before}")`);
+    continue;
+  }
+  v.text = v.text.replace(c.before, () => c.after);
+}
+check(
+  'V13',
+  `Correções do VERBUM (D-068) aplicadas: ${buildErrata.changes.length}`,
+  buildErrataProblems.length === 0,
+  buildErrataProblems.slice(0, 10).join('; '),
+);
+
 // Errata: cada texto "depois" precisa estar no versículo atual.
 const textByRef = new Map(verses.map((v) => [`${v.book}.${v.chapter}.${v.verse}`, v.text]));
-const allChanges = [...errata.previousChanges, ...errata.changes];
+const allChanges = [...errata.previousChanges, ...errata.changes, ...buildErrata.changes];
 const unmatchedErrata = allChanges.filter((c) => !textByRef.get(c.ref)?.includes(c.after));
 check(
   'V12',
@@ -390,9 +415,11 @@ for (const [legacyId, canonical] of Object.entries(LEGACY_PASSAGE_IDS))
 for (const c of errata.previousChanges)
   ins.change.run(c.ref, c.before, c.after, 'VERBUM (anterior)');
 for (const c of errata.changes) ins.change.run(c.ref, c.before, c.after, 'VERBUM errata 2026');
+for (const c of buildErrata.changes)
+  ins.change.run(c.ref, c.before, c.after, `VERBUM D-068 · ${c.category}`);
 
 const sourceSha = sha256(raw);
-const errataSha = sha256(errataRaw);
+const errataSha = sha256(Buffer.concat([errataRaw, buildErrataRaw]));
 const booksSha = sha256(readFileSync(paths.books));
 const buildId = sha256(`${SCHEMA_VERSION}:${sourceSha}:${errataSha}:${booksSha}`).slice(0, 16);
 const meta = {

@@ -170,6 +170,7 @@ npx eas-cli@latest credentials -p android
 
 Escolha o perfil `development` e copie a linha **SHA1 Fingerprint** (formato `AA:BB:…`, 20 pares). Também aparece em expo.dev → projeto → *Credentials* → Android. O perfil `preview` usa a mesma chave, então é o mesmo SHA-1.
 
+- **Duas keystores no EAS (situação do `verbum-dev`, 02/12/2026):** o `credentials` mostrou duas configurações Android — `oMlKPj65ej` (Default, SHA-1 `40:2F:…:81:61`) e `ynd1jK9TMB` (SHA-1 `17:42:…:9E:47`), esta provavelmente de uma primeira tentativa de build. As duas foram cadastradas como clientes Android no Google Cloud. Não apague nenhuma: apagar keystore não tem volta. Se aparecer outra, cadastre o SHA-1 dela também.
 - **SHA-256:** não é necessário para o login com Google. Só seria usado em App Links, que o VERBUM não tem.
 - **Build local (`npx expo run:android`, opcional):** exige Android Studio e assina com a chave de debug, que tem **outro** SHA-1. Se usar, crie um segundo cliente Android no passo 3.5 com o SHA-1 de debug, que aparece com `cd android; .\gradlew signingReport` depois do primeiro `run:android`.
 
@@ -230,6 +231,7 @@ No painel do `verbum-dev`: *Authentication* → *Sign In / Providers* → **Goog
 
 - **Enable Sign in with Google:** ligado.
 - **Client IDs:** o ID do cliente **Web primeiro**, depois o(s) ID(s) Android, separados por vírgula e sem espaços.
+- **Client Secret:** no Google Cloud, abra o cliente Web → *Chaves secretas do cliente* → ícone de copiar. Se não vier completo, use *Adicionar segredo* e desative o antigo.
 - **Client Secret (for OAuth):** o segredo do cliente Web (`GOCSPX-…`). Fica só aqui, no servidor.
 - **Skip nonce check:** **desligado**. O VERBUM não precisa dele (D-062).
 - **Callback URL:** ignore; é do login pelo navegador, que o VERBUM não usa.

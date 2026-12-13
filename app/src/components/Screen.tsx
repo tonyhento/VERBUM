@@ -17,6 +17,11 @@ export interface ScreenProps {
   withTabBar?: boolean;
   /** Fundo da tela: padrão do app ou o linho das telas de boas-vindas (.onboarding). */
   tone?: 'default' | 'onboarding';
+  /**
+   * Barra superior própria (ex.: `TopBar` com voltar e título) no lugar do cabeçalho
+   * da marca. Respeita a área segura do topo.
+   */
+  topBar?: ReactNode;
 }
 
 /** Estrutura padrão de tela: área segura, cabeçalho opcional e rolagem. */
@@ -25,11 +30,12 @@ export function Screen({
   withHeader = true,
   withTabBar = true,
   tone = 'default',
+  topBar,
 }: ScreenProps) {
   const { colors, layout } = useTheme();
   return (
     <SafeAreaView
-      edges={withHeader ? ['top', 'left', 'right'] : ['left', 'right']}
+      edges={withHeader || topBar ? ['top', 'left', 'right'] : ['left', 'right']}
       style={[
         styles.root,
         {
@@ -37,7 +43,7 @@ export function Screen({
         },
       ]}
     >
-      {withHeader && <Header />}
+      {topBar ?? (withHeader && <Header />)}
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"

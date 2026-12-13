@@ -53,8 +53,8 @@ Se o mesmo registro for editado em dois aparelhos antes de sincronizar, manter a
 ### D-009 · Tipografia · **Aprovada** · 28/11/2026
 Source Serif 4 para o texto bíblico e títulos editoriais selecionados; fonte nativa do sistema (SF Pro no iOS, Roboto no Android) para a interface.
 
-### D-010 · Paleta do tema escuro · Proposta
-Valores em DESIGN_SYSTEM.md §2, já centralizados nos tokens, a validar com teste de contraste e revisão visual em aparelho.
+### D-010 · Paleta do tema escuro · **Aprovada (responsável pelo produto)** · 12/12/2026
+Aprovada no briefing das configurações: fundo grafite sem preto absoluto, cartões em cinza-escuro, texto em branco suave e verde como destaque. Valores em DESIGN_SYSTEM.md §2, com contraste AA verificado por teste. O claro continua o padrão; a revisão visual em aparelho segue pendente.
 
 ### D-011 · Cores de grifo · **Substituída por D-031**
 Proposta original: uma cor. O briefing da Etapa 2 pediu cinco cores.
@@ -324,6 +324,48 @@ O login nativo não roda no Expo Go; precisa de um app instalado com o módulo n
 - **Assinatura:** keystore Android gerado e guardado pelo EAS no primeiro build. É o mesmo para os dois perfis (um só SHA-1 a cadastrar). Não fica no Git. Para guardar uma cópia: `eas credentials -p android` → baixar keystore.
 - **Variáveis:** o `.env` fica fora do Git e, por isso, fora do upload do EAS. As variáveis públicas (`EXPO_PUBLIC_*`) são cadastradas nos ambientes `development` e `preview` do EAS (`eas env:set`, visibilidade `plaintext` ou `sensitive`). Nunca `secret`: valores embutidos no app são públicos por natureza.
 - **Dependência adicionada:** `expo-dev-client` ~58.0.22 (`npx expo install`), necessária para o perfil `development`. O Expo Go continua funcionando com `npm run start:go`.
+
+### D-065 · Lumi: ilustrações dos estados vazios, Perfil reorganizado e "Conheça a Lumi" · **Aprovada (responsável pelo produto)** · 11/12/2026
+Aprovada no canvas de design "VERBUM — protótipo da nova identidade", depois de ajustes do responsável.
+
+- **Significado:** o propósito do VERBUM é aproximar as pessoas da Palavra de Deus por meio da tecnologia. Cristo é o Bom Pastor. A Lumi, a ovelhinha do VERBUM, representa o cristão em sua caminhada com Cristo, guiado pela luz da Palavra e cuidado pelo Pastor (Salmos 119:105). A grafia é sempre "Lumi".
+- **Ícone do app:** continua o atual, só com a letra V. O ícone com a Lumi à frente do V foi **descartado**.
+- **Estados vazios (`<EmptyState art="…">`):** quatro artes estáticas em PNG, com a esfera verde-clara já desenhada (sem círculo por trás). Cada uma foi recortada na borda da esfera, para todas aparecerem do mesmo tamanho (160 pt):
+  - Diário: `app/assets/images/lumi/lumi-diario.png` (Lumi com a Bíblia verde junto ao peito) — **associação proposta**, aceita pelo responsável no protótipo;
+  - Favoritos: `lumi-favoritos.png` (Lumi abraçando o coração vermelho) — **confirmada**;
+  - Anotações: `lumi-anotacoes.png` (Lumi escrevendo no caderno) — **associação proposta**, aceita pelo responsável no protótipo;
+  - Grifos: `lumi-grifos.png` (Lumi destacando a Bíblia com o marcador amarelo) — **confirmada**.
+  A ovelha vetorial animada (D-060) continua na busca, nos Salvos e nas poses de reserva.
+- **Diário:** título "Diário" no cabeçalho, ao lado da seta de voltar, como Favoritos, Grifos e Anotações (saem o título grande e a frase de abertura). No lugar de "Toque em + para escrever seu primeiro registro." fica "Toque aqui para escrever" com uma seta tracejada com uma volta apontando para o botão + (`FloatingActionButton hint`). Com rascunho: "Toque aqui para retomar".
+- **Perfil:** cabeçalho com voltar e "Perfil" (`TopBar`), sem a marca V + VERBUM e sem o título grande. Diário, Caminhada e Explorar viram um grupo de lista igual ao das marcações (sem os cartões grandes coloridos). "Guardados" passa a "Suas marcações". Nova seção "Sobre" com "Conheça a Lumi", antes de "Conta e preferências". O voltar do Perfil volta à tela anterior ou, sem histórico, ao Início.
+- **Bíblia:** sai o bloco "Suas marcações"; Favoritos, Grifos e Anotações ficam só no Perfil.
+- **Conheça a Lumi (`/lumi`):** tela opcional da pilha, aberta pelo Perfil → Sobre. Sem aba nova e fora do onboarding; funciona no modo visitante. A ação "Ler Salmos 119:105" abre o leitor em Salmos 119 posicionado no versículo 105, na tradução e no tamanho de fonte escolhidos. A ilustração é a do Diário por enquanto; uma arte própria da Lumi para esta tela ficou para depois.
+- **Tipografia:** a direção do Brand Book cita Lora e Inter; o app mantém Source Serif 4 e a fonte do sistema (D-009). Trocar fontes exige decisão nova.
+
+### D-066 · Salmo 119 sem a letra hebraica no início das estrofes · **Aprovada (responsável pelo produto)** · 11/12/2026
+A Bíblia Livre traz, entre colchetes editoriais, o nome da letra hebraica no início de cada estrofe do Salmo 119 ("[Nun]: Tua palavra é lâmpada…"). O responsável pediu que não apareça.
+
+- **Como:** `displayVerseText` (`features/bible/verseText.ts`) tira só as 22 letras do acróstico no início do versículo e depois os colchetes editoriais. Vale para o leitor, a busca, as citações (Favoritos, Grifos, Anotações, Diário) e o devocional.
+- **Texto preservado:** o banco não muda (D-018). Outros inícios editoriais com dois-pontos, como "[Dizendo]:" e "[Ela]:" no Cântico, continuam aparecendo.
+- **Leitor:** ao abrir um versículo distante (ex.: Salmos 119:105), a lista só aparece depois de posicionada, sem piscar o começo do capítulo ou o rodapé.
+
+### D-067 · Configurações: aparência, leitura, notificações, conta e sobre · **Aprovada (responsável pelo produto)** · 12/12/2026
+Aberta pelo Perfil → Conta e preferências → Configurações. **Organização (ajustada em 12/12/2026 a partir de referências do responsável):** cartão da pessoa no topo e grupos em lista com rótulo discreto — Conta, Preferências (Aparência, Leitura, Notificações) e Sobre (Sobre o VERBUM, Conheça a Lumi). Cada linha mostra o valor atual à direita (ex.: Aparência · Claro) e abre uma tela própria em `src/app/configuracoes/` (`index`, `aparencia`, `leitura`, `notificacoes`, `sobre`). Em Leitura, a fonte é escolhida por cartões "Aa" e há uma prévia real de Salmos 119:105 lida do banco.
+
+- **Aparência:** Claro (padrão), Escuro e Automático. A escolha vale na hora, em todas as telas, e fica na tabela `settings` do aparelho (`themePreference`), como já era. No Automático, o app acompanha a aparência do sistema em tempo real (`useColorScheme`, `userInterfaceStyle: automatic`); nos outros, ignora mudanças do sistema. Não é sincronizada com a conta: é uma preferência do aparelho.
+- **Leitura:** os mesmos controles da folha "Aparência da leitura" do leitor (`ReaderAppearanceControls`), sobre a mesma preferência por identidade (D-036). Nada duplicado.
+- **Notificações:** lembretes locais reais de leitura bíblica e de devocional, cada um ligado ou desligado e com horário (06:00 a 22:00, horários fixos, sem seletor nativo extra). Agendados no próprio aparelho, uma vez por dia; nenhum servidor nem push. Textos sem cobrança (princípio 9). A permissão só é pedida ao ligar um lembrete; se o sistema bloquear, a tela oferece abrir os ajustes do aparelho. Preferência em `settings` (`reminderReading`, `reminderDevotional`, formato `on|07:00`).
+- **Conta:** nome, e-mail e forma de entrar; sair da conta com a mesma confirmação do Perfil (`useSignOutConfirm`). Autenticação inalterada.
+- **Sobre o VERBUM:** versão (de `app.json`), texto bíblico e banco, fonte e ícones, de forma discreta. A política de privacidade não aparece: ainda não há endereço publicado (PER-08).
+- **Dependência adicionada:** `expo-notifications` ~58.1.10 (versão do SDK 58), único jeito de agendar lembretes locais no Android. Plugin no `app.json` com o ícone monocromático e a cor da marca. Como é um módulo nativo, o app instalado só ganha os lembretes num APK novo; no Expo Go, os lembretes locais funcionam no Android.
+
+### D-068 · Revisão do texto bíblico: 93 correções aplicadas na geração do banco · **Aprovada (responsável pelo produto)** · 12/12/2026
+O responsável encontrou "por interesse por interesse" em Judas 1:11 e pediu a revisão de toda a Bíblia.
+
+- **Varredura:** todos os 31.102 versículos, por palavras e expressões repetidas, palavras fora do dicionário, acento trocado, pontuação dupla e espaços junto aos colchetes. Cada achado foi lido no contexto. Relatório completo: `docs/reports/revisao-texto-biblico-2026-12.md`.
+- **Resultado:** 93 correções em 91 versículos — 8 palavras repetidas, 48 de ortografia, 31 de pontuação e espaçamento, e 6 reconstruções de trechos com erro evidente (Nm 16:33, Sl 17:7, Js 6:13, 2Sm 16:2, Jr 49:5, Ez 29:8), que pedem revisão humana antes da publicação.
+- **Como:** `app/scripts/data/errata-verbum-2026-12.json`. O protótipo continua sem edição; `npm run build:bible` aplica cada correção (o trecho "antes" precisa existir uma única vez no versículo, senão a geração falha — verificação V13) e grava em `text_changes`. O app troca o banco no aparelho sozinho, porque o identificador do build mudou. Grifos, favoritos e anotações guardam só a referência e continuam valendo.
+- **Proteção:** `tests/data/bibleDatabase.test.ts` falha se voltar a existir palavra repetida por engano (com uma lista das repetições legítimas do português).
 
 ## Rejeitadas / substituídas
 

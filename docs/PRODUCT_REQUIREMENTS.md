@@ -121,9 +121,9 @@ Catálogo editorial final: pendente (ver CONTENT_AND_LICENSING.md).
 | ID | Requisito | Prioridade | Protótipo |
 | --- | --- | --- | --- |
 | PER-01 | Informações da conta e edição do nome | P0 | Real |
-| PER-02 | Preferências de leitura | P1 | Parcial |
-| PER-03 | Tema claro/escuro/sistema | P0 | Ausente |
-| PER-04 | Notificações (lembrete diário local) | P1 | Ausente |
+| PER-02 | Preferências de leitura | P1 | Real |
+| PER-03 | Tema claro/escuro/sistema | P0 | Real |
+| PER-04 | Notificações (lembrete diário local) | P1 | Real |
 | PER-05 | Preferências de sincronização | P1 | Parcial |
 | PER-06 | Gerenciamento da conta e saída | P0 | Parcial |
 | PER-07 | Exclusão de conta no app (exigência das lojas) | P0 | Ausente |

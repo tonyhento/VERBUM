@@ -80,8 +80,8 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     const router = await renderRouter(appDir, { initialUrl: '/' });
     await screen.findAllByRole('tab');
     const expected: [string, string, RegExp][] = [
-      ['Bíblia', '/biblia', /Suas marcações/],
-      ['Perfil', '/perfil', /Seu espaço pessoal no VERBUM/],
+      ['Bíblia', '/biblia', /Antigo Testamento/],
+      ['Perfil', '/perfil', /Suas marcações/],
       ['Início', '/', /Devocional de hoje/],
     ];
     for (const [label, path, content] of expected) {
@@ -144,8 +144,9 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
   it('biblioteca: estados iniciais reais, testamentos e livros', async () => {
     const router = await renderRouter(appDir, { initialUrl: '/biblia' });
     expect(await screen.findByText(/Escolha um livro abaixo para começar/)).toBeTruthy();
-    expect(screen.getAllByText('Nenhum ainda')).toHaveLength(2);
-    expect(screen.getByText('Nenhuma ainda')).toBeTruthy();
+    // D-065: as marcações ficam só no Perfil.
+    expect(screen.queryByText('Suas marcações')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Favoritos/ })).toBeNull();
     expect(screen.getByRole('button', { name: 'Gênesis, 50 capítulos' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^Mateus/ })).toBeNull();
 
@@ -157,5 +158,30 @@ describe('aplicativo (rotas reais, bancos SQLite reais)', () => {
     await waitFor(() => expect(router.getPathname()).toBe('/livro/REV'));
     expect(await screen.findByRole('button', { name: 'Capítulo 22' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Capítulo 23' })).toBeNull();
+  });
+
+  // Por último: abre o leitor e grava a posição de leitura.
+  it('Perfil (D-065): cabeçalho com voltar, Suas marcações e Conheça a Lumi até Salmos 119:105', async () => {
+    const router = await renderRouter(appDir, { initialUrl: '/' });
+    await fireEvent.press(await screen.findByRole('tab', { name: 'Perfil' }));
+    await waitFor(() => expect(router.getPathname()).toBe('/perfil'));
+    expect(await screen.findByRole('header', { name: 'Perfil' })).toBeTruthy();
+    expect(screen.queryByText('Seu espaço pessoal no VERBUM.')).toBeNull();
+    expect(screen.queryByText('Guardados')).toBeNull();
+    expect(screen.getByText('Suas marcações')).toBeTruthy();
+
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Conheça a Lumi, A história da ovelhinha do VERBUM' }),
+    );
+    await waitFor(() => expect(router.getPathname()).toBe('/lumi'));
+    expect(await screen.findByText(/Esta é a Lumi, a ovelhinha do VERBUM/)).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'O Bom Pastor e a luz da Palavra' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Onde você encontra a Lumi' })).toBeTruthy();
+    // apresentação opcional: fora das abas
+    expect(screen.queryAllByRole('tab')).toHaveLength(0);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Ler Salmos 119:105' }));
+    await waitFor(() => expect(router.getPathname()).toBe('/leitura/PSA/119'));
+    expect(router.getSearchParams()).toMatchObject({ verse: '105' });
   });
 });

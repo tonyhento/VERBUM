@@ -1,6 +1,6 @@
 # VERBUM — Status de implementação
 
-**Atualizado em:** 01/12/2026 · **Etapa atual:** 6 (Authentication & Cloud) — 6.1 concluída e validada no projeto `verbum-dev`; 6.2 implementada e testada automaticamente, aguardando o roteiro T-AUTH no aparelho (TESTING.md §14); **6.3 (Google no Android) implementada e testada automaticamente, aguardando a configuração externa (Google Cloud, EAS, provider no Supabase) e o roteiro T-GOOGLE com conta real (§17)**. E-mail na 6.4. v1.0 somente Android por APK (D-053). Etapa 5 concluída. Etapa 4: T-EXP não executado. Etapa 1 validada em aparelho físico.
+**Atualizado em:** 02/12/2026 · **Etapa atual:** 6 (Authentication & Cloud) — 6.1 concluída e validada no projeto `verbum-dev`; 6.2 implementada e testada automaticamente, aguardando o roteiro T-AUTH no aparelho (TESTING.md §14); **6.3 (Google no Android): login real validado em aparelho físico no build de desenvolvimento em 02/12/2026 (T-GOOGLE, passos essenciais); faltam o APK preview (bloco F) e os passos complementares (§17)**. E-mail na 6.4. v1.0 somente Android por APK (D-053). Etapa 5 concluída. Etapa 4: T-EXP não executado. Etapa 1 validada em aparelho físico.
 
 Legenda: `Implementado` (com evidência de teste) · `Parcial` · `Simulado` · `Pendente` · `Bloqueado`.
 
@@ -313,9 +313,9 @@ Situação: **implementada**; testes automatizados aprovados; **nenhum login rea
 
 Dependência adicionada: `expo-secure-store` ~58.0.3 (D-057), com o plugin `configureAndroidBackup` no `app.json`.
 
-#### 6.3 — Google Authentication (01/12/2026)
+#### 6.3 — Google Authentication (01–02/12/2026)
 
-Situação: **Parcial**. O código está pronto e testado automaticamente (D-062), e os builds estão preparados (D-064). **O login com Google não está concluído**: falta a configuração externa (`docs/SUPABASE_SETUP.md`, Parte 3) e o teste com uma conta real num build Android (T-GOOGLE). O identificador `io.github.tonyhento.verbum` foi aprovado pelo responsável (D-063).
+Situação: **Implementado no build de desenvolvimento**, com login real validado em aparelho físico em 02/12/2026 (T-GOOGLE, passos essenciais). **Ainda pendentes:** o APK `preview` (bloco F, inclusive reabrir sem internet), a segunda conta Google (passos 11–12), o toque duplo, as permissões, o TalkBack e a regressão sem internet (passos 16–18). O identificador `io.github.tonyhento.verbum` foi aprovado pelo responsável (D-063).
 
 | Evidência | Origem | Resultado |
 | --- | --- | --- |
@@ -327,9 +327,11 @@ Situação: **Parcial**. O código está pronto e testado automaticamente (D-062
 | Pacote Android com o Client ID embutido pelo ambiente, sem segredos | `expo export -p android` com valores fictícios (Hermes, 6,7 MB) | ✅ |
 | Projeto nativo gerado com o pacote `io.github.tonyhento.verbum`, sem Google Services/Firebase e sem permissão nova | `expo prebuild -p android` numa cópia (não versionada) | ✅ |
 | `eas.json` (development e preview, APK) válido | `@expo/eas-json` do eas-cli 27.11.0 | ✅ |
-| Compilação do APK (Gradle) | EAS Build, no PC do responsável | ⏳ Pendente |
-| Google Cloud (consentimento, clientes Web e Android com SHA-1) e provider Google no Supabase | Responsável pelo produto | ⏳ Pendente |
-| Login real com conta Google, restauração, saída e isolamento no aparelho | **Aparelho físico** (T-GOOGLE) | ⏳ Pendente |
+| Compilação do APK de desenvolvimento (Gradle) | EAS Build, perfil `development` | ✅ instalado no aparelho do responsável (01/12/2026) |
+| Google Cloud: projeto `VERBUM`, consentimento (Externo, em teste), cliente Web e dois clientes Android (um por keystore do EAS — ver SUPABASE_SETUP §3.3); provider Google ligado no Supabase com os três Client IDs | Responsável pelo produto, 02/12/2026 | ✅ |
+| Login real com conta Google; isolamento (visitante não aparece na conta nem é enviado); restaurar ao reabrir; sair volta ao visitante com os dados dele e pede a conta de novo; cancelar sem erro; sem internet mostra "Sem conexão…" e mantém o visitante; app aberto continua funcionando em modo avião; usuário com provider `google` no painel | **Aparelho físico**, build `development` (T-GOOGLE passos 1–10 e 13; reabrir sem internet adiado para o preview), 02/12/2026 | ✅ |
+| Segunda conta (11–12), toque duplo, permissões, TalkBack, regressão sem internet (16–18) | Aparelho físico | ⏳ Pendente |
+| APK `preview` sem o PC, inclusive reabrir sem internet (bloco F) | Aparelho físico | ⏳ Pendente |
 
 Dependências adicionadas (via `npx expo install`, justificadas em D-062 e D-064):
 
@@ -381,6 +383,31 @@ A pedido do responsável, o Diário deixou de pedir e de mostrar categoria, e pe
 | Cartões do Diário | Chrome (react-native-web, cartões com registros de exemplo) | ✅ revisão visual |
 | No aparelho | **Aparelho físico** | ⏳ Pendente (T-JRN, blocos B a D, atualizados) |
 
+#### Lumi, Perfil e Conheça a Lumi (D-065, 11/12/2026)
+| Item | Status | Evidência |
+| --- | --- | --- |
+| Estados vazios de Diário, Favoritos, Anotações e Grifos com as artes da Lumi (`EmptyState art`) | Implementado | `tests/integration/journal.test.tsx`; conferir no aparelho |
+| Diário com título no cabeçalho e convite "Toque aqui para escrever" com seta para o + | Implementado | `tests/integration/journal.test.tsx`; posição da seta a conferir no aparelho |
+| Perfil com `TopBar`, lista padronizada, "Suas marcações" e seção "Sobre" | Implementado | `tests/integration/app.test.tsx` |
+| Tela Conheça a Lumi (`/lumi`) e ação "Ler Salmos 119:105" (abre no versículo 105) | Implementado | `tests/integration/app.test.tsx` |
+| Bíblia sem o bloco "Suas marcações" | Implementado | `tests/integration/app.test.tsx` |
+| Salmo 119 sem a letra hebraica no início das estrofes (D-066) | Implementado | `tests/unit/verseText.test.ts` |
+| Leitor abre versículo distante sem piscar | Implementado | Conferir no aparelho |
+| Arte própria da Lumi para a tela Conheça a Lumi | Pendente | Adiada pelo responsável em 11/12/2026 |
+| Conferência visual em tema escuro e com fonte ampliada | Pendente | Precisa do aparelho |
+
+#### Configurações e tema escuro (D-010, D-067, 12/12/2026)
+| Item | Status | Evidência |
+| --- | --- | --- |
+| Tela de Configurações com Aparência, Leitura, Notificações, Conta e Sobre | Implementado | `tests/integration/settings.test.tsx` |
+| Tema Claro / Escuro / Automático, imediato e salvo no aparelho | Implementado | `tests/integration/settings.test.tsx`, `tests/unit/preferencesStore.test.ts` |
+| Paleta escura com contraste AA | Implementado | `tests/unit/theme.test.ts` |
+| Fundo nativo, barra de status e tema da navegação acompanham o tema | Implementado | Conferir no aparelho |
+| Lembretes locais de leitura e devocional (liga/desliga e horário) | Implementado | `tests/unit/reminders.test.ts`, `tests/integration/settings.test.tsx`; entrega real só no aparelho |
+| Tocar no lembrete abre uma tela específica | Pendente | Hoje abre o app no Início |
+| Política de privacidade e termos (PER-08) | Pendente | Sem endereço publicado |
+| Revisão visual de todas as telas no tema escuro | Pendente | Precisa do aparelho |
+
 ### Etapas seguintes
 
 | Área | Status | Observação |
@@ -392,7 +419,7 @@ A pedido do responsável, o Diário deixou de pedir e de mostrar categoria, e pe
 | Explorar / Jornadas / Planos | Implementado | Etapa 4; aguarda T-EXP |
 | Caminhada | Implementado | Etapa 5; aguarda T-JRN |
 | Perfil completo / tema escuro | Pendente | Etapa 6; tema escuro depende de D-010 |
-| Login (Google, e-mail com código) | Parcial | 6.2: tela, sessão e visitante prontos. 6.3: Google implementado e testado automaticamente, aguardando configuração externa e teste com conta real (T-GOOGLE). E-mail na 6.4. Apple fora da v1.0 (D-053) |
+| Login (Google, e-mail com código) | Parcial | 6.2: tela, sessão e visitante prontos. 6.3: Google implementado e validado com conta real no build de desenvolvimento (02/12/2026); falta o APK preview. E-mail na 6.4. Apple fora da v1.0 (D-053) |
 | Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos; migrações aplicadas e RLS validada no projeto `verbum-dev` (30/11/2026); motor na 6.6 |
 | Exclusão de conta | Pendente | Etapa 6.7 (Edge Function no `verbum-dev`) |
 | Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
@@ -474,3 +501,4 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 30/11/2026 | Diário sem categorias e sem busca (D-061) | Editor sem escolha de categoria; lista sem filtros nem busca; cartão, registro e histórico da Caminhada sem nome de categoria; coluna `category` preservada | `npm run verify`: 335 testes em 43 suítes; captura no Chrome; ⏳ T-JRN no aparelho |
 | 01/12/2026 | Registro no Git | Ovelha (D-060) e Diário sem categorias (D-061) estavam fora do Git: registrados em commit próprio; linhas desatualizadas da 6.1 corrigidas | `git status` limpo, exceto `proposta-navegacao-3-abas.png` na raiz (sobra solta, não versionada) |
 | 01/12/2026 | 6.3 — Google Authentication (preparação) | Seleção nativa + `signInWithIdToken`, reaproveitando a sessão da 6.2 (D-062); pacote `io.github.tonyhento.verbum` aprovado (D-063); EAS development/preview APK (D-064); guia Google Cloud + Supabase; roteiro T-GOOGLE | `npm run verify`: 368 testes em 44 suítes; `expo export` Android; ⏳ configuração externa e T-GOOGLE |
+| 02/12/2026 | 6.3 — Google: configuração externa e teste real | Google Cloud (consentimento, cliente Web, dois clientes Android), provider Google no Supabase, Client ID Web no `.env`; login real no aparelho | T-GOOGLE (passos essenciais) no build `development`: ✅; ⏳ APK preview e passos complementares |

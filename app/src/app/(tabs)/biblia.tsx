@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { BookOpen, Bookmark, Highlighter, StickyNote } from 'lucide-react-native';
+import { BookOpen } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -24,19 +24,16 @@ import { formatActivityDate } from '@/utils/dates';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** Biblioteca bíblica (2.1): busca, última leitura, marcações pessoais e livros. */
+/** Biblioteca bíblica (2.1): busca, última leitura e livros. */
 export default function BibleLibraryScreen() {
   const router = useRouter();
   const { spacing } = useTheme();
-  const { annotations, reading } = useRepositories();
+  const { reading } = useRepositories();
   const [testament, setTestament] = useState<Testament>('OT');
 
-  const personal = useAsyncData(async () => {
-    const [position, counts] = await Promise.all([reading.getPosition(), annotations.counts()]);
-    return { position, counts };
-  }, [annotations, reading]);
+  // As marcações (Favoritos, Grifos, Anotações) ficam no Perfil → Suas marcações (D-065).
+  const personal = useAsyncData(async () => ({ position: await reading.getPosition() }), [reading]);
   const position = personal.data?.position ?? null;
-  const counts = personal.data?.counts;
   const books = BOOKS.filter((b) => b.testament === testament);
 
   return (
@@ -67,49 +64,6 @@ export default function BibleLibraryScreen() {
             Escolha um livro abaixo para começar. Sua última leitura aparecerá aqui.
           </AppText>
         ) : null}
-
-        <View>
-          <SectionHeader title="Suas marcações" />
-          <ListGroup>
-            <ListItem
-              icon={Bookmark}
-              title="Favoritos"
-              subtitle={
-                counts
-                  ? counts.favorites
-                    ? plural(counts.favorites, 'versículo', 'versículos')
-                    : 'Nenhum ainda'
-                  : ' '
-              }
-              onPress={() => router.push(bibleRoutes.favorites)}
-            />
-            <ListItem
-              icon={Highlighter}
-              tone="warm"
-              title="Grifos"
-              subtitle={
-                counts
-                  ? counts.highlights
-                    ? plural(counts.highlights, 'versículo', 'versículos')
-                    : 'Nenhum ainda'
-                  : ' '
-              }
-              onPress={() => router.push(bibleRoutes.highlights)}
-            />
-            <ListItem
-              icon={StickyNote}
-              title="Anotações"
-              subtitle={
-                counts
-                  ? counts.notes
-                    ? plural(counts.notes, 'anotação', 'anotações')
-                    : 'Nenhuma ainda'
-                  : ' '
-              }
-              onPress={() => router.push(bibleRoutes.notes)}
-            />
-          </ListGroup>
-        </View>
 
         <View style={{ gap: spacing.md }}>
           <SegmentedControl

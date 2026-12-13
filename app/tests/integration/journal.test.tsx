@@ -70,12 +70,13 @@ function captureAlert() {
 }
 
 describe('Diário (Etapa 5)', () => {
-  it('vazio: ovelha e convite; criar um registro livre com título e passagem, sem categoria', async () => {
+  it('vazio: Lumi e convite; criar um registro livre com título e passagem, sem categoria', async () => {
     const router = await renderRouter(appDir, { initialUrl: '/diario' });
-    expect(await screen.findByRole('header', { name: 'Diário' })).toBeTruthy();
     expect(await screen.findByText('Seu diário está em branco')).toBeTruthy();
-    expect(screen.getByText('Toque em + para escrever seu primeiro registro.')).toBeTruthy();
-    expect(screen.getByTestId('mascot-diario', { includeHiddenElements: true })).toBeTruthy();
+    // D-065: título no cabeçalho, sem o bloco de abertura; convite com seta para o +.
+    expect(screen.queryByText('Suas reflexões, orações e versículos, guardados só para você.')).toBeNull();
+    expect(screen.getByText('Toque aqui para escrever')).toBeTruthy();
+    expect(screen.getByTestId('lumi-diario', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByRole('search')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Escrever novo registro' }));

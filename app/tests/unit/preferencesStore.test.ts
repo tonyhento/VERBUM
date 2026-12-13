@@ -71,4 +71,22 @@ describe('preferências', () => {
     expect(device.data.themePreference).toBe('system');
     expect(device.data.displayName).toBeUndefined();
   });
+
+  it('guarda tema e lembretes no aparelho e os recupera ao abrir de novo', async () => {
+    const { repos, device } = repositories();
+    await usePreferencesStore.getState().hydrate(repos);
+    await usePreferencesStore.getState().setThemePreference('dark');
+    await usePreferencesStore
+      .getState()
+      .setReminder('devotional', { enabled: true, hour: 7, minute: 0 });
+    expect(device.data).toMatchObject({ themePreference: 'dark', reminderDevotional: 'on|07:00' });
+
+    // "fechar e abrir": novo hydrate a partir do que ficou salvo
+    usePreferencesStore.setState({ ...DEFAULT_PREFERENCES, hydrated: false });
+    await usePreferencesStore.getState().hydrate(repos);
+    const state = usePreferencesStore.getState();
+    expect(state.themePreference).toBe('dark');
+    expect(state.reminders.devotional).toEqual({ enabled: true, hour: 7, minute: 0 });
+    expect(state.reminders.reading.enabled).toBe(false);
+  });
 });

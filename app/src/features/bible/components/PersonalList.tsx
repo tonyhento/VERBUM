@@ -3,6 +3,7 @@ import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState, ErrorState, LoadingState } from '@/components';
+import type { LumiArt } from '@/components/lumiArt';
 import type { PagedList } from '@/hooks/usePagedList';
 import { useTheme } from '@/theme';
 
@@ -12,11 +13,13 @@ export interface PersonalListProps<T> {
   renderItem: (item: T) => ReactElement;
   emptyTitle: string;
   emptyDescription: string;
+  /** Ilustração da Lumi do estado vazio (D-065). */
+  emptyArt: LumiArt;
   footer?: ReactElement | null;
 }
 
 /** Lista paginada com estados de carregamento, vazio e erro. */
-export function PersonalList<T>({ list, keyOf, renderItem, emptyTitle, emptyDescription, footer }: PersonalListProps<T>) {
+export function PersonalList<T>({ list, keyOf, renderItem, emptyTitle, emptyDescription, emptyArt, footer }: PersonalListProps<T>) {
   const { colors, layout, spacing } = useTheme();
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={{ flex: 1, backgroundColor: colors.background }}>
@@ -46,7 +49,7 @@ export function PersonalList<T>({ list, keyOf, renderItem, emptyTitle, emptyDesc
             flexGrow: 1,
           }}
           ListEmptyComponent={
-            <EmptyState mascot="salvos" title={emptyTitle} description={emptyDescription} />
+            <EmptyState art={emptyArt} title={emptyTitle} description={emptyDescription} />
           }
           ListFooterComponent={footer ?? undefined}
         />

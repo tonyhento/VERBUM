@@ -27,6 +27,7 @@ export default function NotesScreen() {
       <PersonalList
         list={list}
         keyOf={(n) => n.id}
+        emptyArt="anotacoes"
         emptyTitle="Nenhuma anotação ainda"
         emptyDescription="Toque num versículo durante a leitura e escolha “Anotar” para escrever o que ficou com você."
         renderItem={(n) => (

@@ -1,6 +1,5 @@
-import { useRouter, type Href } from 'expo-router';
+import { useRouter } from 'expo-router';
 import {
-  ChevronRight,
   Compass,
   Footprints,
   Heart,
@@ -11,9 +10,8 @@ import {
   Settings,
   StickyNote,
   UserRound,
-  type LucideIcon,
 } from 'lucide-react-native';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import {
   AppText,
@@ -23,93 +21,32 @@ import {
   ListGroup,
   ListItem,
   Screen,
-  ScreenIntro,
   SectionHeader,
 } from '@/components';
+import { TopBar } from '@/components/TopBar';
+import { LUMI_ART } from '@/components/lumiArt';
 import { BIBLE_DB_BUILD_ID } from '@/database/bibleDatabase';
 import { bibleRoutes } from '@/features/bible/navigation';
+import { PROVIDER_LABEL, useSignOutConfirm } from '@/features/account/useSignOut';
 import { exploreRoutes } from '@/features/explore/navigation';
 import { journalRoutes } from '@/features/journal/navigation';
+import { lumiRoute } from '@/features/lumi/navigation';
 import { progressRoutes } from '@/features/progress/navigation';
-import { useAuthStore, type AuthProvider } from '@/state/authStore';
+import { useAuthStore } from '@/state/authStore';
 import { usePreferencesStore } from '@/state/preferencesStore';
-import { useToastStore } from '@/state/toastStore';
 import { useTheme } from '@/theme';
 
-const PROVIDER_LABEL: Record<AuthProvider, string> = {
-  google: 'Conta Google',
-  email: 'Conta com e-mail',
-  other: 'Conta VERBUM',
-};
-
-/** Atalho grande para uma área pessoal (Diário, Caminhada, Explorar). */
-function SpaceLink({
-  icon: Icon,
-  title,
-  description,
-  tint,
-  ink,
-  href,
-}: {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  tint: string;
-  ink: string;
-  href: Href;
-}) {
-  const router = useRouter();
-  const { colors, spacing, radii, layout, icons, opacity } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${title}, ${description}`}
-      onPress={() => router.push(href)}
-      style={({ pressed }) => [
-        styles.space,
-        {
-          gap: spacing.md + 2,
-          padding: spacing.lg,
-          borderRadius: radii.card,
-          backgroundColor: colors.surface,
-          opacity: pressed ? opacity.pressed : 1,
-        },
-      ]}
-    >
-      <View
-        style={[
-          styles.spaceIcon,
-          {
-            width: layout.spaceTileSize,
-            height: layout.spaceTileSize,
-            backgroundColor: tint,
-            borderRadius: radii.control,
-          },
-        ]}
-      >
-        <Icon size={icons.size} color={ink} strokeWidth={icons.strokeWidth} />
-      </View>
-      <View style={styles.flex}>
-        <AppText variant="editorialSubtitle">{title}</AppText>
-        <AppText color="textSecondary">{description}</AppText>
-      </View>
-      <ChevronRight size={icons.sizeSmall} color={colors.textSecondary} />
-    </Pressable>
-  );
-}
-
 /**
- * Aba Perfil (D-058): o espaço pessoal. Reúne a conta, os atalhos para Diário,
- * Caminhada e Explorar, os guardados da Bíblia e as configurações.
+ * Aba Perfil (D-058, D-065): o espaço pessoal. Reúne a conta, os atalhos para
+ * Diário, Caminhada e Explorar, as marcações da Bíblia, Conheça a Lumi e as
+ * configurações. Cabeçalho com voltar e título, como as telas internas.
  */
 export default function ProfileTab() {
   const router = useRouter();
   const displayName = usePreferencesStore((state) => state.displayName);
   const status = useAuthStore((s) => s.status);
   const account = useAuthStore((s) => s.account);
-  const signOut = useAuthStore((s) => s.signOut);
-  const showToast = useToastStore((s) => s.show);
-  const { colors, highlights, spacing } = useTheme();
+  const { colors, layout, radii, spacing } = useTheme();
 
   const isAccount = status === 'signedIn' || status === 'expired';
   const subtitle =
@@ -119,28 +56,12 @@ export default function ProfileTab() {
         ? 'Sessão encerrada'
         : 'Usando sem conta';
 
-  const confirmSignOut = () => {
-    if (!signOut) return;
-    Alert.alert(
-      'Sair da conta neste aparelho?',
-      'Os registros desta conta continuam guardados aqui e voltam quando você entrar de novo. Enquanto isso, o VERBUM volta ao modo visitante.',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Sair',
-          style: 'destructive',
-          onPress: async () => {
-            await signOut();
-            showToast('Você saiu da conta neste aparelho');
-          },
-        },
-      ],
-    );
-  };
+  const confirmSignOut = useSignOutConfirm();
+
+  const goBack = () => (router.canGoBack() ? router.back() : router.navigate('/'));
 
   return (
-    <Screen>
-      <ScreenIntro title="Perfil" description="Seu espaço pessoal no VERBUM." />
+    <Screen topBar={<TopBar title="Perfil" onBack={goBack} />}>
       <View style={{ gap: spacing.xl }}>
         <Card>
           <View style={[styles.identity, { gap: spacing.md + 2 }]}>
@@ -177,35 +98,29 @@ export default function ProfileTab() {
           ) : null}
         </Card>
 
-        <View style={{ gap: spacing.sm + 2 }}>
-          <SpaceLink
+        <ListGroup>
+          <ListItem
             icon={NotebookPen}
             title="Diário"
-            description="Reflexões, orações e versículos"
-            tint={highlights.lavender}
-            ink={colors.brandDeep}
-            href={journalRoutes.list}
+            subtitle="Reflexões, orações e versículos"
+            onPress={() => router.push(journalRoutes.list)}
           />
-          <SpaceLink
+          <ListItem
             icon={Footprints}
             title="Caminhada"
-            description="Sua semana, calendário e leitura da Bíblia"
-            tint={colors.brandTint}
-            ink={colors.tileIcon}
-            href={progressRoutes.walk}
+            subtitle="Sua semana, calendário e leitura da Bíblia"
+            onPress={() => router.push(progressRoutes.walk)}
           />
-          <SpaceLink
+          <ListItem
             icon={Compass}
             title="Explorar"
-            description="Jornadas, estudos, planos e devocionais"
-            tint={colors.warmTint}
-            ink={colors.warmIcon}
-            href={exploreRoutes.explore}
+            subtitle="Jornadas, estudos, planos e devocionais"
+            onPress={() => router.push(exploreRoutes.explore)}
           />
-        </View>
+        </ListGroup>
 
         <View>
-          <SectionHeader title="Guardados" />
+          <SectionHeader title="Suas marcações" />
           <ListGroup>
             <ListItem
               icon={Heart}
@@ -221,6 +136,35 @@ export default function ProfileTab() {
               icon={StickyNote}
               title="Anotações"
               onPress={() => router.push(bibleRoutes.notes)}
+            />
+          </ListGroup>
+        </View>
+
+        <View>
+          <SectionHeader title="Sobre" />
+          <ListGroup>
+            <ListItem
+              title="Conheça a Lumi"
+              subtitle="A história da ovelhinha do VERBUM"
+              leading={
+                <View
+                  style={{
+                    width: layout.tileSize,
+                    height: layout.tileSize,
+                    borderRadius: radii.tile,
+                    backgroundColor: colors.brandTint,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <Image
+                    source={LUMI_ART.diario}
+                    accessible={false}
+                    accessibilityIgnoresInvertColors
+                    style={styles.lumiThumb}
+                  />
+                </View>
+              }
+              onPress={() => router.push(lumiRoute)}
             />
           </ListGroup>
         </View>
@@ -270,7 +214,6 @@ export default function ProfileTab() {
 const styles = StyleSheet.create({
   identity: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1, gap: 2 },
-  space: { flexDirection: 'row', alignItems: 'center' },
-  spaceIcon: { alignItems: 'center', justifyContent: 'center' },
+  lumiThumb: { width: '100%', height: '100%' },
   version: { textAlign: 'center' },
 });

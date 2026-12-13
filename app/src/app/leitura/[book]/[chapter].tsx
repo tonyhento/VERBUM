@@ -32,6 +32,10 @@ import type { Verse } from '@/types/bible';
 
 const POSITION_SAVE_DELAY = 600;
 const FLASH_DURATION = 1600;
+/** Espera depois do salto para o versículo, antes de mostrar a lista (ms). */
+const REVEAL_DELAY = 60;
+/** Mostra a lista mesmo que o salto não confirme (ms). */
+const REVEAL_FALLBACK = 1200;
 
 /** Leitor bíblico (2.2): texto integral do SQLite, navegação, aparência e posição. */
 export default function ReaderScreen() {
@@ -55,6 +59,23 @@ export default function ReaderScreen() {
   const [flashVerse, setFlashVerse] = useState<number | undefined>(undefined);
   const listRef = useRef<FlatList<Verse>>(null);
   const scrolledFor = useRef<string | null>(null);
+  /**
+   * Capítulo cuja lista já está na posição certa. Até lá a lista fica invisível,
+   * para não piscar o começo do capítulo (ou o rodapé) antes de pular para um
+   * versículo distante, como Salmos 119:105.
+   */
+  const [revealedFor, setRevealedFor] = useState<string | null>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reveal = useCallback((key: string, delay: number) => {
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    revealTimer.current = setTimeout(() => setRevealedFor(key), delay);
+  }, []);
+  useEffect(
+    () => () => {
+      if (revealTimer.current) clearTimeout(revealTimer.current);
+    },
+    [],
+  );
 
   const data = useAsyncData(async () => {
     if (!validChapter) return null;
@@ -78,23 +99,31 @@ export default function ReaderScreen() {
   }, [repos, book?.code, chapter, validChapter]);
 
   const targetVerse = requestedVerse ?? data.data?.restored;
+  const positionKey = `${book?.code ?? ''}.${chapter}.${requestedVerse ?? ''}`;
+  const targetIndex = Math.max(0, (targetVerse ?? 1) - 1);
 
   // Restaura a posição de leitura (ou vai ao versículo pedido) uma única vez por capítulo.
   useEffect(() => {
     const verses = data.data?.verses;
     if (!verses || !validChapter) return;
-    const key = `${book.code}.${chapter}.${requestedVerse ?? ''}`;
+    const key = positionKey;
     if (scrolledFor.current === key) return;
     scrolledFor.current = key;
     const verse = targetVerse ?? 1;
     repos.reading.savePosition(book.code, chapter, verse).catch(() => undefined);
     const index = Math.min(verses.length - 1, verse - 1);
     const timer = setTimeout(() => {
+      // Antes do salto: se ele falhar, o onScrollToIndexFailed adia a revelação.
+      reveal(key, index > 0 ? REVEAL_DELAY : 0);
       if (index > 0) listRef.current?.scrollToIndex({ index, animated: false, viewPosition: 0.1 });
       if (requestedVerse) setFlashVerse(requestedVerse);
     }, 50);
-    return () => clearTimeout(timer);
-  }, [data.data, book?.code, chapter, requestedVerse, targetVerse, repos, validChapter]);
+    const fallback = setTimeout(() => setRevealedFor(key), REVEAL_FALLBACK);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(fallback);
+    };
+  }, [data.data, book?.code, chapter, requestedVerse, targetVerse, repos, validChapter, positionKey, reveal]);
 
   useEffect(() => {
     if (flashVerse === undefined) return;
@@ -239,7 +268,9 @@ export default function ReaderScreen() {
           ref={listRef}
           data={data.data?.verses ?? []}
           keyExtractor={(v) => String(v.id)}
-          initialNumToRender={40}
+          // Desenha até o versículo de destino, para o salto acontecer de uma vez.
+          initialNumToRender={Math.max(40, targetIndex + 12)}
+          style={{ opacity: revealedFor === positionKey ? 1 : 0 }}
           windowSize={11}
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
@@ -257,6 +288,7 @@ export default function ReaderScreen() {
                 }),
               80,
             );
+            reveal(positionKey, 80 + REVEAL_DELAY);
           }}
           contentContainerStyle={{
             paddingHorizontal: layout.screenPadding - spacing.sm,

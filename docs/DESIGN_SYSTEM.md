@@ -40,22 +40,22 @@ Evitar: gradientes excessivos, glassmorphism desnecessário (a barra de navegaç
 
 Alto contraste (aprovado — `prefers-contrast: more`): `text.secondary #30353A`, `separator #73797D`, `brand #104D34`, cartões com borda de 1 px.
 
-### Tema escuro **(proposta — D-010)**
+### Tema escuro **(aprovado — D-010, 12/12/2026)**
 
-Implementado nos tokens (`darkColors`) e aprovado no teste de contraste AA, mas **não exposto** na interface até a aprovação. A preferência padrão é `light`.
+Escolhido em Configurações → Aparência (Claro · Escuro · Automático). O padrão para novos usuários continua `light`. Grafite levemente esverdeado, sem preto absoluto; cartões em cinza-escuro; texto em branco suave; o verde da marca é o destaque.
 
-| Token | Valor proposto |
+| Token | Valor |
 | --- | --- |
-| `color.background` | `#0F1211` |
-| `color.surface` | `#1A1E1C` |
+| `color.background` | `#161B19` |
+| `color.surface` | `#1F2522` |
 | `color.text.primary` | `#ECEFEC` |
-| `color.text.secondary` | `#A3ABA6` |
-| `color.brand` | `#5FBF8F` |
-| `color.brand.tint` | `#1E3328` |
-| `color.separator` | `#2C322F` |
+| `color.text.secondary` | `#B0B8B3` |
+| `color.brand` | `#62BE90` (texto sobre ele: `#0F1412`) |
+| `color.brand.tint` | `#1F3A2E` |
+| `color.separator` | `#2F3632` |
 | `color.highlight` | `#5A4C1C` (texto sobre ele: `text.primary`) |
 
-Todos os pares texto/fundo devem passar AA (4,5:1 para texto normal). Validar com ferramenta de contraste antes de aprovar.
+Todos os pares texto/fundo passam AA (4,5:1), verificados em `tests/unit/theme.test.ts`. O fundo da janela nativa (`expo-system-ui`), a barra de status e o tema da navegação acompanham o tema escolhido.
 
 ### Cores de grifo **(aprovadas — D-031, substitui a D-011)**
 
@@ -171,6 +171,7 @@ BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, apare
 
 - **Capas aprovadas do protótipo** (preservar): `vale.webp` (vale ao amanhecer, 1500×1000), `devocional-livro.webp` (livro de linho verde sobre pedra, 1224×426), `devocional-arco.webp` (arco de pedra iluminado, 1224×361), `devocional-paginas.webp` (páginas abertas, 1224×401).
 - **Ovelha** (D-060): ovelha creme com lenço verde, estilo flat suave. Usar só em estados vazios e onboarding, dentro do círculo `mascot.background`. Nunca como personagem falante ou elemento recorrente da interface.
+  - **Lumi (D-065):** nos estados vazios de Diário, Favoritos, Anotações e Grifos use `<EmptyState art="…">` com as artes estáticas de `app/assets/images/lumi/`. A esfera verde-clara já faz parte da arte: não coloque círculo, cartão ou moldura por trás. Mantenha as cores originais (coração vermelho, marcador amarelo).
   - **No app:** use `<EmptyState mascot="…">`, que mostra o componente `Mascot` (vetorial e animado) num quadro de 148 pt dentro do círculo de 160. A `ovelha.webp` original continua como referência de estilo.
   - **Poses:** `diario`, `busca`, `salvos`, `boas-vindas`, `caminhada`, `offline` e `concluido`. Uso de cada uma na D-060.
   - **Movimento:** ciclo leve e contínuo de 0,8 a 4 s, mais um pulinho de 0,7 s ao toque. Com "Reduzir movimento", tudo fica parado. Nada de som nem vibração.
@@ -215,7 +216,8 @@ BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, apare
 | SectionHeader | `SectionHeader` | Título de seção como cabeçalho acessível + ação opcional |
 | Divider | `Divider` | Linha fina com recuo; oculta de leitores de tela |
 | TabBar | `TabBar` | Pílula flutuante do protótipo (D-023); ícones decorativos, rótulos acessíveis |
-| EmptyState | `EmptyState` | Com a ovelha animada opcional (`mascot`, D-060) ou uma ilustração estática |
+| EmptyState | `EmptyState` | Com a arte da Lumi (`art`, D-065), a ovelha animada (`mascot`, D-060) ou uma ilustração estática |
+| TopBar | `TopBar` | Voltar + título no padrão do cabeçalho nativo (Perfil, D-065) |
 | LoadingState | `LoadingState` | Indicador + rótulo, anunciado como ocupado |
 | ErrorState | `ErrorState` | Mensagem calma, nova tentativa, detalhe técnico só em desenvolvimento |
 | BottomSheet | `BottomSheet` | Etapa 2 (D-029): modal (fundo escurecido, fecha ao tocar fora) ou ancorado sem fundo (o texto continua tocável); alça "Fechar", arrastar para baixo fecha, respeita teclado, área segura e "reduzir movimento" |

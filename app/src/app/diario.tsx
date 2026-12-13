@@ -9,7 +9,6 @@ import {
   FloatingActionButton,
   LoadingState,
   Screen,
-  ScreenIntro,
   TextButton,
 } from '@/components';
 import { editorialDate } from '@/features/devotional/editorialDate';
@@ -38,9 +37,11 @@ export default function JournalScreen() {
   const total = meta.data?.total ?? 0;
   const hasDraft = Boolean(meta.data?.draft);
 
+  const isEmpty = Boolean(meta.data) && total === 0;
   const fab = (
     <FloatingActionButton
       aboveTabBar={false}
+      hint={isEmpty ? (hasDraft ? 'Toque aqui para retomar' : 'Toque aqui para escrever') : undefined}
       icon={hasDraft ? PenLine : Plus}
       accessibilityLabel={hasDraft ? 'Retomar rascunho' : 'Escrever novo registro'}
       onPress={() => router.push(journalRoutes.create())}
@@ -61,14 +62,9 @@ export default function JournalScreen() {
     if (total === 0) {
       return (
         <EmptyState
-          mascot="diario"
+          art="diario"
           title="Seu diário está em branco"
           description="Um lugar para guardar suas orações e o que ficou com você depois da leitura."
-          hint={
-            hasDraft
-              ? 'Toque no lápis para retomar seu rascunho.'
-              : 'Toque em + para escrever seu primeiro registro.'
-          }
         />
       );
     }
@@ -111,10 +107,6 @@ export default function JournalScreen() {
   return (
     <View style={{ flex: 1 }}>
       <Screen withHeader={false} withTabBar={false}>
-        <ScreenIntro
-          title="Diário"
-          description="Suas reflexões, orações e versículos, guardados só para você."
-        />
         {body()}
         <View style={{ height: 64 }} />
       </Screen>

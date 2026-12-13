@@ -403,7 +403,9 @@ Preparação: atualizar pelo pacote do histórico, `cd app && npm install && npx
 
 ## 17. Roteiro T-GOOGLE — entrar com Google no Android (Etapa 6.3)
 
-**Resultado em aparelho real:** ⏳ pendente. O login com Google **não** é considerado concluído antes deste roteiro com uma conta real, num build Android (development ou preview).
+**Resultado em aparelho real (02/12/2026, build `development`, conta do responsável):** ✅ passos 1–10 e 13 — entrar, cancelar, isolamento visitante × conta, restaurar ao reabrir, sair, nova seleção de conta, falha sem internet e uso do app já aberto em modo avião; conta conferida em *Authentication → Users* com provider `google`. ⏳ Pendentes: 11–12 (segunda conta), toque duplo (3), 14–18 e o bloco F.
+
+> **Limitação do build de desenvolvimento:** ele baixa o código do PC a cada abertura. Com o modo avião, não abre ("Failed to connect to …:8081"). Por isso o passo 9 (reabrir sem internet) só vale no APK `preview`, no bloco F; no `development`, ligue o modo avião com o app já aberto.
 
 Preparação (`docs/SUPABASE_SETUP.md`, Parte 3):
 

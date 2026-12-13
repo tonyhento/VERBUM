@@ -11,7 +11,7 @@ import { passageText } from '@/features/bible/quote';
 import { formatChapter, formatRange, formatRef } from '@/features/bible/reference';
 import { invalidReferenceBook, parseReference, searchBooks } from '@/features/bible/referenceQuery';
 import { searchTerms } from '@/features/bible/search';
-import { stripEditorialBrackets } from '@/features/bible/verseText';
+import { displayVerseText } from '@/features/bible/verseText';
 import { useRepositories } from '@/hooks/useRepositories';
 import { useTheme } from '@/theme';
 import type { Verse } from '@/types/bible';
@@ -267,7 +267,7 @@ export default function SearchScreen() {
           keyboardDismissMode="on-drag"
           ListHeaderComponent={header}
           renderItem={({ item }) => {
-            const clean = stripEditorialBrackets(item.text);
+            const clean = displayVerseText(item.text);
             const label = formatRef(item);
             return (
               <Pressable

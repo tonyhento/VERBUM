@@ -40,6 +40,10 @@ export const textVariants = {
   },
   /** Referência em destaque (Continue lendo) — Source Serif 4 SemiBold */
   editorialSubtitle: { fontFamily: fontFamilies.serifSemiBold, fontSize: 22, lineHeight: 27 },
+  /** Título do cabeçalho das telas (mesmo do cabeçalho nativo da pilha no Android) */
+  headerTitle: { fontSize: 20, lineHeight: 24, fontWeight: '500' },
+  /** Amostra "Aa" na escolha de fonte (Configurações → Leitura) */
+  fontSample: { fontSize: 28, lineHeight: 34, fontWeight: '400' },
   /** Títulos de seção — 1.3125rem, −0.029em */
   section: { fontSize: 21, lineHeight: 25, fontWeight: '700', letterSpacing: em(21, -0.029) },
   /** Títulos de cartão — 1.3125rem, 710, line-height 1.17, −0.025em */

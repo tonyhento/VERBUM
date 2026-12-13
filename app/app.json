@@ -35,6 +35,13 @@
           "configureAndroidBackup": true,
           "faceIDPermission": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#176344"
+        }
       ]
     ],
     "experiments": {

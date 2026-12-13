@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText, Button, TextButton } from '@/components';
 import { VerseItem, type ReaderAppearance } from '@/features/bible/components/VerseItem';
 import { formatRange, formatRef } from '@/features/bible/reference';
-import { stripEditorialBrackets } from '@/features/bible/verseText';
+import { displayVerseText } from '@/features/bible/verseText';
 import { useTheme } from '@/theme';
 import type { Verse } from '@/types/bible';
 import type { ChapterAnnotations } from '@/types/userData';
@@ -31,7 +31,7 @@ export function WordStep({ devotional, verseText }: { devotional: Devotional; ve
       </AppText>
       <View style={{ gap: spacing.sm }}>
         <AppText variant="quote">
-          {verseText ? `“${stripEditorialBrackets(verseText)}”` : 'Abrindo a Palavra…'}
+          {verseText ? `“${displayVerseText(verseText)}”` : 'Abrindo a Palavra…'}
         </AppText>
         <AppText variant="bodyStrong" color="brand">
           {formatRef(devotional.reference)}

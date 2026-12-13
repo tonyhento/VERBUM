@@ -24,6 +24,7 @@ export default function HighlightsScreen() {
       <PersonalList
         list={list}
         keyOf={(h) => h.id}
+        emptyArt="grifos"
         emptyTitle="Nenhum grifo ainda"
         emptyDescription="Toque num versículo durante a leitura e escolha uma cor para grifá-lo."
         renderItem={(h) => {

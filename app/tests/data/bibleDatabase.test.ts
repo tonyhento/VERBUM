@@ -13,6 +13,9 @@ import { BOOKS } from '@/features/bible/books';
 const root = resolve(__dirname, '../..');
 const dbPath = resolve(root, 'assets/db', manifest.fileName);
 const db = new DatabaseSync(dbPath, { readOnly: true });
+const buildErrata = JSON.parse(
+  readFileSync(resolve(root, 'scripts/data/errata-verbum-2026-12.json'), 'utf8'),
+) as { changes: { ref: string; before: string; after: string; category: string }[] };
 const errata = JSON.parse(
   readFileSync(resolve(root, 'scripts/data/errata-blivre-2018.json'), 'utf8'),
 ) as {
@@ -85,10 +88,11 @@ describe('banco bíblico empacotado (bible-blivre-2018.db)', () => {
   });
 
   it('guarda a errata auditável e cada correção está no texto (T-CON-04)', () => {
-    const total = errata.changes.length + errata.previousChanges.length;
+    const total =
+      errata.changes.length + errata.previousChanges.length + buildErrata.changes.length;
     expect(errata.changes).toHaveLength(413);
     expect(one<{ n: number }>('SELECT count(*) n FROM text_changes').n).toBe(total);
-    for (const change of [...errata.changes, ...errata.previousChanges]) {
+    for (const change of [...errata.changes, ...errata.previousChanges, ...buildErrata.changes]) {
       const [book, c, v] = change.ref.split('.');
       const row = one<{ text: string } | undefined>(
         'SELECT text FROM verses WHERE book=? AND chapter=? AND verse=?',
@@ -98,5 +102,53 @@ describe('banco bíblico empacotado (bible-blivre-2018.db)', () => {
       );
       expect(row?.text).toContain(change.after);
     }
+  });
+
+  it('correções do VERBUM de 12/12/2026 (D-068): Judas 1:11 sem "por interesse" repetido', () => {
+    const jude = one<{ text: string }>(
+      "SELECT text FROM verses WHERE book='JUD' AND chapter=1 AND verse=11",
+    );
+    expect(jude.text).toContain('Balaão por [interesse de] lucro');
+    expect(jude.text).not.toMatch(/por interesse por/);
+    expect(new Set(buildErrata.changes.map((c) => c.category))).toEqual(
+      new Set([
+        'Palavra repetida',
+        'Ortografia',
+        'Pontuação e espaçamento',
+        'Reconstrução (revisar)',
+      ]),
+    );
+  });
+
+  it('não há palavras repetidas por engano (só as repetições legítimas do português)', () => {
+    // Repetições corretas: "deu-a a", "se se levantar", "cada um um", "que os que os"…
+    const allowed = /^(se|a|o|os|no|na|nos|um|tais)$/i;
+    const allowedPhrases = new Set([
+      'milhares de milhares de',
+      'que os que os',
+      'que o que o',
+      'cinquenta em cinquenta em',
+      'oferta da oferta da',
+    ]);
+    const rows = db.prepare('SELECT book, chapter, verse, text FROM verses').all() as {
+      book: string;
+      chapter: number;
+      verse: number;
+      text: string;
+    }[];
+    const problems: string[] = [];
+    for (const r of rows) {
+      const text = r.text.replace(/[[\]]/g, '');
+      for (const m of text.matchAll(/(?<![\p{L}-])(\p{L}+)\s+\1(?![\p{L}-])/giu)) {
+        if (!allowed.test(m[1]!)) problems.push(`${r.book}.${r.chapter}.${r.verse}: ${m[0]}`);
+      }
+      for (const m of text.matchAll(
+        /(?<![\p{L}-])((?:\p{L}+\s+){1,3}\p{L}+)\s+\1(?![\p{L}-])/giu,
+      )) {
+        if (!allowedPhrases.has(m[0].toLowerCase()) && !/^(\p{L}+)\s+\1$/iu.test(m[0]))
+          problems.push(`${r.book}.${r.chapter}.${r.verse}: ${m[0]}`);
+      }
+    }
+    expect(problems).toEqual([]);
   });
 });

@@ -25,6 +25,7 @@ export default function FavoritesScreen() {
       <PersonalList
         list={list}
         keyOf={(f) => f.id}
+        emptyArt="favoritos"
         emptyTitle="Nenhum favorito ainda"
         emptyDescription="Toque num versículo durante a leitura e escolha “Favoritar” para guardá-lo aqui."
         renderItem={(f) => {

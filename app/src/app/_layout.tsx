@@ -1,6 +1,13 @@
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import {
+  DarkTheme,
+  DefaultTheme,
+  Stack,
+  ThemeProvider as NavigationThemeProvider,
+} from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
+import { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -12,6 +19,7 @@ import {
   createOwnerSettingsRepository,
   createSettingsRepository,
 } from '@/repositories/settingsRepository';
+import { configureReminderHandler } from '@/services/reminders';
 import { usePreferencesStore } from '@/state/preferencesStore';
 import { ThemeProvider, useTheme } from '@/theme';
 import { appFonts } from '@/theme/fonts';
@@ -57,8 +65,32 @@ async function loadPreferences({ user }: Databases) {
 
 function RootStack() {
   const { colors, scheme } = useTheme();
+  // Fundo da janela nativa acompanha o tema: sem clarão branco atrás das telas,
+  // do teclado e das transições no tema escuro.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
+  }, [colors.background]);
+  useEffect(() => {
+    configureReminderHandler();
+  }, []);
+  // Tema da navegação (fundo das transições, cartões e modais) igual ao do app.
+  const navigationTheme = useMemo(() => {
+    const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: colors.brand,
+        background: colors.background,
+        card: colors.background,
+        text: colors.textPrimary,
+        border: colors.separator,
+        notification: colors.brand,
+      },
+    };
+  }, [scheme, colors]);
   return (
-    <>
+    <NavigationThemeProvider value={navigationTheme}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
@@ -71,10 +103,14 @@ function RootStack() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="diario" options={{ title: '' }} />
+        <Stack.Screen name="diario" options={{ title: 'Diário' }} />
         <Stack.Screen name="caminhada" options={{ title: '' }} />
         <Stack.Screen name="explorar" options={{ title: '' }} />
-        <Stack.Screen name="configuracoes" options={{ title: 'Configurações' }} />
+        <Stack.Screen name="configuracoes/index" options={{ title: 'Configurações' }} />
+        <Stack.Screen name="configuracoes/aparencia" options={{ title: 'Aparência' }} />
+        <Stack.Screen name="configuracoes/leitura" options={{ title: 'Leitura' }} />
+        <Stack.Screen name="configuracoes/notificacoes" options={{ title: 'Notificações' }} />
+        <Stack.Screen name="configuracoes/sobre" options={{ title: 'Sobre o VERBUM' }} />
         <Stack.Screen name="livro/[book]" options={{ title: '' }} />
         <Stack.Screen name="leitura/[book]/[chapter]" options={{ headerShown: false }} />
         <Stack.Screen name="devocional/[date]" options={{ headerShown: false }} />
@@ -89,6 +125,7 @@ function RootStack() {
         <Stack.Screen name="favoritos" options={{ title: 'Favoritos' }} />
         <Stack.Screen name="grifos" options={{ title: 'Grifos' }} />
         <Stack.Screen name="anotacoes" options={{ title: 'Anotações' }} />
+        <Stack.Screen name="lumi" options={{ title: 'Conheça a Lumi' }} />
         <Stack.Screen name="registro/[id]" options={{ title: 'Registro' }} />
         <Stack.Screen name="registro/novo" options={{ title: 'Novo registro' }} />
         <Stack.Screen name="registro/[id]/editar" options={{ title: 'Editar registro' }} />
@@ -97,7 +134,7 @@ function RootStack() {
         <Stack.Screen name="(auth)" options={{ headerShown: false, presentation: 'modal' }} />
       </Stack>
       <Toast />
-    </>
+    </NavigationThemeProvider>
   );
 }
 

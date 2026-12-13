@@ -1,6 +1,6 @@
 # Relatório de validação — banco bíblico
 
-Gerado em 2026-11-28 por `app/scripts/build-bible-db.mjs`. **Não edite à mão**: rode `npm run build:bible`.
+Gerado em 2026-12-13 por `app/scripts/build-bible-db.mjs`. **Não edite à mão**: rode `npm run build:bible`.
 
 ## Origem e integridade
 
@@ -10,10 +10,10 @@ Gerado em 2026-11-28 por `app/scripts/build-bible-db.mjs`. **Não edite à mão*
 | Origem | eBible.org, identificador porbr2018 (via protótipo do VERBUM) |
 | Arquivo-fonte | `prototype/dist/bible.js` |
 | SHA-256 da fonte | `925c48e1a750423733ad8bb43310628e24e84720cf3803cda78caf3c78e395d3` |
-| Errata | `app/scripts/data/errata-blivre-2018.json` — 414 correções — SHA-256 `89f17ba02f34974bf3afa7700d8e44a6b86b215419b16465a079fb0a2f6d7ec2` |
-| Banco gerado | `app/assets/db/bible-blivre-2018.db` (7.639.040 bytes) |
-| SHA-256 do banco | `727f99fb56d255c67629fa2bc71ae97a4655bdd49d86819e78374280c97717a9` |
-| Build ID / esquema | `432b809fbe3b3112` / 2 |
+| Errata | `app/scripts/data/errata-blivre-2018.json` — 507 correções — SHA-256 `dc7d6dcf30d6354f516119eaf42956b16715196d0dff41e75a0248fbe219bb90` |
+| Banco gerado | `app/assets/db/bible-blivre-2018.db` (7.643.136 bytes) |
+| SHA-256 do banco | `86d39840b97864f88e94b09b17665a2ce1b451c36a41645832b14dad1bd85a12` |
+| Build ID / esquema | `578571c9d9184135` / 2 |
 
 ## Contagens
 
@@ -36,6 +36,7 @@ Gerado em 2026-11-28 por `app/scripts/build-bible-db.mjs`. **Não edite à mão*
 | V09 | Nenhum versículo vazio | ✅ aprovado | — |
 | V10 | Nenhuma referência canônica duplicada após a normalização | ✅ aprovado | — |
 | V11 | Colchetes editoriais balanceados | ✅ aprovado | — |
+| V13 | Correções do VERBUM (D-068) aplicadas: 93 | ✅ aprovado | — |
 | V12 | Todas as correções da errata estão presentes no texto | ✅ aprovado | — |
 | V13 | Ambiguidades de abreviação resolvidas ("jó" → Jó, "jo" → João) | ✅ aprovado | jo: JOB/JHN → JHN |
 | V14 | Texto gravado idêntico à fonte, byte a byte (31.102 comparações) | ✅ aprovado | 0 diferenças |

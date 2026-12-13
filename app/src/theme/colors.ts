@@ -2,8 +2,8 @@
  * Cores do VERBUM.
  *
  * Origem: prototype/dist/style.css (protótipo aprovado). Cada valor indica a
- * variável ou o seletor CSS de onde foi extraído. O tema escuro é PROPOSTA
- * (D-010) e ainda não deve ser exposto ao usuário.
+ * variável ou o seletor CSS de onde foi extraído. O tema escuro (D-010) foi
+ * aprovado em 12/12/2026 e é escolhido em Configurações → Aparência.
  */
 
 /** Paleta institucional (valores brutos). Use as cores semânticas nos componentes. */
@@ -134,45 +134,49 @@ export const lightHighContrastOverrides: Partial<SemanticColors> = {
   focus: palette.forestHighContrast,
 };
 
-/** PROPOSTA (D-010) — tema escuro, pendente de aprovação e revisão visual. */
+/**
+ * Tema escuro (D-010, aprovado em 12/12/2026): grafite levemente esverdeado, sem
+ * preto absoluto; superfícies em cinza-escuro; texto em branco suave; verde da
+ * marca como destaque (clareado para manter contraste AA sobre o fundo escuro).
+ */
 export const darkColors: SemanticColors = {
-  background: '#0F1211',
-  surface: '#1A1E1C',
-  surfaceMuted: '#151917',
+  background: '#161B19',
+  surface: '#1F2522',
+  surfaceMuted: '#1A1F1D',
   textPrimary: '#ECEFEC',
-  textSecondary: '#A3ABA6',
-  textOnBrand: '#0F1211',
+  textSecondary: '#B0B8B3',
+  textOnBrand: '#0F1412',
   textOnBrandDeep: '#ECEFEC',
-  brand: '#5FBF8F',
-  brandDeep: '#1E3328',
-  brandTint: '#1E3328',
-  brandTintStrong: '#27402F',
+  brand: '#62BE90',
+  brandDeep: '#1F3A2E',
+  brandTint: '#1F3A2E',
+  brandTintStrong: '#28473A',
   tileIcon: '#8FD4AE',
   warmTint: '#3A3024',
   warmIcon: '#E2C38E',
-  separator: '#2C322F',
-  chevron: '#8A928D',
-  segmentedTrack: '#232826',
-  segmentedActive: '#343B37',
-  tabBarBackground: '#1A1E1C',
-  tabBarBorder: '#2C322F',
-  pressed: '#232826',
+  separator: '#2F3632',
+  chevron: '#8F9893',
+  segmentedTrack: '#262C29',
+  segmentedActive: '#38403C',
+  tabBarBackground: '#1F2522',
+  tabBarBorder: '#2F3632',
+  pressed: '#262C29',
   highlight: '#5A4C1C',
-  selection: '#1E3328',
+  selection: '#1F3A2E',
   danger: '#F2A29C',
   dangerTint: '#3D1F1D',
   toastBackground: '#E4F2E9',
   toastText: '#133F31',
   backdrop: 'rgba(0, 0, 0, 0.55)',
   shadow: '#000000',
-  focus: '#5FBF8F',
-  onboardingBackground: '#0F1211',
+  focus: '#62BE90',
+  onboardingBackground: '#161B19',
   onboardingText: '#ECEFEC',
-  onboardingTextSecondary: '#A3ABA6',
-  onboardingSecondaryButton: '#1E3328',
+  onboardingTextSecondary: '#B0B8B3',
+  onboardingSecondaryButton: '#1F3A2E',
   onboardingFieldBorder: '#4E5D52',
-  onboardingOutline: '#2C322F',
-  mascotBackground: '#1E3328',
+  onboardingOutline: '#2F3632',
+  mascotBackground: '#1F3A2E',
   imagePlaceholder: '#2A3A31',
 };
 
@@ -196,7 +200,7 @@ export const highlightPalettes: Record<ColorScheme, Record<HighlightColor, strin
     pink: '#F7D9E3',
     lavender: '#E3DCF4',
   },
-  /** PROPOSTA (D-010) */
+  /** Tema escuro (D-010) */
   dark: {
     yellow: '#5A4C1C',
     green: '#21432C',
