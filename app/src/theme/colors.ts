@@ -83,6 +83,8 @@ export interface SemanticColors {
   onboardingOutline: string;
   mascotBackground: string;
   imagePlaceholder: string;
+  /** Ícone sobre os tons de grifo usados como fundo (planos, devocionais). */
+  highlightInk: string;
 }
 
 export const lightColors: SemanticColors = {
@@ -124,6 +126,7 @@ export const lightColors: SemanticColors = {
   onboardingOutline: palette.gray300,
   mascotBackground: palette.sage150,
   imagePlaceholder: palette.moss500,
+  highlightInk: palette.forest800,
 };
 
 /** Ajustes de alto contraste do protótipo (@media prefers-contrast: more). */
@@ -178,6 +181,7 @@ export const darkColors: SemanticColors = {
   onboardingOutline: '#2F3632',
   mascotBackground: '#1F3A2E',
   imagePlaceholder: '#2A3A31',
+  highlightInk: '#ECEFEC',
 };
 
 /** Cores de grifo (D-031). Tons suaves; contraste AA com o texto verificado em teste. */

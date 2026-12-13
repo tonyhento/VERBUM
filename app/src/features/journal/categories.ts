@@ -42,9 +42,9 @@ export function categoryIdentity(category: JournalCategory, theme: Theme): { ico
     case 'reflection':
       return { icon: Feather, tint: colors.brandTint, ink: colors.tileIcon };
     case 'prayer':
-      return { icon: HandHeart, tint: highlights.lavender, ink: colors.brandDeep };
+      return { icon: HandHeart, tint: highlights.lavender, ink: colors.highlightInk };
     case 'verse':
-      return { icon: BookOpen, tint: highlights.yellow, ink: colors.brandDeep };
+      return { icon: BookOpen, tint: highlights.yellow, ink: colors.highlightInk };
     case 'gratitude':
       return { icon: Heart, tint: colors.warmTint, ink: colors.warmIcon };
     case 'free':

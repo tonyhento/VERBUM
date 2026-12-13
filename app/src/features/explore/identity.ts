@@ -17,8 +17,8 @@ export function kindIdentity(kind: ContentKind, theme: Theme): { icon: LucideIco
     case 'study':
       return { icon: BookMarked, tint: colors.brandTint, ink: colors.tileIcon };
     case 'plan':
-      return { icon: CalendarDays, tint: highlights.blue, ink: colors.brandDeep };
+      return { icon: CalendarDays, tint: highlights.blue, ink: colors.highlightInk };
     case 'devotional':
-      return { icon: Sun, tint: highlights.lavender, ink: colors.brandDeep };
+      return { icon: Sun, tint: highlights.lavender, ink: colors.highlightInk };
   }
 }

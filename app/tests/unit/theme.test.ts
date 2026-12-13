@@ -57,6 +57,10 @@ describe.each([
     expect(contrast(colors.textPrimary, palette[color])).toBeGreaterThanOrEqual(4.5);
   });
 
+  it.each(HIGHLIGHT_COLORS)('ícone sobre o tom %s fica visível (planos, devocionais)', (color) => {
+    expect(contrast(colors.highlightInk, palette[color])).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('as cinco cores são distintas', () => {
     expect(new Set(Object.values(palette)).size).toBe(5);
   });
