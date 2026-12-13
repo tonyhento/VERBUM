@@ -5,6 +5,7 @@ import {
   parseReminder,
   REMINDER_DEFAULTS,
   serializeReminder,
+  stepReminderTime,
 } from '@/features/reminders/reminders';
 import { applyReminder, requestReminderPermission } from '@/services/reminders';
 
@@ -29,6 +30,14 @@ describe('lembretes (D-067)', () => {
     expect(parseReminder('lixo', 'reading')).toEqual(REMINDER_DEFAULTS.reading);
     expect(parseReminder('on|25:00', 'reading')).toEqual(REMINDER_DEFAULTS.reading);
     expect(formatReminderTime({ hour: 6, minute: 0 })).toBe('06:00');
+  });
+
+  it('anda de 15 em 15 minutos e dá a volta no dia', () => {
+    expect(stepReminderTime({ hour: 12, minute: 0 }, 1)).toEqual({ hour: 12, minute: 15 });
+    expect(stepReminderTime({ hour: 12, minute: 45 }, 1)).toEqual({ hour: 13, minute: 0 });
+    expect(stepReminderTime({ hour: 23, minute: 45 }, 1)).toEqual({ hour: 0, minute: 0 });
+    expect(stepReminderTime({ hour: 0, minute: 0 }, -1)).toEqual({ hour: 23, minute: 45 });
+    expect(stepReminderTime({ hour: 7, minute: 0 }, 52)).toEqual({ hour: 20, minute: 0 });
   });
 
   it('agenda um lembrete diário por tipo e cancela ao desligar', async () => {

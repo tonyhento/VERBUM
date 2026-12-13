@@ -370,6 +370,13 @@ O responsável encontrou "por interesse por interesse" em Judas 1:11 e pediu a r
 ### D-069 · Devocional sem campo de escrita em Reflexão e Oração · **Aprovada (responsável pelo produto)** · 13/12/2026
 As etapas Reflexão e Oração do devocional (do dia e da biblioteca) ficam só para ler e meditar: saem os campos "O que ficou com você?" e "Registrar uma oração no Diário". Registros já salvos no Diário continuam lá. As etapas das jornadas e estudos mantêm o campo de resposta. No mesmo ajuste, o `Button` passou a empilhar o rótulo em coluna: no Android, "Começar jornada" quebrava uma palavra por linha.
 
+### D-070 · Lembretes em qualquer horário, de 15 em 15 minutos · **Aprovada (responsável pelo produto)** · 13/12/2026
+Aprovada no canvas "VERBUM — Notificações com horário livre". Substitui os horários fixos da D-067.
+
+- Configurações → Notificações tem um grupo "Lembretes diários" com Devocional do dia e Leitura bíblica.
+- Ao ligar, o lembrete é agendado no horário atual e abre um ajuste pequeno: − horário +, de 15 em 15 minutos, dando a volta no dia (23:45 → 00:00). Segurar − ou + continua andando. "Pronto" agenda e fecha o ajuste; a linha fica só com "Todos os dias às HH:MM". Tocar nessa linha reabre o ajuste. Sair da tela com o ajuste aberto guarda o horário escolhido.
+- `stepReminderTime` em `features/reminders/reminders.ts`; o formato salvo continua `on|HH:MM`.
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.

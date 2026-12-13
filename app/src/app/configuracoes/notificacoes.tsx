@@ -1,13 +1,13 @@
-import { BookOpen, Sunrise, type LucideIcon } from 'lucide-react-native';
-import { useCallback, useEffect, useState } from 'react';
-import { Linking, Switch, View } from 'react-native';
+import { BookOpen, Minus, Plus, Sunrise, type LucideIcon } from 'lucide-react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
 
-import { AppText, FilterChips, ListItem, Screen, TextButton } from '@/components';
+import { AppText, Screen, TextButton, Tile } from '@/components';
 import {
   formatReminderTime,
   REMINDER_COPY,
   REMINDER_KINDS,
-  REMINDER_TIMES,
+  stepReminderTime,
   type ReminderKind,
   type ReminderSetting,
 } from '@/features/reminders/reminders';
@@ -22,23 +22,27 @@ import { usePreferencesStore } from '@/state/preferencesStore';
 import { useToastStore } from '@/state/toastStore';
 import { useTheme } from '@/theme';
 
-const TIME_OPTIONS = REMINDER_TIMES.map((t) => ({
-  value: formatReminderTime(t),
-  label: formatReminderTime(t),
-}));
-
 const ICON: Record<ReminderKind, LucideIcon> = { devotional: Sunrise, reading: BookOpen };
 
+/** Segurar − ou + continua andando: espera inicial e intervalo entre os passos (ms). */
+const REPEAT_DELAY = 400;
+const REPEAT_INTERVAL = 110;
+
+type Time = { hour: number; minute: number };
+
 /**
- * Notificações (D-067): lembretes locais de devocional e de leitura, um por
- * dia, agendados no próprio aparelho. A permissão só é pedida ao ligar.
+ * Notificações (D-067, D-070): um grupo "Lembretes diários" com devocional e
+ * leitura. Ao ligar, abre o ajuste de horário (− e +, de 15 em 15 minutos);
+ * "Pronto" fecha e agenda. Tocar em "Todos os dias às…" reabre o ajuste.
  */
 export default function NotificationsScreen() {
-  const { colors, layout, spacing } = useTheme();
+  const { spacing } = useTheme();
   const reminders = usePreferencesStore((s) => s.reminders);
   const setReminder = usePreferencesStore((s) => s.setReminder);
   const showToast = useToastStore((s) => s.show);
   const [permission, setPermission] = useState<ReminderPermission | null>(null);
+  /** Horário em edição por lembrete (só existe enquanto o ajuste está aberto). */
+  const [drafts, setDrafts] = useState<Partial<Record<ReminderKind, Time>>>({});
 
   useEffect(() => {
     getReminderPermission()
@@ -47,25 +51,73 @@ export default function NotificationsScreen() {
   }, []);
 
   const update = useCallback(
-    async (kind: ReminderKind, next: ReminderSetting) => {
+    async (kind: ReminderKind, next: ReminderSetting, announce: boolean): Promise<boolean> => {
       if (next.enabled) {
         const result = await requestReminderPermission().catch(() => 'denied' as const);
         setPermission(result);
         if (result !== 'granted') {
           showToast('Permita as notificações do VERBUM para receber lembretes');
-          return;
+          return false;
         }
       }
       try {
         await applyReminder(kind, next);
         await setReminder(kind, next);
-        if (next.enabled) showToast(`Lembrete diário às ${formatReminderTime(next)}`);
+        if (announce && next.enabled) showToast(`Lembrete diário às ${formatReminderTime(next)}`);
+        return true;
       } catch {
         showToast('Não foi possível ajustar o lembrete. Tente novamente.');
+        return false;
       }
     },
     [setReminder, showToast],
   );
+
+  // Saiu da tela com o ajuste aberto: guarda o horário escolhido mesmo sem "Pronto".
+  const pending = useRef({ drafts, reminders, update });
+  useEffect(() => {
+    pending.current = { drafts, reminders, update };
+  }, [drafts, reminders, update]);
+  useEffect(
+    () => () => {
+      const { drafts: open, reminders: saved, update: save } = pending.current;
+      for (const kind of REMINDER_KINDS) {
+        const time = open[kind];
+        const setting = saved[kind];
+        if (
+          time &&
+          setting.enabled &&
+          (time.hour !== setting.hour || time.minute !== setting.minute)
+        ) {
+          void save(kind, { ...setting, ...time }, false);
+        }
+      }
+    },
+    [],
+  );
+
+  const toggle = async (kind: ReminderKind, enabled: boolean) => {
+    const setting = reminders[kind];
+    const ok = await update(kind, { ...setting, enabled }, false);
+    setDrafts((d) => {
+      const next = { ...d };
+      if (ok && enabled) next[kind] = { hour: setting.hour, minute: setting.minute };
+      else delete next[kind];
+      return next;
+    });
+  };
+
+  const done = async (kind: ReminderKind) => {
+    const time = drafts[kind];
+    if (!time) return;
+    const ok = await update(kind, { ...reminders[kind], ...time }, true);
+    if (ok)
+      setDrafts((d) => {
+        const next = { ...d };
+        delete next[kind];
+        return next;
+      });
+  };
 
   const anyEnabled = REMINDER_KINDS.some((k) => reminders[k].enabled);
   const blocked = permission === 'blocked' || (anyEnabled && permission === 'denied');
@@ -73,53 +125,30 @@ export default function NotificationsScreen() {
   return (
     <Screen withHeader={false} withTabBar={false}>
       <View style={{ gap: spacing.xl }}>
-        {(['devotional', 'reading'] as const).map((kind) => {
-          const setting = reminders[kind];
-          const label = REMINDER_COPY[kind].label;
-          return (
-            <SettingsGroup key={kind} title={label}>
-              <ListItem
-                icon={ICON[kind]}
-                title="Lembrete diário"
-                subtitle={
-                  setting.enabled ? `Todos os dias às ${formatReminderTime(setting)}` : 'Desligado'
-                }
-                trailing={
-                  <Switch
-                    accessibilityLabel={`Lembrete: ${label}`}
-                    value={setting.enabled}
-                    onValueChange={(enabled) => void update(kind, { ...setting, enabled })}
-                    trackColor={{ false: colors.segmentedTrack, true: colors.brand }}
-                    thumbColor={colors.surface}
-                    ios_backgroundColor={colors.segmentedTrack}
-                  />
-                }
-              />
-              {setting.enabled ? (
-                <View
-                  style={{
-                    paddingHorizontal: layout.screenPadding - 3,
-                    paddingVertical: spacing.md,
-                    gap: spacing.sm,
-                  }}
-                >
-                  <AppText variant="eyebrow" color="textSecondary">
-                    Horário
-                  </AppText>
-                  <FilterChips
-                    accessibilityLabel={`Horário do lembrete: ${label}`}
-                    options={TIME_OPTIONS}
-                    value={formatReminderTime(setting)}
-                    onChange={(value) => {
-                      const [hour, minute] = value.split(':').map(Number) as [number, number];
-                      void update(kind, { ...setting, hour, minute });
-                    }}
-                  />
-                </View>
-              ) : null}
-            </SettingsGroup>
-          );
-        })}
+        <SettingsGroup title="Lembretes diários">
+          {(['devotional', 'reading'] as const).map((kind) => (
+            <ReminderRow
+              key={kind}
+              kind={kind}
+              setting={reminders[kind]}
+              draft={drafts[kind]}
+              onToggle={(enabled) => void toggle(kind, enabled)}
+              onEdit={() =>
+                setDrafts((d) => ({
+                  ...d,
+                  [kind]: { hour: reminders[kind].hour, minute: reminders[kind].minute },
+                }))
+              }
+              onStep={(steps) =>
+                setDrafts((d) => {
+                  const current = d[kind];
+                  return current ? { ...d, [kind]: stepReminderTime(current, steps) } : d;
+                })
+              }
+              onDone={() => void done(kind)}
+            />
+          ))}
+        </SettingsGroup>
 
         <AppText variant="footnote" color="textSecondary">
           Os lembretes ficam neste aparelho e chegam uma vez por dia. Nada é enviado pela internet.
@@ -139,3 +168,168 @@ export default function NotificationsScreen() {
     </Screen>
   );
 }
+
+function ReminderRow({
+  kind,
+  setting,
+  draft,
+  onToggle,
+  onEdit,
+  onStep,
+  onDone,
+}: {
+  kind: ReminderKind;
+  setting: ReminderSetting;
+  draft: Time | undefined;
+  onToggle: (enabled: boolean) => void;
+  onEdit: () => void;
+  onStep: (steps: number) => void;
+  onDone: () => void;
+}) {
+  const { colors, layout, spacing, opacity } = useTheme();
+  const label = REMINDER_COPY[kind].label;
+  const editing = setting.enabled && draft !== undefined;
+  const subtitle = setting.enabled
+    ? `Todos os dias às ${formatReminderTime(editing ? draft : setting)}`
+    : 'Desligado';
+
+  return (
+    <View style={{ paddingHorizontal: spacing.lg - 1, paddingVertical: spacing.md - 1 }}>
+      <View style={[styles.row, { gap: spacing.md, minHeight: layout.touchTarget }]}>
+        <Tile icon={ICON[kind]} />
+        <View style={styles.flex}>
+          <AppText variant="bodyStrong">{label}</AppText>
+          {setting.enabled && !editing ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${subtitle}. Alterar horário de ${label}`}
+              onPress={onEdit}
+              hitSlop={8}
+              style={({ pressed }) => ({ opacity: pressed ? opacity.pressed : 1 })}
+            >
+              <AppText variant="footnote" color="textSecondary">
+                {subtitle}
+              </AppText>
+            </Pressable>
+          ) : (
+            <AppText variant="footnote" color="textSecondary">
+              {subtitle}
+            </AppText>
+          )}
+        </View>
+        <Switch
+          accessibilityLabel={`Lembrete: ${label}`}
+          value={setting.enabled}
+          onValueChange={onToggle}
+          trackColor={{ false: colors.segmentedTrack, true: colors.brand }}
+          thumbColor={colors.surface}
+          ios_backgroundColor={colors.segmentedTrack}
+        />
+      </View>
+      {editing ? (
+        <View
+          style={[
+            styles.row,
+            {
+              gap: spacing.sm,
+              marginTop: spacing.sm + 2,
+              marginLeft: layout.tileSize + spacing.md,
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.row,
+              styles.stepper,
+              { backgroundColor: colors.segmentedTrack, padding: spacing.xxs - 1 },
+            ]}
+          >
+            <StepButton icon={Minus} label="15 minutos antes" onStep={() => onStep(-1)} />
+            <AppText
+              variant="button"
+              accessibilityLiveRegion="polite"
+              accessibilityLabel={`Horário ${formatReminderTime(draft)}`}
+              style={[styles.time, { minWidth: spacing.xxxl + spacing.xl }]}
+            >
+              {formatReminderTime(draft)}
+            </AppText>
+            <StepButton icon={Plus} label="15 minutos depois" onStep={() => onStep(1)} />
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Pronto, lembrete de ${label} às ${formatReminderTime(draft)}`}
+            onPress={onDone}
+            hitSlop={6}
+            style={({ pressed }) => [
+              styles.done,
+              {
+                paddingHorizontal: spacing.md,
+                backgroundColor: colors.brand,
+                opacity: pressed ? opacity.pressed : 1,
+              },
+            ]}
+          >
+            <AppText variant="caption" color="textOnBrand">
+              Pronto
+            </AppText>
+          </Pressable>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** Botão pequeno de − ou +. Tocar anda 15 minutos; segurar continua andando. */
+function StepButton({
+  icon: Icon,
+  label,
+  onStep,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onStep: () => void;
+}) {
+  const { colors, opacity } = useTheme();
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stop = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stop, []);
+  const repeat = () => {
+    onStep();
+    timer.current = setTimeout(repeat, REPEAT_INTERVAL);
+  };
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onStep}
+      onLongPress={repeat}
+      delayLongPress={REPEAT_DELAY}
+      onPressOut={stop}
+      hitSlop={7}
+      style={({ pressed }) => [
+        styles.step,
+        { backgroundColor: colors.surface, opacity: pressed ? opacity.pressed : 1 },
+      ]}
+    >
+      <Icon size={15} color={colors.brand} strokeWidth={2.4} />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1, gap: 2 },
+  stepper: { borderRadius: 999 },
+  step: {
+    width: 34,
+    height: 30,
+    borderRadius: 999,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  time: { textAlign: 'center' },
+  done: { marginLeft: 'auto', height: 32, borderRadius: 999, justifyContent: 'center' },
+});

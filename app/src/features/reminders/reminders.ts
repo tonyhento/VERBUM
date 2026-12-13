@@ -38,17 +38,19 @@ export const REMINDER_COPY: Record<ReminderKind, { label: string; title: string;
   },
 };
 
-/** Horários oferecidos (sem seletor nativo extra). */
-export const REMINDER_TIMES: readonly { hour: number; minute: number }[] = [
-  { hour: 6, minute: 0 },
-  { hour: 7, minute: 0 },
-  { hour: 8, minute: 0 },
-  { hour: 12, minute: 0 },
-  { hour: 18, minute: 0 },
-  { hour: 20, minute: 0 },
-  { hour: 21, minute: 0 },
-  { hour: 22, minute: 0 },
-];
+/** Passo do ajuste de horário: qualquer horário do dia, de 15 em 15 minutos. */
+export const REMINDER_STEP_MINUTES = 15;
+
+/** Avança ou volta o horário em passos de 15 minutos, dando a volta no dia (23:45 → 00:00). */
+export function stepReminderTime(
+  time: { hour: number; minute: number },
+  steps: number,
+): { hour: number; minute: number } {
+  const day = 24 * 60;
+  const total =
+    (((time.hour * 60 + time.minute + steps * REMINDER_STEP_MINUTES) % day) + day) % day;
+  return { hour: Math.floor(total / 60), minute: total % 60 };
+}
 
 export function formatReminderTime({ hour, minute }: { hour: number; minute: number }): string {
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;

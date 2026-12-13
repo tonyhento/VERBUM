@@ -91,12 +91,14 @@ describe('Configurações (D-067)', () => {
     expect(usePreferencesStore.getState().readerFontFamily).toBe('sans');
   });
 
-  it('Notificações: liga o lembrete do devocional, muda o horário e desliga', async () => {
+  it('Notificações: liga, escolhe o horário de 15 em 15 minutos, "Pronto" fecha e desliga', async () => {
     scheduled.clear();
     await renderRouter(appDir, { initialUrl: '/configuracoes/notificacoes' });
+    expect(await screen.findByRole('header', { name: 'Lembretes diários' })).toBeTruthy();
     const toggle = await screen.findByRole('switch', { name: 'Lembrete: Devocional do dia' });
     await fireEvent(toggle, 'valueChange', true);
-    expect(await screen.findByText('Todos os dias às 07:00')).toBeTruthy();
+    // Ao ligar: já agenda no horário atual e abre o ajuste.
+    expect(await screen.findByLabelText('Horário 07:00')).toBeTruthy();
     expect(scheduled.has('verbum-reminder-devotional')).toBe(true);
     expect(
       await until(
@@ -105,11 +107,33 @@ describe('Configurações (D-067)', () => {
       ),
     ).toBe('on|07:00');
 
-    await fireEvent.press(screen.getByRole('button', { name: '06:00' }));
-    expect(await screen.findByText('Todos os dias às 06:00')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: '15 minutos depois' }));
+    await fireEvent.press(screen.getByRole('button', { name: '15 minutos depois' }));
+    expect(screen.getByLabelText('Horário 07:30')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: '15 minutos antes' }));
+    expect(screen.getByLabelText('Horário 07:15')).toBeTruthy();
+
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Pronto, lembrete de Devocional do dia às 07:15' }),
+    );
+    await waitFor(() => expect(screen.queryByLabelText('Horário 07:15')).toBeNull());
     expect(scheduled.get('verbum-reminder-devotional')).toMatchObject({
-      trigger: { hour: 6, minute: 0 },
+      trigger: { hour: 7, minute: 15 },
     });
+    expect(
+      await until(
+        () => setting('reminderDevotional'),
+        (v) => v === 'on|07:15',
+      ),
+    ).toBe('on|07:15');
+
+    // Tocar no horário reabre o ajuste.
+    await fireEvent.press(
+      screen.getByRole('button', {
+        name: 'Todos os dias às 07:15. Alterar horário de Devocional do dia',
+      }),
+    );
+    expect(await screen.findByLabelText('Horário 07:15')).toBeTruthy();
 
     await fireEvent(
       screen.getByRole('switch', { name: 'Lembrete: Devocional do dia' }),
@@ -117,11 +141,12 @@ describe('Configurações (D-067)', () => {
       false,
     );
     await waitFor(() => expect(scheduled.has('verbum-reminder-devotional')).toBe(false));
+    expect(screen.queryByLabelText('Horário 07:15')).toBeNull();
     expect(
       await until(
         () => setting('reminderDevotional'),
-        (v) => v === 'off|06:00',
+        (v) => v === 'off|07:15',
       ),
-    ).toBe('off|06:00');
+    ).toBe('off|07:15');
   });
 });
