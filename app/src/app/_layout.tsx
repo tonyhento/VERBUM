@@ -19,7 +19,7 @@ import {
   createOwnerSettingsRepository,
   createSettingsRepository,
 } from '@/repositories/settingsRepository';
-import { configureReminderHandler } from '@/services/reminders';
+import { configureReminderHandler, reapplyReminders } from '@/services/reminders';
 import { usePreferencesStore } from '@/state/preferencesStore';
 import { ThemeProvider, useTheme } from '@/theme';
 import { appFonts } from '@/theme/fonts';
@@ -61,6 +61,8 @@ async function loadPreferences({ user }: Databases) {
     owner: createOwnerSettingsRepository(user, owner.id),
   });
   void startAccountSession(user);
+  // Garante que os lembretes ligados continuam agendados (D-071).
+  reapplyReminders(usePreferencesStore.getState().reminders).catch(() => undefined);
 }
 
 function RootStack() {

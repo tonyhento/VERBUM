@@ -7,7 +7,12 @@ import {
   serializeReminder,
   stepReminderTime,
 } from '@/features/reminders/reminders';
-import { applyReminder, requestReminderPermission } from '@/services/reminders';
+import {
+  applyReminder,
+  reapplyReminders,
+  requestReminderPermission,
+  sendTestReminder,
+} from '@/services/reminders';
 
 const mock = Notifications as unknown as {
   __scheduled: Map<string, { content: { title: string }; trigger: Record<string, unknown> }>;
@@ -60,5 +65,22 @@ describe('lembretes (D-067)', () => {
     expect(await requestReminderPermission()).toBe('denied');
     mock.__permission.canAskAgain = false;
     expect(await requestReminderPermission()).toBe('blocked');
+  });
+
+  it('teste em 10 segundos e reagendamento dos ligados ao abrir o app (D-071)', async () => {
+    await sendTestReminder();
+    expect(mock.__scheduled.get('verbum-reminder-test')).toMatchObject({
+      trigger: { type: 'timeInterval', seconds: 10 },
+    });
+    mock.__scheduled.clear();
+    await reapplyReminders({
+      reading: { enabled: true, hour: 20, minute: 15 },
+      devotional: { enabled: false, hour: 7, minute: 0 },
+    });
+    expect([...mock.__scheduled.keys()]).toEqual(['verbum-reminder-reading']);
+    expect(mock.__scheduled.get('verbum-reminder-reading')!.trigger).toMatchObject({
+      hour: 20,
+      minute: 15,
+    });
   });
 });

@@ -30,6 +30,8 @@ jest.mock('expo-notifications', () => {
     setNotificationHandler: jest.fn(),
     setNotificationChannelAsync: jest.fn(async () => null),
     getPermissionsAsync: jest.fn(async () => ({ ...permission })),
+    getExactAlarmPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    requestExactAlarmPermissionsAsync: jest.fn(async () => ({ granted: true })),
     requestPermissionsAsync: jest.fn(async () => ({ ...permission })),
     scheduleNotificationAsync: jest.fn(async (request: { identifier: string }) => {
       scheduled.set(request.identifier, request);
@@ -39,6 +41,6 @@ jest.mock('expo-notifications', () => {
       scheduled.delete(id);
     }),
     AndroidImportance: { DEFAULT: 3 },
-    SchedulableTriggerInputTypes: { DAILY: 'daily' },
+    SchedulableTriggerInputTypes: { DAILY: 'daily', TIME_INTERVAL: 'timeInterval' },
   };
 });

@@ -1,6 +1,6 @@
 import { BookOpen, Minus, Plus, Sunrise, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { AppText, Screen, TextButton, Tile } from '@/components';
 import {
@@ -14,8 +14,11 @@ import {
 import { SettingsGroup } from '@/features/settings/SettingsGroup';
 import {
   applyReminder,
+  ensureExactAlarms,
   getReminderPermission,
+  hasExactAlarms,
   requestReminderPermission,
+  sendTestReminder,
   type ReminderPermission,
 } from '@/services/reminders';
 import { usePreferencesStore } from '@/state/preferencesStore';
@@ -29,6 +32,13 @@ const REPEAT_DELAY = 400;
 const REPEAT_INTERVAL = 110;
 
 type Time = { hour: number; minute: number };
+
+/** Xiaomi, Redmi e Poco bloqueiam lembretes de apps fechados sem ajuste manual. */
+const IS_XIAOMI = (() => {
+  if (Platform.OS !== 'android') return false;
+  const c = Platform.constants as { Manufacturer?: string; Brand?: string };
+  return /xiaomi|redmi|poco/i.test(`${c.Manufacturer ?? ''} ${c.Brand ?? ''}`);
+})();
 
 /**
  * Notificações (D-067, D-070): um grupo "Lembretes diários" com devocional e
@@ -44,10 +54,15 @@ export default function NotificationsScreen() {
   /** Horário em edição por lembrete (só existe enquanto o ajuste está aberto). */
   const [drafts, setDrafts] = useState<Partial<Record<ReminderKind, Time>>>({});
 
+  const [exact, setExact] = useState(true);
+
   useEffect(() => {
     getReminderPermission()
       .then(setPermission)
       .catch(() => setPermission(null));
+    hasExactAlarms()
+      .then(setExact)
+      .catch(() => setExact(true));
   }, []);
 
   const update = useCallback(
@@ -59,6 +74,7 @@ export default function NotificationsScreen() {
           showToast('Permita as notificações do VERBUM para receber lembretes');
           return false;
         }
+        setExact(await hasExactAlarms());
       }
       try {
         await applyReminder(kind, next);
@@ -153,6 +169,47 @@ export default function NotificationsScreen() {
         <AppText variant="footnote" color="textSecondary">
           Os lembretes ficam neste aparelho e chegam uma vez por dia. Nada é enviado pela internet.
         </AppText>
+        <TextButton
+          label="Enviar um lembrete de teste"
+          onPress={async () => {
+            const result = await requestReminderPermission().catch(() => 'denied' as const);
+            setPermission(result);
+            if (result !== 'granted') {
+              showToast('Permita as notificações do VERBUM para receber lembretes');
+              return;
+            }
+            try {
+              await sendTestReminder();
+              showToast('Teste agendado: chega em cerca de 10 segundos');
+            } catch {
+              showToast('Não foi possível enviar o teste. Tente novamente.');
+            }
+          }}
+        />
+        {anyEnabled && !exact ? (
+          <View style={{ gap: spacing.xs }}>
+            <AppText variant="footnote" color="textSecondary">
+              Para os lembretes chegarem na hora certa, permita “Alarmes e lembretes” para o VERBUM.
+            </AppText>
+            <TextButton
+              label="Permitir alarmes e lembretes"
+              onPress={async () => setExact(await ensureExactAlarms())}
+            />
+          </View>
+        ) : null}
+        {IS_XIAOMI ? (
+          <View style={{ gap: spacing.xs }}>
+            <AppText variant="footnote" color="textSecondary">
+              Em celulares Xiaomi, Redmi e Poco, o sistema pode bloquear lembretes de apps fechados.
+              Nos ajustes do VERBUM, ative “Início automático” e deixe a bateria em “Sem
+              restrições”.
+            </AppText>
+            <TextButton
+              label="Abrir ajustes do VERBUM"
+              onPress={() => void Linking.openSettings()}
+            />
+          </View>
+        ) : null}
         {blocked ? (
           <View style={{ gap: spacing.xs }}>
             <AppText variant="footnote" color="danger" accessibilityLiveRegion="polite">

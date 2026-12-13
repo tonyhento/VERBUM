@@ -377,6 +377,15 @@ Aprovada no canvas "VERBUM — Notificações com horário livre". Substitui os 
 - Ao ligar, o lembrete é agendado no horário atual e abre um ajuste pequeno: − horário +, de 15 em 15 minutos, dando a volta no dia (23:45 → 00:00). Segurar − ou + continua andando. "Pronto" agenda e fecha o ajuste; a linha fica só com "Todos os dias às HH:MM". Tocar nessa linha reabre o ajuste. Sair da tela com o ajuste aberto guarda o horário escolhido.
 - `stepReminderTime` em `features/reminders/reminders.ts`; o formato salvo continua `on|HH:MM`.
 
+### D-071 · Lembretes confiáveis no Android (alarme exato, teste e Xiaomi) · **Aprovada (técnica)** · 13/12/2026
+No APK preview em um Xiaomi, nenhum lembrete chegou. Sem a permissão de alarme exato, o Android agenda um alarme "aproximado", que o sistema pode atrasar e, em celulares com economia de bateria agressiva, descartar com o app fechado.
+
+- `app.json`: permissão `android.permission.SCHEDULE_EXACT_ALARM`. Ao ligar um lembrete, se o sistema ainda não permitiu, o app abre a tela "Alarmes e lembretes" (Android 12+). A tela de Notificações mostra um aviso com botão enquanto faltar essa permissão.
+- "Enviar um lembrete de teste": agenda um aviso para 10 segundos depois, para conferir se o aparelho entrega.
+- Ao abrir o app, os lembretes ligados são reagendados (`reapplyReminders`), porque alguns aparelhos apagam agendamentos ao reiniciar ou limpar apps.
+- Em Xiaomi, Redmi e Poco, a tela explica como liberar "Início automático" e bateria "Sem restrições", com atalho para os ajustes do app.
+- Requer APK novo (permissão nova no manifesto).
+
 ## Rejeitadas / substituídas
 
 Nenhuma até o momento.
