@@ -57,6 +57,9 @@ writeFileSync(
     .replace('/*__ARQUIVOS__*/ []', JSON.stringify(files)),
 );
 
+if (readFileSync(join(SITE, 'privacidade.html'), 'utf8').includes('@@')) {
+  throw new Error('Falta o e-mail de contato em site/privacidade.html (@@EMAIL@@).');
+}
 mkdirSync(OUT, { recursive: true });
 for (const name of readdirSync(OUT)) {
   rmSync(join(OUT, name), { recursive: true, force: true });

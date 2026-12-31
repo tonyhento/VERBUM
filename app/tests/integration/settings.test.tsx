@@ -49,7 +49,8 @@ describe('Configurações (D-067)', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: /^Sobre o VERBUM/ }));
     await waitFor(() => expect(router.getPathname()).toBe('/configuracoes/sobre'));
-    expect(await screen.findByText('Bíblia Livre (BLIVRE), 2018')).toBeTruthy();
+    expect(await screen.findByText(/^Bíblia Livre \(BLIVRE\).*CC BY 3\.0 BR/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Política de privacidade' })).toBeTruthy();
   });
 
   it('Aparência: troca para o escuro na hora, salva no aparelho e volta ao claro', async () => {

@@ -81,8 +81,8 @@ Exportar o diário e anotações em arquivo a partir do Perfil, atendendo à por
 Preservar as correções existentes no protótipo (413 correções pontuais em 394 versículos, padronização de espaços em 1.171 versículos — 1.537 versículos alterados — mais a correção anterior de Apocalipse 6:1), mantendo o texto original e o histórico das alterações disponíveis para auditoria.
 **Situação real:** o `bible.js` do protótipo já contém o texto corrigido; o texto original completo não está no projeto. A errata documentada (antes/depois das 413 correções) foi convertida em arquivo estruturado e auditável (`app/scripts/data/errata-blivre-2018.json`). As 1.171 padronizações de espaçamento não têm registro individual "antes", e o texto original só poderá ser reconstituído com o arquivo oficial do eBible (D-003). Decisão definitiva fica para depois dessa conferência.
 
-### D-019 · Texto de crédito da Bíblia Livre · **Pendente**
-Mantida pendente até confirmar a licença aplicável à edição usada (divergência CC BY 3.0 BR × 4.0 em CONTENT_AND_LICENSING.md §1.3). Nenhuma tela de créditos definitiva deve ser publicada antes disso.
+### D-019 · Texto de crédito da Bíblia Livre · **Resolvida em 31/12/2026**
+Crédito publicado: autores, edição (fev. 2018), fonte, CC BY 3.0 BR (indicada na página de licença do eBible) e aviso de que o VERBUM fez correções. As duas versões da licença exigem atribuição, então o crédito não pode ser removido. Registro anterior: mantida pendente até confirmar a licença aplicável à edição usada (divergência CC BY 3.0 BR × 4.0 em CONTENT_AND_LICENSING.md §1.3). Nenhuma tela de créditos definitiva deve ser publicada antes disso.
 
 ### D-020 · Conteúdo devocional e orações · **Pendente**
 As orações serão produzidas e revisadas em uma etapa editorial específica. Nenhuma oração de conteúdo deve ser escrita ou exibida como definitiva antes disso.
@@ -420,6 +420,13 @@ O responsável decidiu que o VERBUM será usado como o LIFE: instalado pelo nave
 - **iPhone:** o app instalado guarda os dados separado do Safari. O site orienta a instalar antes de escrever.
 - **Lembretes:** dependiam do APK. Ficam indisponíveis até existir envio por servidor (Web Push). O site deixou de prometê-los.
 - **Código nativo:** continua no projeto, sem distribuição. Quem usa o APK antigo não tem os registros levados para a versão nova.
+
+### D-076 · Política de privacidade completa · **Aprovada (responsável pelo produto)** · 31/12/2026
+O responsável pediu para eliminar os campos "A definir". O texto descreve só o que existe hoje: registros apenas no aparelho; na conta, nome, e-mail e endereço da foto.
+
+- **Removidos:** relatórios de falha, encarregado (há um canal de contato) e menções à sincronização.
+- **Exclusão da conta:** por e-mail, em até 15 dias, até existir no app (6.7). Exige apagar o usuário no painel do Supabase.
+- **Rever o texto** quando houver sincronização (6.6), avisos ou qualquer coleta nova. Sem revisão jurídica.
 
 ## Rejeitadas / substituídas
 
