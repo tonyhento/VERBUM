@@ -53,3 +53,6 @@ yarn-error.log*
 
 # Pasta de entregas do app Claude no Windows (não faz parte do projeto)
 Claude outputs/
+
+# Versão pronta para o servidor (npm run build:web): vai inteira para o Git
+!/publicar/**/node_modules/

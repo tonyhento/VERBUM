@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERBUM — Bíblia, devocional e diário espiritual</title>
+  <meta name="description" content="VERBUM é um app gratuito de leitura bíblica, devocional diário e diário espiritual, em português, sem anúncios e sem cadastro obrigatório.">
+  <meta name="theme-color" content="#F8F7F3">
+  <!-- Tire a linha abaixo quando quiser que o Google encontre o site -->
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/app/icone-180.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="celular.css" media="(max-width: 719px)">
+  <style>@media (min-width: 720px) { .m, .m-so { display: none; } }</style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<main id="conteudo">
+  <!-- Só no celular (até 719 px): leque dos horários e recursos. Estilos em celular.css, comportamento em celular.js -->
+  <div class="m">
+    <section class="m-topo" aria-label="VERBUM a qualquer hora do dia">
+      <div class="m-barra"><a class="brand" href="index.html" aria-label="VERBUM, página inicial"><span class="brand__mark" aria-hidden="true">V</span></a><button type="button" class="m-pausa">Pausar</button><a class="btn m-entrar" href="/app/entrar">Entrar</a></div>
+      <div class="m-hora" aria-hidden="true"><b>7:02</b><span>Início</span></div>
+      <div class="m-textos"><div data-n="0"><h1>Um momento com Deus, a qualquer hora do dia</h1><p>A Bíblia, um devocional por dia e um diário só seu. Gratuito e sem anúncios.</p></div><div data-n="1"><h2>De manhã, um devocional em quatro passos</h2><p>Palavra, leitura, reflexão e oração. O app lembra onde você parou.</p></div><div data-n="2"><h2>No intervalo, um salmo, mesmo sem internet</h2><p>Os 66 livros ficam no aparelho. Busque, anote e grife em cinco cores.</p></div><div data-n="3"><h2>No fim da tarde, o que ficou com você</h2><p>Guarde no Diário reflexões, orações, gratidões e versículos.</p></div><div data-n="4"><h2>À noite, uma leitura tranquila</h2><p>“Eu deitarei, e dormirei em paz; porque só tu, SENHOR, me fazes descansar seguro.” Salmos 4:8</p></div></div>
+      <div class="m-acoes"><a class="m-abrir" href="/app/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v13M3 5h5a4 4 0 0 1 4 3 4 4 0 0 1 4-3h5v13h-6a3 3 0 0 0-3 2 3 3 0 0 0-3-2H3z"/></svg>Abrir o VERBUM</a><a class="m-inst" href="#baixar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Instalar</a></div>
+      <div class="m-roda" tabindex="0" role="slider" aria-label="Horas do dia" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><div class="m-carta" data-k="0"><img src="assets/img/leque-inicio.webp" alt="" width="360" height="396" draggable="false"><span>7:02</span></div><div class="m-carta" data-k="1"><img src="assets/img/leque-manha.webp" alt="" width="360" height="396" draggable="false"><span>7:05</span></div><div class="m-carta" data-k="2"><img src="assets/img/leque-meio-dia.webp" alt="" width="360" height="396" draggable="false"><span>12:30</span></div><div class="m-carta" data-k="3"><img src="assets/img/leque-tarde.webp" alt="" width="360" height="396" draggable="false"><span>18:10</span></div><div class="m-carta" data-k="4"><img src="assets/img/leque-noite.webp" alt="" width="360" height="396" draggable="false"><span>22:10</span></div><div class="m-carta" data-k="5"><img src="assets/img/leque-inicio.webp" alt="" width="360" height="396" draggable="false"><span>7:02</span></div><div class="m-carta" data-k="6"><img src="assets/img/leque-manha.webp" alt="" width="360" height="396" draggable="false"><span>7:05</span></div><div class="m-carta" data-k="7"><img src="assets/img/leque-meio-dia.webp" alt="" width="360" height="396" draggable="false"><span>12:30</span></div><div class="m-carta" data-k="8"><img src="assets/img/leque-tarde.webp" alt="" width="360" height="396" draggable="false"><span>18:10</span></div><div class="m-carta" data-k="9"><img src="assets/img/leque-noite.webp" alt="" width="360" height="396" draggable="false"><span>22:10</span></div></div>
+      <button type="button" class="m-centro" aria-expanded="false" aria-label="Abrir o leque de horários"><i aria-hidden="true">+</i></button>
+    </section>
+    <dialog class="m-grande" aria-label="Horário"><article data-n="0" class="m-t-inicio" hidden><header><img src="assets/img/topo-inicio.webp" alt="" loading="lazy"><b>7:02</b></header><div class="m-corpo"><h2>Um momento com Deus, a qualquer hora do dia</h2><p>A Bíblia, um devocional por dia e um diário só seu. Gratuito e sem anúncios.</p><a class="btn btn--primary" href="/app/">Abrir o VERBUM</a><img class="m-tela" src="assets/telas/inicio-manha.webp" alt="Tela Início do VERBUM com o devocional de hoje" loading="lazy" width="780" height="1664"></div></article><article data-n="1" class="m-t-manha" hidden><header><img src="assets/img/topo-manha.webp" alt="" loading="lazy"><b>7:05</b></header><div class="m-corpo"><h2>De manhã, um devocional em quatro passos</h2><p>Palavra, leitura, reflexão e oração. O app lembra onde você parou.</p><a class="btn btn--primary" href="/app/">Abrir o VERBUM</a><img class="m-tela" src="assets/telas/devocional-palavra.webp" alt="Primeiro passo do devocional, com Gênesis 1:4" loading="lazy" width="780" height="1664"></div></article><article data-n="2" class="m-t-meio-dia" hidden><header><img src="assets/img/topo-meio-dia.webp" alt="" loading="lazy"><b>12:30</b></header><div class="m-corpo"><h2>No intervalo, um salmo, mesmo sem internet</h2><p>Os 66 livros ficam no aparelho. Busque, anote e grife em cinco cores.</p><a class="btn btn--primary" href="/app/">Abrir o VERBUM</a><img class="m-tela" src="assets/telas/salmo-23-meio-dia.webp" alt="Salmo 23 com dois versículos grifados" loading="lazy" width="780" height="1664"></div></article><article data-n="3" class="m-t-tarde" hidden><header><img src="assets/img/topo-tarde.webp" alt="" loading="lazy"><b>18:10</b></header><div class="m-corpo"><h2>No fim da tarde, o que ficou com você</h2><p>Guarde no Diário reflexões, orações, gratidões e versículos.</p><a class="btn btn--primary" href="/app/">Abrir o VERBUM</a><img class="m-tela" src="assets/telas/diario-tarde.webp" alt="Tela Diário com registros da semana" loading="lazy" width="780" height="1664"></div></article><article data-n="4" class="m-t-noite" hidden><header><img src="assets/img/topo-noite.webp" alt="" loading="lazy"><b>22:10</b></header><div class="m-corpo"><h2>À noite, uma leitura tranquila</h2><p>“Eu deitarei, e dormirei em paz; porque só tu, SENHOR, me fazes descansar seguro.” Salmos 4:8</p><a class="btn btn--primary" href="/app/">Abrir o VERBUM</a><img class="m-tela" src="assets/telas/salmo-4-noite.webp" alt="Salmo 4 no tema escuro" loading="lazy" width="780" height="1664"></div></article><button type="button" class="m-fechar">Fechar</button></dialog>
+    <section class="m-rec"><h2>Feito para ler com calma</h2><p>O texto bíblico em primeiro lugar, e o resto quando você precisar.</p>
+      <div class="m-trilha" tabindex="0" role="group" aria-label="Recursos"><article class="m-biblia"><h3>A Bíblia inteira, sem internet</h3><p>Os 66 livros ficam no aparelho, com busca, grifos e anotações.</p><img class="m-fone" src="assets/telas/salmo-23.webp" alt="Salmo 23 no leitor, com versículos grifados" loading="lazy" draggable="false"></article><article class="m-devo"><h3>Um devocional por dia</h3><p>Quatro passos curtos, no seu ritmo. Dá para parar e continuar depois.</p><img class="m-fone" src="assets/telas/inicio-manha.webp" alt="Tela Início com o devocional Crescer na graça" loading="lazy" draggable="false"></article><article class="m-diario"><h3>Um diário que fica com você</h3><p>Reflexões, orações e gratidões, guardadas só para você.</p><div class="m-notas"><img class="" src="assets/telas/nota-1.webp" alt="Registro: Pela família" loading="lazy" draggable="false"><img class="" src="assets/telas/nota-2.webp" alt="Registro: Café com a minha mãe" loading="lazy" draggable="false"><img class="" src="assets/telas/nota-3.webp" alt="Registro com a passagem de Romanos 8:28" loading="lazy" draggable="false"></div></article><article class="m-cam"><h3>Constância, sem culpa</h3><p>Veja a sua semana e quanto da Bíblia já leu. Sem rankings.</p><div class="m-paineis"><img class="" src="assets/telas/progresso.webp" alt="66 de 1.189 capítulos lidos" loading="lazy" draggable="false"><img class="" src="assets/telas/semana.webp" alt="Resumo da semana: 4 capítulos lidos e 2 devocionais concluídos" loading="lazy" draggable="false"></div></article><article class="m-noite"><h3>Descanso para os olhos</h3><p>Tema escuro e letra do tamanho que você preferir.</p><img class="m-fone" src="assets/telas/salmo-4-noite.webp" alt="Salmo 4 no tema escuro" loading="lazy" draggable="false"></article></div>
+      <div class="m-pontos"><button type="button" aria-label="A Bíblia inteira, sem internet" aria-current=true></button><button type="button" aria-label="Um devocional por dia"></button><button type="button" aria-label="Um diário que fica com você"></button><button type="button" aria-label="Constância, sem culpa"></button><button type="button" aria-label="Descanso para os olhos"></button></div></section>
+  </div>
+  <div class="h" data-modo="pilha">
+    <script>/* evita piscar ao abrir: já escolhe o modo antes de desenhar */
+      if (innerWidth >= 720 && innerHeight >= 460 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.currentScript.parentElement.dataset.modo = 'pista';
+        document.currentScript.parentElement.style.setProperty('--h', innerHeight + 'px');
+      }
+    </script>
+    <div class="h-palco">
+      <div class="h-topo"><div class="wrap">
+        <a class="brand" href="index.html" aria-label="VERBUM, página inicial"><span class="brand__mark" aria-hidden="true">V</span><span class="brand__word">VERBUM</span></a>
+        <nav aria-label="Seções"><ul class="nav__links"><li><a href="#recursos">Recursos</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="#baixar">Instalar</a></li><li><a href="#sobre">Sobre</a></li></ul></nav>
+        <a class="btn h-entrar" href="/app/entrar">Entrar</a>
+      </div></div>
+
+      <div class="h-banda" aria-hidden="true"><img src="assets/img/paisagem.webp" alt="" width="1800" height="1200"></div>
+
+      <div class="h-atras" aria-hidden="true"><div class="wrap"><span class="h-hora">7:02</span></div></div>
+
+      <div class="h-trilho">
+        <section class="h-cena" data-cena="0" style="--i: 0; --f: #F8F7F3; --br: 1; --sa: 1; --pos: 20%">
+          <div class="h-tira" aria-hidden="true"><img src="assets/img/paisagem.webp" alt=""></div><span class="h-fixa" aria-hidden="true">7:02</span>
+          <div class="wrap h-in">
+            <div class="h-txt">
+              <h1>Um momento com Deus, a qualquer hora do dia</h1>
+              <p style="color: #454B50; margin-bottom: 26px">A Bíblia, um devocional por dia e um diário só seu. Gratuito, em português, sem anúncios e sem precisar criar conta.</p>
+              <div class="h-acoes"><a class="btn btn--primary" href="/app/">Abrir o VERBUM</a><a class="btn h-segundo" href="#baixar">Instalar no celular</a></div>
+            </div>
+            <div class="h-ph"><div class="phone"><div class="phone__screen"><img src="assets/telas/inicio-manha.webp" alt="Tela Início do VERBUM: “Bom dia, Ana” e o devocional de hoje, Crescer na graça, com as quatro etapas." width="390" height="832"></div></div></div>
+          </div>
+        </section>
+
+        <section class="h-cena" data-cena="1" style="--i: 1; --f: #F8F7F3; --br: 1.04; --sa: 1; --pos: 35%">
+          <div class="h-tira" aria-hidden="true"><img src="assets/img/paisagem.webp" alt=""></div><span class="h-fixa" aria-hidden="true">7:05</span>
+          <div class="wrap h-in">
+            <div class="h-txt">
+              <h2>De manhã, um devocional em quatro passos</h2>
+              <p style="color: #454B50">Curto, no seu ritmo. O app lembra onde você parou.</p>
+              <div class="h-abas" role="tablist" aria-label="Passos do devocional">
+                <button type="button" role="tab" id="etapa-1" aria-controls="etapa-texto" aria-selected="true" data-texto="O versículo que abre o dia, com a referência para ler o trecho inteiro na Bíblia.">Palavra</button>
+                <button type="button" role="tab" id="etapa-2" aria-controls="etapa-texto" aria-selected="false" tabindex="-1" data-texto="A passagem do dia, no próprio devocional. Dá para grifar, favoritar ou levar ao Diário.">Leitura</button>
+                <button type="button" role="tab" id="etapa-3" aria-controls="etapa-texto" aria-selected="false" tabindex="-1" data-texto="Um texto breve, adaptado de “Manhã e Noite”, de C. H. Spurgeon.">Reflexão</button>
+                <button type="button" role="tab" id="etapa-4" aria-controls="etapa-texto" aria-selected="false" tabindex="-1" data-texto="Um convite à oração pessoal, com as suas próprias palavras.">Oração</button>
+              </div>
+              <p style="color: #454B50; min-height: 3.2em" id="etapa-texto" role="tabpanel" aria-labelledby="etapa-1">O versículo que abre o dia, com a referência para ler o trecho inteiro na Bíblia.</p>
+            </div>
+            <div class="h-ph"><div class="phone"><div class="phone__screen"><img src="assets/telas/devocional-palavra.webp" alt="Etapa Palavra: Quando Deus faz luz, com o versículo de Gênesis 1:4." width="390" height="832" class="etapa" data-etapa><img src="assets/telas/devocional-leitura.webp" alt="Etapa Leitura, com o texto de Gênesis 1:2-6." width="390" height="832" class="etapa oculta" data-etapa><img src="assets/telas/devocional-reflexao.webp" alt="Etapa Reflexão, com um texto curto sobre a luz." width="390" height="832" class="etapa oculta" data-etapa><img src="assets/telas/devocional-oracao.webp" alt="Etapa Oração: um momento de oração pessoal." width="390" height="832" class="etapa oculta" data-etapa></div></div></div>
+          </div>
+        </section>
+
+        <section class="h-cena" data-cena="2" style="--i: 2; --f: #F5F5F7; --br: 1.1; --sa: 0.9; --pos: 50%">
+          <div class="h-tira" aria-hidden="true"><img src="assets/img/paisagem.webp" alt=""></div><span class="h-fixa" aria-hidden="true">12:30</span>
+          <div class="wrap h-in">
+            <div class="h-txt">
+              <h2>No intervalo, um salmo, mesmo sem internet</h2>
+              <p style="color: #454B50">Os 66 livros ficam no aparelho. Busque, anote e grife em cinco cores.</p>
+              <p class="h-grifo"><span id="grifo" style="background-color: #F9E9AA">Ele me faz deitar em pastos verdes, e me leva a águas quietas.</span></p>
+              <div class="h-cores" role="group" aria-label="Cor do grifo">
+                <button type="button" aria-label="Amarelo" aria-pressed="true" data-cor="#F9E9AA" style="background-color: #F9E9AA"></button>
+                <button type="button" aria-label="Verde" aria-pressed="false" data-cor="#D3EDD9" style="background-color: #D3EDD9"></button>
+                <button type="button" aria-label="Azul" aria-pressed="false" data-cor="#D3E5F5" style="background-color: #D3E5F5"></button>
+                <button type="button" aria-label="Rosa" aria-pressed="false" data-cor="#F7D9E3" style="background-color: #F7D9E3"></button>
+                <button type="button" aria-label="Lavanda" aria-pressed="false" data-cor="#E3DCF4" style="background-color: #E3DCF4"></button>
+                <span style="margin-left: 10px; font-size: 0.9375rem; color: #545961">Salmos 23:2, Bíblia Livre</span>
+              </div>
+            </div>
+            <div class="h-ph"><div class="phone"><div class="phone__screen"><img src="assets/telas/salmo-23-meio-dia.webp" alt="Leitor da Bíblia aberto no Salmo 23, com o versículo 2 grifado em amarelo e o 4 em verde." width="390" height="832"><img src="assets/telas/grifo-verde.webp" alt="" width="390" height="91" class="grifo-tela oculta" data-grifo="#D3EDD9"><img src="assets/telas/grifo-azul.webp" alt="" width="390" height="91" class="grifo-tela oculta" data-grifo="#D3E5F5"><img src="assets/telas/grifo-rosa.webp" alt="" width="390" height="91" class="grifo-tela oculta" data-grifo="#F7D9E3"><img src="assets/telas/grifo-lavanda.webp" alt="" width="390" height="91" class="grifo-tela oculta" data-grifo="#E3DCF4"></div></div></div>
+          </div>
+        </section>
+
+        <section class="h-cena" data-cena="3" style="--i: 3; --f: #F4EBDD; --br: 0.92; --sa: 1.1; --ov: rgba(190,104,40,0.24); --pos: 70%">
+          <div class="h-tira" aria-hidden="true"><img src="assets/img/paisagem.webp" alt=""></div><span class="h-fixa" aria-hidden="true">18:10</span>
+          <div class="wrap h-in">
+            <div class="h-txt">
+              <h2>No fim da tarde, o que ficou com você</h2>
+              <p style="color: #4D4637; margin-bottom: 12px">No Diário, guarde reflexões, orações, gratidões e versículos que marcaram o seu dia.</p>
+              <p style="color: #4D4637">Na Caminhada, veja a sua semana e quanto da Bíblia já leu. Sem rankings e sem sequências que se perdem.</p>
+            </div>
+            <div class="h-ph h-ph--2"><div class="phone"><div class="phone__screen"><img src="assets/telas/diario-tarde.webp" alt="Tela Diário com registros de hoje, de ontem e desta semana, entre eles uma oração pela família." width="390" height="832"></div></div><div class="phone"><div class="phone__screen"><img src="assets/telas/caminhada-tarde.webp" alt="Tela Caminhada: jornada Conhecendo Jesus na etapa 4 de 7 e o resumo da semana." width="390" height="832"></div></div></div>
+          </div>
+        </section>
+
+        <section class="h-cena h-cena--noite" data-cena="4" style="--i: 4; --f: #133F31; --br: 0.42; --sa: 0.6; --ov: rgba(10,42,32,0.4); --pos: 85%">
+          <div class="h-tira" aria-hidden="true"><img src="assets/img/paisagem.webp" alt=""></div><span class="h-fixa" aria-hidden="true">22:10</span>
+          <div class="wrap h-in">
+            <div class="h-txt">
+              <h2>À noite, uma leitura tranquila</h2>
+              <p style="font: 400 1.5rem/1.42 'Source Serif 4', Georgia, serif; color: #FFFFFF; margin-bottom: 8px">“Eu deitarei, e dormirei em paz; porque só tu, SENHOR, me fazes descansar seguro.”</p>
+              <p style="font-size: 0.9375rem; margin-bottom: 18px">Salmos 4:8, Bíblia Livre</p>
+              <p>O tema pode ser claro, escuro ou automático.</p>
+            </div>
+            <div class="h-ph h-ph--2"><div class="phone"><div class="phone__screen"><img src="assets/telas/salmo-4-noite.webp" alt="Leitor da Bíblia no tema escuro, aberto no Salmo 4." width="390" height="832"></div></div><div class="phone"><div class="phone__screen"><img src="assets/telas/inicio-noite.webp" alt="Tela Início no tema escuro: “Boa noite, Ana” e o devocional do dia." width="390" height="832"></div></div></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="h-comando"><div class="wrap">
+        <div class="h-regua" role="group" aria-label="Horas do dia">
+          <div class="h-linha">
+            <i aria-hidden="true"></i><b aria-hidden="true"></b>
+            <button type="button" style="left: 0" data-ir="0">Início</button>
+            <button type="button" style="left: 25%" data-ir="1">Manhã</button>
+            <button type="button" style="left: 50%" data-ir="2">Meio-dia</button>
+            <button type="button" style="left: 75%" data-ir="3">Tarde</button>
+            <button type="button" style="left: 100%" data-ir="4">Noite</button>
+          </div>
+          <button type="button" class="h-seta" aria-label="Momento anterior" data-antes><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+          <button type="button" class="h-seta" aria-label="Próximo momento" data-depois><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <section class="section" id="recursos">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="h2">Feito para ler com calma</h2>
+          <p>Uma coisa por vez na tela. O texto bíblico em primeiro lugar, e o resto quando você precisar.</p>
+        </div>
+
+        <article class="feature">
+          <div class="feature__body">
+            <h3>A Bíblia inteira, mesmo sem internet</h3>
+            <p>Os 66 livros da Bíblia Livre ficam no aparelho. Abra qualquer capítulo em qualquer lugar.</p>
+            <ul class="facts">
+              <li>Busca por palavra ou referência</li>
+              <li>Tamanho da letra ajustável e tema claro, escuro ou automático</li>
+              <li>Grifos em cinco cores, favoritos e anotações em cada versículo
+                <ul class="swatches" aria-label="Cores de grifo: amarelo, verde, azul, rosa e lavanda">
+                  <li style="background:#F9E9AA"></li><li style="background:#D3EDD9"></li><li style="background:#D3E5F5"></li><li style="background:#F7D9E3"></li><li style="background:#E3DCF4"></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="feature__media">
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/salmo-23.webp" alt="Leitor da Bíblia aberto no Salmo 23, com o versículo 2 grifado em amarelo e o 4 em verde." width="390" height="832"></div></div>
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/biblia.webp" alt="Tela Bíblia: busca por livro, referência ou palavra, continuar leitura no Salmo 23 e a lista de livros." width="390" height="832"></div></div>
+          </div>
+        </article>
+
+        <article class="feature feature--flip">
+          <div class="feature__body">
+            <h3>Um diário que fica com você</h3>
+            <p>Guarde reflexões, orações, gratidões e versículos que marcaram o seu dia. Cada registro pode levar a passagem que o originou.</p>
+            <ul class="facts">
+              <li>Escrita livre, com título e passagens opcionais</li>
+              <li>Registros organizados por dia, do mais recente ao mais antigo</li>
+              <li>Sem conta, tudo fica só neste aparelho</li>
+            </ul>
+          </div>
+          <div class="feature__media">
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/diario.webp" alt="Tela Diário com registros de hoje, de ontem e desta semana, entre eles uma oração pela família." width="390" height="832"></div></div>
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/novo-registro.webp" alt="Tela Novo registro: título opcional, espaço para escrever e passagens opcionais." width="390" height="832"></div></div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature__body">
+            <h3>Constância, sem culpa</h3>
+            <p>A Caminhada mostra a sua semana, o calendário e quanto da Bíblia você já leu. Não há rankings nem sequências que se perdem.</p>
+            <ul class="facts">
+              <li>Plano Bíblia em um ano: 1.189 capítulos em 365 dias</li>
+              <li>Progresso por Antigo e Novo Testamento e por livro</li>
+            </ul>
+          </div>
+          <div class="feature__media">
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/caminhada.webp" alt="Tela Caminhada: jornada Conhecendo Jesus na etapa 4 de 7 e o resumo da semana." width="390" height="832"></div></div>
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/leitura-da-biblia.webp" alt="Leitura da Bíblia: 66 de 1.189 capítulos lidos, com progresso no Antigo e no Novo Testamento." width="390" height="832"></div></div>
+          </div>
+        </article>
+
+        <article class="feature feature--flip">
+          <div class="feature__body">
+            <h3>Conta só se você quiser</h3>
+            <p>O VERBUM funciona por completo sem cadastro. Se preferir, entre com sua conta Google. A cópia dos registros para outro aparelho está em desenvolvimento.</p>
+            <ul class="facts">
+              <li>Seus dados de visitante só vão para a conta se você pedir</li>
+              <li>Sem internet, nada do que está no aparelho se perde</li>
+            </ul>
+          </div>
+          <div class="feature__media">
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/perfil.webp" alt="Tela Perfil de Ana, usando sem conta, com o botão Entrar e atalhos para Diário, Caminhada e Explorar." width="390" height="832"></div></div>
+            <div class="phone phone--sm"><div class="phone__screen"><img loading="lazy" src="assets/telas/explorar.webp" alt="Tela Explorar: Jornadas, Estudos, Planos e Devocionais, e a jornada Conhecendo Jesus." width="390" height="832"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  <section class="h-pos" id="privacidade">
+    <div class="wrap h-pos__in">
+      <div>
+        <h2 class="h2">Em qualquer hora, só seu</h2>
+        <p style="font-size: 1.1875rem; margin: 0 0 28px; max-width: 30rem">O que você lê, escreve e ora no VERBUM não vira anúncio, ranking nem publicação.</p>
+        <a class="btn" href="privacidade.html" style="background: #FFFFFF; color: #133F31">Ler a política de privacidade</a>
+      </div>
+      <div class="m-so m-priv">
+        <h2>O que você escreve aqui é só seu</h2>
+        <p>Sem anúncios, sem perfil público e sem venda de dados.</p>
+        <a class="btn" href="privacidade.html">Política de privacidade</a>
+      </div>
+      <dl>
+        <dt>Sem conta, nada sai do aparelho</dt><dd>Todas as telas funcionam sem cadastro. Diário, grifos, anotações e progresso ficam no seu aparelho.</dd>
+        <dt>Com conta, só você vê</dt><dd>A conta Google é opcional. Nenhum outro usuário tem acesso aos seus registros.</dd>
+        <dt>Sem anúncios e sem assinatura</dt><dd>A Bíblia é gratuita e continuará gratuita. O app não vende os seus dados.</dd>
+        <dt>Sem rede social</dt><dd style="margin-bottom: 0">Seu diário, suas orações e seus grifos não são públicos.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="h-get" id="baixar">
+    <div class="wrap h-get__in">
+      <div>
+        <h2 class="h2">No computador e no celular</h2>
+        <p style="margin: 0 0 28px; font-size: 1.1875rem; color: #545961; max-width: 30rem">No computador, o VERBUM abre direto no navegador, sem instalar nada. No Android e no iPhone, ele se instala pelo navegador, sem loja e sem baixar arquivo.</p>
+        <a class="btn btn--primary" href="/app/">Abrir o VERBUM</a>
+        <p class="h-nota">Os registros ficam em cada aparelho. A sincronização entre celular e computador está em desenvolvimento.</p>
+      </div>
+      <div>
+        <div class="h-sist" role="tablist" aria-label="Seu celular">
+          <button type="button" role="tab" id="sist-android" aria-controls="passos-android" aria-selected="true">Android</button>
+          <button type="button" role="tab" id="sist-iphone" aria-controls="passos-iphone" aria-selected="false" tabindex="-1">iPhone</button>
+        </div>
+        <div id="passos-android" role="tabpanel" aria-labelledby="sist-android">
+          <p data-instalar hidden><button type="button" class="btn btn--primary">Instalar agora</button></p>
+          <ol aria-label="Como instalar no Android">
+            <li><span><a href="/app/">Abra o VERBUM</a> pelo Chrome do celular.</span></li>
+            <li>Toque no menu de três pontos, no canto de cima.</li>
+            <li>Toque em “Adicionar à tela inicial” e depois em “Instalar”.</li>
+            <li>Abra o VERBUM pelo ícone.</li>
+          </ol>
+        </div>
+        <div id="passos-iphone" role="tabpanel" aria-labelledby="sist-iphone" hidden>
+          <ol aria-label="Como instalar no iPhone">
+            <li><span><a href="/app/">Abra o VERBUM</a> pelo Safari.</span></li>
+            <li>Toque em Compartilhar, o quadrado com a seta para cima. Se não aparecer, ele está no botão de três pontos.</li>
+            <li>Role e toque em “Adicionar à Tela de Início”.</li>
+            <li>Deixe “Abrir como App da Web” ligado, se aparecer, e toque em “Adicionar”.</li>
+          </ol>
+          <p class="h-nota">Instale antes de começar a escrever. No iPhone, o app guarda os registros separado do Safari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-sobre" id="sobre">
+    <div class="wrap">
+      <h2 class="h2">Sobre o projeto</h2>
+      <p style="font: 400 1.5rem/1.5 'Source Serif 4', Georgia, serif; margin: 0; max-width: 50rem">O VERBUM nasceu para aproximar as pessoas de Deus e facilitar uma rotina de leitura que caiba no dia a dia. É um projeto cristão, protestante e interdenominacional, com o cânon de 66 livros. O texto bíblico nunca é alterado por motivo doutrinário, e comentários aparecem sempre separados das Escrituras.</p>
+    </div>
+  </section>
+  <section class="m-so m-fim"><img src="assets/img/porta.webp" alt="" loading="lazy"><div><h2>Seu momento pode começar agora</h2><a class="btn" href="/app/">Abrir o VERBUM</a></div></section>
+</main>
+<footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="VERBUM, página inicial"><span class="brand__mark" aria-hidden="true">V</span><span class="brand__word">VERBUM</span></a>
+        <p style="margin-top:16px">Bíblia, devocional diário e diário espiritual. Gratuito e sem anúncios.</p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#baixar">Instalar</a></li>
+          <li><a href="/app/">Abrir o VERBUM</a></li>
+          <li><a href="privacidade.html">Política de privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Créditos</h2>
+        <p>Texto bíblico: Bíblia Livre (fev. 2018), de Diego Santos, Mario Sérgio e Marco Teles.</p>
+        <p>Fonte Source Serif 4, sob a SIL Open Font License 1.1.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="celular.js"></script>
+</body>
+</html>

@@ -10,9 +10,9 @@ O VERBUM existe para aproximar as pessoas de Deus, facilitar a leitura e a compr
 | --- | --- |
 | Nome | VERBUM |
 | Categoria | Bíblia, fé e desenvolvimento espiritual |
-| Plataformas | **Android** na v1.0 (D-053); iOS adiado, sem recursos dedicados agora |
+| Plataformas | Android, iPhone e computador, pelo navegador (D-075) |
 | Idioma inicial | Português brasileiro |
-| Distribuição | Gratuita; v1.0 distribuída como **APK instalável**. Google Play e App Store adiadas (D-053) |
+| Distribuição | Gratuita; **app web instalável**, sem APK e sem lojas (D-075) |
 | Abordagem | Cristã protestante interdenominacional |
 | Cânon | 66 livros |
 

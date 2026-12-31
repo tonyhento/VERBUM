@@ -8,7 +8,7 @@ Origem: contexto oficial do projeto (28/11/2026) e briefing do protótipo.
 
 | ID | Decisão | Data |
 | --- | --- | --- |
-| A-01 | App mobile em React Native + Expo + TypeScript. **v1.0 somente Android, distribuída por APK** (D-053, 30/11/2026); iOS adiado | 28/11/2026 |
+| A-01 | App mobile em React Native + Expo + TypeScript. **Distribuído como app web instalável (PWA) no Android, iPhone e computador** (D-075, 31/12/2026) | 28/11/2026 |
 | A-02 | Gratuito, sem anúncios, Bíblia gratuita para sempre, cadastro opcional, modo visitante completo | 28/11/2026 |
 | A-03 | Abordagem protestante interdenominacional; cânon de 66 livros | 28/11/2026 |
 | A-04 | Navegação principal: ~~Início, Bíblia, Explorar, Diário, Caminhada; perfil contextual~~ → **Início, Bíblia, Perfil** (D-058, 30/11/2026) | 28/11/2026 |
@@ -190,7 +190,7 @@ Tudo é calculado a partir dos registros de origem (sem tabela de agregados), po
 ### D-052 · Preparação dos dados pessoais para sincronização · **Registrada (técnica)** · 29/11/2026
 Todas as entidades pessoais já têm id UUID v7, `owner_id`, datas de criação/edição em ISO UTC, exclusão lógica e `sync_state`. A v6 acrescenta `revision` aos registros do Diário (aumenta a cada edição ou exclusão) para detectar conflitos. Rascunhos, visitas de capítulo e posição de leitura são locais. A política de conflito proposta para a Etapa 6 (última edição vence por registro, com `revision` e `updated_at`; exclusão vence edição antiga) está em ARCHITECTURE.md §14 e **não está implementada**.
 
-### D-053 · v1.0 somente Android, distribuída por APK · **Aprovada (responsável pelo produto)** · 30/11/2026
+### D-053 · v1.0 somente Android, distribuída por APK · **Substituída pela D-075** · 30/11/2026
 O VERBUM v1.0 é oficialmente suportado só no Android e distribuído inicialmente como **APK instalável**. A publicação na Google Play e na App Store fica adiada, e o desenvolvimento e a validação para iOS também. Login com Apple sai da v1.0 (D-005 atualizada); Google, e-mail com código, modo visitante e acesso gratuito continuam. Nada específico do iOS é instalado ou configurado. O código continua multiplataforma (React Native/Expo), sem recursos dedicados ao iOS, para permitir a expansão futura. Consequências: o identificador do pacote Android e a chave de assinatura precisam ser preservados em todas as atualizações do APK (senão a atualização falha ou exige desinstalar, perdendo os dados locais); os testes em aparelho passam a ser só em Android.
 
 ### D-054 · Banco remoto: espelho das entidades pessoais com RLS · **Registrada (técnica)** · 30/11/2026
@@ -385,6 +385,41 @@ No APK preview em um Xiaomi, nenhum lembrete chegou. Sem a permissão de alarme 
 - Ao abrir o app, os lembretes ligados são reagendados (`reapplyReminders`), porque alguns aparelhos apagam agendamentos ao reiniciar ou limpar apps.
 - Em Xiaomi, Redmi e Poco, a tela explica como liberar "Início automático" e bateria "Sem restrições", com atalho para os ajustes do app.
 - Requer APK novo (permissão nova no manifesto).
+
+### D-072 · VERBUM no navegador: site na raiz e app em /app · **Aprovada (responsável pelo produto)** · 30/12/2026
+O responsável pediu que o endereço `https://hentony.duckdns.org:3400/` mostre o site de apresentação, com entrada pelo computador e instalação no celular. Desde a D-075, a web é o jeito principal de usar, no lugar do APK.
+
+- **Endereços:** site em `/`; app web em `/app/`; endereços antigos do app na raiz são redirecionados (`servidor-verbum.conf`). O banco do navegador é do endereço inteiro, então quem já usava não perde registros.
+- **Geração:** `npm run build:web` monta `publicar/` (no Git desde a D-075, para o servidor atualizar a partir do GitHub). O caminho `/app` só entra nesse build (`app.config.js`); Android não muda.
+- **Banco:** expo-sqlite no navegador exige os cabeçalhos COOP `same-origin` e COEP `require-corp`. Não há transação exclusiva na web: `exclusive.web.ts` usa fila + BEGIN/COMMIT. Só uma aba por vez abre o banco.
+- **Login:** Google por redirecionamento (Supabase, PKCE), em `cloud/googleWeb.ts` e `bootstrap.web.ts`. A sessão fica no armazenamento do navegador, porque não há Android Keystore. Exige URI de redirecionamento no Google Cloud e Redirect URL no Supabase.
+- **Sem promessa falsa:** a tela de entrada na web diz que os registros ficam no navegador até a sincronização (6.6). Lembretes não existem na web; a tela de Notificações explica.
+- **Instalar:** manifesto e service worker (abre sem internet depois da primeira visita).
+- **Dependências:** `react-native-web` e `@expo/metro-runtime`, exigidas pelo Expo para gerar a versão web.
+
+### D-073 · Layout de computador no app web e carrossel no site · **Aprovada (responsável pelo produto)** · 30/12/2026
+O responsável viu que o app, no computador, ainda parecia tela de celular, e pediu um carrossel dos horários no site pelo celular.
+
+- **App web a partir de 1000 px** (`useDesktop`): menu lateral (`SideNav`) no lugar da barra de abas; Início e Perfil em duas colunas (`Columns`); livros da Bíblia em três colunas (`BookGrid`); leitura continua na coluna de 680 px. No Android nada muda: `useDesktop` é sempre falso.
+- **Menu lateral:** mostra também Explorar, Diário e Caminhada. Não altera a D-058, que vale para as abas do celular.
+- **Site abaixo de 720 px (escolhido pelo responsável em 31/12/2026 entre quatro modelos):** leque dos horários que começa fechado, se abre, gira sozinho (com botão Pausar) e em que o cartão tocado vira a tela daquele horário; recursos em cartões que passam de lado, com telas ampliadas; privacidade, instalação e final resumidos. Fica em `celular.css` e `celular.js`; a versão de computador não muda.
+
+### D-074 · Pinturas próprias no lugar das fotos · **Aprovada (responsável pelo produto)** · 31/12/2026
+O responsável pediu para trocar as imagens antigas do app pelas pinturas criadas para o site.
+
+- **Saem** `vale.webp`, `devocional-livro.webp`, `devocional-arco.webp` e `devocional-paginas.webp`, de origem não documentada. Continuam só em `prototype/`, que não é publicado.
+- **Entram** 11 cenas em `app/assets/images/capas/` (1200 × 750), desenhadas por código em `arte/` (`LARGO=1 python arte/cenas.py`).
+- **Capas dos devocionais:** uma por tema, no máximo 4 usos cada, sem repetir em dias seguidos. Textos, referências e reflexões não mudaram. Jornadas, estudos e o plano usam as mesmas cenas.
+- **Site:** a paisagem da versão de computador e as telas do app foram refeitas com as novas imagens.
+
+### D-075 · App instalado pelo navegador, sem APK · **Aprovada (responsável pelo produto)** · 31/12/2026
+O responsável decidiu que o VERBUM será usado como o LIFE: instalado pelo navegador, no Android e no iPhone, sem arquivo APK. Substitui a D-053.
+
+- **Uma só versão:** `/app` atende Android, iPhone e computador. Quem publica no servidor atualiza todo mundo; não há build EAS para distribuir.
+- **Site:** saem o botão e a pasta do APK. Os passos de instalação seguem os do LIFE.
+- **iPhone:** o app instalado guarda os dados separado do Safari. O site orienta a instalar antes de escrever.
+- **Lembretes:** dependiam do APK. Ficam indisponíveis até existir envio por servidor (Web Push). O site deixou de prometê-los.
+- **Código nativo:** continua no projeto, sem distribuição. Quem usa o APK antigo não tem os registros levados para a versão nova.
 
 ## Rejeitadas / substituídas
 

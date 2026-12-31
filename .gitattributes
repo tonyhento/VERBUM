@@ -5,3 +5,6 @@
 *.ttf binary
 *.otf binary
 *.db binary
+
+# Versão pronta para o servidor: guardar os arquivos exatamente como foram gerados
+publicar/** -text

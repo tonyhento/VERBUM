@@ -5,7 +5,19 @@ import type { BookCode } from '@/types/bible';
 import data from '../../content/devotionals.json';
 import { cycleIndex } from './editorialDate';
 
-export type CoverId = 'livro' | 'vale' | 'arco' | 'paginas';
+/** Pinturas do VERBUM (D-074). */
+export type CoverId =
+  | 'sepulcro'
+  | 'trigo'
+  | 'videira'
+  | 'aves'
+  | 'caminho'
+  | 'oliveira'
+  | 'ovelhas'
+  | 'emaus'
+  | 'lamparina'
+  | 'livro'
+  | 'porta';
 
 export interface Devotional {
   id: string;
@@ -13,7 +25,13 @@ export interface Devotional {
   title: string;
   theme: string | null;
   reference: { book: BookCode; chapter: number; verse: number };
-  reading: { book: BookCode; chapter: number; verseStart: number; verseEnd: number; provisional: boolean };
+  reading: {
+    book: BookCode;
+    chapter: number;
+    verseStart: number;
+    verseEnd: number;
+    provisional: boolean;
+  };
   complementaryRefs: { book: BookCode; chapter: number; verseStart: number; verseEnd: number }[];
   intro: string | null;
   reflection: string;
@@ -43,19 +61,21 @@ export const CONTENT_VERSION: string = data.contentVersion;
 export const DEVOTIONALS = data.devotionals as Devotional[];
 
 const COVER_SOURCES: Record<CoverId, ImageSourcePropType> = {
-  livro: require('../../../assets/images/devocional-livro.webp'),
-  vale: require('../../../assets/images/vale.webp'),
-  arco: require('../../../assets/images/devocional-arco.webp'),
-  paginas: require('../../../assets/images/devocional-paginas.webp'),
+  sepulcro: require('../../../assets/images/capas/sepulcro.webp'),
+  trigo: require('../../../assets/images/capas/trigo.webp'),
+  videira: require('../../../assets/images/capas/videira.webp'),
+  aves: require('../../../assets/images/capas/aves.webp'),
+  caminho: require('../../../assets/images/capas/caminho.webp'),
+  oliveira: require('../../../assets/images/capas/oliveira.webp'),
+  ovelhas: require('../../../assets/images/capas/ovelhas.webp'),
+  emaus: require('../../../assets/images/capas/emaus.webp'),
+  lamparina: require('../../../assets/images/capas/lamparina.webp'),
+  livro: require('../../../assets/images/capas/livro.webp'),
+  porta: require('../../../assets/images/capas/porta.webp'),
 };
 
-/** Proporção (largura ÷ altura) de cada capa, conforme ASSET_INVENTORY.md. */
-const COVER_ASPECT: Record<CoverId, number> = {
-  livro: 1224 / 426,
-  vale: 1500 / 1000,
-  arco: 1224 / 361,
-  paginas: 1224 / 401,
-};
+/** Proporção (largura ÷ altura) das capas: todas em 1200 × 750. */
+const COVER_ASPECT = 1.6;
 
 export interface CoverInfo {
   source: ImageSourcePropType | undefined;
@@ -63,11 +83,11 @@ export interface CoverInfo {
   aspect: number;
 }
 
-/** Uma das 4 imagens aprovadas, pelo identificador (ou nada, se não houver capa). */
+/** Uma das pinturas do VERBUM, pelo identificador (ou nada, se não houver capa). */
 export function coverById(cover: CoverId | null | undefined): CoverInfo {
   if (!cover) return { source: undefined, alt: '', aspect: 2 };
   const meta = (data.covers as Record<string, { alt: string }>)[cover];
-  return { source: COVER_SOURCES[cover], alt: meta?.alt ?? '', aspect: COVER_ASPECT[cover] ?? 1.5 };
+  return { source: COVER_SOURCES[cover], alt: meta?.alt ?? '', aspect: COVER_ASPECT };
 }
 
 /** Capa estável do devocional (definida nos dados, não pela data). */

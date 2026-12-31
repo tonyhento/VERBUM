@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useDesktop } from '@/hooks/useDesktop';
 import { useTheme } from '@/theme';
 
 import { Header } from './Header';
@@ -22,6 +23,8 @@ export interface ScreenProps {
    * da marca. Respeita a área segura do topo.
    */
   topBar?: ReactNode;
+  /** No computador, usa a largura toda do conteúdo em vez da coluna de leitura. */
+  wide?: boolean;
 }
 
 /** Estrutura padrão de tela: área segura, cabeçalho opcional e rolagem. */
@@ -31,8 +34,10 @@ export function Screen({
   withTabBar = true,
   tone = 'default',
   topBar,
+  wide = false,
 }: ScreenProps) {
   const { colors, layout } = useTheme();
+  const desktop = useDesktop();
   return (
     <SafeAreaView
       edges={withHeader || topBar ? ['top', 'left', 'right'] : ['left', 'right']}
@@ -43,17 +48,28 @@ export function Screen({
         },
       ]}
     >
-      {topBar ?? (withHeader && <Header />)}
+      {desktop ? null : (topBar ?? (withHeader && <Header />))}
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{
-          paddingHorizontal: layout.screenPadding,
-          paddingTop: layout.screenPaddingTop,
-          paddingBottom: withTabBar ? layout.tabBarClearance : layout.screenPadding * 2,
+          paddingHorizontal: desktop ? 40 : layout.screenPadding,
+          paddingTop: desktop ? 36 : layout.screenPaddingTop,
+          paddingBottom: desktop
+            ? 56
+            : withTabBar
+              ? layout.tabBarClearance
+              : layout.screenPadding * 2,
         }}
       >
-        <View style={[styles.content, { maxWidth: layout.readingMaxWidth }]}>{children}</View>
+        <View
+          style={[
+            styles.content,
+            { maxWidth: desktop && wide ? layout.contentMaxWidth : layout.readingMaxWidth },
+          ]}
+        >
+          {children}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

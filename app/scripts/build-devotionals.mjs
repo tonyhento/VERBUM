@@ -29,9 +29,11 @@ const CONTEXT = 2;
 
 /** Capa por devocional (ordem do ciclo). Critério: tema de cada título. */
 const COVERS = [
-  'vale', 'paginas', 'arco', 'livro', 'vale', 'paginas', 'arco', 'livro', 'vale', 'arco',
-  'livro', 'arco', 'vale', 'arco', 'paginas', 'vale', 'arco', 'vale', 'paginas', 'livro',
-  'vale', 'arco', 'vale', 'paginas', 'vale', 'arco', 'livro', 'vale', 'paginas', 'arco',
+  'trigo', 'lamparina', 'porta', 'oliveira', 'caminho', 'ovelhas',
+  'emaus', 'livro', 'porta', 'caminho', 'oliveira', 'emaus',
+  'caminho', 'sepulcro', 'lamparina', 'ovelhas', 'sepulcro', 'oliveira',
+  'lamparina', 'trigo', 'videira', 'emaus', 'aves', 'livro',
+  'aves', 'sepulcro', 'videira', 'caminho', 'oliveira', 'porta',
 ];
 
 const raw = readFileSync(sourcePath, 'utf8');
@@ -104,10 +106,17 @@ const output = {
     description: 'Adaptações curtas, em português, das leituras matinais de janeiro de Morning and Evening (C. H. Spurgeon).',
   },
   covers: {
-    livro: { file: 'devocional-livro.webp', alt: 'Livro de linho verde sobre pedra clara' },
-    vale: { file: 'vale.webp', alt: 'Vale entre montanhas iluminado pelo amanhecer' },
-    arco: { file: 'devocional-arco.webp', alt: 'Arco de pedra clara iluminado de lado' },
-    paginas: { file: 'devocional-paginas.webp', alt: 'Detalhe das páginas abertas de um livro' },
+    sepulcro: { file: 'capas/sepulcro.webp', alt: 'Sepulcro aberto ao amanhecer, com a pedra removida' },
+    trigo: { file: 'capas/trigo.webp', alt: 'Feixes de trigo num campo dourado' },
+    videira: { file: 'capas/videira.webp', alt: 'Cacho de uvas na videira' },
+    aves: { file: 'capas/aves.webp', alt: 'Aves no céu sobre um campo de lírios' },
+    caminho: { file: 'capas/caminho.webp', alt: 'Caminho entre colinas ao amanhecer' },
+    oliveira: { file: 'capas/oliveira.webp', alt: 'Pessoa lendo à sombra de uma oliveira' },
+    ovelhas: { file: 'capas/ovelhas.webp', alt: 'Ovelhas junto a águas tranquilas' },
+    emaus: { file: 'capas/emaus.webp', alt: 'Três caminhantes na estrada de Emaús ao entardecer' },
+    lamparina: { file: 'capas/lamparina.webp', alt: 'Lamparina de barro acesa junto à janela, à noite' },
+    livro: { file: 'capas/livro.webp', alt: 'Livro aberto com um ramo de oliveira' },
+    porta: { file: 'capas/porta.webp', alt: 'Porta aberta para um caminho entre colinas' },
   },
   devotionals,
 };

@@ -2,7 +2,14 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState, View } from 'react-native';
 
-import { ErrorState, LoadingState, Screen, ScreenIntro, SectionHeader } from '@/components';
+import {
+  Columns,
+  ErrorState,
+  LoadingState,
+  Screen,
+  ScreenIntro,
+  SectionHeader,
+} from '@/components';
 import { bibleRoutes, readerHref } from '@/features/bible/navigation';
 import { devotionalForDate } from '@/features/devotional/content';
 import { DevotionalCard } from '@/features/devotional/components/DevotionalCard';
@@ -62,9 +69,35 @@ export default function HomeScreen() {
         : 'Reserve alguns minutos com Deus hoje.';
 
   return (
-    <Screen>
+    <Screen wide>
       <ScreenIntro title={greeting(now, displayName)} description={welcome} />
-      <View style={{ gap: spacing.xl + 4 }}>
+      <Columns
+        gap={spacing.xl + 4}
+        side={
+          <>
+            <View style={{ gap: spacing.md - 1 }}>
+              <SectionHeader title="Continue lendo" />
+              <ContinueReadingCard
+                position={position}
+                onResume={() =>
+                  position &&
+                  router.push(readerHref(position.book, position.chapter, position.verse))
+                }
+                onStart={() => router.push(bibleRoutes.library)}
+              />
+            </View>
+
+            <View style={{ gap: spacing.md - 1 }}>
+              <SectionHeader title="Sua jornada" />
+              <JourneyCard
+                journey={journey}
+                onExplore={() => router.push('/explorar')}
+                onContinue={() => journey && router.push(exploreRoutes.content(journey.id))}
+              />
+            </View>
+          </>
+        }
+      >
         {data.status === 'error' ? (
           <ErrorState
             title="Não foi possível carregar seu momento"
@@ -82,25 +115,7 @@ export default function HomeScreen() {
             onStart={() => router.push(devotionalHref(today))}
           />
         )}
-
-        <View style={{ gap: spacing.md - 1 }}>
-          <SectionHeader title="Continue lendo" />
-          <ContinueReadingCard
-            position={position}
-            onResume={() => position && router.push(readerHref(position.book, position.chapter, position.verse))}
-            onStart={() => router.push(bibleRoutes.library)}
-          />
-        </View>
-
-        <View style={{ gap: spacing.md - 1 }}>
-          <SectionHeader title="Sua jornada" />
-          <JourneyCard
-            journey={journey}
-            onExplore={() => router.push('/explorar')}
-            onContinue={() => journey && router.push(exploreRoutes.content(journey.id))}
-          />
-        </View>
-      </View>
+      </Columns>
     </Screen>
   );
 }

@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router/tabs';
 import { BookOpen, House, UserRound } from 'lucide-react-native';
 
 import { TabBar, type TabDefinition } from '@/components';
+import { useDesktop } from '@/hooks/useDesktop';
 
 /**
  * Navegação principal (D-058, substitui a D-006): Início, Bíblia e Perfil.
@@ -14,10 +15,12 @@ const TABS: Record<string, TabDefinition> = {
 };
 
 export default function TabsLayout() {
+  // No computador, o menu lateral (SideNav) faz o papel das abas.
+  const desktop = useDesktop();
   return (
     <Tabs
       screenOptions={{ headerShown: false }}
-      tabBar={(props) => <TabBar {...props} tabs={TABS} />}
+      tabBar={(props) => (desktop ? null : <TabBar {...props} tabs={TABS} />)}
     >
       <Tabs.Screen name="index" options={{ title: 'Início' }} />
       <Tabs.Screen name="biblia" options={{ title: 'Bíblia' }} />

@@ -13,10 +13,12 @@ import {
   SectionHeader,
   SegmentedControl,
 } from '@/components';
+import { BookGrid } from '@/features/bible/components/BookGrid';
 import { BOOKS } from '@/features/bible/books';
 import { bibleRoutes, readerHref } from '@/features/bible/navigation';
 import { formatChapter } from '@/features/bible/reference';
 import { useAsyncData } from '@/hooks/useAsyncData';
+import { useDesktop } from '@/hooks/useDesktop';
 import { useRepositories } from '@/hooks/useRepositories';
 import { useTheme } from '@/theme';
 import type { Testament } from '@/types/bible';
@@ -29,6 +31,7 @@ export default function BibleLibraryScreen() {
   const router = useRouter();
   const { spacing } = useTheme();
   const { reading } = useRepositories();
+  const desktop = useDesktop();
   const [testament, setTestament] = useState<Testament>('OT');
 
   // As marcações (Favoritos, Grifos, Anotações) ficam no Perfil → Suas marcações (D-065).
@@ -37,7 +40,7 @@ export default function BibleLibraryScreen() {
   const books = BOOKS.filter((b) => b.testament === testament);
 
   return (
-    <Screen>
+    <Screen wide>
       <ScreenIntro title="Bíblia" />
       <View style={{ gap: spacing.xxl }}>
         <SearchField
@@ -75,16 +78,25 @@ export default function BibleLibraryScreen() {
               { value: 'NT', label: 'Novo Testamento' },
             ]}
           />
-          <ListGroup>
-            {books.map((book) => (
-              <ListItem
-                key={book.code}
-                title={book.name}
-                subtitle={plural(book.chapters, 'capítulo', 'capítulos')}
-                onPress={() => router.push(bibleRoutes.book(book.code))}
-              />
-            ))}
-          </ListGroup>
+          {desktop ? (
+            <BookGrid
+              books={books}
+              onOpen={(code) =>
+                router.push(bibleRoutes.book(code as (typeof books)[number]['code']))
+              }
+            />
+          ) : (
+            <ListGroup>
+              {books.map((book) => (
+                <ListItem
+                  key={book.code}
+                  title={book.name}
+                  subtitle={plural(book.chapters, 'capítulo', 'capítulos')}
+                  onPress={() => router.push(bibleRoutes.book(book.code))}
+                />
+              ))}
+            </ListGroup>
+          )}
         </View>
       </View>
     </Screen>

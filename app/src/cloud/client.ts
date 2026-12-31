@@ -33,6 +33,8 @@ export function createCloudClient(
       autoRefreshToken: true,
       // app nativo: não há URL de navegador para ler sessão
       detectSessionInUrl: false,
+      // só o login da versão web usa: o código que volta na URL não vale sem o verificador
+      flowType: 'pkce',
     },
   });
 }

@@ -270,7 +270,7 @@ export function JournalEditor({
       <ScrollView
         style={{ backgroundColor: colors.background }}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: spacing.xl, paddingBottom: insets.bottom + spacing.xxxl, gap: spacing.lg }}
+        contentContainerStyle={{ padding: spacing.xl, paddingBottom: insets.bottom + spacing.xxxl, gap: spacing.lg, width: '100%', maxWidth: theme.layout.readingMaxWidth + spacing.xl * 2, alignSelf: 'center' }}
       >
         {restoredAt ? (
           <Card tone="verse" style={{ padding: spacing.lg, gap: spacing.xs }}>

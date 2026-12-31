@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VERBUM</title>
+    <meta name="description" content="Bíblia, devocional diário e diário espiritual. Gratuito e sem anúncios." />
+    <meta name="theme-color" content="#F5F5F7" />
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app/icone-180.png" />
+    <meta name="apple-mobile-web-app-title" content="VERBUM" />
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; background: #f8f7f3; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <noscript>Ative o JavaScript para usar o VERBUM.</noscript>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator)
+        addEventListener('load', function () {
+          navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(function () {});
+        });
+    </script>
+  </body>
+</html>

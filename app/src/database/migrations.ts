@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { exclusive } from './exclusive';
+
 /**
  * Migrações do banco do usuário (verbum-user.db).
  *
@@ -336,7 +338,7 @@ export async function migrateUserDatabase(db: SQLiteDatabase): Promise<number> {
   let current = row?.user_version ?? 0;
   for (const migration of migrations) {
     if (migration.version <= current) continue;
-    await db.withExclusiveTransactionAsync(async (tx) => {
+    await exclusive(db, async (tx) => {
       await tx.execAsync(migration.sql);
       await tx.execAsync(`PRAGMA user_version = ${migration.version}`);
     });

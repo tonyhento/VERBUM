@@ -9,21 +9,49 @@
     "description": "Adaptações curtas, em português, das leituras matinais de janeiro de Morning and Evening (C. H. Spurgeon)."
   },
   "covers": {
+    "sepulcro": {
+      "file": "capas/sepulcro.webp",
+      "alt": "Sepulcro aberto ao amanhecer, com a pedra removida"
+    },
+    "trigo": {
+      "file": "capas/trigo.webp",
+      "alt": "Feixes de trigo num campo dourado"
+    },
+    "videira": {
+      "file": "capas/videira.webp",
+      "alt": "Cacho de uvas na videira"
+    },
+    "aves": {
+      "file": "capas/aves.webp",
+      "alt": "Aves no céu sobre um campo de lírios"
+    },
+    "caminho": {
+      "file": "capas/caminho.webp",
+      "alt": "Caminho entre colinas ao amanhecer"
+    },
+    "oliveira": {
+      "file": "capas/oliveira.webp",
+      "alt": "Pessoa lendo à sombra de uma oliveira"
+    },
+    "ovelhas": {
+      "file": "capas/ovelhas.webp",
+      "alt": "Ovelhas junto a águas tranquilas"
+    },
+    "emaus": {
+      "file": "capas/emaus.webp",
+      "alt": "Três caminhantes na estrada de Emaús ao entardecer"
+    },
+    "lamparina": {
+      "file": "capas/lamparina.webp",
+      "alt": "Lamparina de barro acesa junto à janela, à noite"
+    },
     "livro": {
-      "file": "devocional-livro.webp",
-      "alt": "Livro de linho verde sobre pedra clara"
+      "file": "capas/livro.webp",
+      "alt": "Livro aberto com um ramo de oliveira"
     },
-    "vale": {
-      "file": "vale.webp",
-      "alt": "Vale entre montanhas iluminado pelo amanhecer"
-    },
-    "arco": {
-      "file": "devocional-arco.webp",
-      "alt": "Arco de pedra clara iluminado de lado"
-    },
-    "paginas": {
-      "file": "devocional-paginas.webp",
-      "alt": "Detalhe das páginas abertas de um livro"
+    "porta": {
+      "file": "capas/porta.webp",
+      "alt": "Porta aberta para um caminho entre colinas"
     }
   },
   "devotionals": [
@@ -49,7 +77,7 @@
       "reflection": "Israel comeu do fruto da terra prometida quando terminou sua longa caminhada. Spurgeon vê nessa chegada uma imagem do descanso com Cristo. Enquanto seguimos pelo caminho, já podemos experimentar algo dessa paz na comunhão com ele.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "trigo",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -88,7 +116,7 @@
       "reflection": "Da oração de Daniel à de Paulo e Silas na prisão, a Bíblia mostra pessoas que buscam a Deus em circunstâncias muito diferentes. Se a oração aparece tantas vezes nas Escrituras, vale dar a ela espaço na nossa rotina. Reserve hoje um momento para falar com Deus com sinceridade.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "paginas",
+      "cover": "lamparina",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -127,7 +155,7 @@
       "reflection": "Spurgeon convida o leitor a pensar na grandeza do que recebe em Cristo. Nossa esperança tem um rosto: o do próprio Jesus. Ao orar hoje, agradeça por uma maneira concreta em que a presença dele tem sustentado você.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "porta",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -166,7 +194,7 @@
       "reflection": "Crescer na graça envolve toda a vida. Podemos confiar nas promessas de Deus com mais constância, amar com mais generosidade e conhecer melhor Jesus. Escolha uma situação concreta em que você possa praticar esse crescimento hoje.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "livro",
+      "cover": "oliveira",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -205,7 +233,7 @@
       "reflection": "Ao criar a luz, Deus a chamou de boa. Spurgeon parte dessa luz visível para lembrar a clareza que Deus também traz ao coração. Agradeça pelo que já consegue enxergar e peça direção para aquilo que ainda parece escuro.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "caminho",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -244,7 +272,7 @@
       "reflection": "Há consolo em lembrar que Deus cuida de você. O que pesa demais para carregar sozinho pode ser apresentado ao Pai em oração. Nomeie uma preocupação e diga a Deus, com suas próprias palavras, como ela tem afetado você.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "paginas",
+      "cover": "ovelhas",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -283,7 +311,7 @@
       "reflection": "Para Paulo, Cristo dava sentido à própria vida. Spurgeon convida o leitor a levar essa convicção ao cotidiano. Pense em uma decisão de hoje e pergunte como ela pode expressar seu amor por Jesus.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "emaus",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -361,7 +389,7 @@
       "reflection": "Na promessa de Jeremias, Deus se compromete com seu povo e escreve sua lei no coração. Spurgeon encontra consolo na expressão “serei o seu Deus”. Releia a promessa devagar e pense em como ela muda a forma de enfrentar este dia.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "porta",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -400,7 +428,7 @@
       "reflection": "Ao olhar para o fim da caminhada, Paulo fala com esperança. Spurgeon recorda a imagem de alguém que se prepara para voltar para casa. Em meio às incertezas, reserve um momento para lembrar da esperança que Cristo oferece.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "caminho",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -439,7 +467,7 @@
       "reflection": "Na parábola, algumas pessoas recebem a Palavra com alegria, mas as raízes são rasas. Spurgeon propõe olhar além da primeira impressão. Que atitude concreta ajudaria a Palavra a criar raízes em você hoje?",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "livro",
+      "cover": "oliveira",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -478,7 +506,7 @@
       "reflection": "Spurgeon medita sobre a segurança de pertencer a Cristo. Essa identidade alcança o modo como oramos, servimos e tratamos as pessoas. Pense em um gesto de cuidado que expresse hoje a quem você pertence.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "emaus",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -517,7 +545,7 @@
       "reflection": "Os navios de Josafá nunca chegaram ao destino. A história leva Spurgeon a refletir sobre os planos que fracassam e as expectativas que se desfazem. Leve a Deus um plano que mudou e peça sabedoria para o próximo passo.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "caminho",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -556,7 +584,7 @@
       "reflection": "Spurgeon lê essa expressão como um convite a confiar no poder de Cristo ao longo de toda a vida de fé. A graça que nos encontra no começo também nos sustenta no caminho. Peça ajuda para uma área em que você precisa continuar crescendo.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "sepulcro",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -595,7 +623,7 @@
       "reflection": "Davi leva a Deus a promessa que recebeu. Spurgeon sugere fazer o mesmo em oração: lembrar o que Deus disse e responder com confiança. Escolha uma promessa em seu contexto e transforme a leitura em uma oração.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "paginas",
+      "cover": "lamparina",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -634,7 +662,7 @@
       "reflection": "Spurgeon imagina o Senhor falando essa promessa diretamente a alguém que precisa de ajuda. Recordar o cuidado recebido torna mais fácil pedir novamente. Que pedido você precisa apresentar hoje?",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "ovelhas",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -673,7 +701,7 @@
       "reflection": "Na visão de João, o olhar repousa sobre o Cordeiro. Para Spurgeon, a cena orienta nossa adoração para Jesus. Reserve alguns instantes para agradecer pelo que Cristo fez e voltar a ele sua atenção.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "sepulcro",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -712,7 +740,7 @@
       "reflection": "O cansaço faz parte da caminhada, mesmo quando desejamos servir com alegria. Spurgeon encontra em Hebreus a esperança de um descanso que Deus reserva ao seu povo. Reconheça seus limites e peça forças para o serviço de hoje.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "oliveira",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -751,7 +779,7 @@
       "reflection": "Spurgeon toma a busca do poema como imagem da saudade de Cristo. Quando a oração foi ficando de lado, retomar esse encontro pode ser o primeiro passo. Comece com uma oração simples e honesta.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "paginas",
+      "cover": "lamparina",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -790,7 +818,7 @@
       "reflection": "Abel cuidava de ovelhas. Spurgeon observa como seu trabalho cotidiano também fazia parte de sua vida de adoração. Pense em uma tarefa comum que você pode realizar hoje com gratidão e atenção a Deus.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "livro",
+      "cover": "trigo",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -829,7 +857,7 @@
       "reflection": "A imagem da videira leva Spurgeon a lembrar que o fruto é motivo de gratidão. Aquilo que cresce em nós depende do cuidado de Deus. Reconheça hoje uma oportunidade de servir que você recebeu pela graça.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "videira",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -868,7 +896,7 @@
       "reflection": "Spurgeon vê nessa passagem uma ocasião para meditar sobre como Cristo se aproxima do seu povo. Ele conhece nossa condição humana. Leve a Jesus algo que você tem dificuldade de explicar a outras pessoas.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "emaus",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -907,7 +935,7 @@
       "reflection": "Spurgeon distingue o livramento de um perigo e o livramento depois que já caímos nele. Os dois podem nos ensinar a reconhecer o cuidado de Deus. Peça discernimento para identificar uma armadilha e coragem para procurar ajuda se precisar.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "aves",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -946,7 +974,7 @@
       "reflection": "Mesmo em um dia difícil, podemos recordar o cuidado que já recebemos. Spurgeon convida a trazer essas lembranças à oração. Escolha uma misericórdia concreta e registre por que ela foi importante para você.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "paginas",
+      "cover": "livro",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -985,7 +1013,7 @@
       "reflection": "Jesus aponta para as aves e convida os discípulos a confiar no cuidado do Pai. Spurgeon se detém nessa palavra: Pai. Ao olhar para uma necessidade de hoje, lembre-se de que você pode apresentá-la a Deus.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "aves",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -1024,7 +1052,7 @@
       "reflection": "Spurgeon volta o olhar para a plenitude de Cristo, de quem recebemos graça. Você pode se aproximar dele mesmo quando se sente sem forças. Faça um pedido simples e agradeça por algo que já recebeu.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "sepulcro",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -1063,7 +1091,7 @@
       "reflection": "Ao perceber nossas falhas, podemos lembrar que a maturidade cristã se desenvolve em Cristo. Spurgeon convida o leitor a abandonar a autossuficiência. Identifique uma atitude que precisa mudar e peça ajuda a Deus para começar.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "livro",
+      "cover": "videira",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -1102,7 +1130,7 @@
       "reflection": "Spurgeon sugere olhar adiante quando as circunstâncias ocupam toda a atenção. A esperança cristã põe as dificuldades do presente em outra perspectiva. Qual situação você precisa considerar hoje à luz do que permanece?",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "vale",
+      "cover": "caminho",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -1141,7 +1169,7 @@
       "reflection": "Davi esperou pela direção de Deus e agiu quando ela chegou. Spurgeon leva essa imagem à vida de oração e ao serviço da igreja. Pense em um passo concreto que você pode dar depois de buscar a direção de Deus.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "paginas",
+      "cover": "oliveira",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {
@@ -1180,7 +1208,7 @@
       "reflection": "Spurgeon encontra paz em contemplar a justiça de Cristo. Quando a culpa ocupa seus pensamentos, volte a atenção para Jesus e para a esperança que ele oferece. Em oração, reconheça suas falhas e descanse na graça.",
       "reflectionQuestion": null,
       "prayer": null,
-      "cover": "arco",
+      "cover": "porta",
       "durationMinutes": null,
       "editorialVersion": 1,
       "review": {

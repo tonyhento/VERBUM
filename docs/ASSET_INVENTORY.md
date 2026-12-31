@@ -10,10 +10,6 @@ As cinco imagens foram copiadas **sem alteração** de `prototype/dist/` para `a
 
 | Nome | Localização no app | Original | Dimensões / tamanho | SHA-256 (início) | Finalidade | Origem | Licença / autorização | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `vale.webp` | `app/assets/images/` | `prototype/dist/` | 1500×1000 · 119 KB | `0fb1f8425533dd6f` | Capa fixa de 10 devocionais (temas de descanso, esperança e caminho); capa original do protótipo | Não documentada | Não documentada | **Pendente de verificação** |
-| `devocional-livro.webp` | `app/assets/images/` | `prototype/dist/` | 1224×426 · 86 KB | `4c68ef386655aa4c` | Capa fixa de 5 devocionais (crescimento, fé, trabalho) | Não documentada | Não documentada | **Pendente de verificação** |
-| `devocional-arco.webp` | `app/assets/images/` | `prototype/dist/` | 1224×361 · 20 KB | `1bbe38d33a5189fb` | Capa fixa de 9 devocionais (Cristo, graça, salvação) | Não documentada | Não documentada | **Pendente de verificação** |
-| `devocional-paginas.webp` | `app/assets/images/` | `prototype/dist/` | 1224×401 · 34 KB | `7b66ab12ae0e1a73` | Capa fixa de 6 devocionais (oração, Palavra, lembrança) | Não documentada | Não documentada | **Pendente de verificação** |
 | `ovelha.webp` | `app/assets/images/` | `prototype/dist/` | 420×420 · 19 KB | `1d2376af2f92ee04` | Referência de estilo da ovelha animada (D-060). Desde 30/11/2026 não aparece em nenhuma tela: o Diário vazio usa a pose vetorial `diario` | Não documentada | Não documentada | **Pendente de verificação** |
 | `lumi-diario.png` | `app/assets/images/lumi/` | Arte enviada pelo responsável: `Cordeirinho com Bíblia Verde.png`, recortada na borda da esfera | 512×512 · 307 KB | `8776ba0c2e5a528d` | Estado vazio do Diário e tela Conheça a Lumi (D-065) | Arte final aprovada pelo responsável (11/12/2026) | Não documentada | **Pendente de verificação** |
 | `lumi-favoritos.png` | `app/assets/images/lumi/` | Arte enviada pelo responsável: `Cordeirinho abraçando coração vermelho.png`, recortada na borda da esfera | 512×512 · 291 KB | `a6c5b7cbc9a3a157` | Estado vazio de Favoritos (D-065) | Arte final aprovada pelo responsável (11/12/2026) | Não documentada | **Pendente de verificação** |
@@ -57,3 +53,21 @@ Ação necessária: informar como cada imagem foi obtida (criação própria, ge
 | Devocionais (30) | `prototype/dist/devotionals.js` → `app/src/content/devotionals.json` (gerado por `scripts/build-devotionals.mjs`, SHA-256 da origem registrado) | Devocional diário | Adaptação própria de C. H. Spurgeon, *Morning and Evening* (domínio público; fonte CCEL citada) | Texto próprio | Pendente de revisão editorial; orações, introduções, perguntas e curadoria dos trechos ainda não existem (D-020, D-038, D-039) |
 
 O relatório técnico do banco bíblico está em `app/scripts/reports/bible-validation-report.md`.
+
+## Ilustrações do site no celular (31/12/2026)
+
+Série original do VERBUM, desenhada por código para o projeto (`arte/base.py` e `arte/cenas.py`), sem usar nem copiar imagens de terceiros. Para refazer: `python arte/cenas.py`.
+
+| Cena | Arquivos em `site/assets/img/` | Ideia |
+| --- | --- | --- |
+| Caminho ao amanhecer | `leque-inicio`, `topo-inicio` | Começo do dia |
+| Leitura sob a oliveira | `leque-manha`, `topo-manha` | Devocional da manhã |
+| Ovelhas junto a águas quietas | `leque-meio-dia`, `topo-meio-dia` | Salmos 23:2 |
+| Caminho de Emaús | `leque-tarde`, `topo-tarde` | Lucas 24:13-32 |
+| Lamparina à janela | `leque-noite`, `topo-noite` | Salmos 119:105 |
+| Livro aberto e ramo de oliveira | `livro-aberto` | Privacidade |
+| Porta aberta | `porta` | Convite final |
+
+## Capas do app (31/12/2026, D-074)
+
+Mesma série original, em `app/assets/images/capas/`: `sepulcro`, `trigo`, `videira`, `aves`, `caminho`, `oliveira`, `ovelhas`, `emaus`, `lamparina`, `livro` e `porta`. Substituem as quatro fotos do protótipo, que tinham origem não documentada. No site de computador, `paisagem.webp` substitui `vale.webp`.

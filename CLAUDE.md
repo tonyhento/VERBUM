@@ -4,7 +4,7 @@ Este arquivo orienta qualquer sessão de desenvolvimento do VERBUM. Leia-o antes
 
 ## O que é o VERBUM
 
-Aplicativo mobile (v1.0 somente Android, distribuída por APK — D-053; iOS adiado) de leitura bíblica, devocional diário e diário espiritual, em português brasileiro, gratuito, sem anúncios, com abordagem cristã protestante interdenominacional e cânon de 66 livros.
+Aplicativo web instalável (PWA) para Android, iPhone e computador, publicado em `/app` (D-075; substitui o APK da D-053), de leitura bíblica, devocional diário e diário espiritual, em português brasileiro, gratuito, sem anúncios, com abordagem cristã protestante interdenominacional e cânon de 66 livros.
 
 Visão completa: [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md).
 
@@ -95,6 +95,7 @@ npm test
 npm run doctor       # expo-doctor (precisa de internet)
 npm run build:bible  # regenera assets/db/bible-blivre-2018.db (Node 22.13+)
 npm run build:errata # regenera scripts/data/errata-blivre-2018.json
+npm run build:web    # gera ../publicar (site na raiz + app web em /app, D-072)
 npm run build:mascot # regenera src/components/mascot/layers.ts a partir de assets/mascot/*.svg
 ```
 

@@ -65,7 +65,7 @@ Escopo original:
 
 ## Etapa 6 — Authentication & Cloud (G) — 🔄 em andamento (6.1 a partir de 30/11/2026)
 
-- **Escopo de plataforma (D-053):** v1.0 só Android, distribuída por APK; iOS, App Store, Google Play e login com Apple adiados.
+- **Escopo de plataforma (D-075):** app web instalável no Android, iPhone e computador, sem APK; lojas e login com Apple adiados.
 - ✅ 6.1 Cloud Foundation (validada no projeto `verbum-dev` em 30/11/2026): migrações Postgres versionadas, RLS, cliente Supabase por variáveis de ambiente, tipos do banco remoto.
 - ✅ 6.2 Experiência de autenticação (Google, e-mail, continuar sem conta), sessão e modo visitante — implementada; login real nas 6.3/6.4.
 - 🔄 6.3 Google no Android (development build) — implementada e testada automaticamente em 01/12/2026; aguarda configuração externa (Google Cloud, EAS, Supabase) e teste com conta real (T-GOOGLE).
@@ -86,7 +86,7 @@ Escopo original:
 
 ## Etapa 8 — Beta e publicação (M)
 
-- v1.0 (D-053): APK de release assinado, distribuído diretamente a testadores e usuários; mesma chave de assinatura em todas as atualizações.
+- v1.0 (D-075): publicação de `publicar/` no servidor; instalação pelo navegador.
 - Adiados: conta Google Play e App Store, TestFlight, formulários das lojas (Data Safety, App Privacy), iOS.
 - Correções do beta e lançamento.
 

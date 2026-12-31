@@ -169,7 +169,7 @@ BottomSheet: sobe com `base` + `standard`; com "reduzir movimento" ligado, apare
 
 ## 8. Imagens e ilustração
 
-- **Capas aprovadas do protótipo** (preservar): `vale.webp` (vale ao amanhecer, 1500×1000), `devocional-livro.webp` (livro de linho verde sobre pedra, 1224×426), `devocional-arco.webp` (arco de pedra iluminado, 1224×361), `devocional-paginas.webp` (páginas abertas, 1224×401).
+- **Capas (D-074):** 11 pinturas próprias em `app/assets/images/capas/` (1200 × 750), no estilo de `arte/cenas.py`: pinceladas horizontais, verdes, linho e âmbar, figuras sem rosto. O assunto fica no meio, porque a tela corta um pouco em cima e embaixo.
 - **Ovelha** (D-060): ovelha creme com lenço verde, estilo flat suave. Usar só em estados vazios e onboarding, dentro do círculo `mascot.background`. Nunca como personagem falante ou elemento recorrente da interface.
   - **Lumi (D-065):** nos estados vazios de Diário, Favoritos, Anotações e Grifos use `<EmptyState art="…">` com as artes estáticas de `app/assets/images/lumi/`. A esfera verde-clara já faz parte da arte: não coloque círculo, cartão ou moldura por trás. Mantenha as cores originais (coração vermelho, marcador amarelo).
   - **No app:** use `<EmptyState mascot="…">`, que mostra o componente `Mascot` (vetorial e animado) num quadro de 148 pt dentro do círculo de 160. A `ovelha.webp` original continua como referência de estilo.

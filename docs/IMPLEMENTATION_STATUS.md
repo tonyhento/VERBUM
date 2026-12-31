@@ -423,7 +423,7 @@ A pedido do responsável, o Diário deixou de pedir e de mostrar categoria, e pe
 | Sincronização | Parcial | 6.1: banco remoto, RLS e cliente prontos; migrações aplicadas e RLS validada no projeto `verbum-dev` (30/11/2026); motor na 6.6 |
 | Exclusão de conta | Pendente | Etapa 6.7 (Edge Function no `verbum-dev`) |
 | Créditos da Bíblia | Bloqueado | D-019 (licença a confirmar) |
-| Publicação nas lojas | Adiada (D-053) | v1.0 distribuída por APK; Google Play e App Store fora da v1.0 |
+| Publicação nas lojas | Adiada (D-075) | App web instalável pelo navegador; sem APK e sem lojas |
 
 ## 2. Protótipo web (`dist/`) — referência
 
@@ -502,3 +502,7 @@ Tecnologia: HTML + CSS + JavaScript sem framework e sem etapa de build; dados em
 | 01/12/2026 | Registro no Git | Ovelha (D-060) e Diário sem categorias (D-061) estavam fora do Git: registrados em commit próprio; linhas desatualizadas da 6.1 corrigidas | `git status` limpo, exceto `proposta-navegacao-3-abas.png` na raiz (sobra solta, não versionada) |
 | 01/12/2026 | 6.3 — Google Authentication (preparação) | Seleção nativa + `signInWithIdToken`, reaproveitando a sessão da 6.2 (D-062); pacote `io.github.tonyhento.verbum` aprovado (D-063); EAS development/preview APK (D-064); guia Google Cloud + Supabase; roteiro T-GOOGLE | `npm run verify`: 368 testes em 44 suítes; `expo export` Android; ⏳ configuração externa e T-GOOGLE |
 | 02/12/2026 | 6.3 — Google: configuração externa e teste real | Google Cloud (consentimento, cliente Web, dois clientes Android), provider Google no Supabase, Client ID Web no `.env`; login real no aparelho | T-GOOGLE (passos essenciais) no build `development`: ✅; ⏳ APK preview e passos complementares |
+| 30/12/2026 | Versão web e site (D-072) | Site na raiz, app em `/app`, login Google por redirecionamento, instalação pela tela inicial, uso sem internet | `npm run verify`; Chrome com nginx local: abrir, gravar no Diário, ler, reabrir sem internet, ida ao login; ⏳ login real na web, iPhone e publicação no servidor |
+| 30/12/2026 | Layout de computador e carrossel (D-073) | Menu lateral, duas colunas, livros em grade; carrossel dos horários no site pelo celular | `npm run verify`; capturas no Chrome a 1280 e 412 px; ⏳ conferir em aparelho físico |
+| 31/12/2026 | Pinturas próprias (D-074) | 11 capas novas nos devocionais, jornadas, estudos e plano; site com a mesma série | `npm run verify`: 398 testes; capturas no Chrome; ⏳ conferir no aparelho com APK novo |
+| 31/12/2026 | Instalação pelo navegador, sem APK (D-075) | Site e app sem referências ao APK; passos de instalação para Android e iPhone | `npm run verify`; Chrome com nginx local; ⏳ Android e iPhone físicos |

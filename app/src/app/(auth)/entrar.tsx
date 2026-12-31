@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Mail, RefreshCw, ShieldCheck, Smartphone, type LucideIcon } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import type { GoogleAvailability, GoogleSignInResult } from '@/cloud/googleSignIn';
 
@@ -135,19 +135,29 @@ export default function SignInScreen() {
                   voltar a usar sua conta.
                 </AppText>
               ) : null}
-              <AppText color="onboardingTextSecondary" style={styles.center}>
-                Com uma conta, você pode:
-              </AppText>
-              <View style={{ gap: spacing.sm + 2 }}>
-                {BENEFITS.map(({ icon: Icon, text }) => (
-                  <View key={text} style={[styles.benefit, { gap: spacing.md }]}>
-                    <Icon size={20} color={iconColor} strokeWidth={1.8} />
-                    <AppText color="onboardingText" style={styles.flex}>
-                      {text}
-                    </AppText>
+              {Platform.OS === 'web' ? (
+                // Na web a pessoa costuma vir do celular: não prometer dados que ainda não chegam (6.6).
+                <AppText color="onboardingTextSecondary" style={styles.center}>
+                  Use o VERBUM com a sua conta no navegador. Por enquanto, seus registros ficam só
+                  aqui; a sincronização com outros aparelhos ainda está em desenvolvimento.
+                </AppText>
+              ) : (
+                <>
+                  <AppText color="onboardingTextSecondary" style={styles.center}>
+                    Com uma conta, você pode:
+                  </AppText>
+                  <View style={{ gap: spacing.sm + 2 }}>
+                    {BENEFITS.map(({ icon: Icon, text }) => (
+                      <View key={text} style={[styles.benefit, { gap: spacing.md }]}>
+                        <Icon size={20} color={iconColor} strokeWidth={1.8} />
+                        <AppText color="onboardingText" style={styles.flex}>
+                          {text}
+                        </AppText>
+                      </View>
+                    ))}
                   </View>
-                ))}
-              </View>
+                </>
+              )}
             </View>
           )}
         </View>

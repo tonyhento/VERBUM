@@ -326,7 +326,7 @@ Política proposta (D-052): por registro, vence a edição mais recente (`update
 
 ## 15. Nuvem: fundação (Etapa 6.1)
 
-Plataforma da v1.0: só Android, distribuída por APK (D-053).
+Plataforma da v1.0: app web instalável no Android, iPhone e computador (D-075).
 
 ```
 supabase/

@@ -65,8 +65,10 @@ describe('conteúdo dos devocionais (3.1)', () => {
   it('capas: fixas por devocional, nunca iguais em dias seguidos (inclusive 30 → 1), não só natureza', () => {
     const covers = DEVOTIONALS.map((d) => d.cover);
     covers.forEach((c, i) => expect(c).not.toBe(covers[(i + 1) % covers.length]));
-    expect(new Set(covers)).toEqual(new Set(['livro', 'vale', 'arco', 'paginas']));
-    expect(covers.filter((c) => c === 'vale').length).toBeLessThan(covers.length / 2);
+    expect(new Set(covers)).toEqual(new Set(Object.keys(data.covers)));
+    expect(
+      Math.max(...covers.map((c) => covers.filter((x) => x === c).length)),
+    ).toBeLessThanOrEqual(4);
     for (const cover of Object.values(data.covers)) {
       expect(existsSync(join(root, 'assets', 'images', cover.file))).toBe(true);
       expect(cover.alt.length).toBeGreaterThan(10);
@@ -92,7 +94,9 @@ describe('associação entre data e devocional (D-012)', () => {
     expect(devotionalForDate('2026-12-01').order).toBe(6);
     expect(devotionalForDate('2026-12-31').order).toBe(6);
     expect(devotionalForDate('2027-01-01').order).toBe(7);
-    expect(devotionalForDate('2028-02-29').order).toBe(((cycleIndex('2028-02-29', 30) + 30) % 30) + 1);
+    expect(devotionalForDate('2028-02-29').order).toBe(
+      ((cycleIndex('2028-02-29', 30) + 30) % 30) + 1,
+    );
   });
 
   it('datas anteriores ao início também têm devocional', () => {

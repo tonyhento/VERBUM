@@ -18,9 +18,11 @@ import {
   Avatar,
   Button,
   Card,
+  Columns,
   ListGroup,
   ListItem,
   Screen,
+  ScreenIntro,
   SectionHeader,
 } from '@/components';
 import { TopBar } from '@/components/TopBar';
@@ -32,6 +34,7 @@ import { exploreRoutes } from '@/features/explore/navigation';
 import { journalRoutes } from '@/features/journal/navigation';
 import { lumiRoute } from '@/features/lumi/navigation';
 import { progressRoutes } from '@/features/progress/navigation';
+import { useDesktop } from '@/hooks/useDesktop';
 import { useAuthStore } from '@/state/authStore';
 import { usePreferencesStore } from '@/state/preferencesStore';
 import { useTheme } from '@/theme';
@@ -43,6 +46,7 @@ import { useTheme } from '@/theme';
  */
 export default function ProfileTab() {
   const router = useRouter();
+  const desktop = useDesktop();
   const displayName = usePreferencesStore((state) => state.displayName);
   const status = useAuthStore((s) => s.status);
   const account = useAuthStore((s) => s.account);
@@ -61,8 +65,81 @@ export default function ProfileTab() {
   const goBack = () => (router.canGoBack() ? router.back() : router.navigate('/'));
 
   return (
-    <Screen topBar={<TopBar title="Perfil" onBack={goBack} />}>
-      <View style={{ gap: spacing.xl }}>
+    <Screen wide topBar={<TopBar title="Perfil" onBack={goBack} />}>
+      {desktop ? <ScreenIntro title="Perfil" /> : null}
+      <Columns
+        gap={spacing.xl}
+        side={
+          <>
+            <View>
+              <SectionHeader title="Sobre" />
+              <ListGroup>
+                <ListItem
+                  title="Conheça a Lumi"
+                  subtitle="A história da ovelhinha do VERBUM"
+                  leading={
+                    <View
+                      style={{
+                        width: layout.tileSize,
+                        height: layout.tileSize,
+                        borderRadius: radii.tile,
+                        backgroundColor: colors.brandTint,
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <Image
+                        source={LUMI_ART.diario}
+                        accessible={false}
+                        accessibilityIgnoresInvertColors
+                        style={styles.lumiThumb}
+                      />
+                    </View>
+                  }
+                  onPress={() => router.push(lumiRoute)}
+                />
+              </ListGroup>
+            </View>
+
+            <View>
+              <SectionHeader title="Conta e preferências" />
+              <ListGroup>
+                {status === 'signedIn' ? (
+                  <ListItem icon={LogOut} title="Sair da conta" onPress={confirmSignOut} />
+                ) : status === 'expired' ? (
+                  <>
+                    <ListItem
+                      icon={LogIn}
+                      title="Entrar novamente"
+                      onPress={() => router.push('/entrar')}
+                    />
+                    <ListItem
+                      icon={UserRound}
+                      title="Usar como visitante"
+                      subtitle="Os registros da conta ficam guardados neste aparelho"
+                      onPress={confirmSignOut}
+                    />
+                  </>
+                ) : (
+                  <ListItem
+                    icon={UserRound}
+                    title="Entrar ou criar conta"
+                    subtitle="Opcional"
+                    onPress={() => router.push('/entrar')}
+                  />
+                )}
+                <ListItem
+                  icon={Settings}
+                  title="Configurações"
+                  onPress={() => router.push('/configuracoes')}
+                />
+              </ListGroup>
+            </View>
+            <AppText variant="footnote" color="textSecondary" style={styles.version}>
+              {`VERBUM 0.1.0 · Bíblia ${BIBLE_DB_BUILD_ID}`}
+            </AppText>
+          </>
+        }
+      >
         <Card>
           <View style={[styles.identity, { gap: spacing.md + 2 }]}>
             <Avatar
@@ -98,26 +175,29 @@ export default function ProfileTab() {
           ) : null}
         </Card>
 
-        <ListGroup>
-          <ListItem
-            icon={NotebookPen}
-            title="Diário"
-            subtitle="Reflexões, orações e versículos"
-            onPress={() => router.push(journalRoutes.list)}
-          />
-          <ListItem
-            icon={Footprints}
-            title="Caminhada"
-            subtitle="Sua semana, calendário e leitura da Bíblia"
-            onPress={() => router.push(progressRoutes.walk)}
-          />
-          <ListItem
-            icon={Compass}
-            title="Explorar"
-            subtitle="Jornadas, estudos, planos e devocionais"
-            onPress={() => router.push(exploreRoutes.explore)}
-          />
-        </ListGroup>
+        {/* No computador, estes três já estão no menu lateral. */}
+        {desktop ? null : (
+          <ListGroup>
+            <ListItem
+              icon={NotebookPen}
+              title="Diário"
+              subtitle="Reflexões, orações e versículos"
+              onPress={() => router.push(journalRoutes.list)}
+            />
+            <ListItem
+              icon={Footprints}
+              title="Caminhada"
+              subtitle="Sua semana, calendário e leitura da Bíblia"
+              onPress={() => router.push(progressRoutes.walk)}
+            />
+            <ListItem
+              icon={Compass}
+              title="Explorar"
+              subtitle="Jornadas, estudos, planos e devocionais"
+              onPress={() => router.push(exploreRoutes.explore)}
+            />
+          </ListGroup>
+        )}
 
         <View>
           <SectionHeader title="Suas marcações" />
@@ -139,74 +219,7 @@ export default function ProfileTab() {
             />
           </ListGroup>
         </View>
-
-        <View>
-          <SectionHeader title="Sobre" />
-          <ListGroup>
-            <ListItem
-              title="Conheça a Lumi"
-              subtitle="A história da ovelhinha do VERBUM"
-              leading={
-                <View
-                  style={{
-                    width: layout.tileSize,
-                    height: layout.tileSize,
-                    borderRadius: radii.tile,
-                    backgroundColor: colors.brandTint,
-                    overflow: 'hidden',
-                  }}
-                >
-                  <Image
-                    source={LUMI_ART.diario}
-                    accessible={false}
-                    accessibilityIgnoresInvertColors
-                    style={styles.lumiThumb}
-                  />
-                </View>
-              }
-              onPress={() => router.push(lumiRoute)}
-            />
-          </ListGroup>
-        </View>
-
-        <View>
-          <SectionHeader title="Conta e preferências" />
-          <ListGroup>
-            {status === 'signedIn' ? (
-              <ListItem icon={LogOut} title="Sair da conta" onPress={confirmSignOut} />
-            ) : status === 'expired' ? (
-              <>
-                <ListItem
-                  icon={LogIn}
-                  title="Entrar novamente"
-                  onPress={() => router.push('/entrar')}
-                />
-                <ListItem
-                  icon={UserRound}
-                  title="Usar como visitante"
-                  subtitle="Os registros da conta ficam guardados neste aparelho"
-                  onPress={confirmSignOut}
-                />
-              </>
-            ) : (
-              <ListItem
-                icon={UserRound}
-                title="Entrar ou criar conta"
-                subtitle="Opcional"
-                onPress={() => router.push('/entrar')}
-              />
-            )}
-            <ListItem
-              icon={Settings}
-              title="Configurações"
-              onPress={() => router.push('/configuracoes')}
-            />
-          </ListGroup>
-        </View>
-        <AppText variant="footnote" color="textSecondary" style={styles.version}>
-          {`VERBUM 0.1.0 · Bíblia ${BIBLE_DB_BUILD_ID}`}
-        </AppText>
-      </View>
+      </Columns>
     </Screen>
   );
 }

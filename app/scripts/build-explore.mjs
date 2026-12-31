@@ -66,12 +66,12 @@ function resolveRef(ref, range) {
 const slug = (s) =>
   s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** Capa por conteúdo, entre as imagens já aprovadas (nenhuma imagem nova). */
+/** Capa por conteúdo, entre as pinturas do VERBUM (D-074). */
 const COVERS = {
-  'Primeiros passos na fé': 'livro',
-  'Descanso para a alma': 'vale',
-  'Conhecendo Jesus': 'arco',
-  'A luz em João': 'paginas',
+  'Primeiros passos na fé': 'caminho',
+  'Descanso para a alma': 'ovelhas',
+  'Conhecendo Jesus': 'emaus',
+  'A luz em João': 'lamparina',
   'Como ler a Bíblia': 'livro',
 };
 
@@ -145,7 +145,7 @@ const plan = {
   kind: 'plan',
   title: 'Bíblia em um ano',
   description: '66 livros em 365 dias, com 3 ou 4 capítulos por dia.',
-  cover: 'paginas',
+  cover: 'livro',
   editorialVersion: 1,
   review: { status: 'prototype', note: 'Regra de distribuição do protótipo, validada por script.', pendingFields: [] },
   days: days.map((refs, i) => ({ day: i + 1, chapters: refs })),
@@ -190,7 +190,7 @@ ${items.map((it) => `**${it.title}**: ${it.steps.map((s) => fmt(s.passage)).join
 
 ## Simulações e pendências do protótipo
 
-- Nenhuma jornada ou estudo tem imagem própria; as capas reutilizam as 4 imagens aprovadas (procedência ainda pendente).
+- Nenhuma jornada ou estudo tem imagem própria; as capas reutilizam as pinturas dos devocionais (D-074).
 - Objetivo espiritual, introdução, oração, tema e duração estimada não existem e não foram escritos.
 - "Primeiros passos na fé", "Descanso para a alma" e "A luz em João" usam capítulos inteiros (João 1 tem 51 versículos).
 - O protótipo mostrava "Plano anual · 0/365 dias" sem persistência real por identidade; agora o progresso vem do SQLite.
