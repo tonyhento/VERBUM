@@ -4,9 +4,10 @@
 Mexe só no bloco "server" da porta 3400. Guarda cópia de tudo e, se algo falhar,
 devolve como estava. Os outros sites do servidor não são alterados.
 """
-import json, os, re, shutil, ssl, subprocess, sys, time, urllib.request
+import http.client, json, os, re, shutil, socket, ssl, subprocess, sys, time
 
 PORTA = '3400'
+DOMINIO = 'hentony.duckdns.org'
 NGINX = '/etc/nginx'
 SNIPPET = NGINX + '/verbum-locations.conf'
 DESTINO = '/var/www/verbum-site'
@@ -51,10 +52,13 @@ def achar():
         for m in re.finditer(r'(?<![\w$])server\s*\{', c):
             z = fim_bloco(c, m.end() - 1)
             if re.search(r'\blisten\s+(?:[^\s;]*:)?' + PORTA + r'[\s;]', c[m.end():z]):
-                achados.append((r, m.end(), z - 1))
+                achados.append((r, m.end(), z - 1, bool(re.search(r'\blisten\b[^;]*\bdefault_server\b', c[m.end():z]))))
+    # O bloco default_server atende quem chega pelo IP, para todos os apps: não é o do VERBUM
+    if len(achados) > 1:
+        achados = [x for x in achados if not x[3]]
     if len(achados) != 1:
         parar('esperava 1 bloco "server" na porta %s e achei %d: %s' % (PORTA, len(achados), achados))
-    return achados[0]
+    return achados[0][:3]
 
 
 def novo_bloco(corpo):
@@ -88,20 +92,29 @@ def recarregar():
     time.sleep(2)
 
 
-def abrir(caminho, esquema):
-    ctx = ssl.create_default_context()
-    ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE  # conferência local, em 127.0.0.1
-    op = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ctx))
-    r = op.open('%s://127.0.0.1:%s%s' % (esquema, PORTA, caminho), timeout=10)
-    return r.headers, r.read()
+def abrir(caminho, esquema, dominio):
+    """Abre a página neste servidor, mas pelo nome do site, como um visitante faria."""
+    con = http.client.HTTPConnection(dominio, int(PORTA), timeout=10)
+    con.sock = socket.create_connection(('127.0.0.1', int(PORTA)), timeout=10)
+    if esquema == 'https':
+        ctx = ssl.create_default_context()
+        ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE  # conferência local
+        con.sock = ctx.wrap_socket(con.sock, server_hostname=dominio)
+    con.request('GET', caminho, headers={'Host': '%s:%s' % (dominio, PORTA)})
+    r = con.getresponse()
+    corpo = r.read()
+    con.close()
+    if r.status != 200:
+        raise RuntimeError('resposta %s %s' % (r.status, r.headers.get('Location', '')))
+    return r.headers, corpo
 
 
-def conferir(esquema):
+def conferir(esquema, dominio):
     falhas = []
 
     def ver(nome, caminho, teste):
         try:
-            ok = teste(*abrir(caminho, esquema))
+            ok = teste(*abrir(caminho, esquema, dominio))
         except Exception as e:
             ok, nome = False, '%s (%s)' % (nome, e)
         print(('  ok    ' if ok else '  FALHA ') + nome)
@@ -152,7 +165,10 @@ def main():
     arquivo, a, z = achar()
     texto = open(arquivo, encoding='utf-8').read()
     esquema = 'https' if re.search(r'\bssl\b|ssl_certificate', limpar(texto[a:z])) else 'http'
-    print('Bloco da porta %s: %s' % (PORTA, arquivo))
+    nome = re.search(r'\bserver_name\s+([^\s;]+)', limpar(texto[a:z]))
+    dominio = nome[1] if nome and re.fullmatch(r'[\w.-]+', nome[1]) and nome[1] != '_' else DOMINIO
+    linha = texto[:a].count('\n') + 1
+    print('Bloco da porta %s: %s, linha %d (%s)' % (PORTA, arquivo, linha, dominio))
 
     pasta = os.path.join(COPIAS, time.strftime('%Y%m%d-%H%M%S'))
     os.makedirs(pasta)
@@ -187,14 +203,14 @@ def main():
             raise RuntimeError(erro)
         recarregar()
         print('Conferindo:')
-        falhas = conferir(esquema)
+        falhas = conferir(esquema, dominio)
         if falhas:
             raise RuntimeError('não passou: ' + ', '.join(falhas))
     except Exception as e:
         print('\nAlgo deu errado, vou voltar como estava:\n%s' % e)
         desfazer(pasta)
         sys.exit(1)
-    print('\nPRONTO: https://hentony.duckdns.org:%s/' % PORTA)
+    print('\nPRONTO: https://%s:%s/' % (DOMINIO, PORTA))
     print('Para voltar atrás: sudo python3 %s desfazer' % os.path.abspath(__file__))
 
 
